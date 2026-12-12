@@ -1,0 +1,1188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdftitle={Two counterexamples to Scott's problem (v3)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SSy}{\operatorname{SSy}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\hp}{0'}
+\newcommand{\om}{\omega}
+\newcommand{\ltm}{\mathrel{\triangleleft_m}}
+\newcommand{\ST}{S(T)}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}{\mathord{\upharpoonright}}
+\newcommand{\PP}{\mathbb P}
+\title{Two counterexamples to Scott's problem}
+\author{Research draft}
+\date{Version 3 \quad December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two forcing proofs that Scott's problem is independent
+of ZFC. In each construction the continuum and the Scott set have
+size $\aleph_2$. In the first, $X$ consists of all the reals of
+$L(X)$, yet no nonstandard model of Peano arithmetic in the
+ambient universe has standard system $X$. In the second, $S$
+omits the halting problem, but every standard system containing
+$S$ contains the halting problem. The second proof characterizes
+realizability for a family of Scott sets in terms of sequences of
+tournaments. It also gives a ZFC counterexample to the unrestricted
+$\omega_2$-Ehrenfeucht principle with a realizable target.
+\end{abstract}
+
+\section{Two forms of nonrealizability}
+
+Identify reals with subsets of $\omega$. A \emph{Scott set} is a
+nonempty Turing ideal containing a path through every infinite
+binary tree it codes. For a nonstandard $M\models\PA$, let
+$\SSy(M)$ consist of the traces on $\omega$ of the binary codes
+in $M$. These standard systems are Scott sets. Scott's problem
+asks whether every Scott set is such a standard system. We call
+a Scott set \emph{realizable} if it is.
+
+Scott answered the question positively for countable sets and
+Knight and Nadel extended the result to size $\aleph_1$
+\cite[Theorems 1.2--1.3]{Gitman}. We recall the argument in
+Section~\ref{prelim}. Thus CH gives a positive answer. The
+following two theorems give separate negative answers at the
+first possible cardinality. Write $\hp$ for the diagonal halting
+set and $L(X)$ for the constructible universe built over the
+transitive closure of $\{X\}$.
+
+\begin{theorem}\label{cohen}
+Starting from CH there is a ccc extension $V$ with
+$2^{\aleph_0}=\aleph_2$ and a Scott set $X$ of size $\aleph_2$
+such that
+\[
+              \R^{L(X)}=X,\qquad
+              \SSy(M)\ne X
+              \quad\text{for every nonstandard }M\models\PA
+              \text{ in } V.
+\]
+In particular $X$ is arithmetically closed.
+\end{theorem}
+
+\begin{theorem}\label{main}
+There is a ccc forcing of size $\aleph_2$ which adds a Scott set $S$
+of size $\aleph_2$ such that $\hp\notin S$ and, for every nonstandard
+$M\models\PA$,
+\[
+               S\subseteq\SSy(M)\quad\Longrightarrow\quad
+               \hp\in\SSy(M).
+\]
+If CH holds in the ground model, then $2^{\aleph_0}=\aleph_2$ in the
+extension.
+\end{theorem}
+
+Each theorem gives independence relative to the consistency of
+$\ZFC$. The models in Theorem~\ref{cohen} range over the whole
+extension, whereas $X$ plays the role of the full set of reals in
+the inner model. Theorem~\ref{main} instead controls even the
+standard systems properly containing the target.
+
+Both proofs ask what happens when one chooses a single code for
+each of many reals. In the first proof pairs of codes have to agree
+on infinitely many common rows. In the second proof the comparisons
+of the codes at each position must form a linear order. The
+distinction between choosing new codes and preserving given ones
+also leads to a result at a smaller cardinal.
+
+\begin{theorem}\label{fixed}
+In $\ZFC$ there are a nonstandard $M\models\PA$, a Scott set $S$,
+and $X\in S$ such that
+\[
+ |M|=|\SSy(M)|=|S|=\aleph_1,\qquad
+ \SSy(M)\subseteq S,\qquad \hp\notin S.
+\]
+The set $S$ is realizable, but there is no elementary extension
+$N\succeq M$ with $X\in\SSy(N)\subseteq S$.
+\end{theorem}
+
+Thus the unrestricted $\omega_2$-Ehrenfeucht principle of
+\cite[Definition 1.6]{Gitman} fails. The target here omits even the first
+jump.
+
+
+\section{Preliminaries and the positive direction}\label{prelim}
+
+We use ordinary set forcing and first-order compactness. The
+accompanying proof supplement (\texttt{verification/Foundations.md}) gives the foundational details,
+including the finite partition results used in Section~\ref{finite}.
+
+In $\PA$ an arbitrary definable bit predicate can be coded up to
+any internal bound by induction, appending one bit at a time.
+A definable property holding at all standard numbers holds throughout
+some nonstandard initial segment, by taking the predecessor of
+the least failure if there is one. We call this overspill.
+Finite coding gives joins, and simulating a total standard oracle
+computation up to a nonstandard time bound gives the right answer
+on each standard input. For an infinite tree coded in the trace,
+overspill gives a word of nonstandard length whose prefixes all
+pass the internal membership test. Its standard bits give a coded
+path. This proves the Scott property of $\SSy(M)$.
+
+\begin{proposition}\label{positive}
+Every Scott set $Y$ of size at most $\aleph_1$ is realizable.
+\end{proposition}
+\begin{proof}
+Start with a countable nonstandard model whose standard system
+lies in $Y$. Indeed, complete consistent Henkin theories extending
+$\PA$ with a constant above every numeral form a nonempty
+effectively closed class, using a fixed effective system of
+witness axioms. Finite proofs enumerate the forbidden prefixes.
+The tree retaining strings without a violation discovered by their
+length is recursive and has the same paths. Take a path in $Y$.
+The resulting term model has each term's trace computable in that
+path.
+
+Given countable $M$ with $\SSy(M)\subseteq Y$, add a code $a$ for
+any $y\in Y$. List the unary definable Skolem functions over $M$,
+taking the identity first. For the identity prescribe trace $y$.
+Every finite initial segment is realizable in $M$. Suppose traces
+have been prescribed for the first finitely many functions, with
+all simultaneous finite prefixes realizable. For the next function
+use the tree of words of length $n$ realizable together with the
+previous length-$n$ prescriptions at a single argument in $M$.
+This tree is in $Y$. Indeed the predicate on finite lists of words
+asserting such joint realizability is definable over $M$, hence
+has a coded trace. Use that trace together with the finitely many
+prescribed reals. The tree is infinite by the induction hypothesis,
+so take a path in $Y$ and continue.
+
+Compactness with the elementary diagram realizes the prescriptions.
+The Skolem hull over $M$ is countable and has all traces in $Y$,
+since compositions are definable and least witnesses suffice.
+Iterate through an enumeration of $Y$ of length at most $\omega_1$.
+Every proper limit stage is countable. At unions, elementarity
+preserves all earlier bits and every element came from some stage.
+The final standard system is $Y$.
+\end{proof}
+
+\section{Correlated Cohen arrays}\label{arrays}
+
+The key incidence pattern has infinite intersections for pairs
+and finite intersections for triples. A pair then shares enough
+rows for a single application of overspill to impose a substantial
+constraint. Finitely many other vertices cannot account for all
+the shared rows.
+
+Work first in a ZFC ground $W$ with $2^{\aleph_0}=\aleph_2$.
+Starting with CH we may obtain $W$ by adding $\aleph_2$ Cohen reals.
+Fix $I\subseteq 2^\omega$ of size $\aleph_2$ in $W$. Identify the
+countable set of unordered pairs of distinct binary strings of the
+same length with $\omega$. For $i\in I$ let $A_i$ consist of those
+pairs having $i\res n$ as one of their two strings at their level $n$.
+For $i\ne j$ there is exactly one common pair at every level after
+their first disagreement. Once three distinct branches have separated
+there is no pair containing all three prefixes. Thus
+\begin{equation}\label{incidence}
+ |A_i\cap A_j|=\aleph_0,\qquad
+ |A_i\cap A_j\cap A_k|<\aleph_0
+ \quad(i,j,k\text{ distinct}).
+\end{equation}
+
+Use $\oplus$ for coordinatewise addition modulo two. Let $G$ be
+the countable discrete group of eventually constant binary sequences
+and let $\sigma(a)$ be the eventual bit of $a\in G$. Over $W$ force
+with the finite basic open conditions of the product
+\[
+ (2^\omega)^\omega \ \times\
+           \prod_{i\in I}G^{A_i}.
+\]
+Denote the generic coordinates by $t_s$ and $a_{i,s}$ respectively.
+Each condition mentions finitely many rows, specifying finite strings
+in the Cantor coordinates and single group elements in the discrete
+coordinates. The finite $\Delta$-system lemma gives ccc. The forcing
+has size $\aleph_2$, so counting nice names in $W$ preserves
+$2^{\aleph_0}=\aleph_2$. Write $V$ for the resulting extension.
+
+For $i\in I$ define an array $g_i$ with rows
+\[
+ g_i(s)=
+ \begin{cases}
+ t_s\oplus a_{i,s}&s\in A_i,\\
+ 0^\omega&s\notin A_i.
+ \end{cases}
+ \qquad
+ X=\bigcup_{F\in[I]^{<\omega}}\R^{W[g_F]},
+ \qquad g_F=(g_i)_{i\in F}.
+\]
+An array is identified with a real by a fixed recursive pairing.
+For $s\in A_i\cap A_j$ set
+\[
+ \epsilon_{ij}(s)=\sigma(a_{i,s}\oplus a_{j,s}).
+\]
+Both the eventual bit and the least stage from which it is constant
+are arithmetically definable from the row difference
+$g_i(s)\oplus g_j(s)$. Their functions on the common rows, extended
+by zero elsewhere, belong to $W[g_i,g_j]$.
+
+\subsection*{Finite factors and the inner model}
+
+Say a real is \emph{supported by} $F$ if it belongs to $W[g_F]$.
+Here and below supports are finite.
+
+\begin{lemma}\label{factors}
+The tuple $g_F$ generates an extension by a countable forcing.
+In the remaining forcing over $W[g_F]$, $X$ has a name invariant
+up to forced equality under a weakly homogeneous group.
+\end{lemma}
+\begin{proof}
+For every row met by $F$ choose in $W$ an incident $i_s\in F$.
+Replace its coordinates by
+\[
+ y_s=t_s\oplus a_{i_s,s},\quad
+ d_{i,s}=a_{i,s}\oplus a_{i_s,s}
+ \quad(i\in F,\ s\in A_i,\ i\ne i_s),\quad
+ b_s=a_{i_s,s}.
+\]
+Retain the masks outside $F$ and the Cantor coordinates at rows
+missed by $F$. This is a homeomorphism with continuous inverse,
+since mask variables are discrete. The $(y,d)$ factor has a
+countable basis. It determines $g_F$, and conversely one reads
+$y_s$ from the chosen row and $d_{i,s}$ by taking its difference
+with the other row. Thus it gives exactly $W[g_F]$.
+
+In the remaining product translate finitely many discrete coordinates
+by members of $G$ and flip finitely many bits of the remaining
+Cantor coordinates. Any two basic conditions can be made compatible
+by moving one in this way. In the original coordinates such a
+translation changes each array at most in finitely many rows by
+ground masks. A change of $b_s$ may affect many vertices but only
+at row $s$. For every finite $E$ the transformed tuple and $g_E$
+are therefore mutually recoverable by ground translations. The
+extensions they generate coincide. For a name for $X$ one may
+take the union over $E$ of the evaluations of all ground nice
+names for reals of the corresponding countable factors. The
+argument just given shows invariance of that name.
+\end{proof}
+
+\begin{lemma}\label{inner}
+$X$ is an arithmetically closed Scott set of size $\aleph_2$, and
+$\R^{L(X)}=X$.
+\end{lemma}
+\begin{proof}
+The real sets in the union are directed by inclusion and are closed
+under arithmetical definitions. Each infinite binary tree in one
+factor has a path in that factor by K\"onig's lemma. This gives
+the Scott property. Already $\R^W\subseteq X$ gives the size.
+
+Each real $z$ of $L(X)$ is definable in $V$ from ordinals, $X$ and
+finitely many members of $X$. Indeed, at a definability stage use
+its ordinal index, a formula number and the finitely many parameters
+from earlier stages. Induction reduces those parameters to the
+transitive base, whose elements here are $X$, reals and natural
+numbers. Take $F$ finite so that the real parameters belong to
+$W[g_F]$. In the remaining forcing the statement defining each
+bit of $z$ is invariant under the group in Lemma~\ref{factors}.
+Two conditions forcing opposite answers could be moved to be
+compatible, an impossibility. Thus the top condition decides each
+bit. The forcing relation in $W[g_F]$ recovers $z$, so $z\in X$.
+The other inclusion follows from transitivity.
+\end{proof}
+
+\subsection*{Incompatible comparisons}
+
+\begin{lemma}\label{separate}
+Suppose $i\in F\setminus E$ and $j\in E\setminus F$ for finite
+$F,E\subseteq I$. There are no $q_i,q_j$ supported by $F,E$,
+respectively, satisfying
+\begin{equation}\label{mask}
+ q_i(s)\oplus q_j(s)=\epsilon_{ij}(s)
+                   \qquad(s\in A_i\cap A_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix names from the respective factors and a condition $p$ forcing
+\eqref{mask}. By \eqref{incidence} pick $s\in A_i\cap A_j$
+untouched by $p$ and missed by every vertex of
+$(F\cup E)\setminus\{i,j\}$. Set $a_{i,s}=a_{j,s}=0$ and
+strengthen to a basic condition $q$ deciding both bits at $s$.
+Their values must be equal.
+
+Choose $\delta\in G$ zero on the finite prefix of $t_s$ fixed by
+$q$ and one thereafter. Let $\pi$ add $\delta$ to $a_{j,s}$
+alone, and let $\rho$ add it to both $a_{j,s}$ and $t_s$.
+Then
+\[
+                 \pi q=\rho q\le p.
+\]
+Indeed the change in $t_s$ leaves its prescribed prefix fixed,
+and $p$ did not mention the row. Now $\pi$ fixes the observed
+coordinates of $F$, and $\rho$ fixes those of $E$. In the latter
+case the two changes cancel in $g_j(s)$, the only affected row
+visible to $E$. Thus the names from the respective factors are
+fixed up to forced equality. The common image condition forces
+the same two equal bits as $q$, but it forces
+$\epsilon_{ij}(s)=\sigma(\delta)=1$. This contradicts \eqref{mask}.
+\end{proof}
+
+\subsection*{One bound for all common rows of a pair}
+
+\begin{lemma}\label{sync}
+Suppose $M\models\PA$ is nonstandard and $\SSy(M)=X$. For each
+$i\in I$ and each nonstandard $h\in M$ there are reals $q_{i,h}\in X$
+such that, for every distinct $i,j$, some nonstandard $c_{ij}\in M$
+satisfies
+\[
+ q_{i,h}(s)\oplus q_{j,h}(s)=\epsilon_{ij}(s)
+ \quad\text{for all nonstandard }h\le c_{ij}
+       \text{ and all }s\in A_i\cap A_j .
+\]
+\end{lemma}
+\begin{proof}
+Choose one $M$-code per array $g_i$, and write $B_i(s,k)$ for
+its internal bit at the paired position $\langle s,k\rangle$.
+Take $q_{i,h}$ to be the trace of $s\mapsto B_i(s,h)$. This
+trace belongs to $\SSy(M)$ since PA codes any definable bit
+predicate up to a nonstandard bound.
+
+Fix $i,j$. Let $D=A_i\cap A_j$ and let $r(s)$ on $D$ be the
+least stage such that
+\[
+       g_i(s)(k)\oplus g_j(s)(k)=\epsilon_{ij}(s)
+                                      \qquad(k\ge r(s)).
+\]
+Extend $r$ and $\epsilon_{ij}$ by zero off $D$. The set $D$,
+the graph of $r$, and $\epsilon_{ij}$ belong to $X$. Choose codes
+for all three in $M$. Write $\widehat D,\widehat r,\widehat\epsilon$
+for the resulting internal predicates and function, taking the
+least accepted value in the graph code and zero if there is none.
+All three are correct on standard inputs.
+
+For every standard $k$ the model $M$ satisfies
+\begin{equation}\label{bounded}
+ \forall s\le k\
+ \bigl((\widehat D(s)\ \land\ \widehat r(s)\le k)
+       \ \longrightarrow\
+       B_i(s,k)\oplus B_j(s,k)=\widehat\epsilon(s)\bigr).
+\end{equation}
+Indeed only standard rows are tested there. By overspill applied
+to the assertion that \eqref{bounded} holds for every $k\le c$,
+there is a nonstandard $c_{ij}$ up to which it holds throughout.
+For nonstandard $h\le c_{ij}$, every standard $s\in D$ now
+satisfies both $s\le h$ and $\widehat r(s)\le h$. This gives the
+claim. The bound $s\le k$ is crucial. It lets one application of
+overspill handle the entire countable intersection without a
+saturation assumption on $M$.
+\end{proof}
+
+\begin{lemma}\label{support}
+Let $J$ be a linear order with no least element and let
+$|I|\ge\aleph_2$. There are no finite sets $F_i(h)\subseteq I$
+for $i\in I$, $h\in J$ such that for every $i\ne j$ there is
+$c_{ij}\in J$ with
+\[
+       \forall h\le c_{ij}\qquad
+       j\in F_i(h)\ \ \text{or}\ \ i\in F_j(h).
+\]
+\end{lemma}
+\begin{proof}
+Write $\kappa$ for the coinitiality of $J$ and fix a coinitial
+set $C$ of that size.
+
+If $\kappa=\aleph_0$, take $A\subseteq I$ of size $\aleph_1$ and
+choose $j$ outside $A$ and all $F_i(h)$ for $i\in A$, $h\in C$.
+Every $i\in A$ must then belong to $\bigcup_{h\in C}F_j(h)$, a
+countable set.
+
+If $\kappa=\aleph_1$, take $A$ countably infinite and again choose
+$j$ outside $A$ and the indicated union, of size at most $\aleph_1$.
+Now a single $h\in C$ is below all $c_{ij}$ for $i\in A$.
+Thus $A\subseteq F_j(h)$, contradicting finiteness.
+
+If $\kappa>\aleph_1$, take $B\subseteq I$ of size $\aleph_1$.
+Some $h$ is below all pair bounds on $B$. Fix a countably infinite
+$A\subseteq B$ and take $j\in B$ outside $A$ and
+$\bigcup_{i\in A}F_i(h)$. Again $A\subseteq F_j(h)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cohen}]
+Lemma~\ref{inner} gives the closure and inner-model assertions.
+If $M$ realizes $X$, apply Lemma~\ref{sync} and take
+$J=M\setminus\omega$ in its natural order. For every $i,h$ choose
+a finite support $F_i(h)$ of $q_{i,h}$, enlarging it to include $i$.
+For $h\le c_{ij}$, Lemma~\ref{separate} implies that $F_i(h)$
+contains $j$ or $F_j(h)$ contains $i$. Lemma~\ref{support}
+rules this out.
+\end{proof}
+
+\paragraph{Choice in the inner model.}
+In this example $L(X)$ has no free ultrafilter on $\omega$. If it
+had one, form the ultrapower of standard arithmetic using all
+functions $\omega\to\omega$ in $L(X)$. Least witnesses give the existential step of the
+ultrapower truth induction without choice. The trace of each class belongs
+to $L(X)$, and every real of $L(X)$ is coded by the sequence of
+its finite prefixes. The resulting nonstandard model would still
+have standard system $X$ in $V$, a contradiction.
+
+\section{Tournaments and repairs}\label{orders}
+
+We turn to a second proof, independent of Section~\ref{arrays}.
+Here the absence of $\hp$ supplies a way of testing agreement
+near the standard cut.
+
+A tournament orients each unordered pair of distinct vertices.
+Let $T=(T_m)_{m<\om}$ be a sequence of tournaments on $I$. Call $T$
+\emph{locally eventually transitive} if for every finite $F\subseteq I$
+all sufficiently late $T_m$ restrict to strict linear orders on $F$.
+A \emph{repair} of $T$ is a sequence of strict linear orders
+$(\ltm)_{m<\om}$ on $I$ such that, for each $i\ne j$,
+\[
+             i\ltm j\ \longleftrightarrow\ i\,T_m\,j
+             \qquad\text{for all sufficiently large }m.
+\]
+The threshold may depend on the pair.
+
+\begin{theorem}\label{criterion}
+Let $K$ be a countable nonstandard model of $\PA$ with
+$\hp\notin\SSy(K)$. For each locally eventually transitive sequence
+$T$ on an infinite $I\subseteq 2^\om$ there is a Scott set $\ST$ of
+size $|I|$ containing $\SSy(K)$ and omitting $\hp$ for which the
+following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T$ has a repair.
+\item $\ST$ is the standard system of an elementary extension of $K$.
+\item Some PA standard system contains $\ST$ and omits $\hp$.
+\end{enumerate}
+\end{theorem}
+
+The construction uses several copies of the same vertex. Two finite
+lists can be combined by keeping separate copies through the finitely
+many rounds on which their comparisons conflict. This gives a
+directed family of standard systems. In a single realizing model
+one can choose one code per vertex. A comparison argument near the
+standard cut then forces a repair.
+
+We prove the set-theoretic part of
+Theorem~\ref{main} next. Sections~\ref{cutsection}--\ref{union} prove
+Theorem~\ref{criterion}. The distinction between preserving old
+comparisons exactly and preserving them eventually gives
+Theorem~\ref{fixed} in Section~\ref{last}.
+
+\subsection*{The size of an obstruction}
+
+\begin{lemma}\label{small}
+Every locally eventually transitive sequence on at most $\aleph_1$
+vertices has a repair.
+\end{lemma}
+\begin{proof}
+Add vertices in order type at most $\omega_1$, leaving earlier linear
+orders unchanged. When adding a vertex $v$, exhaust its predecessors
+by increasing finite sets $F_k$, starting with $F_0=\varnothing$.
+At round $m$ choose the largest $k\le m$ for which $v$ can be
+inserted into the old order with the prescribed $T_m$-comparisons
+on $F_k$. Insert it at such a cut. For each fixed $k$ the old order
+eventually agrees with $T_m$ on $F_k$, and $T_m$ eventually orders
+$F_k\cup\{v\}$. Thus the chosen indices tend to infinity. At limits
+take unions of the orders at each round.
+\end{proof}
+
+\begin{lemma}\label{force}
+A ccc forcing of size $\aleph_2$ adds a locally eventually transitive
+sequence without a repair on $\omega_2$.
+\end{lemma}
+\begin{proof}
+A condition gives a finite support $F\subseteq\omega_2$, a height
+$h<\om$, and a tournament on $F$ for each $m<h$. An extension
+enlarges the support and height, preserves the old data and is
+transitive on the old support at every new level. At equal heights,
+agreement on the intersection suffices for compatibility. Fill
+unspecified edges below the common height arbitrarily. The finite
+$\Delta$-system lemma gives ccc. The forcing has size $\aleph_2$.
+Adding vertices and raising the height are dense, and once $F$ is
+included, all new levels order $F$.
+
+Suppose $p$ forces that a name gives a repair. Choose disjoint
+$A,B$ of sizes $\aleph_1,\aleph_2$ outside its support. For each
+$(a,b)\in A\times B$ choose $p_{ab}\le p$ with support $F_{ab}$
+containing $a,b$, forcing agreement on this pair from a particular
+$n_{ab}$ onwards.
+
+Take $D\prec H_\theta$ for a sufficiently large regular $\theta$,
+of size $\aleph_1$, containing $A,B$, the assignment
+$(a,b)\mapsto p_{ab}$, and every member of $A$. Choose $b_0\in B
+\setminus D$. In this column thin the rows to a common height and
+a $\Delta$-system of supports with matching data on the root. Pick
+two rows $a_0,a_1$ outside the root. Each support omits the other
+row vertex. Put
+\[
+                  R=(F_{a_0b_0}\cup F_{a_1b_0})\cap D .
+\]
+The finite set $R$ and the restrictions of both conditions to $R$,
+including their heights, belong to $D$. These restrictions record
+the intersections of the supports with $R$ as well as their edges.
+
+By elementarity choose $b_1\in B\cap D$ outside $R$ such that
+the two conditions in this column have the same restrictions to
+$R$ and heights as their respective counterparts, agree with each
+other on their common support, and each omit the other row vertex.
+Indeed $b_0$ witnesses the existential statement in $H_\theta$.
+The new supports are finite members of $D$, hence subsets of $D$.
+Every cross-column overlap lies in $R$, where the data agree.
+Neither old support contains $b_1$ and neither new support contains
+$b_0$. Thus each of the four supports contains just its own two
+vertices among $a_0,a_1,b_0,b_1$.
+
+Choose $m$ above the common height and the four thresholds. On the
+union of the supports define a condition of height $m+1$. Combine
+the given tables below the old height, filling missing edges
+arbitrarily, and use linear orders at the intervening levels. At
+$m$ impose
+\[
+               a_0\longrightarrow b_0\longrightarrow a_1
+                 \longrightarrow b_1\longrightarrow a_0.
+\]
+Put all other vertices first in a fixed linear order, and orient
+the two diagonals arbitrarily. Each of the four supports sees a
+linear order. This directly extends the four original conditions.
+Extending a previously formed condition on the entire union would
+have required transitivity on the union itself. The four forced
+agreements give a cycle in the alleged linear order at $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{criterion}]
+The generic edge sequences against one fixed vertex separate all
+other vertices. For a given pair, a fresh linear order can put the
+fixed vertex between them. Thus $\omega_2$ injects into $2^\om$.
+Relabel the vertices and apply Theorem~\ref{criterion} to
+Lemma~\ref{force}. A suitable $K$ is constructed below.
+Under ground-model CH we have
+$(\aleph_2)^{\aleph_0}=\aleph_2$, since every countable sequence in
+$\omega_2$ is bounded and $(\aleph_1)^{\aleph_0}=\aleph_1$.
+Counting nice names in the ccc forcing gives the matching upper
+bound on the continuum.
+\end{proof}
+
+\section{Comparisons near the standard cut}\label{cutsection}
+
+Fix a countable nonstandard $K\models\PA$ with $\hp\notin\SSy(K)$.
+For existence,
+take the nonempty effectively closed class of complete consistent Henkin
+theories for $\PA$ with a constant above every numeral. In each successive
+nonempty effectively closed subclass defeat one proposed functional
+computing $\hp$, either by a finite wrong answer or by restricting to
+divergence on one input. If neither is possible, compactness gives for
+each input a finite cover by computations with the same correct answer,
+effectively searchable using the enumeration of the complement of the
+class. This would compute $\hp$. A member of the intersection gives
+the desired term model, since its theory computes each term's trace.
+
+Let $H$ consist of the standard $e$ for which $K$ sees a halting run
+of machine $e$ on $e$. For these indices write
+\[
+ n_e=e+1+\text{the first halting time in }K .
+\]
+The same definition is used internally. On $H$, $n_e$ is standard
+exactly when $e\in\hp$. Both $H$ and the comparison relation on these
+numbers are in $\SSy(K)$, by coding definable sets up to a nonstandard
+bound. The $n_e$ for $e\in H\setminus\hp$ are coinitial above the
+standard cut. Otherwise a nonstandard bound below them separates the
+true halts in $K$, coding $\hp$. Deleting finitely many indices
+preserves coinitiality.
+
+\begin{lemma}\label{cut}
+Suppose a Turing ideal $S$ contains $\SSy(K)$ and omits $\hp$.
+If $W\subseteq H\setminus\hp$ is c.e.\ in a member of $S$, the
+$n_e$ for $e\in W$ are bounded below by a nonstandard element of $K$.
+\end{lemma}
+\begin{proof}
+Otherwise, for $e\in H$, divergence is equivalent to
+$\exists w\in W\ (n_w<n_e)$. This enumerates the complement of
+$\hp$ relative to a finite join in $S$, also using the test $e\notin H$.
+Dovetail with the usual enumeration of $\hp$.
+\end{proof}
+
+Fix a locally eventually transitive sequence $T$ on an infinite $I\subseteq 2^\om$.
+The following is the precise coding task. We seek a Scott set $S$
+as in Lemma~\ref{cut}, a recursive positive integer function $b(e)$,
+and indices
+\[
+ e_m\in H\setminus\hp,\qquad \ell_m<b(e_m),\qquad
+ n_{e_m}\text{ strictly decreasing and coinitial}.
+\]
+For each $i$ we want a real $X_i\in S$ coding a relation
+$X_i(e,\ell,v)$, and for each ordered pair of distinct vertices a
+real $P_{ij}\in S$ coding a predicate on $(e,\ell)$. The coding must meet the following two requirements.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item On $e\in\hp$, $\ell<b(e)$, each $X_i(e,\ell,\cdot)$ is the
+singleton $\{v_i\}$ and $P_{ij}(e,\ell)$ holds exactly if $v_i<v_j$.
+\item For each $i\ne j$, $P_{ij}(e_m,\ell_m)$ agrees with $i\,T_m\,j$
+for all sufficiently large $m$.
+\end{enumerate}
+
+\begin{proposition}\label{repair}
+Suppose \textup{(A)} and \textup{(B)} hold. If $M$ is a nonstandard
+model of $\PA$ with $S\subseteq\SSy(M)$ and $\hp\notin\SSy(M)$,
+then $T$ admits a repair.
+\end{proposition}
+\begin{proof}
+Choose one $M$-code for each $X_i$. At $(e,\ell)$ take the least
+internal $v$ accepted by that code, or zero if none exists.
+The strict comparison of the resulting two values has a trace
+$Q_{ij}\in\SSy(M)$ by definability in $M$. At true halts the least witnesses
+are the specified standard ones. Thus
+\[
+ W_{ij}=\{e\in H:\exists\ell<b(e)\
+               [P_{ij}(e,\ell)\ne Q_{ij}(e,\ell)]\}
+\]
+is computable in a finite join in $\SSy(M)$ and consists entirely
+of false positives. Apply Lemma~\ref{cut} in $\SSy(M)$. Since
+$n_{e_m}$ decreases coinitially, at all sufficiently late selected positions
+the two comparisons agree, in both directions for a given pair.
+Order the vertices at each selected position by the internal values
+in $M$, breaking ties by a fixed external linear order. Eventually
+each pair has the specified strict comparison by (B). This argument
+only uses the halting times in $K$. It makes no assumption about
+which false halts $M$ sees.
+\end{proof}
+
+\section{A finite thinning lemma}\label{finite}
+
+The difficulty is that $b(e)$ must be standard for every standard $e$,
+even if $n_e$ is nonstandard. We use two indices. A block has index $e$
+and a finite number of positions. Each position has its own index
+$p\ge e$ controlling the number of possible ranks there. In the
+application $p$ also dominates $n_e$. All positions have distinct
+indices. Write $[d]=\{0,\ldots,d-1\}$.
+
+We give the finite argument first. It produces recursive positive
+integers $b_s(e)$ for $1\le s\le e$ and $w_s(p)$ for $1\le s\le p$,
+nonincreasing in $s$, with $w_s(p)\ge p+1$.
+Think of a slot as a binary prefix indexing a family of candidate
+objects. At step $s$ take a set $U$ of $u$ slots with $1\le u\le s$.
+There are two kinds of positions, each with its own index $p$ and
+rank domain $[w_s(p)]$.
+\begin{itemize}
+\item At most $s$ positions are \emph{active}, with indices $p\ge s$.
+\item There is a finite set of blocks $e\ge s$. Block $e$ has
+$b_s(e)$ \emph{free} positions with indices $p\ge e$.
+\end{itemize}
+All the position indices are distinct. A test of arity $1\le r\le s$
+is an arbitrary bit table on inputs of the following form.
+\begin{enumerate}
+\item An ordered list of $r$ slots, allowing repetitions.
+\item At every active position, a rank for each of the $r$
+occurrences, with arbitrary ties.
+\item At every free position, an injection of $U$ into its rank
+domain. Thus occurrences of the same slot share a rank, and
+different slots have distinct ranks.
+\end{enumerate}
+A weak order records the comparisons of all occurrences, including
+ties. In the application each slot has a map taking one rank per
+position to an array code. Evaluating a formula on the $r$ codes
+gives a test which ignores ranks at unused slots.
+
+A restriction shrinks active ranks by common increasing injections.
+It can fix a free position at distinct values for the different slots.
+It can also group several free positions \emph{within one block} into
+one free position, feeding the new rank to each old position by a
+strictly increasing injection common to all slots. One original
+position is kept as the representative and supplies the index.
+Object maps, when present, are updated by substitution. Thus a choice in a restriction
+induces a choice in the old data, preserving the active weak orders.
+
+
+\begin{lemma}\label{thin}
+The bounds can be chosen so that, when the active indices exceed $s$,
+a restriction to step $s+1$ makes the test depend only on the ordered
+list of slots and the weak orders of the $r$ ranks at active positions.
+It leaves all active positions, drops block $s$ if present by fixing it,
+and retains $b_{s+1}(e)$ free positions in each block $e>s$.
+All retained domains have size $w_{s+1}(p)$ at their representative
+indices. The conclusion holds for any finite horizon on the indices.
+\end{lemma}
+
+\begin{proof}
+\emph{Encoding the inputs.}
+Record the test results in a vector indexed by the slot lists in $U^r$ and by
+one weak order on $r$ occurrences per active position. Its number
+of possible colors is bounded by
+$C_s=2^{s^{s(s+1)}}$, since a weak order can be given by a map into
+$[s]$. Introduce two kinds of variables.
+\begin{enumerate}
+\item At each index $p$ a numerical variable is an $s$-element
+subset of $[w_s(p)]$, written in increasing order.
+\item At each block $e$ a word of length $b_s(e)$ gives one permutation
+of $U$ per free position, specifying the increasing order of the slots.
+\end{enumerate}
+For an active position use the first $k$ numbers of its subset for the
+$k$ classes of the specified weak order, in increasing order. For a
+free position use the first $|U|$ numbers in the specified slot order.
+Apply the test to every component of the vector. This gives one
+coloring of the product of all these variables.
+
+List the variables by increasing index $j$, with the word first
+and the numerical variable second at equal indices. Missing variables
+are skipped. We size the domains in this order and eliminate the
+variables in reverse order. In particular the numerical ranks at
+\emph{all} positions of a block are treated before its word.
+
+\emph{Choosing the bounds.}
+Put
+\[
+ D_s(j)=\prod_{s\le i<j}(s!)^{b_s(i)}
+                         \binom{w_s(i)}s .
+\]
+This bounds the number of assignments strictly before index $j$.
+For example, at a block with standard $j$, no numerical variable
+of index larger than $j$ contributes to this count, even if that
+variable describes a position of the block itself. This is why the
+block size can stay standard in the application.
+
+Start with $b_j(j)=1$, $w_j(j)=j+1$. At each $j$ work downwards
+through $s=j-1,\ldots,1$, having already computed every earlier
+index. Choose $b_s(j)\ge b_{s+1}(j)$ large enough for the finite
+multidimensional Hales--Jewett theorem
+\cite{HJ}, proved in the supplement, with
+$C_s^{D_s(j)}$ colors, alphabet of any size from $1$ through $s!$,
+and dimension $b_{s+1}(j)$. Thus there are that many disjoint nonempty
+variable groups and fixed letters elsewhere, with constant color for
+all substitutions of one letter per group. The multidimensional
+form follows also by successively applying the line theorem to
+consecutive blocks, making the last block homogeneous for the vector
+of all earlier assignments and proceeding backwards.
+
+Choose $w_s(j)\ge w_{s+1}(j)+s$ large enough for ordinary finite
+Ramsey on $s$-element subsets, with target size $w_{s+1}(j)+s$
+and at most
+\[
+                 C_s^{D_s(j)(s!)^{b_s(j)}}
+\]
+colors. Thus at each $(s,j)$ the word bound is computed first and
+the numerical bound second. All choices may use the first sufficient finite bound by
+exhaustive search. At index $s$ itself the word will be fixed
+arbitrarily and the numerical variable, if present, belongs only
+to that discarded block. One can fix the numerical variable there
+too. This explains the diagonal initialization.
+
+\emph{Eliminating the variables.}
+Let $V_1,\ldots,V_N$ be the variable domains in the indicated order
+and $F$ the vector coloring. Immediately before treating $V_t$,
+the restrictions $Y_k\subseteq V_k$ for $k>t$ have been fixed
+\emph{independently of the earlier assignments}, and
+\[
+ F(x_1,\ldots,x_t,y_{t+1},\ldots,y_N)=F_t(x_1,\ldots,x_t)
+ \qquad (x_i\in V_i,\ y_k\in Y_k).
+\]
+Start with $F_N=F$. Color $v\in V_t$ by the entire function
+$x\mapsto F_t(x,v)$ on the earlier product. The bounds above
+give a monochromatic word subspace or the family of all $s$-sets
+of a homogeneous numerical set, as appropriate. At the discarded
+diagonal take a singleton. Call this restriction $Y_t$. Evaluating
+at any one member gives $F_{t-1}$ and proves the invariant.
+Thus $F$ is constant on the product of the restrictions.
+
+\emph{Returning to ranks.}
+For each numerical index $p>s$ keep the first $w_{s+1}(p)$ members
+of its homogeneous set. To realize any prescribed list of $k\le s$
+distinct retained values, append $s-k$ points above its maximum
+from the extra $s$ members. This realizes the requested values
+as the initial part of a permitted $s$-set. For an active position
+apply this to the distinct ranks of the given weak order. We
+need realize only the component of the vector being read, since
+the entire vector is constant.
+
+In each variable word group keep a representative minimizing
+$w_{s+1}(p)$ in that group. Map its new domain increasingly into
+each member's retained set, using the same map for all slots.
+The permutations then agree throughout the group. For a fixed
+letter use distinct values in its indicated order, using the
+fixed $s$-set if $p=s$. These are precisely the allowed
+substitutions. If a test ignores unused slots, a partial injection
+can be completed at the new representative \emph{before} applying
+the increasing maps. Choosing the missing values independently
+at the old positions could destroy the common permutation.
+\end{proof}
+
+Two elementary operations will also be used. We can advance from
+$s$ to any larger step index $t$ below all active indices, provided the
+current slots fit at $s$. Fix blocks $e<t$, keep the requisite
+number of positions in each remaining block, and shrink domains.
+We can also mark a single free position active, fixing the other
+positions of its block. After marking it, assignments that still
+use one common rank per slot and distinct ranks across slots at
+this position satisfy all old restrictions. This qualification
+will matter when we pass to diagrams.
+
+\section{Constructing the finite diagrams}\label{diagrams}
+
+\subsection*{A single nonstandard horizon}
+
+Use the following arithmetical assertion $G(L)$.
+\begin{enumerate}
+\item The finite recursive tables through $L$ exist, obey their
+defining computations and satisfy the monotonicity and lower bounds.
+\item For every choice of parameters of Lemma~\ref{thin} with
+$s<L$ and indices at most $L$, every coded bit table on the inputs
+listed in Section~\ref{finite} has a coded restriction satisfying
+the lemma, including its width and homogeneity requirements.
+\end{enumerate}
+For standard $L$ the calculations terminate with standard values.
+Use canonical finite enumerations of the inputs and code a table
+by a bit string of exactly that length. Then the choices of tables
+and restrictions are bounded by standard finite numbers. Hence
+$K\models G(L)$ for every standard $L$. By overspill fix a
+nonstandard $L$ satisfying $G(L)$ in $K$. For any individual formula
+with parameters, PA induction codes the table of its values on an
+internally finite domain. This permits all subsequent applications
+at the same horizon without a truth predicate for arithmetic.
+
+Set $b(e)=b_1(e)$ for $e\ge1$ and $b(0)=1$. Take
+$p(e,n,\ell)=\langle\langle e,n\rangle,\ell\rangle$ using Cantor
+pairing. PA proves injectivity and domination of each argument.
+For each internally halting $e\ge1$ with $e\le L$ use the block $e$
+if all
+\[
+ p(e,n_e,\ell)\le L \qquad(\ell<b_1(e)).
+\]
+By overspill choose a nonstandard $c\le L$ such that
+$p(e,n,\ell)\le L$ whenever $1\le e\le n<c$ and $\ell<b_1(e)$.
+Indeed this holds for every standard $c$. Hence all internally
+halting $e\ge1$ with $n_e<c$ are included. In particular all positive
+standard true halts are included.
+
+Initially there is one slot. Its object is the code $a$ of an internal
+array of ranks $a(e,\ell)$ at all original positions, with value zero
+elsewhere, using a fixed PA-definable encoding of a finite table with
+default zero.
+Initially each entry is the free rank at that position. The rank
+domain there has size $w_1(p(e,n_e,\ell))$. Maps to these arrays
+are updated by the substitutions in Lemma~\ref{thin}. Whenever we
+split a slot in two, both children inherit its map. Thus at every
+stage we have the following facts.
+\begin{enumerate}[label=(\alph*)]
+\item Each original entry is either fixed for its slot or is a
+strictly increasing function of a single remaining rank in its own
+block. In the latter case the function is common to all slots.
+\item At a retained representative the second alternative holds.
+Once active, the representative remains active with common strictly
+increasing maps under all subsequent restrictions.
+\item For each true halt and standard $\ell<b(e)$ the entry lies
+in a fixed standard finite range. This follows from the initial
+bound at its standard index, with zero used for $e=0$.
+\end{enumerate}
+
+\subsection*{The countable construction}
+
+The step index $s$ is always standard in the external construction
+and may jump forward by the operation following Lemma~\ref{thin}. Every active position has nonstandard
+index. Before any finite operation we may increase
+the step index to accommodate the slots, active positions and test arity.
+Increase it before a split so the new slots fit. Begin with the
+empty string and split to the next binary level at each round, so
+that at round $m$ the slots are the strings of length $m+1$.
+
+At round $m$ select one new block $e_m$, standard and above the
+current step index and every earlier selected index $e_j$, in $H\setminus\hp$, with $n_{e_m}<c$. Arrange that
+these $n_{e_m}$ decrease strictly and coinitially, by using a fixed
+external enumeration of the nonstandard elements of $K$ as further
+upper bounds. This is possible by coinitiality after deleting
+finitely many indices. The block is still present, since only
+previously selected blocks and blocks below the current step index
+have been removed. Mark a free representative in it active and
+fix the other free positions of this block at distinct values
+across slots. Write $\ell_m$ for the original position number of
+that representative within its block. It is standard because
+$b(e_m)$ is standard. Its index $p(e_m,n_{e_m},\ell_m)$ is nonstandard.
+The selection is external, and its sequence need not be coded.
+
+In the rounds schedule every formula with parameters from $K$ and
+every definable Skolem function with parameters from $K$, each with
+a specified positive arity, infinitely often. A dummy argument is
+allowed. Include at least one thinning per round so the step index
+tends to infinity.
+\begin{itemize}
+\item For a formula use its truth on the array codes as the test
+in Lemma~\ref{thin}. Record the answer for every slot list and
+every vector of active weak orders.
+\item For a function $f$ of arity $r$, visit every list of $r$
+slots and every vector of weak orders on the $r$ occurrences at
+the current active positions. There are standard finitely many.
+For each such specification make one further thinning to ensure
+that the output of $f$ differs from $\hp$ at a particular standard
+bit for that specification.
+\end{itemize}
+
+Here is the justification for the second operation. Keep the
+current data fixed temporarily. For each input $z$ use as test the
+bit at index $z$ of $f$ evaluated on the array codes. In $K$ choose the
+least coded successful restriction of Lemma~\ref{thin} for this
+test, including the substitution maps, and read the homogeneous answer for the specification under
+consideration. An assignment witnessing this answer exists since the active domains
+have room for all the classes and the free domains for all the
+slots. This defines a bit $d(z)$ in $K$, with the current
+internal data as parameters. One may take a default if the search
+fails. In particular all standard inputs succeed. The trace of
+$d$ belongs to $\SSy(K)$ by finite coding up to a nonstandard bound.
+It differs from $\hp$ at a standard input $z$. Actually perform
+the chosen restriction for that input. This argument is repeated
+with the updated data for the next specification. During these
+visits neither slots nor active positions change. Common increasing
+injections preserve the weak orders, so the earlier disagreements
+are retained. This use of definability concerns one fixed formula
+defining $f$ at a time.
+
+\subsection*{Finite lists with copies}
+
+A \emph{context} consists of a finite set $D$ of tokens, a label
+$i_d\in I$ for each token $d$, and a weak order $R_m$ on $D$ for
+each round $m$. We require the following.
+\begin{enumerate}
+\item Tokens with distinct labels never tie.
+\item From some round on, tokens tie precisely for equal labels,
+and the order on the labels is $T_m$ restricted to those labels.
+\end{enumerate}
+We take finite token sets up to renaming. Every finite label set
+admits a context by local eventual transitivity. A restriction
+to fewer tokens is again a context.
+
+\begin{lemma}\label{diagram}
+Each context $D$ gives a consistent complete type over $K$ of array
+codes $(a_d)_{d\in D}$. These types restrict to the types of
+subcontexts. In particular the unary type of a token depends only
+on its label. For each $m$,
+\[
+ a_d(e_m,\ell_m)<a_{d'}(e_m,\ell_m)
+ \quad\Longleftrightarrow\quad d\text{ strictly precedes }d'
+                                     \text{ in }R_m .
+\]
+The Skolem hull of $K$ and a realization of the type omits $\hp$
+from its standard system.
+\end{lemma}
+
+\begin{proof}
+Choose a round $m_D$ by which distinct labels of $D$ occupy distinct
+slots and after which copies of each label tie at all new active
+positions. For any stage $t$ from the end of that round on, let
+$B_t(D)$ be the set of tuples of \emph{actual array codes in $K$}
+obtained as follows. At the position activated in round $j$, assign
+ranks realizing $R_j$. At every still free position give each
+represented slot one rank, distinct across slots. Apply the current
+maps to the tokens in their slots. These assignments exist internally.
+The active list and $D$ are standard finite, the active domains are
+nonstandardly large, and at free positions we may use consecutive
+ranks in slot order throughout.
+
+For all such stages we claim
+\begin{equation}\label{nested}
+          \varnothing\ne B_{t'}(D)\subseteq B_t(D)
+                    \qquad(t'\ge t).
+\end{equation}
+Pull an assignment back through each intervening operation.
+Increasing injections and group substitutions preserve the resulting
+codes by definition. At a split, each represented parent has just
+one represented child, since distinct labels already occupied
+distinct slots. At a new activation the ranks tie within a label
+and differ across labels, so they meet the former free requirement.
+Ranks at fixed positions also satisfy that requirement when pulled
+back. Unused slots can be filled locally when a test is read.
+This proves \eqref{nested}. The threshold matters. Two children
+using different free ranks could not both have been pulled back
+to a single parent rank before their labels separated.
+
+For a formula on the tuple, take a scheduled visit after stabilization.
+Its answer is constant on the resulting $B_t(D)$, since the slot
+list and all active weak orders are prescribed. By \eqref{nested}
+the answer persists and is independent of the visit. Every finite
+list of answers holds together in $K$ by taking a stage after
+all those visits. Compactness with the elementary diagram of $K$
+realizes the resulting complete type. We do not require the
+intersection of the $B_t(D)$ inside $K$ to be nonempty.
+
+For a subcontext $E$ of $D$, projection gives
+\[
+                   \pi_E[B_t(D)]\subseteq B_t(E)
+\]
+at every sufficiently late stage. A full assignment after both
+visits therefore gives the same answer to a formula on $E$ in
+either computation. The same reasoning respects renamings.
+At the representative $(e_m,\ell_m)$ all stages after its activation
+use a common strictly increasing map by (a) and (b) above. Reading
+the comparison formula late enough proves the displayed comparison
+even for $m<m_D$.
+
+Every element in the hull is a definable Skolem function of the
+tuple with parameters from $K$, since compositions are again
+definable. At a visit to this function after stabilization the
+construction forces a disagreement with $\hp$ for the given list
+and weak orders. The disagreement is a formula with a standard
+numeral. By \eqref{nested} it holds at every sufficiently late
+stage and hence belongs to the type. Elements of $K$ already
+satisfy the omission.
+\end{proof}
+
+\section{The Scott set and the repair equivalence}\label{union}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Let $\ST$ be the union of the standard systems of the hulls of
+Lemma~\ref{diagram}, including $K$ for the empty context.
+Any two contexts occur as restrictions of a third. Take disjoint
+copies. Choose $N$ beyond both tail thresholds and large enough
+that $T_m$ orders the union of their labels for $m\ge N$. Below
+$N$ concatenate the two weak orders, placing all tokens of the
+first context before the second. From $N$ on use the tournament
+order on the union, tying copies of each label. This preserves
+both original contexts at every round.
+
+Every term from either smaller hull, evaluated on its corresponding
+tokens in the larger hull, has the same standard bits by agreement
+of complete types. Thus the standard systems are directed under
+inclusion. The two copies of a shared label need not be identified
+in the larger hull. Each system omits $\hp$ and is a Scott set by
+Section~\ref{prelim}. Finite joins and individual tree codes are
+handled within a single hull. Thus the union is a Scott set
+omitting $\hp$.
+
+\emph{Coding the comparisons.}
+For $X_i$ take the standard trace of the graph of $a_d(e,\ell)$
+in the one-token context of label $i$. For $P_{ij}$ take the trace
+of $a_i(e,\ell)<a_j(e,\ell)$ in any two-token context with the
+given distinct labels. These definable predicates have coded traces.
+At a true halt and $\ell<b(e)$ the bound in (c) of
+Section~\ref{diagrams} is a standard numeral. Every sufficiently
+late finite assignment satisfies it, hence the type does too.
+The entries are therefore standard and the unary types identify
+their values in every context. This proves (A) of
+Section~\ref{cutsection}. Lemma~\ref{diagram} and the tail rule
+give (B).
+
+\emph{Cardinality.}
+If $X_i=X_j$ for $i\ne j$, neither comparison holds at a true halt.
+Searching the block at $e\in H$ for either $P_{ij}$ or $P_{ji}$
+gives a set of false positives computable in a finite join in
+$\ST$. By (B) it contains all sufficiently late $e_m$, contradicting
+Lemma~\ref{cut}. Thus the $X_i$ are distinct. For each finite
+list of labels there are only countably many possible sequences
+of weak orders, since the tail is prescribed. Each hull is
+countable, so $|\ST|=|I|$.
+
+\emph{Equivalence.}
+Proposition~\ref{repair} gives (iii) $\Rightarrow$ (i), and
+(ii) $\Rightarrow$ (iii) is immediate. For (i) $\Rightarrow$ (ii)
+let $(\ltm)_{m<\om}$ repair $T$. Take disjoint token copies of
+all finite contexts. For each context $D$ choose $N_D$ so that
+at all rounds $m\ge N_D$ its weak order is $\ltm$ on its labels
+with equal labels tied. Only finitely many pair thresholds are
+needed for each $D$.
+
+At round $m$ put the contexts with $m<N_D$ first, taking the
+ordered sum of their prescribed weak orders in a fixed well-order
+of contexts. Put all remaining tokens after them in $\ltm$ order,
+tying equal labels. This preserves each original context at every
+round. On any finite set of tokens, eventually all tokens are in
+the second part and $\ltm$ agrees with $T_m$ on their labels.
+Thus every finite restriction is an admissible context.
+
+By Lemma~\ref{diagram} the types of these finite restrictions
+agree. Compactness over $K$ realizes them simultaneously.
+In the Skolem hull every term uses a finite restriction, so its
+trace belongs to $\ST$. Conversely each original context occurs
+in full, and every trace of its hull occurs in the new hull.
+The standard system is exactly $\ST$.
+\end{proof}
+
+\section{Preserving a given model}\label{last}
+
+The difference between the two main theorems is visible already
+at the level of orders. A repair may change the old comparison
+of each pair finitely often. In an elementary extension, comparisons
+of the original arrays must be preserved at every round.
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+We first construct infinite subsets $A_\alpha,B_\alpha$ of $\omega$
+for $\alpha<\omega_1$, pairwise almost disjoint and disjoint within
+each pair, for which there is no $C\subseteq\omega$ with
+\begin{equation}\label{gap}
+ A_\alpha\setminus C\text{ finite and }B_\alpha\cap C\text{ finite}
+                         \qquad(\alpha<\omega_1).
+\end{equation}
+Start with countably many pairs, all sets mutually disjoint.
+At $\alpha\ge\omega$ enumerate the preceding ordinals without
+repetition as $(\beta_i)_{i<\omega}$. For $A_\alpha$ choose a point
+above $i$ in $B_{\beta_i}$, and for $B_\alpha$ a point above $i$
+in $A_{\beta_i}$. In both choices avoid the sets of the pairs
+indexed by $\beta_j$ for $j<i$ and all points already chosen at
+this stage. Almost disjointness makes the choices possible.
+Use just these points. Each old set is avoided after its index
+is visited, giving the induction.
+
+If $C$ satisfied \eqref{gap}, on some uncountable set of indices
+all exceptions would lie below a common $k$. Choose $\alpha$ in
+that set with infinitely many predecessors in it, and then one
+such $\beta_i$ with $i>k$. The chosen point in
+$A_\alpha\cap B_{\beta_i}$ above $i$ is a contradiction.
+
+Take distinct labels $l_\alpha,u_\alpha$ for $\alpha<\omega_1$
+and one additional label $w$ in $2^\om$. At round $m$ order the
+old labels in the following four consecutive groups, using a fixed
+linear order within each group.
+\[
+ \{l_\alpha:m\notin A_\alpha\}
+ \ <\ \{u_\alpha:m\in B_\alpha\}
+ \ <\ \{l_\alpha:m\in A_\alpha\}
+ \ <\ \{u_\alpha:m\notin B_\alpha\}.
+\]
+Add the edges $l_\alpha\to w$ and $w\to u_\alpha$ for every
+$\alpha$. The only rounds at which $u_\beta$ precedes $l_\alpha$
+are in $A_\alpha\cap B_\beta$, a finite set. Thus on each finite
+set of old labels eventually all lower labels precede all upper
+labels, and $w$ fits between them. The resulting sequence $T$ is
+locally eventually transitive.
+
+Let $S=\ST$ be the set constructed in Theorem~\ref{criterion}.
+It has size $\aleph_1$ and is realizable by Lemma~\ref{small}.
+On the old labels use one token per vertex with exactly the
+displayed old orders at every round. Every finite restriction is
+a context. By Lemma~\ref{diagram} and compactness over $K$ we can
+realize all their types together. Let $M$ be the Skolem hull.
+Every term uses finitely many old tokens, so $\SSy(M)\subseteq S$.
+All old $X_i$ belong to $\SSy(M)$ and are distinct, giving
+$|\SSy(M)|=|M|=\aleph_1$.
+
+Put $X=X_w$. Suppose $M\preceq N$ with $X\in\SSy(N)\subseteq S$.
+Keep the original arrays for the old vertices and use a code for
+$X_w$ in $N$ with the least-value convention of
+Proposition~\ref{repair}. Write $v_{i,m}$ for the resulting value
+at $(e_m,\ell_m)$. By elementarity all comparisons of old values
+are exactly as displayed at every round. Comparisons with $w$
+have traces in $\SSy(N)$, whereas the prescribed pair comparisons
+belong to $S$. At true halts they agree by (A). Applying
+Lemma~\ref{cut} to their discrepancies in the common ideal $S$,
+as in Proposition~\ref{repair}, gives for each $\alpha$ eventually
+\[
+                    v_{l_\alpha,m}<v_{w,m}<v_{u_\alpha,m}.
+\]
+
+Now form the external set
+\[
+ C=\{m:\exists\alpha<\omega_1\
+          (m\in A_\alpha\ \land\ v_{l_\alpha,m}<v_{w,m})\}.
+\]
+It contains each $A_\alpha$ modulo finite. Fix $\beta$. At every
+sufficiently late $m\in B_\beta$ we have $v_{w,m}<v_{u_\beta,m}$,
+and the old order puts $v_{u_\beta,m}$ below \emph{every}
+$v_{l_\alpha,m}$ with $m\in A_\alpha$. Hence $m\notin C$.
+This contradicts \eqref{gap}. The simultaneous comparison with
+all such $\alpha$ is where preservation of the old model enters.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Gitman} V. Gitman,
+\href{https://arxiv.org/pdf/0801.4364v1}{Scott's problem for proper Scott sets},
+\emph{J. Symbolic Logic} \textbf{73} (2008), 845--860.
+Numbering refers to the linked author version.
+\bibitem{HJ} A. W. Hales and R. I. Jewett,
+Regularity and positional games, \emph{Trans. Amer. Math. Soc.}
+\textbf{106} (1963), 222--229.
+\end{thebibliography}
+\end{document}
