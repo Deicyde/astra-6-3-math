@@ -6,7 +6,7 @@ Zermelo set theory with ranks is non-tight even under exhaustion by the levels $
 
 ## Verification and reproduction
 
-[Release 1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.0/zermelo-ranks) · 12 December 2026 · **Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
+[Release 1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.1/zermelo-ranks) · 12 December 2026 · **Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
 
 This AI-generated research manuscript has an author-maintained record of mathematical checks. Earlier same-family reviews covered prior drafts. There is no external peer-review or formal-verification claim.
 

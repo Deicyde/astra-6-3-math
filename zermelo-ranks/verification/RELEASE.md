@@ -1,8 +1,10 @@
-# Release 1.0.0 · 12 December 2026
+# Release 1.0.1 · 12 December 2026
 
-**Protocol_A tracked author verification** · [Edition 2, November 13, 2026](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md) · [Annotated tag](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.0)
+**Protocol_A tracked author verification** · [Edition 2, November 13, 2026](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md) · [Annotated tag](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.1)
 
 This release contains the complete TeX manuscript, PDF and supporting evidence. The annotated tag identifies the commit containing this record and [SHA256SUMS](../SHA256SUMS). The manifest covers the 14 other files in this project. The tag binds the manifest.
+
+**Documentation correction.** [Version 1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/zermelo-ranks-v1.0.0/zermelo-ranks) incorrectly described EPS inputs in V03. The build copies one TeX source into an empty directory and requires no illustrations. Version 1.0.1 corrects the description and updates release pointers and the manifest. The TeX, PDF, proof checks, scripts and review scope are unchanged.
 
 ## V01 · Author review
 
@@ -18,7 +20,7 @@ Earlier same-family model reviews covered prior drafts at the scopes in the find
 Run these commands from inside `zermelo-ranks/` in a clean checkout. Python uses only its standard library. In a shell where Python is named `python3`, substitute that executable.
 
 ```sh
-git rev-parse 'zermelo-ranks-v1.0.0^{commit}'
+git rev-parse 'zermelo-ranks-v1.0.1^{commit}'
 python scripts/verify.py
 python scripts/build.py
 ```
@@ -69,7 +71,7 @@ Error: top (5.5) failed at {"t":0,"a":0,"d":0,"e":1,"k":1,"u":0}
 
 ## V03 · Builds and file checks
 
-Python 3.12.14, Node.js 24.24.0, Git 2.50.1.windows.1, MiKTeX 25.3, MiKTeX-pdfTeX 4.21 (pdfTeX 1.40.27), LaTeX2e 2024-11-01 patch level 2. The build used amsart 2.20.6, amsmath 2.17t, geometry 5.9, mathtools 1.31, microtype 3.2a, hyperref 7.01l and Latin Modern. The [build script](../scripts/build.py) sets `SOURCE_DATE_EPOCH=1797033600`, `FORCE_SOURCE_DATE=1` and `TZ=UTC` and uses `-no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error`. The expected epstopdf shell-escape notice is allowed explicitly. The manuscript has EPS inputs.
+Python 3.12.14, Node.js 24.24.0, Git 2.50.1.windows.1, MiKTeX 25.3, MiKTeX-pdfTeX 4.21 (pdfTeX 1.40.27), LaTeX2e 2024-11-01 patch level 2. The build used amsart 2.20.6, amsmath 2.17t, geometry 5.9, mathtools 1.31, microtype 3.2a, hyperref 7.01l and Latin Modern. The [build script](../scripts/build.py) sets `SOURCE_DATE_EPOCH=1797033600`, `FORCE_SOURCE_DATE=1` and `TZ=UTC` and uses `-no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error`. The expected epstopdf shell-escape notice is allowed explicitly. The manuscript has no EPS inputs.
 
 | Paper | Pages | PDF bytes | TeX labels | Distinct labels used in references | Cited works |
 | --- | ---: | ---: | ---: | ---: | ---: |
