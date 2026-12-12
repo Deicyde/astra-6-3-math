@@ -1,0 +1,512 @@
+FiniteCopy.Batch.Checks.valid {B : FiniteCopy.Batch} {T : FiniteCopy.Task} {M : FiniteCopy.Board}
+  (h : FiniteCopy.Batch.Checks T M B) : FiniteCopy.Effect.Valid T M (B.effect T M)
+FiniteCopy.Built.emptyAt {X : Type} {V : FiniteCopy.Inputs X} {f : Nat → Nat} {x h t : X → Nat}
+  (l : FiniteCopy.Built f V h) (a : FiniteCopy.Built f V x) (d : FiniteCopy.Built f V t) :
+  FiniteCopy.Checks f V fun z => FiniteCopy.EmptyAt (h z) (x z) (t z)
+FiniteCopy.CutFree.read_ok {R : FiniteCopy.Arithmetic} {k : FiniteCopy.ScopeLimit} {Γ : FiniteCopy.Sequent}
+  (p : FiniteCopy.CutFree R k Γ) :
+  FiniteCopy.Proof.accepts R Γ p.read = true ∧ p.read.cutRank = 0 ∧ p.read.atomicUse = true ∧ p.read.rows ≤ k.budget + 2
+FiniteCopy.CutOrder.Below.composeBelow {x y z : FiniteCopy.CutOrder.Tree} (p : FiniteCopy.CutOrder.Below x y)
+  (q : FiniteCopy.CutOrder.Below y z) : FiniteCopy.CutOrder.Below x z
+FiniteCopy.CutOrder.Step.decreases {u v : FiniteCopy.CutOrder.Tree} (p : FiniteCopy.CutOrder.Step u v) :
+  FiniteCopy.CutOrder.Below u v
+FiniteCopy.CutOrder.Step.smaller {u v : FiniteCopy.CutOrder.Tree} (p : FiniteCopy.CutOrder.Step u v) :
+  FiniteCopy.CutOrder.smaller u v = true
+FiniteCopy.CutOrder.Step.wf : WellFounded FiniteCopy.CutOrder.Step
+FiniteCopy.CutOrder.smaller_iff (x y : FiniteCopy.CutOrder.Tree) :
+  FiniteCopy.CutOrder.smaller x y = true ↔ FiniteCopy.CutOrder.Below x y
+FiniteCopy.CutOrder.trichotomy (x y : FiniteCopy.CutOrder.Tree) :
+  FiniteCopy.CutOrder.Below x y ∨ x = y ∨ FiniteCopy.CutOrder.Below y x
+FiniteCopy.CutOrder.wf : WellFounded FiniteCopy.CutOrder.Below
+FiniteCopy.Effect.expose_valid {T : FiniteCopy.Task} {M : FiniteCopy.Board} {f m t n : Nat} {F : FiniteCopy.Ground}
+  {Y : FiniteCopy.Name} (ok : FiniteCopy.Board.Checked T M)
+  (key : FiniteCopy.Available T M M.last (FiniteCopy.Slot.marker (FiniteCopy.SetExp.const Y) F) m)
+  (receipt :
+    FiniteCopy.Available T M M.last
+      (FiniteCopy.Slot.plain (FiniteCopy.Formula.mem (FiniteCopy.Term.lit n) (FiniteCopy.SetExp.const Y))) t)
+  (caller :
+    FiniteCopy.Available T M M.last
+      (FiniteCopy.Slot.plain (FiniteCopy.Formula.kont (FiniteCopy.Formula.atArg F T.lang (FiniteCopy.Param.atNum n))))
+      f) :
+  FiniteCopy.Effect.Valid T M (FiniteCopy.Effect.expose M m t f)
+FiniteCopy.Graph.Below.irrefl {G : FiniteCopy.Graph} (h : G.Below G) : False
+FiniteCopy.Graph.Below.trans {G F H : FiniteCopy.Graph} (g : G.Below F) (f : F.Below H) : G.Below H
+FiniteCopy.Graph.Forest.route_path {G : FiniteCopy.Graph} {a r t v h : Nat} (f : G.Forest) (bound : G.Height h)
+  (pos : 0 < r) (e : G.Edge r a G.last) (pv : 0 < v) (fits : t + 1 ≤ G.last + (G.last - a) * v) :
+  G.Path (G.route h a r v t) (G.copy a r t)
+FiniteCopy.Graph.Generated.compare_iff {A B : FiniteCopy.Graph} (a : A.Generated) (b : B.Generated) :
+  A.Below B ↔ B.Reaches A
+FiniteCopy.Graph.Height.free {G : FiniteCopy.Graph} {h : Nat} (b : G.Height h) : Acc FiniteCopy.Graph.Shorter G
+FiniteCopy.Graph.Inside.copy {G B : FiniteCopy.Graph} {f : Nat → Nat} {q a t n : Nat} (p : G.Inside B f)
+  (endpt : f G.last = B.last) (ab : a < G.last) (sz : t + 1 = G.last + (G.last - a) * q)
+  (big : n + 1 = B.last + (B.last - f a) * q) (r : Nat) :
+  (G.copy a r t).Inside (B.copy (f a) r n) (FiniteCopy.Graph.tile a G.last f)
+FiniteCopy.Graph.Subword.simulate {G F B : FiniteCopy.Graph} (p : G.Subword B) (l : F.Shorter G) :
+  ∃ A, A.Shorter B ∧ F.Subword A
+FiniteCopy.Graph.Walk.nativePath {G F : FiniteCopy.Graph} {h : Nat} {u : List Nat} (w : G.Walk u F) (f : G.Forest)
+  (b : G.Height h) : ∃ l, G.Path l F ∧ u.length ≤ l.length
+FiniteCopy.Graph.generated_wf : WellFounded FiniteCopy.Graph.Earlier
+FiniteCopy.Graph.shorter_compare {G F : FiniteCopy.Graph} (a : F.Generated) (z : G.Generated) : F.Shorter G ↔ F.Below G
+FiniteCopy.Matrix.Generated.compare {M N : YesMetaZFC.BMS.BMSArray} (m : FiniteCopy.Matrix.Generated M)
+  (n : FiniteCopy.Matrix.Generated N) : FiniteCopy.Matrix.Lex M N ↔ FiniteCopy.Matrix.Descends M N
+FiniteCopy.Matrix.Generated.trichotomy {M N : YesMetaZFC.BMS.BMSArray} (m : FiniteCopy.Matrix.Generated M)
+  (n : FiniteCopy.Matrix.Generated N) : FiniteCopy.Matrix.Lex M N ∨ M = N ∨ FiniteCopy.Matrix.Lex N M
+FiniteCopy.Matrix.descent_wf : WellFounded fun a b => FiniteCopy.Matrix.Descends a.val b.val
+FiniteCopy.Matrix.wellFounded : WellFounded FiniteCopy.Matrix.Earlier
+FiniteCopy.Numeric.empty_iff (h x t : Nat) : FiniteCopy.Numeric.run h x t = 0 ↔ FiniteCopy.EmptyAt h x t
+FiniteCopy.Numeric.widthIff (h b x t : Nat) : FiniteCopy.Numeric.widthRun h b x t = 0 ↔ FiniteCopy.widthTime h b x ≤ t
+FiniteCopy.Proof.arith_bound {R : FiniteCopy.Arithmetic} {a : Nat} {p : FiniteCopy.Proof} (v : R.lang.Primitive)
+  (s : FiniteCopy.Binary (R.lang.aux a))
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs (FiniteCopy.asksZero a)] p = true)
+  (arith :
+    ∀ (D : FiniteCopy.Source),
+      D ∈ p.instances → ∀ (A B : FiniteCopy.Formula Unit), FiniteCopy.Inside (A.neg B) D → A.binds B = false) :
+  FiniteCopy.ClockBound 7 (R.lang.aux a)
+FiniteCopy.Proof.bm4_descent {R : FiniteCopy.Arithmetic} {e i : Nat} {p : FiniteCopy.Proof} {w : List Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true)
+  (leg : FiniteCopy.History.Legal R.lang e (w ++ [i])) :
+  have M := FiniteCopy.Proof.matrix R e p w;
+  have N := FiniteCopy.Proof.matrix R e p (w ++ [i]);
+  have d := FiniteCopy.Proof.issued R e p w i;
+  FiniteCopy.Matrix.Generated M ∧
+    FiniteCopy.Matrix.Generated N ∧
+      N ≠ [] ∧
+        d ≠ [] ∧
+          FiniteCopy.Matrix.play M d = N ∧
+            FiniteCopy.Matrix.Lex N M ∧ FiniteCopy.Matrix.Lex M (YesMetaZFC.BMS.seed (max 5 p.rows + 2))
+FiniteCopy.Proof.comp_descent {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {w : List Nat} {e i : Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true)
+  (leg : FiniteCopy.History.Legal R.lang e (w ++ [i])) :
+  have M := FiniteCopy.Proof.compMatrix R e p w;
+  have N := FiniteCopy.Proof.compMatrix R e p (w ++ [i]);
+  have d := FiniteCopy.Proof.issued R e (FiniteCopy.Proof.compress R (FiniteCopy.question e) p) w i;
+  d ≠ [] ∧
+    FiniteCopy.Matrix.play M d = N ∧
+      N ≠ [] ∧ FiniteCopy.Matrix.Earlier N M ∧ FiniteCopy.Matrix.Earlier M (YesMetaZFC.BMS.seed p.compHeight)
+FiniteCopy.Proof.comp_extract {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {g : Nat → Nat} {b : Nat → Nat → Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (v : R.lang.Primitive)
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true) (post : FiniteCopy.PR2 Nat.succ b)
+  (r : ∀ (n i : Nat), FiniteCopy.Search.First R n i → g n = b n i) : FiniteCopy.PR (FiniteCopy.duration p.compHeight) g
+FiniteCopy.Proof.compile_ok {R : FiniteCopy.Arithmetic} (p : FiniteCopy.Proof)
+  (ok : FiniteCopy.Proof.check R p = true) :
+  FiniteCopy.Proves R (FiniteCopy.Proof.conclusion R p).slots (FiniteCopy.Proof.compile R p)
+FiniteCopy.Proof.compile_rows (R : FiniteCopy.Arithmetic) (p : FiniteCopy.Proof) :
+  (FiniteCopy.Proof.compile R p).maxRow = p.rows
+FiniteCopy.Proof.compress_word {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {e : Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true) :
+  have q := FiniteCopy.Proof.compress R (FiniteCopy.question e) p;
+  FiniteCopy.Proof.accepts R (FiniteCopy.question e) q = true ∧ q.cutRank = 0 ∧ q.seedHeight ≤ p.compHeight
+FiniteCopy.Proof.consistency (R : FiniteCopy.Arithmetic) (p : FiniteCopy.Proof) :
+  FiniteCopy.Proof.accepts R [] p = false
+FiniteCopy.Proof.descent {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {w : List Nat} {e i : Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true)
+  (leg : FiniteCopy.History.Legal R.lang e (w ++ [i])) :
+  have d := FiniteCopy.Proof.issued R e p w i;
+  (FiniteCopy.Graph.seed p.seedHeight).Path (FiniteCopy.Proof.read R e p w).digits (FiniteCopy.Proof.label R e p w) ∧
+    (FiniteCopy.Proof.label R e p w).Forest ∧
+      d ≠ [] ∧
+        (FiniteCopy.Proof.read R e p (w ++ [i])).digits = (FiniteCopy.Proof.read R e p w).digits ++ d ∧
+          (FiniteCopy.Proof.label R e p w).Path d (FiniteCopy.Proof.label R e p (w ++ [i])) ∧
+            (FiniteCopy.Proof.label R e p (w ++ [i])).Below (FiniteCopy.Proof.label R e p w) ∧
+              (FiniteCopy.Proof.label R e p w).Below (FiniteCopy.Graph.seed p.seedHeight)
+FiniteCopy.Proof.diagonal {R : FiniteCopy.Arithmetic} {l c e n t : Nat} {w : List Nat} {p : FiniteCopy.Proof}
+  (maj : R.lang.Major l c) (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true)
+  (done : FiniteCopy.EmptyAt p.seedHeight (FiniteCopy.Proof.affine R p l c n) t)
+  (legal : FiniteCopy.History.Legal R.lang e w) (letters : FiniteCopy.Follows n n w) :
+  FiniteCopy.schedule n n (w.length + 1) < FiniteCopy.Proof.affine R p l c n + t
+FiniteCopy.Proof.diagonal_witness {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {l c n t : Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (maj : R.lang.Major l c)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true)
+  (done : FiniteCopy.EmptyAt p.seedHeight (FiniteCopy.Proof.affine R p.toSearch l c n) t) :
+  ∃ i, FiniteCopy.Search.First R n i ∧ FiniteCopy.schedule n n (i + 2) < FiniteCopy.Proof.affine R p.toSearch l c n + t
+FiniteCopy.Proof.eliminate {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  (ok : FiniteCopy.Proof.accepts R Γ p = true) :
+  FiniteCopy.CutFree R (FiniteCopy.ScopeLimit.all (max p.demand (FiniteCopy.Proof.endCost Γ - 2))) Γ
+FiniteCopy.Proof.eliminateExact {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  (ok : FiniteCopy.Proof.accepts R Γ p = true) :
+  FiniteCopy.CutFree R (p.origin (max p.demand (FiniteCopy.Proof.endCost Γ - 2))) Γ
+FiniteCopy.Proof.empty_descent {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof}
+  (ok : FiniteCopy.Proof.accepts R [] p = true) (n : Nat) :
+  have t := FiniteCopy.Proof.stage R p n;
+  have u := FiniteCopy.Proof.stage R p (n + 1);
+  have d := FiniteCopy.Closed.segment (FiniteCopy.Proof.task R p) t;
+  (FiniteCopy.Graph.seed p.seedHeight).Path t.digits t.label ∧
+    t.label.Forest ∧
+      d ≠ [] ∧
+        u.digits = t.digits ++ d ∧
+          t.label.Path d u.label ∧ u.label.Below t.label ∧ t.label.Below (FiniteCopy.Graph.seed p.seedHeight)
+FiniteCopy.Proof.empty_step {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof}
+  (ok : FiniteCopy.Proof.accepts R [] p = true) (n : Nat) :
+  have M := FiniteCopy.Proof.emptyLabel R p n;
+  have N := FiniteCopy.Proof.emptyLabel R p (n + 1);
+  have d := FiniteCopy.Closed.segment (FiniteCopy.Proof.task R p) (FiniteCopy.Proof.stage R p n);
+  d ≠ [] ∧ FiniteCopy.Matrix.play M d = N ∧ FiniteCopy.Matrix.Earlier N M
+FiniteCopy.Proof.excludes {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {e : Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true) (wf : FiniteCopy.SectionWF p.seedHeight)
+  (a : Nat → Nat) : ¬FiniteCopy.Branch R.lang e a
+FiniteCopy.Proof.extract_result {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {f : Nat → Nat} {b : Nat → Nat → Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (v : R.lang.Primitive)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true) (post : FiniteCopy.PR2 Nat.succ b)
+  (r : ∀ (n i : Nat), FiniteCopy.Search.First R n i → f n = b n i) : FiniteCopy.PR (FiniteCopy.duration p.seedHeight) f
+FiniteCopy.Proof.gate_bound {R : FiniteCopy.Arithmetic} {a : Nat} {p : FiniteCopy.Proof} (v : R.lang.Primitive)
+  (s : FiniteCopy.Binary (R.lang.aux a))
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs (FiniteCopy.asksZero a)] p = true) :
+  FiniteCopy.ClockBound p.gateHeight (R.lang.aux a)
+FiniteCopy.Proof.gate_extract {R : FiniteCopy.Arithmetic} {a : Nat} {p : FiniteCopy.Proof} {g : Nat → Nat}
+  {b : Nat → Nat → Nat} (v : R.lang.Primitive) (s : FiniteCopy.Binary (R.lang.aux a))
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs (FiniteCopy.asksZero a)] p = true) (post : FiniteCopy.PR2 Nat.succ b)
+  (r : ∀ (n i : Nat), FiniteCopy.FirstOf (R.lang.aux a) n i → g n = b n i) :
+  FiniteCopy.PR (FiniteCopy.duration p.gateHeight) g
+FiniteCopy.Proof.greedy_bound {R : FiniteCopy.Arithmetic} {l c e x t : Nat} {w : List Nat} {p : FiniteCopy.Proof}
+  (maj : R.lang.Major l c) (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true)
+  (b : FiniteCopy.Proof.offset R p l c ≤ x) (done : FiniteCopy.EmptyAt p.seedHeight x t)
+  (legal : FiniteCopy.History.Legal R.lang e w) (letters : FiniteCopy.Follows (FiniteCopy.costLevel l) x w) :
+  FiniteCopy.schedule (FiniteCopy.costLevel l) x (w.length + 1) < x + t
+FiniteCopy.Proof.height_barrier {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {h : Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (v : R.lang.Primitive)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true)
+  (spec : ∀ (n i : Nat), FiniteCopy.Search.live R n i = 0 → FiniteCopy.EmptyAt h n i) : h < p.seedHeight
+FiniteCopy.Proof.matrix_column {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof} {n : Nat}
+  {D : FiniteCopy.Source} (h : FiniteCopy.Proof.accepts R Γ p = true)
+  (c : ∀ (A : FiniteCopy.Source), A ∈ p.instances → FiniteCopy.Formula.SectionAt n A)
+  (m : D ∈ (FiniteCopy.Proof.eliminateExact h).matrices) : FiniteCopy.Formula.SectionAt n D
+FiniteCopy.Proof.matrix_origin {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  {D : FiniteCopy.Source} (h : FiniteCopy.Proof.accepts R Γ p = true)
+  (m : D ∈ (FiniteCopy.Proof.eliminateExact h).matrices) :
+  ∃ M, M ∈ p.instances ∧ ∃ s, D = FiniteCopy.Formula.sub (FiniteCopy.Sub.lift s) M
+FiniteCopy.Proof.matrix_shape {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  {D : FiniteCopy.Source} (h : FiniteCopy.Proof.accepts R Γ p = true)
+  (m : D ∈ (FiniteCopy.Proof.eliminateExact h).matrices) :
+  ∃ M, M ∈ p.instances ∧ FiniteCopy.Formula.shape D = FiniteCopy.Formula.shape M
+FiniteCopy.Proof.necessary_comprehension {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {h : Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (v : R.lang.Primitive)
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true)
+  (spec : ∀ (n i : Nat), FiniteCopy.Search.live R n i = 0 → FiniteCopy.EmptyAt h n i) (high : 7 ≤ h) :
+  ∃ D, D ∈ p.instances ∧ h ≤ FiniteCopy.Formula.rank D + 4
+FiniteCopy.Proof.necessary_set_binder {R : FiniteCopy.Arithmetic} {a h : Nat} {p : FiniteCopy.Proof}
+  (v : R.lang.Primitive) (s : FiniteCopy.Binary (R.lang.aux a))
+  (ok : FiniteCopy.Proof.accepts R [FiniteCopy.rhs (FiniteCopy.asksZero a)] p = true)
+  (spec : ∀ (n i : Nat), R.lang.aux a n i = 0 → FiniteCopy.EmptyAt h n i) (high : 7 ≤ h) :
+  ∃ D, D ∈ p.instances ∧ ∃ A B, FiniteCopy.Inside (A.neg B) D ∧ A.binds B = true ∧ h ≤ (A.neg B).rank + 4
+FiniteCopy.Proof.normal {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof} {k : Nat}
+  (ok : FiniteCopy.Proof.accepts R Γ p = true) (l : p.demand ≤ k)
+  (b : ∀ (a : FiniteCopy.Signed), a ∈ Γ → FiniteCopy.Formula.rank a.formula + 1 ≤ k + 2) :
+  FiniteCopy.Tiny R (FiniteCopy.ScopeLimit.all k) Γ
+FiniteCopy.Proof.one_call {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} (q : FiniteCopy.Search.Equations R)
+  (s : FiniteCopy.Search.BooleanTest R) (v : R.lang.Primitive)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true) :
+  ∃ c,
+    ∀ (n : Nat),
+      FiniteCopy.Search.First R n
+        (FiniteCopy.bounded (FiniteCopy.Search.live R) n (FiniteCopy.duration p.seedHeight (n + c)))
+FiniteCopy.Proof.read_column {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof} {n : Nat}
+  {D : FiniteCopy.Source} (h : FiniteCopy.Proof.accepts R Γ p = true)
+  (c : ∀ (A : FiniteCopy.Source), A ∈ p.instances → FiniteCopy.Formula.SectionAt n A)
+  (m : D ∈ (FiniteCopy.Proof.eliminateExact h).read.instances) : FiniteCopy.Formula.SectionAt n D
+FiniteCopy.Proof.read_origin {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  (h : FiniteCopy.Proof.accepts R Γ p = true) {D : FiniteCopy.Source}
+  (m : D ∈ (FiniteCopy.Proof.eliminateExact h).read.instances) :
+  ∃ M, M ∈ p.instances ∧ ∃ s, D = FiniteCopy.Formula.sub (FiniteCopy.Sub.lift s) M
+FiniteCopy.Proof.rebuild_spec {R : FiniteCopy.Arithmetic} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof} {k : Nat}
+  (ok : FiniteCopy.Proof.accepts R Γ p = true) (l : p.demand ≤ k)
+  (b : ∀ (a : FiniteCopy.Signed), a ∈ Γ → FiniteCopy.Formula.rank a.formula + 1 ≤ k + 2) :
+  have q := FiniteCopy.Proof.rebuild R Γ k p;
+  FiniteCopy.Proof.accepts R Γ q = true ∧ q.cutRank = 0 ∧ q.rows ≤ k + 2
+FiniteCopy.Proof.tests {R : FiniteCopy.Arithmetic} {n : Nat} {Γ : FiniteCopy.Sequent} {p : FiniteCopy.Proof}
+  (h : FiniteCopy.Proof.accepts R Γ p = true)
+  (c : ∀ (A : FiniteCopy.Source), A ∈ p.instances → FiniteCopy.Formula.SectionAt n A)
+  (t : ∀ (a : FiniteCopy.Signed), a ∈ Γ → FiniteCopy.Formula.ColumnAt n a.formula) {a : FiniteCopy.Signed}
+  (z : a ∈ (FiniteCopy.Proof.eliminateExact h).visited) : FiniteCopy.Fragment.admissible n a
+FiniteCopy.Proof.toSearch_height (p : FiniteCopy.Proof) : p.toSearch.seedHeight = p.seedHeight
+FiniteCopy.Proof.toSearch_ok {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} (q : FiniteCopy.Search.Equations R)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true) :
+  FiniteCopy.Proof.accepts R (FiniteCopy.question 0) p.toSearch = true
+FiniteCopy.Proof.witness {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {l c n t x : Nat}
+  (q : FiniteCopy.Search.Equations R) (s : FiniteCopy.Search.BooleanTest R) (maj : R.lang.Major l c)
+  (pr : FiniteCopy.Proof.accepts R [FiniteCopy.rhs FiniteCopy.Search.total] p = true)
+  (b : FiniteCopy.Proof.offset R p.toSearch l c ≤ x) (h : n ≤ x) (done : FiniteCopy.EmptyAt p.seedHeight x t) :
+  ∃ i, FiniteCopy.Search.First R n i ∧ i + 3 < t ∧ FiniteCopy.schedule (FiniteCopy.costLevel l) x (i + 2) < x + t
+FiniteCopy.Tail.spend {P G B : FiniteCopy.Graph} {x t H D : Nat} {M : YesMetaZFC.BMS.BMSArray}
+  (u : FiniteCopy.Tail P G B) (m : FiniteCopy.Meter B H x (D - x)) (f : G.Forest) (rep : FiniteCopy.Matrix.Exact G M)
+  (endAt : FiniteCopy.Matrix.play M (FiniteCopy.linear x t) = [])
+  (early : ∀ (j : Nat), j < t → FiniteCopy.Matrix.play M (FiniteCopy.linear x j) ≠ []) :
+  FiniteCopy.Meter P H (x + t) (D - (x + t))
+FiniteCopy.Trace.certified {T : FiniteCopy.Task} {w : List Nat} {c : FiniteCopy.Code}
+  (pr : FiniteCopy.Proves T.arith (FiniteCopy.Challenge.context T.testId) c) (size : c.maxRow < T.colors)
+  (leg : FiniteCopy.History.Legal T.lang T.testId w) : FiniteCopy.Trace.Certified T w (FiniteCopy.Trace.read T c w)
+FiniteCopy.Triangle.FitsIn.simulate {A B C : FiniteCopy.Triangle} {f : Nat → Nat} (i : A.FitsIn B f)
+  (d : FiniteCopy.Triangle.Below (some C) (some A)) : ∃ D g, FiniteCopy.Triangle.Below (some D) (some B) ∧ C.FitsIn D g
+FiniteCopy.Triangle.after_seed {A : FiniteCopy.Triangle} {h : Nat}
+  (d : FiniteCopy.Triangle.Below (some A) (some (FiniteCopy.Triangle.uniform (h + 1) 1))) : A.height ≤ h
+FiniteCopy.Triangle.decode_walk {A : FiniteCopy.Triangle} {G F : FiniteCopy.Graph} {u : List Nat} (z : A.view.Same G)
+  (m : G.Walk u F) : ∃ C, A.Play u C ∧ C.view.Same F
+FiniteCopy.Triangle.duration_iff_maximum {x t h : Nat} :
+  FiniteCopy.duration (h + 1) x ≤ t + 1 ↔
+    ∀ (A : FiniteCopy.Triangle),
+      A.Height h →
+        A.last ≤ x →
+          ∀ (u : List Nat) (C : FiniteCopy.Triangle), A.Play u C → FiniteCopy.Fits (x + 1) u → u.length + 1 ≤ t
+FiniteCopy.Triangle.maximum_iff {x t h b : Nat} :
+  FiniteCopy.widthTime h b x ≤ t ↔
+    ∀ (A : FiniteCopy.Triangle),
+      A.Height h →
+        A.last ≤ b → ∀ (u : List Nat) (C : FiniteCopy.Triangle), A.Play u C → FiniteCopy.Fits x u → u.length + 1 ≤ t
+FiniteCopy.Triangle.view_repeat {A : FiniteCopy.Triangle} {a : Nat} (p : a < A.last) (k q : Nat) :
+  (A.repeatAt a k q).view.Same (A.view.copy a (k + 1) (A.repeatAt a k q).last)
+FiniteCopy.Triangle.wellFounded : WellFounded FiniteCopy.Triangle.Below
+FiniteCopy.Width.diagonal {h x : Nat} (high : 2 ≤ h) (pos : 0 < x) (b : Nat) :
+  FiniteCopy.Width.cost h b ((b + 1) * x) (x + 1) ≤ FiniteCopy.widthClock h (b + 1) x
+FiniteCopy.Width.diagonal_dominates {f : Nat → Nat} {b h : Nat} (high : 2 ≤ h)
+  (q : FiniteCopy.PR (FiniteCopy.widthTime h b) f) : ∃ n, ∀ (x : Nat), n ≤ x → f x < FiniteCopy.duration (h + 1) x
+FiniteCopy.Width.diagonal_outside {h : Nat} (high : 2 ≤ h) (b : Nat) :
+  ¬FiniteCopy.PR (FiniteCopy.widthTime h b) (FiniteCopy.duration (h + 1))
+FiniteCopy.Width.dominates {h b : Nat} {f : Nat → Nat} (high : 2 ≤ h)
+  (pr : FiniteCopy.PR (FiniteCopy.widthTime h b) f) : ∃ N, ∀ (x : Nat), N ≤ x → f x < FiniteCopy.widthTime h (b + 1) x
+FiniteCopy.Width.order {b c h : Nat} (high : 2 ≤ h) :
+  FiniteCopy.PR (FiniteCopy.widthTime h c) (FiniteCopy.widthTime h b) ↔ b ≤ c
+FiniteCopy.Width.separation {h : Nat} (high : 2 ≤ h) (b : Nat) :
+  ¬FiniteCopy.PR (FiniteCopy.widthTime h b) (FiniteCopy.widthTime h (b + 1))
+FiniteCopy.adjacent {h : Nat} (high : 0 < h) (k : Nat) : FiniteCopy.jump h k (k + 3) < FiniteCopy.clock (h + 1) (k + 2)
+FiniteCopy.clock_dominates {f : Nat → Nat} {h H : Nat} (p : 0 < h) (l : h < H)
+  (q : FiniteCopy.PR (FiniteCopy.duration h) f) : ∃ n, ∀ (x : Nat), n ≤ x → f x < FiniteCopy.duration H x
+FiniteCopy.clock_order {h H : Nat} (p : 0 < h) (q : 0 < H) :
+  FiniteCopy.PR (FiniteCopy.duration H) (FiniteCopy.duration h) ↔ h ≤ H
+FiniteCopy.consistency_from_branch {R : FiniteCopy.Arithmetic} {e : Nat} {a : Nat → Nat}
+  (branch : FiniteCopy.Branch R.lang e a) (p : FiniteCopy.Proof) : FiniteCopy.Proof.accepts R [] p ≠ true
+FiniteCopy.cutFree_iff (R : FiniteCopy.Arithmetic) (Γ : FiniteCopy.Sequent) :
+  (∃ p, FiniteCopy.Proof.accepts R Γ p = true) ↔ ∃ k, Nonempty (FiniteCopy.CutFree R (FiniteCopy.ScopeLimit.all k) Γ)
+FiniteCopy.finite_reduction {R : FiniteCopy.Arithmetic} {e : Nat} {c : FiniteCopy.Code} {w : List Nat} {i : Nat}
+  (pr : FiniteCopy.Proves R (FiniteCopy.Challenge.context e) c) (leg : FiniteCopy.History.Legal R.lang e (w ++ [i])) :
+  have T := FiniteCopy.Task.forCode R e c;
+  have t := FiniteCopy.Trace.read T c w;
+  have v := FiniteCopy.Trace.read T c (w ++ [i]);
+  have d := FiniteCopy.State.issued T i t.state;
+  (FiniteCopy.Graph.seed (T.colors + 1)).Path t.digits t.label ∧
+    t.label.Forest ∧
+      d ≠ [] ∧
+        v.digits = t.digits ++ d ∧
+          t.label.Path d v.label ∧ v.label.Below t.label ∧ t.label.Below (FiniteCopy.Graph.seed (T.colors + 1))
+FiniteCopy.greedy_total (h x : Nat) : ∃ t, FiniteCopy.EmptyAt h x t
+FiniteCopy.proof_consistency {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {e : Nat} {a : Nat → Nat}
+  (wf : FiniteCopy.SectionWF p.seedHeight) (branch : FiniteCopy.Branch R.lang e a) :
+  FiniteCopy.Proof.accepts R [] p ≠ true
+FiniteCopy.proof_no_branch {R : FiniteCopy.Arithmetic} {p : FiniteCopy.Proof} {e : Nat}
+  (ok : FiniteCopy.Proof.accepts R (FiniteCopy.question e) p = true) (a : Nat → Nat) : ¬FiniteCopy.Branch R.lang e a
+FiniteCopy.schedule_bound {k h x t n m : Nat} (done : FiniteCopy.EmptyAt (h + 1) x t) (pos : 0 < h)
+  (enough : FiniteCopy.cap (k + 2) m ≤ x) (p : FiniteCopy.Paid k x 0 (FiniteCopy.Graph.clique h m) n) :
+  FiniteCopy.schedule k x (n + 1) < x + t
+FiniteCopy.section_wf (h : Nat) : FiniteCopy.SectionWF h
+FiniteCopy.strict_clocks {h H : Nat} (p : 0 < h) (l : h < H) :
+  (∀ (g : Nat → Nat), FiniteCopy.PR (FiniteCopy.duration h) g → FiniteCopy.PR (FiniteCopy.duration H) g) ∧
+    FiniteCopy.PR (FiniteCopy.duration H) (FiniteCopy.duration H) ∧
+      ¬FiniteCopy.PR (FiniteCopy.duration h) (FiniteCopy.duration H)
+FiniteCopy.width_iff {h b x t : Nat} :
+  FiniteCopy.widthTime h b x ≤ t ↔
+    FiniteCopy.Matrix.play (YesMetaZFC.BMS.expand (YesMetaZFC.BMS.seed (h + 1)) b) (FiniteCopy.linear x t) = []
+FiniteCopy.width_seed (h x : Nat) : FiniteCopy.duration (h + 1) x = FiniteCopy.widthTime h x (x + 1) + 1
+Frame.Admits.restrict {L T : Type} [Frame.Sites L] [Frame.Places T] {w e : Frame.World L} {W : T → Prop}
+  {C : Frame.Table L T} {F : Frame.Family L T} (a : Frame.Admits W C (e ++ w) F) (d : Frame.System W C)
+  (c : Frame.Sealed W C) (l : Frame.WorldOK (e ++ w)) (wn : w ≠ []) : Frame.Admits W C w (Frame.Family.pull e F)
+Frame.Band.replay {L : Type} [Frame.Sites L] {h : Nat} {R : Frame.Levels L} {C : Frame.Table L (Frame.Piece h)}
+  {u e : Frame.World L} {A B : L} {P : Frame.Spine (Frame.Piece h)} {J : Frame.Masks} {s : Nat}
+  (b : Frame.Band Frame.Piece.good C u (A :: e) P) (d : Frame.System Frame.Piece.good C) (m : Frame.Mirrors R C)
+  (lo : 2 ≤ s) (hi : s < h + 2) (t : R s A B) (w : Frame.WorldOK (B :: Frame.reach u (A :: e)))
+  (z : Frame.Short h s J (A :: e)) (k : Frame.Carries h R J (A :: e) B) (q : Nat) :
+  ∃ M, Frame.WorldOK (M :: u) ∧ C (M :: u) (Frame.Spine.spiral J q (List.length u) P)
+Frame.Bank.high_image {h a s : Nat} {Z : Frame.Piece h} {P : Frame.Spine (Frame.Piece h)} {J : Frame.Masks}
+  (b : Frame.Bank a P) (n : Z.n = a + P.count) (m : Z.body.size = 1) (l : 0 < s) (r : J.matching P.count a s Z)
+  (q : Nat) : (P.fill Z).Echo (Frame.Spine.spiral J q a P) 0 P.close.body.size s q
+Frame.Bank.seam {h a : Nat} {Z : Frame.Piece h} {P : Frame.Spine (Frame.Piece h)} (b : Frame.Bank a P)
+  (l : Z.n = a + P.count) : P.close.Seam (P.fill Z) Z (P.port a Z)
+Frame.Local.certificate {L T : Type} [Frame.Places T] {J I : Frame.Sites L} {A : L} {w : Frame.World L}
+  {C D : Frame.Table L T} {W : T → Prop} (e : Frame.Local I J A) (c : Frame.System W C) (d : Frame.System W D)
+  (l : Frame.WorldOK (A :: w)) (Q : Frame.Chunk T) : Frame.Certified W C (A :: w) Q ↔ Frame.Certified W D (A :: w) Q
+Frame.Mirrors.finishes {L : Type} [Frame.Sites L] {h : Nat} {R : Frame.Levels L} {C : Frame.Table L (Frame.Piece h)}
+  (f : Frame.Mirrors R C) (d : Frame.System Frame.Piece.good C) : Frame.Finishes Frame.Piece.good C (Frame.Vertex R)
+Frame.Panel.Echo.unique {h p d s q : Nat} {A B D : Frame.Panel h} (b : A.Echo B p d s q) (c : A.Echo D p d s q) : B = D
+Frame.Panel.child_native {h q : Nat} {G H : FiniteCopy.Graph} (a : G.Height (h + 2)) (f : G.Native q H) :
+  (Frame.Panel.view h H).Child (Frame.Panel.view h G)
+Frame.Path.separate {L T : Type} [Frame.Sites L] [Frame.Places T] {w v e : Frame.World L} {r : Frame.Route}
+  (l : Frame.WorldOK w) (h : Frame.Path (e ++ w) r v) :
+  ∃ y f t s,
+    v = f ++ y ∧
+      Frame.Path w t y ∧
+        Frame.Upper y e s f ∧
+          ∀ (X : T), Frame.depth (e ++ w) ≤ Frame.Places.ar X → Frame.run r X = Frame.run s (Frame.run t X)
+Frame.Piece.bottom (h : Nat) : Frame.Bottom Frame.Piece.good (Frame.Panel h)
+Frame.Profile.complete {h : Nat} (O : Frame.Observations FiniteCopy.Ranks.Level h) (t : FiniteCopy.Ranks.Tree)
+  (s : Nat) : Frame.rows O s (FiniteCopy.Ranks.Level.tree (Frame.Profile.closure O t)) FiniteCopy.Ranks.Level.top
+Frame.Profile.diagonal (h m : Nat) : (Frame.Panel.view h (FiniteCopy.Graph.clique (h + 2) m)).Win
+Frame.Profile.supply {h : Nat} (O : Frame.Observations FiniteCopy.Ranks.Level h) (m : Nat) :
+  ∃ A e, e.length = m ∧ Frame.Profile.Chain O (Frame.reach [] (A :: e))
+Frame.Rises.low_image {h a : Nat} {Z : Frame.Piece h} {Q : Frame.Chunk (Frame.Piece h)} (b : Frame.Rises a a Q)
+  (n : Z.n = a + 1) (m : Z.body.size = 1) (q : Nat) : (Q.fill Z).Echo (Q.stack q) 0 Q.close.body.size 1 q
+Frame.System.exposure {L T : Type} [Frame.Sites L] [Frame.Places T] {W : T → Prop} {C D : Frame.Table L T} {X : T}
+  {w : Frame.World L} (d : Frame.System W C) (t : Frame.Tips D) (l : Frame.WorldOK w) (x : D w X) (n : ¬C w X) :
+  ∃ A Y, Frame.Suffix W C D [A] Y ∧ ¬W Y
+Frame.System.familyGround {L T : Type} [Frame.Sites L] [Frame.Places T] {u : Frame.World L} {W : T → Prop}
+  {C : Frame.Table L T} {F : Frame.Family L T} (d : Frame.System W C) (a : Frame.Admits W C u F) (l : Frame.WorldOK u) :
+  Frame.Tested W (F.read u) (Frame.depth u + F.gain)
+Frame.System.same {L T : Type} [Frame.Sites L] [Frame.Places T] {w : Frame.World L} {W : T → Prop} {C : Frame.Table L T}
+  {X : T} (d : Frame.System W C) (c : Frame.Sealed W C) (l : Frame.WorldOK w) (x : C w X) : Frame.Acts W C w X
+Frame.System.sealed {L T K : Type} [Frame.Sites L] [Frame.Places T] {W : T → Prop} {C : Frame.Table L T}
+  (d : Frame.System W C) (b : Frame.Bottom W K) : Frame.Sealed W C
+Frame.System.unique {L T : Type} [Frame.Sites L] [Frame.Places T] {W : T → Prop} {C D : Frame.Table L T}
+  {w : Frame.World L} (c : Frame.System W C) (d : Frame.System W D) (o : Frame.WorldOK w) : C w = D w
+Frame.Tower.arrays {L : Type} [Frame.Sites L] {h : Nat} {A : L} {e : List L} {R : Frame.Levels L}
+  (t : Frame.Tower h R (Frame.reach [] (A :: e))) (c : Frame.Coherent h R)
+  (m : Frame.Mirrors R (Frame.values Frame.Piece.good)) : Frame.Terminates (Frame.K (h + 2) (e.length + 1))
+Frame.Tower.fromReflection {L : Type} [Frame.Sites L] {h : Nat} {R : Frame.Levels L} {e : Frame.World L} {A : L}
+  (t : Frame.Tower h R (Frame.reach [] (A :: e))) (c : Frame.Coherent h R)
+  (m : Frame.Mirrors R (Frame.values Frame.Piece.good)) :
+  (Frame.Panel.view h (FiniteCopy.Graph.clique (h + 2) (List.length e))).Win
+Frame.diagonal (h width : Nat) : Frame.Terminates (Frame.K (h + 2) width)
+Frame.observe_congr {L : Type} [I : Frame.Sites L] {h : Nat} {O V : Frame.Observations L h} {B : L}
+  (d : Frame.EarlierData O V B) : Frame.observe O B = Frame.observe V B
+Frame.policy_mirrors {L : Type} [I : Frame.Sites L] (h : Nat) :
+  Frame.Mirrors (Frame.rows (Frame.records L h)) (Frame.chart (Frame.records L h))
+Frame.records_eq {L : Type} [I : Frame.Sites L] (h : Nat) (B : L) :
+  Frame.records L h B = Frame.observe (Frame.records L h) B
+Frame.rows_down {L : Type} [Frame.Sites L] {h : Nat} {O : Frame.Observations L h} {A B D : L} {s : Nat}
+  (a : Frame.rows O s A D) (p : Frame.Sites.rel A B) (q : Frame.Sites.rel B D)
+  (small : ∀ (j : Nat), 2 ≤ j → j < h + 2 → j < s → Frame.rows O j B D) : Frame.rows O s A B
+Frame.rows_trans {L : Type} [Frame.Sites L] {h : Nat} {O : Frame.Observations L h} {A B D : L} {s : Nat}
+  (a : Frame.rows O s A B) (b : Frame.rows O s B D) : Frame.rows O s A D
+Frame.two_arrays (m : Nat) : Frame.Terminates (Frame.K 2 m)
+Frame.two_rows (m : Nat) : (Frame.Panel.view 0 (FiniteCopy.Graph.clique 2 m)).Win
+Frame.values_system {L T : Type} [Frame.Sites L] [Frame.Places T] (W : T → Prop) : Frame.System W (Frame.values W)
+SignedRoots.firstGap_eq (S : SignedRoots.Root → Bool) (w : SignedRoots.Ordered S) (x : SignedRoots.Root) :
+  SignedRoots.firstGap S w x = if S x = true then SignedRoots.firstGap S w x.next else x.index
+SignedRoots.preimage_wf {Y : Type} {lt : Y → Y → Prop} {P : Y → Prop} (w : WellFounded fun x y => lt x y ∧ P x ∧ P y)
+  (f : SignedRoots.Root → Y) (preserve : ∀ (x y : SignedRoots.Root), SignedRoots.Before x y → lt (f x) (f y)) :
+  WellFounded (SignedRoots.LiveBefore fun x => P (f x))
+SignedRoots.search_correct (S : SignedRoots.Root → Bool) (w : SignedRoots.Ordered S) {E : SignedRoots.Test}
+  (kept : ∀ (x : SignedRoots.Root), SignedRoots.Visible E x → S x = true) (e : Nat) :
+  SignedRoots.search S w E e = true ↔ ∃ t, E e t = true
+SignedRoots.visible_wf {E : SignedRoots.Test} (u : SignedRoots.Unique E) :
+  WellFounded (SignedRoots.LiveBefore (SignedRoots.Visible E))
+'FiniteCopy.Batch.Checks.valid' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Built.emptyAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CutFree.read_ok' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.CutOrder.Below.composeBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CutOrder.Step.decreases' does not depend on any axioms
+'FiniteCopy.CutOrder.Step.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CutOrder.Step.wf' does not depend on any axioms
+'FiniteCopy.CutOrder.smaller_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.CutOrder.trichotomy' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.CutOrder.wf' does not depend on any axioms
+'FiniteCopy.Effect.expose_valid' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Graph.Below.irrefl' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Graph.Below.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Forest.route_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Generated.compare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Height.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Inside.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Subword.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.Walk.nativePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.generated_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Graph.shorter_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Matrix.Generated.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Matrix.Generated.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Matrix.descent_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Matrix.wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Numeric.empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Numeric.widthIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.arith_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.bm4_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.comp_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.comp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.compile_ok' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.compile_rows' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.compress_word' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.diagonal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.eliminateExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.empty_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.empty_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.extract_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.gate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.gate_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.greedy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.height_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.matrix_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.matrix_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.matrix_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.necessary_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.necessary_set_binder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.normal' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.one_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.read_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.read_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.rebuild_spec' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Proof.toSearch_height' depends on axioms: [propext, Quot.sound]
+'FiniteCopy.Proof.toSearch_ok' depends on axioms: [propext]
+'FiniteCopy.Proof.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Tail.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Trace.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.FitsIn.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.after_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.decode_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.duration_iff_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.view_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.diagonal_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.diagonal_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Width.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.clock_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.clock_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.consistency_from_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.cutFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.greedy_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.proof_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.proof_no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.schedule_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.section_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.strict_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.width_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Admits.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Band.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Bank.high_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Bank.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Local.certificate' depends on axioms: [propext, Quot.sound]
+'Frame.Mirrors.finishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Panel.Echo.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Panel.child_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Path.separate' depends on axioms: [propext, Quot.sound]
+'Frame.Piece.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Profile.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Profile.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Profile.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Rises.low_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.System.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.System.familyGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.System.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.System.sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.System.unique' depends on axioms: [propext, Quot.sound]
+'Frame.Tower.arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Tower.fromReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.observe_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.policy_mirrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.records_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.rows_down' depends on axioms: [propext, Quot.sound]
+'Frame.rows_trans' depends on axioms: [propext, Quot.sound]
+'Frame.two_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.values_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedRoots.firstGap_eq' does not depend on any axioms
+'SignedRoots.preimage_wf' does not depend on any axioms
+'SignedRoots.search_correct' depends on axioms: [propext, Quot.sound]
+'SignedRoots.visible_wf' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,6 @@
+module ProofInventoryPivot
+command leanchecker --fresh ProofInventoryPivot
+Lean revision d8b18978322de05a8f3dba51ef03cf5461676c17
+aggregate source SHA-256 (LF) 74663d2e03fa5b950c46953a6118f7495d60662ff23fb6ab560f3da39b336add
+exit 0
+combined output SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

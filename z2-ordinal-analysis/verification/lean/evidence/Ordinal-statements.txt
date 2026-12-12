@@ -1,0 +1,28 @@
+BMSBounds.pto_eq_next_row (n : ℕ) (hn : 1 ≤ n) : BMSBounds.pto n = BMSBounds.rowLimit (n + 1)
+FiniteCopy.Triangle.below_fragment (A : FiniteCopy.Triangle) (n : ℕ) (hn : 1 ≤ n) :
+  A.rank < BMSBounds.pto n ↔ A.height ≤ n + 1
+FiniteCopy.Triangle.calibration (A : FiniteCopy.Triangle) (h : ℕ) : A.rank < BMSBounds.rowLimit h ↔ A.height ≤ h
+FiniteCopy.Triangle.clique_sup (h : ℕ) : ⨆ b, Order.succ (FiniteCopy.Triangle.uniform h b).rank = BMSBounds.rowLimit h
+FiniteCopy.Triangle.exact_boundary (n : ℕ) (hn : 1 ≤ n) : FiniteCopy.Triangle.boundary (n + 1) = BMSBounds.pto n
+FiniteCopy.Triangle.exact_cliques (n : ℕ) (hn : 1 ≤ n) :
+  ⨆ b, Order.succ (FiniteCopy.Triangle.uniform (n + 1) b).rank = BMSBounds.pto n
+FiniteCopy.Triangle.exact_three_rows : ⨆ b, Order.succ (FiniteCopy.Triangle.uniform 3 b).rank = BMSBounds.pto 2
+FiniteCopy.Triangle.fragment_interval (n : ℕ) (hn : 1 ≤ n) (o : Ordinal.{0}) :
+  (∃ A, A.height = n + 2 ∧ A.rank = o) ↔ BMSBounds.pto n ≤ o ∧ o < BMSBounds.pto (n + 1)
+FiniteCopy.Triangle.full_spectrum (o : Ordinal.{0}) : (∃ X, FiniteCopy.Triangle.level X = o) ↔ o < Z2BM4.z2Ordinal
+FiniteCopy.Triangle.next_witness (n : ℕ) (hn : 1 ≤ n) : ∃ A, A.height = n + 2 ∧ A.rank = BMSBounds.pto n
+FiniteCopy.Triangle.row_spectrum (h : ℕ) (o : Ordinal.{0}) :
+  (∃ A, A.height = h + 1 ∧ A.rank = o) ↔ BMSBounds.rowLimit h ≤ o ∧ o < BMSBounds.rowLimit (h + 1)
+Z2BM4.z2_eq_bm4 : Z2BM4.z2Ordinal = Z2BM4.bm4Ordinal
+'BMSBounds.pto_eq_next_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.below_fragment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.clique_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.exact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.exact_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.exact_three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.fragment_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.full_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.next_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCopy.Triangle.row_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z2BM4.z2_eq_bm4' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+module ProofInventoryOrdinal
+command leanchecker --fresh ProofInventoryOrdinal
+Lean revision 62eed1db4d67327ec8120be05f1a1b0847d74561
+aggregate source SHA-256 (LF) 1b00db6e283e42ecbe3c23c2ae5781eb9bd0bb660636ac4dbfb007341e85e3b9
+exit 0
+combined output SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
