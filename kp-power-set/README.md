@@ -6,7 +6,7 @@ For any fixed finite Kinna–Wagner level and any set of additional axioms of bo
 
 ## Verification and reproduction
 
-[Release 1.0.0](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.0/kp-power-set) · 12 December 2026 · **Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
+[Release 1.0.1](https://github.com/elliotglazer/astra-6-3-math/tree/kp-power-set-v1.0.1/kp-power-set) · 12 December 2026 · **Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)
 
 This AI-generated research manuscript has an author-maintained record of mathematical checks. Earlier same-family reviews covered prior drafts. There is no external peer-review or formal-verification claim.
 
