@@ -1,0 +1,489 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=1.08in,vmargin=0.97in]{geometry}
+\usepackage{amssymb,mathtools,enumitem,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Tightness and the Power Set axiom over Kripke-Platek set theory},
+  pdfsubject={Bi-interpretability, quantifier bounds and weak choice principles}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\KPC}{\mathsf{KPC}}
+\newcommand{\BZ}{\mathsf{BZ}}
+\newcommand{\Z}{\mathsf{Z}}
+\newcommand{\CTM}{\mathrm{CTM}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\truth}{\operatorname{Tr}}
+\newcommand{\Pow}{\mathsf{Power}}
+\newcommand{\Crt}{\operatorname{Cert}}
+
+\title[Tightness and Power Set over KP]{Tightness and the Power Set axiom\\ over Kripke--Platek set theory}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let \(U\) be a quantifier bounded set of sentences in the language of set theory. We prove that if \(\KPC+\Pow+U\) is consistent, then it has two mutually inconsistent bi-interpretable extensions. It follows that if \(\KP+U\) is tight, then \(\ZFC+U\) is inconsistent. In the first assertion ordinal well-orderability may be replaced by any fixed finite Kinna--Wagner principle. We also obtain continuum many countably infinite bi-interpretability classes of completions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+We work in \(\ZFC\) in the metatheory. A theory \(T\) is \emph{tight} if any two bi-interpretable extensions of \(T\) in the language of \(T\) have the same deductive closure \cite[Definition 2.1(c)]{enayat}. All interpretations and isomorphisms witnessing bi-interpretability are required to be parameter-free.
+
+We follow the conventions of Glazer and Meadows \cite{gm}. In particular, \(\KP\) includes Infinity and the full scheme of Set Induction with parameters. Let \(\KPC\) be \(\KP\) together with the assertion that every set injects into an ordinal, and let \(\Pow\) denote the Power Set axiom. A set \(U\) of sentences is \emph{quantifier bounded} if \(U\subseteq\mathrm B\Sigma_k\) for some \(k<\omega\). Here \(\mathrm B\Sigma_k\) denotes the Boolean closure of the prenex \(\Sigma_k\) formulas. In counting quantifier blocks one counts bounded quantifiers preceding the last unbounded quantifier. The final bounded matrix contributes no blocks.
+
+For \(s<\omega\), let \(\mathrm{KWP}_s\) assert that every set injects into \(\mathcal P^s(\alpha)\) for some ordinal \(\alpha\), where \(\mathcal P^0(\alpha)=\alpha\). In the absence of Power Set we require only that the values of the injection be \(s\)-fold subsets of \(\alpha\). Put
+\[
+                 T_s=\KP+\Pow+\mathrm{KWP}_s.
+\]
+Thus \(T_0=\KPC+\Pow\).
+
+\begin{theorem}\label{thm:main}
+Let \(s<\omega\) and let \(U\) be quantifier bounded. If \(T_s+U\) is consistent, then \(T_s+U\) has two mutually inconsistent bi-interpretable extensions. If \(U\) is computably enumerable, the extensions may be taken to be computably axiomatizable.
+\end{theorem}
+
+\begin{corollary}\label{cor:vac}
+If \(\KP+U\) is tight and \(U\) is quantifier bounded, then \(T_s+U\) is inconsistent for every \(s<\omega\). In particular, \(\ZFC+U\) is inconsistent.
+\end{corollary}
+\begin{proof}
+Any two bi-interpretable extensions of \(T_s+U\) are bi-interpretable extensions of \(\KP+U\). For the last assertion take \(s=0\).
+\end{proof}
+
+Consequently the implication
+\[
+ \KP+U\text{ is tight}\quad\Longrightarrow\quad
+ \ZFC+U\vdash V=\HOD\land\mathrm{GA}
+\]
+is vacuous whenever \(\ZFC+U\) is consistent. Also, since
+\(\mathsf{MOST}_{\mathrm{Ind}}=T_0+\Sigma_1\text{-Separation}\)
+in the notation of \cite[\S6]{gm}, no consistent quantifier bounded extension of \(\mathsf{MOST}_{\mathrm{Ind}}\) is tight.
+
+Glazer and Meadows \cite[Lemma 30]{gm} obtain a definable enumeration of the universe in an extension of any consistent quantifier bounded extension of \(\KPC\). In \cite[Theorem 31]{gm} they use such an enumeration to interpret a forcing extension. We use the enumeration to diagonalize against strategies in two games. The games are chosen so that a pair of winning strategies for the second player yields the two interpretations uniformly in the finite fragment under consideration.
+
+\section{Definable enumerations}\label{sec:enum}
+
+\begin{lemma}\label{lem:enum}
+Fix \(s<\omega\) and a finite set \(\Gamma\) of formulas with free variables ranging over \(\omega\). There is a formula \(f(i,x)\) such that for each \(W\models\KP+\mathrm{KWP}_s\) there is a class structure \(N\) definable over \(W\) with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(N\models\KP+\mathrm{KWP}_s\), and \(N\) satisfies that \(f\) defines a surjection from \(\omega\) onto the universe.
+\item There is a \(W\)-definable isomorphism \(\iota\) of the arithmetic of \(W\) onto that of \(N\). For \(\varphi\in\Gamma\) and each tuple \(\vec n\) from \(\omega^W\) of the appropriate arity,
+\[
+                     W\models\varphi(\vec n)
+              \quad\Longleftrightarrow\quad
+                     N\models\varphi(\iota(\vec n)).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the modification of \cite[\S4]{gm} needed for arbitrary \(s\) and for agreement on all integer arguments. Work in \(W\). Expand the language by numeral constants and the binary relation
+\[
+                       xRy\ \longleftrightarrow\
+                          \rank(x)<\rank(y).
+\]
+Ranks exist in \(\KP\). In this proof we count \emph{all} quantifier blocks and use prenex formulas with quantifier-free matrices.
+
+Fix \(d\) large enough for the formulas of \(\Gamma\) and their negations with numerals substituted, the defining axiom for \(R\), the axioms of \(\KP+\mathrm{KWP}_s\) other than the three schemes, and finitely many assertions implying bounded Separation and Collection in the presence of Set Induction. For the latter take the compositional clauses and totality of bounded satisfaction, together with Separation and Collection for that predicate with a code and assignment as parameters. These assertions are true in \(W\). Bounded satisfaction is \(\Delta_1\) over \(\KP\), by evaluation in a transitive closure. For \(\Delta_1\)-Separation collect witnesses to one of the two complementary \(\Sigma_1\) definitions, and for \(\Sigma_1\)-Collection combine existential witnesses into a single tuple. The clauses give both schemes for every standard bounded formula by induction on formulas. Include also the elementary facts about finite sequences and arithmetic used below, and the formula defining the ordinals.
+
+Introduce constants \(c_i\), \(i\in\omega\). At each stage we have an initial tuple \(\bar c\), a tuple of ordinals \(\bar\alpha\) of the same length, and a \(\Pi_{d-1}\) condition \(D(\bar c)\) such that
+\[
+            \exists\bar x\,
+          \bigl(\rank(\bar x)=\bar\alpha\land D(\bar x)\bigr),
+\]
+where ranks are taken coordinatewise. Initially both tuples are empty and \(D\) is a tautology.
+
+Consider successively the sentences
+\[
+                     \exists\bar y\,\varphi(\bar c,\bar y)
+                          \qquad(\varphi\in\Pi_{d-1})
+\]
+with the constants already introduced and arbitrary numerals. At stage \(2i\) consider \(\exists y\,(y=y)\), and at stage \(2\langle i,j\rangle+1\) consider the sentence of code \(i\), omitting ill-formed expressions and those containing unavailable constants. Use a primitive recursive pairing for which \(\langle i,j\rangle\ge j\) provably in arithmetic. Thus every instance occurs cofinally in \(\omega^W\).
+
+Give an affirmative answer precisely when
+\begin{equation}\label{eq:yes}
+ \exists\bar x,\bar y\
+   \bigl(\rank(\bar x)=\bar\alpha\land D(\bar x)
+                     \land\varphi(\bar x,\bar y)\bigr).
+\end{equation}
+In this case take the lexicographically least possible rank tuple of \(\bar y\), adjoin a fresh tuple \(\bar b\) of constants of those ranks and replace \(D\) by \(D\land\varphi(\bar c,\bar b)\). In the negative case leave \(D\) and the ranks unchanged. All subsequent realizations respect the answer, since in the negative case no realization of the prescribed ranks and conditions admits such a witness.
+
+These operations are definable by partial truth for a fixed number of alternating blocks of tuple quantifiers. Set Induction permits minimization of each successive ordinal among those admitting a continuation. Induction on the length gives the rank tuple. Conjunctions of \(\Pi_{d-1}\) conditions may be kept in \(\Pi_{d-1}\) by combining corresponding blocks, padding by vacuous quantifiers. For internally finite conjunctions, the equivalence at an existential block follows by induction on the length of the list, collecting one witness at a time. At a universal block use arbitrary entries in the unused coordinates. This requires only \(d-1\) applications of the argument.
+
+Use eventual equality to form the quotient of the constants, and eventual membership and \(R\) for its relations. Each numeral has a representative since \(\exists y\,(y=\underline n)\) is asked. Every finite list of atomic decisions is simultaneously realized, so equality is a congruence. An induction on the number of quantifier blocks shows that satisfaction in the quotient agrees with the eventual decisions. At an existential block a positive answer comes with representatives for all witnesses. Conversely, if the matrix holds of a tuple of representatives, its eventual truth rules out a negative answer. Universal blocks follow by negation. Here finite tuples of representatives are coded in \(W\). For an internally finite quantifier-free matrix, all its atomic entries have been decided by some stage, by induction on the finite list in \(W\). Its finite truth table thus agrees with all later realizations. The induction on blocks takes only the fixed standard \(d\) steps. Parameter-free queries with only numerals have their actual truth values in \(W\), since they are independent of the tuple realizing the constraints.
+
+Use the least integer in each equality class as representative, calling the resulting definable class structure \(N\). Write \(u_i\) for the value of \(c_i\) there. The prescribed ranks agree on equal representatives and increase strictly along membership. Therefore every nonempty subclass defined over \(W\) has a membership-minimal member, by minimizing the prescribed ordinal. In particular each standard instance of Set Induction holds in \(N\), since its relativization is a fixed definition in \(W\). The other requirements hold by the agreement just proved. Thus \(N\models\KP+\mathrm{KWP}_s\).
+
+The numerals give all the integers in \(N\). Otherwise take a membership-minimal natural outside their image. It is nonzero, and its predecessor must also lie outside, a contradiction. The numerals and their operations correspond by induction in \(W\). This gives \(\iota\) and the asserted agreement for \(\Gamma\).
+
+A finite tuple of representatives in \(W\) determines an actual tuple in \(N\). This follows by induction in \(W\) on the common integer length, using the empty sequence and the operation of adjoining one more entry in \(N\). Conversely, a tuple in \(N\) can be read off coordinate by coordinate in \(W\), using least representatives and the same finite induction. Consequently the partial satisfaction procedure up to \(d\) blocks in \(N\) agrees with the procedure on the class diagram, even at internal codes. This comparison uses only bounded-block truth, with no satisfaction predicate for arbitrary formulas of the universe. For the matrix use induction on the finite computation table in \(W\), and for the blocks use the tuple correspondence. In these computations \(R\) in \(N\) is interpreted by its own rank comparison, by the defining equivalence. The actual ordinals assigned in \(W\) need not be the ordinals computed in \(N\).
+
+Run the same syntactic procedure over \(N\), using its own ranks. We show by induction on the stages that it introduces the same constants with the same decisions and assigns to \(c_i\) the rank of \(u_i\) in \(N\).
+
+For a negative step the original realizations eventually satisfy
+\[
+ \forall\bar z,\bar y\
+ \neg\big(D(\bar z)\land \bar z\equiv_R\bar c
+                       \land\varphi(\bar z,\bar y)\big).
+\]
+Here \(\equiv_R\) denotes coordinatewise equality of ranks. For a positive step with new tuple \(\bar b\) the corresponding formula is
+\[
+ \forall\bar z,\bar y\
+ \neg\big(D(\bar z)\land \bar z\equiv_R\bar c
+  \land\varphi(\bar z,\bar y)\land\bar y<_{R,\mathrm{lex}}\bar b\big).
+\]
+Both are \(\Pi_d\), since the rank comparisons are quantifier-free in the expanded language and \(D,\varphi\) are \(\Pi_{d-1}\). Hence they hold in \(N\). A negative answer remains forced by the first formula. For a positive answer the actual tuple of values in \(N\) realizes the constraint, and the second formula gives exactly the minimality needed there.
+
+This reconstruction is definable over \(N\) by a single formula. For a finite stage supply the finite history, checking the successive tests by partial satisfaction at the fixed bound, with \(R\) interpreted by its definition. Each required finite history exists there. This yields the diagram decisions and rank assignments as classes.
+
+It remains to define a surjection onto \(N\) in \(N\). Write \(D(i,j)\) for the reconstructed assertion \(u_i\in u_j\). The relation \(B_0(i,y)\) asserting that \(u_i\) is an ordinal and \(u_i=y\) is definable, since the rank of an ordinal is the ordinal itself.
+
+Let \(C_0(y)\) mean that \(y\) is an ordinal and \(C_{t+1}(y)\) mean \(\forall z\in y\ C_t(z)\). For each of the finitely many required \(t\) form the formula
+\[
+\begin{aligned}
+ B_{t+1}(i,y)\ \longleftrightarrow\ {}&
+     \forall j\in\omega\ \big(D(j,i)\to\exists z\in y\ B_t(j,z)\big)\\
+    &{}\land \forall z\in y\ \exists j\in\omega\
+                              \big(D(j,i)\land B_t(j,z)\big).
+\end{aligned}
+\]
+By external induction on \(t\), this recognizes exactly \(y=u_i\) with \(C_{t+1}(y)\), by extensionality and the fact that the labels exhaust the domain.
+
+For \(x\in N\) take an injection of the transitive closure of \(\{x\}\) into the indicated \(s\)-fold subsets of an ordinal. Transfer membership to its range \(A\), calling the resulting relation \(S\) and the image of \(x\) the mark \(p\). Then \(C_{s+1}(A), C_{s+3}(S), C_s(p)\) hold, using Kuratowski pairs. Let \(f\) send a triple of indices to the image of \(p\) under the transitive collapse of \((A,S)\), where \(A,S,p\) are recovered by the three indicated formulas. Put \(f=\varnothing\) at that input if any of the required objects fails to exist. For the indicated presentation the inverse of the injection witnesses the collapse and uniqueness follows by Set Induction. Identifying triples with integers gives the required \(f\).
+\end{proof}
+
+\section{Determinacy in initial segments of \texorpdfstring{\(L\)}{L}}\label{sec:cut}
+
+We give the weak-theory details we need (compare \cite[\S\S3,5]{mathias}). All the following constructions are internal. They also apply to a model whose integers or ordinals are externally ill-founded.
+
+\smallskip
+\noindent\emph{Recursion and constructibility.}
+In \(\KP\) one obtains \(\Sigma_1\)-Collection by collecting tuples that include the existential witnesses. For \(\Delta_1\)-Separation collect witnesses to one of the two complementary existential definitions, tagged by the answer, and read the tags by bounded Separation. Both arguments work with parameters.
+
+Here are details of the recursion convention. Suppose a next value is given uniquely by a total \(\Sigma_1\) rule from the preceding history. Correctness of a set history is \(\Sigma_1\), since certificates for its steps can be collected into one set. Two histories agree on their common initial part by induction at the first possible discrepancy. To construct a history through an ordinal, collect the histories through its predecessors, take their compatible union, and apply the rule once. The same proof by Set Induction works on membership predecessors, using histories on downward closed sets generated by the argument. For the needed transitive closures one first iterates union on \(\omega\) and takes the union of the resulting levels, including the starting set. This gives ranks by the rule \(x\mapsto\sup_{y\in x}(\rank(y)+1)\). Finite products and sets of internally finite strings are obtained by Pairing, Collection, bounded Separation and iteration on \(\omega\).
+
+For satisfaction on a set structure use the set of finite assignments and build the table for the subformulas of one formula in order of complexity. Each clause is bounded with the domain, the assignments and the preceding table supplied. Collect the tables over all formula codes. This also gives bounded truth on arbitrary parameters by working inside a transitive closure. The operation sending a set to its definable subsets with parameters is therefore a total \(\Sigma_1\) operation, using Collection on codes and assignments. Thus histories of the constructible hierarchy through any given ordinal exist, with a uniform \(\Sigma_1\) test for their values.
+
+In \(W\models\KP\) the class \(L^W\) is transitive, contains all ordinals, and has the same integers as \(W\). Pairing, union and bounded Separation on constructible parameters can be performed over a common transitive level and give sets at its successor. For bounded Collection in \(L^W\), collect in \(W\), for each argument, a witness together with a level history certifying that the witness belongs to \(L^W\). This uses \(\Sigma_1\)-Collection and bounded absoluteness. A single level above the collected stages contains all required witnesses and is itself constructible. Set Induction follows by relativizing each instance in \(W\). Hence \(L^W\models\KP\). Its hierarchy agrees with the given one by induction on the levels. In fact both computations of satisfaction agree on all internal formulas by induction in \(W\) on their complexity, since the structures have the same finite tuples from any common domain. This proves \(L^W\models V=L\).
+
+\begin{lemma}\label{lem:cut}
+Let \(W\models T_s\). Given finitely many games on \(2\) with arithmetical payoffs of standard finite syntax, without real parameters, there is an ordinal \(\kappa\) of \(W\) such that in \(L_\kappa^W\) all these games are determined and every tree on \(\omega\) without a branch admits an ordinal rank.
+\end{lemma}
+
+\begin{proof}
+First we show that there are arbitrarily large initial ordinals in \(W\). For each ordinal \(\mu\) take an injection
+\[
+               \mathcal P^{s+1}(\mu)\hookrightarrow \mathcal P^s(\alpha).
+\]
+If \(\alpha\) injected into \(\mu\), iterating the direct image operation \(s\) times would contradict Cantor's theorem. The graphs exist by bounded Separation using the indicated power sets. The least ordinal not injecting into \(\mu\) is therefore defined, and is an initial ordinal greater than \(\mu\).
+
+Work in \(L^W\), which satisfies \(\KP+V=L\) by the preceding argument. The initial ordinals just obtained remain initial there. We recall the cardinal calculations needed in this argument. The hierarchy through any given ordinal and the satisfaction relations for its levels exist by recursion in \(\KP\). Each element of \(L_\eta\) has a finite tree of definitions with ordinal labels below \(\eta\) and formula codes, by induction on its stage of appearance. Evaluation uses the given hierarchy and satisfaction relations. Choosing least codes yields a well-order of \(L_\eta\) and
+\[
+                |L_\eta|\le\max\{|\eta|,\aleph_0\}.
+\]
+Order definition codes by length and then lexicographically on a bounded ordinal alphabet. Each fixed-length order embeds in an ordinal by ordinal arithmetic, as does their ordered sum over \(\omega\). Here the elementary bound on finite sequences follows from \(|\lambda\times\lambda|=\lambda\) for infinite initial ordinals. Indeed, order pairs by maximum and then lexicographically. By induction on initial ordinals each proper initial segment has cardinality less than \(\lambda\). Its order type exists since the displayed order embeds into an ordinal by ordinal arithmetic and a subset of an ordinal has an increasing enumeration by recursion.
+
+Every successor cardinal \(\lambda^+\) is regular in \(L^W\). If a cofinal sequence of length at most \(\lambda\) existed, bounded Collection would yield a set containing injections of its terms into \(\lambda\). Choose the least such injections in a well-order of this set. This gives \(|\lambda^+|\le|\lambda\times\lambda|\), a contradiction.
+
+Fix a sufficiently large standard \(h\) and let \(\lambda_i=\aleph_i^{L^W}\) for \(i\le h+1\). Set \(\kappa=\lambda_{h+1}\). We claim that \(L_\kappa\) satisfies \(\ZFC^-\) with Collection in place of Replacement. Given \(\eta<\kappa\) and a finite list of formulas closed under subformulas, there is a \(\gamma\) with
+\[
+                  \eta<\gamma<\kappa,\qquad
+                  L_\gamma\prec_{\rm list} L_\kappa .
+\]
+Indeed, using the hierarchy, a well-order of \(L_\kappa\) and its satisfaction relation as sets, take the first witnesses in \(L_\kappa\) for existential formulas on tuples from a given level. The stages of appearance of these witnesses are bounded below \(\kappa\), by regularity and the size estimate above. Iterating the least strict bound for \(\omega\) steps is a set recursion, since the tests are bounded with the supplied parameters. The supremum works. For Separation, the desired subset is definable over such a level and belongs to the next. For Collection the level itself contains all the required witnesses. The other elementary axioms follow from the definition of the hierarchy and transitivity. The internal constructible hierarchy agrees level by level with the given one by absoluteness of set satisfaction. Thus \(L_\kappa\models V=L\) and Choice holds there.
+
+For \(i<h\) and \(y\in L_\kappa\) we have
+\begin{equation}\label{eq:cond}
+           y\subseteq L_{\lambda_i+1}
+                  \quad\Longrightarrow\quad y\in L_{\lambda_{i+1}}.
+\end{equation}
+In \(L^W\) take the elementary hull of \(L_{\lambda_i+1}\cup\{y\}\) in \(L_\kappa\). Using the satisfaction relation and the chosen well-order, the hull is the set of values of finite Skolem terms on the generators. Its existence follows by bounded Separation using finite evaluation tables from \(L_\kappa^{<\omega}\), and its size is at most \(\lambda_i\). To collapse the hull \(B\), recurse on the inherited ranks of its elements, setting \(\pi(x)=\{\pi(y):y\in x\cap B\}\). At each rank one collects these images using the preceding graph. Extensionality of the elementary hull gives injectivity by induction on the maximum of the two ranks. The collapse fixes \(L_{\lambda_i+1}\) pointwise and hence fixes \(y\). Its range is transitive, satisfies \(V=L\) and computes its levels correctly. It is therefore \(L_\xi\) for some \(\xi<\lambda_{i+1}\), proving \eqref{eq:cond}.
+
+Inductively \(X_i=(\mathcal P^i(\omega))^{L_\kappa}\) exists and belongs to \(L_{\lambda_i+1}\) for \(i\le h\). Indeed \(X_0=\omega\) and by \eqref{eq:cond}
+\[
+        X_{i+1}=\{y\in L_{\lambda_{i+1}}:y\subseteq X_i\}
+                         \in L_{\lambda_{i+1}+1}.
+\]
+In particular \(L_\kappa\) has the \(h\)-th iterated power set of \(2^{<\omega}\).
+
+For fixed integer arguments the atomic oracle tests are clopen. Number quantifiers and Boolean connectives give countable unions and complements, so the finitely many payoff formulas give expressions in \(L_\kappa\) with a common standard finite depth bound \(d\). Take \(h\ge d+6\) above. Proposition~\ref{prop:finite} in Appendix~\ref{sec:finite} gives determinacy in \(L_\kappa\). Finally, a tree on \(\omega\) without a branch is well-founded under proper extension in \(L_\kappa\), since otherwise successive least extensions in a set with no terminal node would give a branch. Well-founded recursion there yields the rank.
+\end{proof}
+
+\section{The games}\label{sec:game}
+
+Fix \(W\models T_s+U\) and \(k\) such that \(U\subseteq\mathrm B\Sigma_k\). Let \(\truth_k(i)\) be a partial truth predicate for \(\mathrm B\Sigma_k\) sentences, false off their codes. For example, convert the Boolean combination to prenex form with at most \(k+1\) blocks, by padding both polarities to a common prefix and merging like blocks on disjoint variables. Its correctness at each standard code follows by using bounded satisfaction for the final matrix and quantifying over tuples for the preceding blocks. For \(n\in\omega^W\) define \(a_n\in 2^n\) by
+\[
+              a_n(i)=1\quad\longleftrightarrow\quad\truth_k(i)
+                              \qquad(i<n).
+\]
+Each \(a_n\) exists by Set Induction. We do not assume that the sequence of these strings belongs to \(W\).
+
+Fix a primitive recursive enumeration \(\langle\sigma_i:i<\omega\rangle\) of the axioms of \(T_s\). Let \(\Delta(n,a)\) consist of the \(\sigma_i\) for \(i<n\) and the sentences with codes \(i<n\) such that \(a(i)=1\). Thus \(\Delta_n=\Delta(n,a_n)\) holds in \(W\) for every standard \(n\), and every axiom of \(T_s+U\) belongs to \(\bigcup_{n<\omega}\Delta_n\).
+
+Let \(z\) code a triple \((e(u,v),\ell_0,\ell_1)\), where \(\ell_0\) is a sentence and \(\ell_1=\neg\ell_0\). For \(E\in 2^\omega\) write \(\M_E=(\omega,E)\), coding the binary membership relation by a fixed primitive recursive pairing. Distinguish the element of \(\M_E\) with label \(m\) from the numeral for \(m\) in \(\M_E\).
+
+\begin{definition}
+For \(j<2\), let \(D_{z,n,a,j}(E)\) be the conjunction of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\M_E\models\Delta(n,a)+\ell_j\).
+\item The map \(m\mapsto 2m+2\) is an isomorphism of arithmetic onto the natural numbers of \(\M_E\), with their arithmetic operations.
+\item \(\M_E\) satisfies that \(e\) is a bijection of the natural numbers onto the universe, and \(\M_E\models e(2m+2,m)\) for every \(m\), where both arguments denote labels.
+\end{enumerate}
+In (ii) include the definitions and graphs of the finitely many primitive recursive coding operations used below. We always use codings whose elementary properties are provable in arithmetic.
+\end{definition}
+
+Let \(p\) and \(q\) give the length-lexicographic indices, starting at zero, in the lists of all binary strings and of all nonempty binary strings, respectively. Put
+\[
+                       \chi(E)(t)=E(4t+2,0).
+\]
+In \(G(z,n,a,j)\) players I and II alternately play bits of \(x\) and \(E\), respectively, I moving first. Player II wins iff
+\begin{equation}\label{eq:win}
+          D_{z,n,a,j}(E)\quad\land\quad
+             \forall m\ \ x(m)=\chi(E)(p(E\res m)).
+\end{equation}
+
+Identify a strategy for I with a real \(r\) by taking \(r(p(v))\) to be the move after II has played \(v\). For II use \(q\) on I's moves up to and including the current one. These conventions suffice since a player following a strategy can reconstruct that player's previous moves.
+
+For fixed standard syntax \eqref{eq:win} is arithmetical. Uniformly in the codes, let \(S(z,n,a,j,r)\) be a tree on \(\omega\), recursive in \(r\), representing
+\begin{equation}\label{eq:path}
+ \exists E\ \bigl(D_{z,n,a,j}(E)\land
+     \forall m\ \ r(p(E\res m))=\chi(E)(p(E\res m))\bigr).
+\end{equation}
+To obtain uniformity, include in a path a satisfaction relation for all subformulas of the tests on all assignments of integer labels. The compositional clauses and the remaining tests are a single arithmetic relation on this table, \(E\), \(r\) and the codes. Skolemize the number quantifiers, include the number functions in the path, and check at length \(l\) the first \(l\) computations for \(l\) steps, rejecting any failure already witnessed. The resulting tree makes sense in \(W\) for variable codes.
+
+Let \(\Crt(z,n,a,j,r)\) say that \(r\in 2^\omega\cap L\) and there is a function from \(S(z,n,a,j,r)\) to the ordinals strictly decreasing under proper extension. The function need not belong to \(L\).
+
+\begin{lemma}\label{lem:class}
+Suppose \(z,n,a,j\) are standard and \(W\models\Crt(z,n,a,j,r)\). Then no class \(E\) definable over \(W\) with parameters satisfies \(D_{z,n,a,j}(E)\) and \(\chi(E)=r\).
+\end{lemma}
+\begin{proof}
+If there were such an \(E\), the satisfaction table for the specified formulas would be definable over \(W\), by external induction on the finitely many subformulas. Choose least number witnesses for the Skolem functions. Thus the proposed path is a definable class, every internally finite initial segment of which exists in \(W\) by induction on the length. These initial segments belong to the tree by \eqref{eq:path}. Their ranks form a nonempty definable class of ordinals without a least member, contradicting Set Induction.
+\end{proof}
+
+\section{Diagonalization}\label{sec:diag}
+
+Define
+\[
+               P(z,n,j)\quad\longleftrightarrow\quad
+                     n\in\omega\ \land\ j<2\ \land\ \exists r\ \Crt(z,n,a_n,j,r).
+\]
+If \(P(z,n,j)\) holds for some \(n,j\), take the pair minimizing \(2n+j\), put \(b(z)=j\) and let \(r(z)\) be the constructibly least witness for this pair. Set Induction suffices for the latter choice, by minimizing the constructible level and then the ordinal code of a finite definition tree. If no such pair exists put \(b(z)=0\) and \(r(z)\) equal to the zero real. We identify binary reals with their sets of ones.
+
+Apply Lemma~\ref{lem:enum} with the formulas
+\[
+          \truth_k(i),\qquad b(z)=0,\qquad t\in r(z)
+\]
+and the assertions of totality, uniqueness and correct type of \(b(z),r(z)\), together with \(\Pow\). Here \(z\) is a variable. Let \(N,f\) be as in the lemma. The choice of \(f\) depends only on \(s,k\) and the syntax just fixed.
+
+In \(N\) let \(B_f(z,u,v)\) be the graph of the bijection sending \(0\) to
+\[
+               \{2t+1:t\in\omega\}\cup\{2t:t\in r(z)\},
+\]
+sending \(2m+2\) to \(m\), and sending the odd numbers in order to the remaining objects in order of first occurrence under \(f\). The first value exists by bounded Separation and is infinite. There are infinitely many remaining objects, for instance \(\omega+m\) for \(m>0\). Induction gives the finite lists of first occurrences for this definition.
+
+By simultaneous diagonalization fix a triple of formulas with joint code \(z_*\) such that
+\begin{align}
+       e(u,v)&\ \longleftrightarrow\ B_f(\underline{z_*},u,v),\nonumber\\
+       \ell_0&\ \longleftrightarrow\ b(\underline{z_*})=0,
+                        &\ell_1&=\neg\ell_0.                     \label{eq:fp}
+\end{align}
+Here \(\underline{z_*}\) denotes the numeral for \(z_*\). For the simultaneous fixed point, let \(g(t)\) return the joint code obtained from the pair of templates coded by \(t\) by substituting the numeral \(t\) into their first argument and adjoining the negation of the second result. Take \(t\) to code the templates
+\(B_f(g(v_0),u,v)\) and \(b(g(v_0))=0\), with the displayed input variable \(v_0\). Substitute the numeral \(t\), so \(z_*=g(t)\). The equivalences hold by a fixed finite syntax calculation. Only this calculation uses the code of \(f\).
+
+\begin{proposition}\label{prop:nobad}
+For each standard \(n\) and each sign \(j\),
+\(W\models\neg P(z_*,n,j)\).
+\end{proposition}
+\begin{proof}
+If \(P(z_*,n,j)\) holds at a standard pair, the pair minimizing \(2n+j\) in \(W\) is standard. Denote it again by \((n,j)\). Write \(r=r(z_*)^W\), so \(b(z_*)^W=j\). By Lemma~\ref{lem:enum}, \(N\) has that sign and the same bits of the chosen real, including at nonstandard integers. Since \(N\) agrees on \(\truth_k\), it satisfies all the selected sentences of \(\Delta_n\), and it satisfies every standard instance of Set Induction.
+
+Label \(N\) using its \(e\) from \eqref{eq:fp}. This gives the definable class diagram
+\[
+ E(p,q)\quad\Longleftrightarrow\quad
+    N\models\exists u,v\ \big(e(\underline p,u)\land
+                             e(\underline q,v)\land u\in v\big)
+\]
+over \(W\), where numeral arguments use the canonical identification of the integers. By construction it satisfies \(D_{z_*,n,a_n,j}\). Its bit at \((4t+2,0)\) tests whether \(2t\) belongs to the object at label zero, so \(\chi(E)=r\). This contradicts Lemma~\ref{lem:class}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:replay}
+
+Fix a standard \(n\). By Lemma~\ref{lem:cut} there is a single \(H=L_\kappa^W\) in which both \(G(z_*,n,a_n,j)\) are determined. Suppose I has a winning strategy \(r\) in \(H\) for one of these games. In \(H\) the tree \(S(z_*,n,a_n,j,r)\) has no branch by \eqref{eq:path}, and hence has an ordinal rank. Since \(H\) has the same integers as \(W\), the tree is the same in \(W\). The rank inequalities are absolute and \(r\) is constructible. This contradicts Proposition~\ref{prop:nobad}.
+
+Let \(\tau_0,\tau_1\in H\) be winning strategies for II in the respective games. In \(H\) take \(x(2m+j)=\tau_j(m)\) and let \(E_j\) be the response of \(\tau_j\) to \(x\). Then
+\begin{align*}
+           x(m)&=\chi(E_j)(p(E_j\res m)),\\
+           E_j(m)&=\tau_j(q(x\res(m+1))).
+\end{align*}
+For an arbitrary diagram \(E\) put
+\begin{align*}
+           x_E(m)&=\chi(E)(p(E\res m)),\\
+           B_j(E)(m)&=x_E\big(2q(x_E\res(m+1))+1-j\big).
+\end{align*}
+Thus \(B_j(E_j)=E_{1-j}\), and the arithmetic definitions of the two operations are independent of \(n\).
+
+In \(\M_{E_j}\) define on the natural numbers
+\[
+ Q(a,b)\ \longleftrightarrow\
+        \exists u,v\,(e(a,u)\land e(b,v)\land u\in v).
+\]
+Let \(I_j\) be the interpretation with domain \(\omega\), ordinary equality and membership given by \(B_j(Q)\). Here one uses the fixed arithmetic formula for \(B_j\), substituting \(Q\) for its predicate variable. In particular a prefix of length \(m\) is represented by a number coding a string whose bits agree with the predicate at every position below \(m\).
+
+By the definition of \(D_{z_*,n,a_n,j}\), the map sending the numeral with label \(2m+2\) to \(m\) induces an isomorphism
+\[
+       (\omega^{\M_{E_j}},+,\cdot,\ldots,Q)
+           \cong(\omega^H,+,\cdot,\ldots,E_j).
+\]
+In particular, the ambient label \(2m+2\) represents the integer \(m\), while the ambient label of the integer \(2m+2\) is \(4m+6\). Consequently the arithmetic formula for \(B_j\) computes the correct relation even at nonstandard arguments. In particular all the required prefix codes exist in \(H\), and no induction involving \(Q\) is needed in the finite fragment. Under this identification
+\(I_j(\M_{E_j})\cong\M_{E_{1-j}}\).
+
+The numeral for \(m\) in the interpreted model has label \(2m+2\). Since \(B_{1-j}(B_j(E_j))=E_j\), the formula
+\[
+                 F(a,z)\ \longleftrightarrow\
+            \exists m\in\omega\,(e(m,a)\land z=2m+2)
+\]
+defines an isomorphism of \(\M_{E_j}\) onto \(I_{1-j}(I_j(\M_{E_j}))\). These are assertions about fixed standard formulas. They therefore hold externally of the two structures with domain \(\omega^W\) even when \(W\) is ill-founded.
+
+Take the ultraproducts of the two sequences of structures over the standard \(n<\omega\), using a common nonprincipal ultrafilter. Both products satisfy \(T_s+U\), since each axiom occurs in every sufficiently large fragment. The \(j\)-th product satisfies \(\ell_j\). By the ultraproduct theorem of {\L}o\'s the same interpretations and return isomorphisms witness bi-interpretability of their complete theories, which are mutually inconsistent since \(\ell_1=\neg\ell_0\).
+
+If \(U\) is computably enumerable, start on side \(j\) with \(T_s+U+\ell_j\), nonemptiness of the interpreting domain and the corresponding isomorphism assertion. At each stage add on each side the translations of the axioms so far enumerated on the other side. These axioms are true in the respective products by induction. The resulting theories are computably axiomatizable and bi-interpretable, completing the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Bi-interpretability classes of completions}
+
+\begin{theorem}\label{thm:many}
+Fix \(s<\omega\), \(W\models T_s\) and \(k<\omega\), and let
+\[
+              U_k(W)=\{\varphi\in\mathrm B\Sigma_k:\varphi\text{ a sentence and } W\models\varphi\}.
+\]
+Among the complete consistent extensions of \(T_s+U_k(W)\) there are \(2^{\aleph_0}\) bi-interpretability classes of cardinality \(\aleph_0\).
+\end{theorem}
+
+\begin{proof}
+In the construction of Sections~\ref{sec:game}--\ref{sec:replay} replace \(\ell_0,\ell_1\) by a formula \(\ell(v)\). At stage \(n>0\) use the \(n\) games with \(j<n\), requiring \(\ell(\underline j)\) in the \(j\)-th game. Use the joint code of \(e,\ell\) for \(z\). In defining \(b(z),r(z)\) minimize first \(n\), then \(j<n\). Include \(b(z)=j\), with both variables free, among the formulas of Lemma~\ref{lem:enum}, and use the fixed point
+\[
+          e(u,v)\ \longleftrightarrow\ B_f(\underline{z_*},u,v),
+          \qquad
+          \ell(v)\ \longleftrightarrow\ b(\underline{z_*})=v .
+\]
+The proof of Proposition~\ref{prop:nobad} is unchanged, since a pair preceding a standard pair has standard entries. By Lemma~\ref{lem:cut}, for each standard \(n>0\) all \(n\) games have winning strategies \(\tau_j\) for II in a common \(L_\kappa^W\).
+
+Fix \(w\in 2^\omega\) in the metatheory. For these \(n\) games take the common input
+\begin{align*}
+ x(2\langle j,t\rangle)&=
+   \begin{cases}\tau_j(t)&j<n,\\0&j\ge n,\end{cases}
+ &
+ x(2m+1)&=
+   \begin{cases}w(m)&m<n,\\0&m\ge n.\end{cases}
+\end{align*}
+Only the standard finite string \(w\res n\) is required in the constructible level. If \(E_i\) is the resulting diagram for \(i<n\), then \(x_{E_i}=x\), whence for all \(i,j<n\),
+\[
+                E_j(t)=x_{E_i}\bigl(2\langle j,
+                                      q(x_{E_i}\res(t+1))\rangle\bigr).
+\]
+For fixed \(i,j\) this gives interpretations in both directions, with the same return maps as before, for all \(n>\max\{i,j\}\).
+
+Take ultraproducts over \(n\) for each fixed \(i\), ignoring the finitely many undefined terms. The resulting complete theories all extend \(T_s+U_k(W)\), are pairwise bi-interpretable and are distinguished by \(\ell(\underline i)\). Moreover, for each standard \(m\) the sentence \(x_Q(2\underline m+1)=1\), with \(Q\) as in Section~\ref{sec:replay}, holds in all these theories precisely when \(w(m)=1\). Distinct \(w\)'s thus give disjoint families. A complete theory interprets at most countably many complete theories by parameter-free interpretations, since the interpretation determines the truth value of every sentence. The assertion follows.
+\end{proof}
+
+\section{An application}
+
+Let \(\Z\) be Zermelo set theory with full Separation, and \(\BZ\) its bounded-Separation version. Write \(\CTM(S)\) for the assertion that a countable transitive set model of \(S\) exists.
+
+\begin{corollary}
+The theory
+\[
+                  T_*=\BZ+\KP+V=L+\neg\CTM(\Z+\KP)
+\]
+is consistent and has incompatible computably enumerable bi-interpretable extensions.
+\end{corollary}
+\begin{proof}
+In the metatheory \(\ZFC\), take the least height \(\delta\) of a transitive set model \(M\) of \(\Z+\KP\). Such models exist. For instance \(H_{\beth_\omega}\) satisfies Power Set by the strong limit property, and full Separation. For bounded Collection, choose an infinite \(\lambda<\beth_\omega\) bounding the hereditary sizes of the parameters and the domain. Collapse elementary substructures of size \(\lambda\) containing the needed witnesses and fixing the transitive closures of the parameters and the domain pointwise. Bounded absoluteness gives witnesses of hereditary size at most \(\lambda\), so a collection of at most \(\lambda\) of them belongs to \(H_{\beth_\omega}\).
+
+By the recursion argument in Section~\ref{sec:cut}, \(L^M=L_\delta\models\KP+V=L\). To obtain Power Set, fix \(a\in L_\delta\). Full Separation in \(M\) gives
+\[
+             A=\{y\in\mathcal P^M(a): y\in L^M\}.
+\]
+In \(M\), \(\Sigma_1\)-Collection on \(A\) bounds the stages at which its members appear, using the level histories as witnesses. Choose \(\xi<\delta\) with \(a\in L_\xi\) and \(A\subseteq L_\xi\). Then
+\[
+             A=\{y\in L_\xi:y\subseteq a\}\in L_{\xi+1},
+\]
+as required. By minimality \(L_\delta\) contains no transitive model of \(\Z+\KP\), even without the countability requirement. Such a model would have smaller height and satisfaction would be absolute. Finally \(V=L\) supplies ordinal well-orderability by the definition codes of Section~\ref{sec:cut}. Apply Theorem~\ref{thm:main} with \(s=0\) and the finitely many extra assertions in \(T_*\).
+\end{proof}
+
+\appendix
+\section{Determinacy for finitely many arithmetic payoffs}\label{sec:finite}
+
+We prove the finite bound used in Lemma~\ref{lem:cut}. This is the closed-set covering argument of Martin \cite[\S\S2.1, 2.3]{martin}. We give the details because here the ambient structure need not satisfy Power Set. No sharp estimate on the number of power sets is needed.
+
+\begin{proposition}\label{prop:finite}
+Work in \(\ZFC^-\) with Collection and well-ordering. Let a payoff on \(2^\omega\) have an expression of finite depth \(d\) from clopen sets by complementation and countable union, counting a clopen leaf as depth zero. If \(X_i=\mathcal P^i(\omega)\) exists for \(i\le d+6\), the game is determined.
+\end{proposition}
+\begin{proof}
+We use trees of legal moves with a designated winner at every terminal node. Infinite plays have a separate payoff on the space of branches. A projection forgets annotations, preserving lengths and initial segments. An old terminal node remains terminal at every lift with its old winner. In passing from a new tree to an old one we shall transfer a strategy for either player so that each finished play following the transferred strategy has a lift of one of the following two kinds consistent with the given strategy.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a play projecting to the entire play, with the same winner in the terminal case,
+\item a terminal loss for the player whose strategy we transfer, projecting to an initial segment of the play, possibly the whole play.
+\end{enumerate}
+Thus for a pulled-back payoff on infinite plays the transfer preserves winning. Moreover the transferred moves at positions of length at most \(n\) use only strategy values at positions of length at most \(n\). Fix well-orders in advance for all auxiliary choices, including default moves at histories inconsistent with the strategy.
+
+\smallskip
+\noindent\emph{One closed set.}
+Let \(C\) be closed in the branch space of the old tree \(T\). Fix an even integer \(k\), and leave the tree unchanged through level \(k\). At a nonterminal position \(p\) of length \(k\), player I chooses a legal move \(a\). If \(pa\) is terminal keep its winner. Otherwise, with \(a\), player I offers a subset \(X\) of the antichain \(Z\) of first nonterminal positions strictly beyond \(pa\) whose cones miss \(C\). Here first means minimal among such strict extensions of \(pa\). Player II has two options.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Accept and play an ordinary response. Continue as in \(T\) until reaching a position \(r\in Z\), at which point I wins if \(r\in X\), and II wins otherwise.
+\item Challenge with \(r\in X\). The response projects to the next move towards \(r\). Force the rest of the moves up to \(r\) along this path, then resume the old tree at \(r\).
+\end{enumerate}
+Old terminals retain their winners. On infinite plays the inverse image of \(C\) is precisely acceptance. Indeed a branch outside \(C\) eventually has a cone missing \(C\), whereas every challenge passes through such a cone. Thus the inverse image is clopen, decided by level \(k+2\).
+
+Given a strategy for I above, play its indicated \(a\) below and simulate acceptance, recording the offer \(X\). If a play reaches \(r\in X\), reinterpret II's earlier response as a challenge to \(r\). Every intervening move was forced in that lift. From \(r\) on follow the strategy in this new history. At \(r\in Z\setminus X\) the accepting history already gives a terminal loss for I, so use arbitrary legal moves thereafter.
+
+For a strategy for II above and a given \(pa\) below, let \(Y\subseteq Z\) consist of those \(r\) which this strategy never challenges in response to any offer. In response to \(Y\) it must accept, since a challenge would have to belong to \(Y\). Simulate this acceptance. At \(r\in Y\) there is already a terminal loss for II. At \(r\in Z\setminus Y\) replace the offer by the first one eliciting a challenge to \(r\), and continue in this lift. Until a switch, use the ordinary projected moves. All inquiries for the initial response are at length \(k+1\), even when we inspect every offer. Neither procedure looks past the current position, and both copy the given strategy before length \(k\). This proves the stated transfer properties.
+
+\smallskip
+\noindent\emph{A countable family.}
+For closed \(C_i\) on \(T=T_0\), form \(T_{i+1}\) from \(T_i\) by the preceding construction for the inverse image of \(C_i\) with \(k=2i\). The finite levels, legal moves and terminal labels stabilize, defining \(T_\infty\). Project a branch to \(T_i\) by projecting each sufficiently stabilized prefix. All the required inverse images are clopen there.
+
+Given a strategy on \(T_\infty\), obtain its transfer on \(T_i\) through positions of length \(n\) by starting at \(T_j\) for \(j>i\), \(2j>n\), with the prescribed moves through \(n\), and transferring back finitely many times. Later steps copy these moves and earlier transfers use only that much information. Hence the choices agree as \(j,n\) increase and yield a coherent system of strategies. Starting with any finished play on \(T_0\) following its strategy, recursively choose the indicated lifts following the successive strategies. If a terminal lift occurs, lengths thereafter are nonincreasing and eventually constant. At constant length the winner is preserved since old terminal nodes lift only to terminals with their old winner. A shortening or a new terminal at a formerly nonterminal node certifies a loss for the strategy owner. If all lifts are infinite their stabilized prefixes give a branch on \(T_\infty\) projecting to the original play. In both cases the limit play follows the given strategy by agreement on every finite prefix. This proves the transfer at the limit.
+
+\smallskip
+\noindent\emph{Size bounds.}
+Suppose \(T\) can be coded in \(X_m\). At stage \(i\) all earlier annotations are confined to moves at indices less than \(2i\). Above a fixed position of length \(2i\) each continuation still has only the original moves of \(T\), possibly restricted or terminated early. Its projection into \(T\) is injective on that cone. Each offer can therefore be coded by a subset of the original \(T\), and each challenge by a node of \(T\). One alphabet suffices for the entire countable construction. Its finite strings, including all finite-stage and limit positions, code into \(X_{m+1}\). Here we use the usual pairing on an infinite well-ordered cardinal, obtained by ordering pairs by maximum as in Section~\ref{sec:cut}. Tags, countable indices and finite lists do not increase the cardinal bound.
+
+A tree, a branch, a strategy graph or a table on pairs of positions is thus coded by a subset of \(X_{m+1}\). Collections of such codes use at most \(X_{m+3}\). Choose well-orders of these sets once and use least codes whenever a choice is needed. The successive trees and projections, and the compatible finite transfers for a given strategy, are obtained by Separation and recursion with Collection. In particular the countable iteration uses no unbounded sequence of new power sets.
+
+\smallskip
+\noindent\emph{The payoff.}
+At each syntax level treat all countably many nodes together. Once lower-level inverse images are clopen, a union of them is open, so apply the countable construction to its closed complement and to all other such complements at this level. Complements of clopen sets are already clopen. Earlier clopen tests stay clopen by continuity. At most \(d\) applications suffice, starting with a countable tree. The displayed power sets leave room for the position and strategy sets at every step.
+
+Finally a clopen payoff on infinite plays with assigned terminal winners is determined. In each first cone where all infinite branches favor one player (choose either if there are none), the other player must reach a terminal winning for that other player. Start with those terminals, then repeatedly include positions where that player can move into the set or the opponent must do so, excluding all remaining terminals. Take unions at limits. This process stabilizes before an ordinal that does not inject into the positions, since each strict step adds a fresh position. Such an ordinal is supplied by well-ordering the power set of the positions and applying Cantor's theorem. Inside the resulting set the entering stages give a decreasing strategy to reach the target. Outside, the opponent can stay outside and win. The tree before the first such cones is well-founded, since every infinite branch reaches one by clopenness. Backwards recursion there completes a winning strategy, choosing the least winning move where necessary. Transferring through the finitely many constructions proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{enayat}
+A. Enayat, \href{https://arxiv.org/abs/1702.07093v1}{\emph{Variations on a Visserian theme}}, arXiv:1702.07093 (2017).
+\bibitem{gm}
+E. Glazer and T. Meadows, \href{https://arxiv.org/abs/2610.41862v1}{\emph{Loose inductive set theories}}, arXiv:2610.41862 (2026).
+\bibitem{martin}
+D. A. Martin, \href{https://www.math.ucla.edu/~dam/D.A._Martin_Determinacy_of_Infinitely_Long_Games.pdf\#page=97}{\emph{Determinacy of infinitely long games}}, November 2020 draft, \S\S2.1, 2.3, especially Lemmas 2.1.7 and 2.3.4 and Theorem 2.3.7(a).
+\bibitem{mathias}
+A. R. D. Mathias, \href{https://doi.org/10.1016/S0168-0072(00)00031-2}{\emph{The strength of Mac Lane set theory}}, Annals of Pure and Applied Logic \textbf{110} (2001), 107--234.
+\end{thebibliography}
+
+\end{document}
