@@ -1,0 +1,365 @@
+% Self-contained source.  Run pdflatex three times.  No external figures or .bib file.
+% Omit volatile metadata in pdfTeX to permit byte-for-byte reproduction.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9.04in,centering,headsep=16pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={A five-piece Banach--Tarski decomposition from one free ultrafilter},
+  pdfsubject={A proof in ZF with a single free ultrafilter on the natural numbers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\disk}{\mathbb D}
+\newcommand{\du}{\mathbin{\dot\cup}}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\aeeq}{\mathrel{=_{\U}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title[Five-piece Banach--Tarski from one free ultrafilter]
+  {A five-piece Banach--Tarski decomposition\\ from one free ultrafilter}
+\begin{abstract}
+In ZF, a single free ultrafilter on the natural numbers suffices to duplicate a
+three-dimensional ball in five pieces, the minimum possible. We use fractional
+parts to turn two rotations into Lorentz transformations under conjugation
+of $\mathbb Q(\sqrt3)$. Four disjoint caps of a disk then give the pieces up to
+a shift and a singleton. The construction is explicit in the ultrafilter and
+requires no choice of orbit representatives.
+\end{abstract}
+\maketitle
+
+\section{The decomposition}
+
+Banach and Tarski proved that a solid ball can be duplicated by a finite
+dissection and rigid motions~\cite{BT}. Robinson proved that five pieces
+suffice and that fewer cannot suffice~\cite{R}. In their replies to
+Katz~\cite{K}, Glazer and Larson raised the question of whether a single
+nonprincipal ultrafilter on $\omega$ implies the paradox. We answer it
+with a direct construction using Robinson's optimal number of pieces.
+
+Let $B$ be the open or closed unit ball about $0$ in $\R^3$. Write $e_i$ for
+the standard basis vectors and set
+\[
+ X=B\setminus\{0\},\qquad p=\tfrac12 e_3,\qquad
+ a=2-\sqrt3,\qquad d=1-a^2 .
+\]
+For $i=1,2$, let $R_i$ fix the remaining coordinate and act in the ordered
+coordinate plane $(i,3)$ by the rotation
+\[
+ \begin{pmatrix}a&-\sqrt d\\ \sqrt d&a\end{pmatrix}.
+\]
+\begin{theorem}\label{thm:main}
+In ZF, given a free ultrafilter $\U$ on $\omega$, there is a partition
+\[
+ B=A_1\du A_2\du B_1\du B_2\du\{p\}
+\]
+into nonempty sets, definable from $\U$, such that
+\begin{equation}\label{eq:duplication}
+ B=A_1\du R_1 A_2,\qquad
+ B=B_1\du R_2 B_2\du(\{p\}-p).
+\end{equation}
+Five is the minimum number of pieces, even if reflections are allowed.
+\end{theorem}
+
+Here $\du$ denotes disjoint union. Each piece goes by one isometry to one
+of two labelled copies of $B$. Translating the second copy by $5e_1$ leaves
+a gap of at least $3$, so no piece of diameter at most $2$ can meet both
+targets. Conjugation by a similarity gives the same result for every ball
+of positive finite radius.
+
+The main step is to find four pairwise disjoint subsets $P_1,N_1,P_2,N_2$
+of $X$, all missing $p$, for which
+\begin{equation}\label{eq:partial}
+ X=P_i\du R_i N_i\qquad (i=1,2).
+\end{equation}
+The sets need not exhaust $X$. In Section~\ref{sec:finish} we absorb the
+unused points into the first pair while reserving $p$ for the center of
+the second ball.
+
+The key to~\eqref{eq:partial} is the difference between $a$ and its
+algebraic conjugate $c=2+\sqrt3$. While $a$ is the cosine of an angle,
+$c$ is the hyperbolic cosine of a real parameter. We use $\U$ to construct
+a map $\Phi$ from $X$ to the closed unit disk and two transformations
+$T_i$ of the disk such that
+\[
+ \Phi(R_i x)=T_i\Phi(x).
+\]
+Each $T_i$ expands one cap onto the complement of the opposite cap.
+The inequality $c>3$ makes all four caps disjoint. Their inverse images
+under $\Phi$ will give~\eqref{eq:partial} simultaneously on every sphere
+about $0$ in $X$.
+
+\newpage
+\section{Conjugating the rotations}\label{sec:arith}
+
+Put $r=\sqrt3$, let $K=\mathbb Q(r)$, and write $\sigma$ for the automorphism
+of $K$ sending $r$ to $-r$. We shall implement $\sigma$ on scalar multiples
+of arbitrary real numbers by a sequence of real-valued maps.
+
+For sequences write $u_n\aeeq v_n$ if $\{n:u_n=v_n\}\in\U$. Every bounded
+real sequence has a unique $\U$-limit in ZF. Indeed, bisect a closed interval
+containing its range and at each step take the left half if its preimage
+belongs to $\U$, and the right half otherwise. The common point of the
+nested intervals is the limit. We take vector limits coordinatewise.
+All these limits use the same $\U$. Recall that a free ultrafilter contains
+every cofinite subset of $\omega$.
+
+\begin{lemma}\label{lem:twist}
+There are maps $D_n:\R\to\R$ such that, for each $s,t\in\R$ and $k\in K$,
+\begin{equation}\label{eq:twist}
+ D_n(s+t)\aeeq D_n(s)+D_n(t),\qquad
+ D_n(kt)\aeeq \sigma(k)D_n(t).
+\end{equation}
+For each $t\ne0$ the set of $n$ with $D_n(t)=0$ is finite.
+\end{lemma}
+
+\begin{proof}
+With $\fr{x}=x-\lfloor x\rfloor$, define
+\[
+ h(t)=\lim_{n\to\U}\fr{nt},\qquad
+ e_n(t)=\fr{nt}-h(t),\qquad
+ D_n(t)=e_n(rt)-r e_n(t).
+\]
+The carry $\fr{ns}+\fr{nt}-\fr{n(s+t)}$ takes only the values $0$ and $1$.
+It therefore agrees on a member of $\U$ with its limit
+$h(s)+h(t)-h(s+t)$. Subtracting gives additivity of $e_n$ modulo $\U$,
+including when a fractional part has limit $1$. The same holds for $D_n$.
+For fixed integers $m$ and $q>0$, additivity gives
+$qD_n(mt/q)\aeeq mD_n(t)$. Moreover,
+\[
+ D_n(rt)\aeeq 3e_n(t)-r e_n(rt)=-rD_n(t).
+\]
+Writing $k=\alpha+\beta r$ with $\alpha,\beta\in\mathbb Q$ now
+gives~\eqref{eq:twist}.
+
+For the last assertion, $D_n(t)=0$ implies
+\[
+ r\lfloor nt\rfloor-\lfloor nrt\rfloor=h(rt)-r h(t).
+\]
+Irrationality of $r$ allows at most one integer pair on the left. If $t\ne0$,
+the first entry of this pair can occur for only finitely many $n$.
+\end{proof}
+
+Let $c=\sigma(a)=2+\sqrt3$ and $b=\sqrt{c^2-1}$. Consider the matrices
+\[
+ L_1=\begin{pmatrix}c&0&b\\0&1&0\\b&0&c\end{pmatrix},
+ \qquad
+ L_2=\begin{pmatrix}1&0&0\\0&c&b\\0&b&c\end{pmatrix}.
+\]
+To pass from $R_i$ to $L_i$, put
+\[
+ W_n(x)=\bigl(D_n(x_1),\,D_n(x_2),\,bD_n(x_3/\sqrt d)\bigr).
+\]
+For each fixed $x\ne0$ we have $W_n(x)\ne0$ for all but finitely many $n$ and
+\begin{equation}\label{eq:equivariant}
+ W_n(R_i x)\aeeq L_i W_n(x).
+\end{equation}
+Indeed, in coordinates $(x_i,x_3/\sqrt d)$ the rotation has the first
+block below. Lemma~\ref{lem:twist} conjugates its entries. Rescaling the last
+coordinate by $b$ then gives the block of $L_i$ as follows.
+\[
+ \begin{pmatrix}a&-d\\1&a\end{pmatrix}
+ \ \xrightarrow{\ \sigma\ }\
+ \begin{pmatrix}c&b^2\\1&c\end{pmatrix}
+ \ \xrightarrow{\ \text{rescale}\ }\
+ \begin{pmatrix}c&b\\ b&c\end{pmatrix}.
+\]
+Here $\sigma(-d)=c^2-1=b^2$. The initial change of coordinates keeps
+$\sqrt d$ out of the matrix to which we apply $\sigma$.
+Only finitely many identities at the given $x$ are used
+in~\eqref{eq:equivariant}. The member of $\U$ on which they hold may
+depend on $x$.
+
+\newpage
+\section{The disk and its four caps}\label{sec:disk}
+
+Write $w=(u,z)\in\R^2\times\R$ and $Q(w)=\norm{u}^2-z^2$. Each $L_i$
+preserves $Q$ since $c^2-b^2=1$. On the closed unit disk $\disk\subset\R^2$
+it induces the map $T_i$ given by
+\[
+ L_i(v,1)=(c+bv_i)(T_i v,1),\qquad
+ (T_i v)_i=\frac{cv_i+b}{bv_i+c}.
+\]
+The factor $c+bv_i$ is positive. Preservation of $Q$ puts $T_i v$ in
+$\disk$, and replacing $b$ by $-b$ gives the inverse.
+
+\begin{lemma}\label{lem:disk}
+There is a map $\pi:\R^3\setminus\{0\}\to\disk$ satisfying
+$\pi(L_i w)=T_i\pi(w)$ for $i=1,2$.
+\end{lemma}
+\begin{proof}
+If $Q(w)\le0$, take $\pi(w)=u/z$. This is defined since $w\ne0$,
+and the assertion follows from the formula for $T_i$.
+
+If $Q(w)>0$, take the unique $v$ on the unit circle satisfying
+\[
+ u\cdot v=z,\qquad \det(u,v)>0 .
+\]
+There are two solutions to the first equation on the circle since
+$|z|<\norm{u}$, and their determinants have opposite signs.
+The first equation means that $w$ and $(v,1)$ are orthogonal for the
+bilinear form of $Q$. Thus it is preserved under $(w,v)\mapsto(L_i w,T_i v)$.
+Writing $L_iw=(u',z')$ and $v'=T_i v$, expand $(c+bv_i)\det(u',v')$.
+The result is $c\det(u,v)$ plus $b$ times $zv_2-u_2$ or $u_1-zv_1$
+for $i=1$ or $2$, respectively. Since $z=u\cdot v$ and $\norm v^2=1$,
+these last factors are $v_i\det(u,v)$. Thus $\det(u',v')=\det(u,v)$.
+\end{proof}
+
+Define $\Phi:X\to\disk$ by
+\[
+ \Phi(x)=\lim_{n\to\U}\pi(W_n(x)),
+\]
+using $0\in\disk$ at the finitely many undefined terms. The disk is closed,
+and the $T_i$ are continuous. Hence~\eqref{eq:equivariant} and
+Lemma~\ref{lem:disk} give
+\begin{equation}\label{eq:phi}
+ \Phi(R_i x)=T_i\Phi(x),\qquad \Phi(p)=0 .
+\end{equation}
+The second equality holds because $W_n(p)$ lies on the third coordinate
+axis. No continuity of $\pi$ is required.
+
+\begin{center}
+\begin{tikzpicture}[x=1.58cm,y=1.58cm,>=stealth,font=\small,
+  edge/.style={line width=.6pt}, guide/.style={black!60,line width=.4pt},
+  tint/.style={fill=blue!10!white}]
+  \begin{scope}[xshift=-3.3cm]
+    \draw[edge] (0,0) circle (1);
+    \draw[guide] (.4,-.916515)--(.4,.916515);
+    \draw[edge,->] (0,0)--(.86,0) node[above left=-1pt] {$u$};
+    \draw[edge,->] (0,0)--(.4,.916515);
+    \fill (0,0) circle (.8pt) node[below left=-1pt] {$0$};
+    \draw[guide] (0,0)--(.4,-.916515);
+    \fill (.4,.916515) circle (1.35pt) node[above right=-1pt] {$\pi(w)$};
+    \draw[edge,fill=white] (.4,-.916515) circle (1.35pt);
+    \draw[guide] (.4,-.48)--(.89,-.65)--(1.04,-.65)
+      node[right,text=black] {$u\cdot v=z$};
+  \end{scope}
+  \begin{scope}[xshift=3.15cm]
+    \pgfmathsetmacro{\capx}{sqrt(1/sqrt(3))}
+    \pgfmathsetmacro{\capy}{sqrt(1-\capx*\capx)}
+    \pgfmathsetmacro{\anglecap}{acos(\capx)}
+    \foreach \ang in {0,90,180,270}{
+      \begin{scope}[rotate=\ang]
+        \path[tint] (\capx,-\capy) arc[start angle=-\anglecap,
+                  end angle=\anglecap,radius=1] -- cycle;
+      \end{scope}}
+    \foreach \ang in {0,90}{
+      \draw[edge,densely dashed,rotate=\ang] (\capx,-\capy)--(\capx,\capy);
+      \draw[edge,rotate=\ang] (-\capx,-\capy)--(-\capx,\capy);}
+    \draw[edge] (0,0) circle (1);
+    \fill (0,0) circle (.8pt) node[below left=-1pt] {$0$};
+    \node[right] at (1,0) {$C_1^+$};
+    \node[left] at (-1,0) {$C_1^-$};
+    \node[above] at (0,1) {$C_2^+$};
+    \node[below] at (0,-1) {$C_2^-$};
+  \end{scope}
+\end{tikzpicture}
+\par\small The positive determinant selects one endpoint of the chord on the left.\\
+On the right, solid chords belong to their caps and dashed chords do not.
+\end{center}
+
+Put $\tau=b/(c+1)$. Since $c>3$, we have
+$\tau^2=(c-1)/(c+1)>1/2$. Consequently the four caps
+\[
+ C_i^+=\{v\in\disk:v_i>\tau\},\qquad
+ C_i^-=\{v\in\disk:v_i\le-\tau\}\qquad(i=1,2)
+\]
+are pairwise disjoint. The increasing function $s\mapsto(cs+b)/(bs+c)$
+takes $-\tau$ to $\tau$. It follows that $T_i C_i^-=\disk\setminus C_i^+$.
+The weak inequality on the negative cap accounts for the entire chord.
+Taking $P_i=\Phi^{-1}(C_i^+)$ and $N_i=\Phi^{-1}(C_i^-)$ gives~\eqref{eq:partial}, since for $x\in X$,
+\[
+ x\in R_i N_i \iff T_i^{-1}\Phi(x)\in C_i^-
+ \iff \Phi(x)\notin C_i^+ \iff x\notin P_i .
+\]
+All four sets miss $p$ by~\eqref{eq:phi}.
+
+\newpage
+\section{Completing the partition and proving optimality}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $Y=X\setminus(P_1\cup N_1\cup P_2\cup N_2\cup\{p\})$ and set
+\[
+ E=\bigcup_{n\ge0}R_1^{-n}Y.
+\]
+By~\eqref{eq:partial}, $R_1^{-1}(X\setminus P_1)=N_1$. Since $Y$ and
+$N_1$ both miss $P_1$, induction gives $R_1^{-n}Y\subseteq N_1$ for $n\ge1$.
+Thus $E=Y\du R_1^{-1}E$. Define
+\begin{equation}\label{eq:pieces}
+ \begin{aligned}
+ A_1&=P_1\du E\du\{0\},&\quad A_2&=N_1\setminus R_1^{-1}E,\\
+ B_1&=P_2,& B_2&=N_2 .
+ \end{aligned}
+\end{equation}
+Together with $\{p\}$ these sets partition $B$. For the first pair we have
+\[
+ R_1 A_2=R_1N_1\setminus E=(X\setminus P_1)\setminus E=B\setminus A_1 .
+\]
+The second pair recovers $X$ by~\eqref{eq:partial}, and translating $p$
+by $-p$ supplies the missing center. This proves~\eqref{eq:duplication}.
+All five pieces are nonempty. Indeed $0\in A_1$ and $p\notin E$, so
+$R_1^{-1}p\in A_2$ by~\eqref{eq:partial}. The same identity for $i=2$ gives
+$R_2^{-1}p\in B_2$ and $R_2p\in B_1$.
+
+The only infinite union in~\eqref{eq:pieces} comes from iterating a fixed
+rotation on the specified set $Y$. Both the scalar limits and the disk
+limits use the given $\U$, so the definitions specify all pieces in ZF
+with this single parameter.
+
+\medskip
+\noindent\emph{Minimality.} We include the hemisphere argument
+of~\cite{R,TW}. A single piece cannot form either copy, since a unit ball
+contained in a unit ball must coincide with it. A decomposition with at most
+four pieces would therefore use two for each copy. Write their motions as
+$g_1,g_2$ and $g_3,g_4$, with both targets centered at $0$. Some $g_j$
+moves $0$, since otherwise both copies would require the original center.
+Relabel so that $g_4(0)\ne0$.
+
+Choose $0<\rho<1$ so close to $1$ that $\rho^2+\norm{g_j(0)}^2>1$ for
+each $g_j$ moving $0$. This choice works for both the open and the closed
+ball. On the sphere $S_\rho$ about $0$, every such $g_j(B)$ misses the
+closed hemisphere $H_j=\{x\in S_\rho:x\cdot g_j(0)\le0\}$, since
+\[
+ \norm{x-g_j(0)}^2\ge\rho^2+\norm{g_j(0)}^2>1\qquad(x\in H_j).
+\]
+Two closed hemispheres always intersect, so $g_3$ fixes $0$. The third
+piece must contain the closed hemisphere $g_3^{-1}H_4$ to supply $H_4$.
+Thus both of the first two pieces meet $S_\rho$ only in the complementary
+open hemisphere.
+
+If either of the first two motions moved $0$, the other would have to
+fix $0$ and its piece would have to contain a closed hemisphere, by the
+same argument. This is impossible. Hence both fix $0$ and preserve
+$S_\rho$. Their images on $S_\rho$ lie in two open hemispheres, which
+cannot cover it. A vector of length $\rho$ perpendicular to both normals
+gives a missed point. This proves optimality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{BT}
+S. Banach and A. Tarski, \emph{Sur la d\'ecomposition des ensembles de points
+en parties respectivement congruentes}, Fund. Math. \textbf{6} (1924), 244--277.
+\doi{10.4064/fm-6-1-244-277}.
+\bibitem{K}
+M. Katz, \emph{Is ultrafilter lemma over $\mathbb N$ sufficient for Banach--Tarski?},
+MathOverflow, question 506055 (2025), with answers by E. Glazer and P. Larson.
+\url{https://mathoverflow.net/q/506055}.
+\bibitem{R}
+R. M. Robinson, \emph{On the decomposition of spheres}, Fund. Math.
+\textbf{34} (1947), 246--260. \doi{10.4064/fm-34-1-246-260}.
+\bibitem{TW}
+G. Tomkowicz and S. Wagon, \emph{The Banach--Tarski Paradox}, 2nd ed.,
+Cambridge University Press, 2016, Theorem 5.7. \doi{10.1017/CBO9781107337145}.
+\end{thebibliography}
+\end{document}
