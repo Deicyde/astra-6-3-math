@@ -1,0 +1,216 @@
+Author checks for S01–S11. See editions.txt for bibliographic details.
+
+S01  Young, product-height sieve
+
+https://arxiv.org/pdf/2208.03358v2#page=2
+https://doi.org/10.4064/aa230213-1-1
+
+Theorem 1.1 and equations (1.3), (1.6) on journal pp. 40–41 give the following
+norm bound. For Q,T >= 1, integral k >= 1, take positive coprime pairs
+(a,b) with N/2 < ab <= N, arbitrary coefficients of squared norm one,
+Q/2 < q <= Q coprime to k, primitive chi mod q and every theta mod k.
+Integrate the square modulus of the sum of coefficients times
+(chi theta)(a) conjugate((chi theta)(b)) (a/b)^(it) over T/2 <= t <= T
+and sum over q, chi and theta. The bound is
+C_epsilon (Q k T N)^epsilon (Q^2 k T + N).
+
+For (7.5), take k=k_0, (a,b)=(u,v) and q=r. Partition uv, not max(u,v).
+The translation s=t+3T sends [-T,T] to [2T,4T]. Multiply each coefficient by
+(u/v)^(-3iT), of modulus one. With parameter 4T and division by T the
+terms become 4 Q^2 k_0 and N/T. A bounded number of modulus ranges and
+Cauchy over O(log(2L)) height ranges cost at most the allowed x^epsilon
+after reducing the input epsilon. Unit masks must precede
+reduction of fractions as in hybrid.tex. No extra sum over theta is needed.
+The published version and preprint v2 agree for this use. See YOUNG.md for the scope of comparison. Lemma 7.2 now proves the
+reduction to (7.5) in the manuscript. Theorem 1.1 of the manuscript
+retains the explicit hypothesis to identify this dependency.
+
+S02  Kloosterman sheaves
+
+https://web.math.princeton.edu/~nmk/Katz-GKM.pdf#page=29
+https://web.math.princeton.edu/~nmk/Katz-GKM.pdf#page=58
+
+Katz, GKM, printed p. 49, Theorem 4.1.1 and Corollary 4.1.2(1), and
+printed p. 109, Theorem 7.4.3. PDF pages 29 and 58 are two-page scans.
+Use ell different from p, all exponents one, all multiplicative characters
+trivial, and the nontrivial additive character e_p. The lisse rank-r sheaf
+on G_m has weight r-1 and trace (-1)^(r-1) times the unscaled product-fibre
+sum at t != 0. There is no sign loss at r=3. The triangle inequality after
+multiplication by p^((1-r)/2) gives r for r=2,3,4. This supplies the bound
+in local:kloosterman directly. No estimate at t=0 follows from the sheaf.
+For r=3 the separate double sum there equals (-1)^2 before division by p.
+
+The local representation at infinity is totally wild with Swan 1 and
+absolutely irreducible. At zero it is tame with a single unipotent block.
+The twist by p^(-1) changes weight 2 to 0 without changing geometric inertia.
+The map v -> a/v for nonzero a interchanges the two ends. Dualizing inverts
+and transposes the block without making it trivial. In ternary:curve the
+pullbacks at infinity have zeros of orders 3 and 2. Raising a unipotent
+Jordan block to a positive integral power preserves its size in characteristic
+zero. Irreducibility after noninvertible pullback still needs the separate
+purity, semisimplicity and block argument there.
+
+S03  Direct images and semisimplicity
+
+https://www.numdam.org/item/PMIHES_1980__52__137_0/
+Deligne, Weil II, printed pp. 204 and 207, Théorèmes 3.3.1 and 3.4.1(iii).
+For the separated finite-type projection over the finite field the upper
+weight bound w on the mixed input becomes at most w+i on R^i f_!.
+Take w=0 and i=1 and divide the trace by sqrt(p). This is a compact-support
+statement. The geometric representation of a pure lisse sheaf on the smooth
+curve is semisimple. Restricting any nontrivial direct sum to local inertia
+would exhibit at least two blocks, ruling out that sum in ternary:curve.
+This reasoning does not infer semisimplicity for an arbitrary mixed sheaf.
+
+S04  Geometry and coefficient conventions
+
+https://web.math.princeton.edu/~nmk/Katz-GKM.pdf#page=18
+https://web.math.princeton.edu/~nmk/Katz-GKM.pdf#page=21
+https://stacks.math.columbia.edu/tag/095T
+
+For the curve calculations use Katz §§2.0.5–6 and 2.3.1–3, with a
+proper smooth geometrically connected compactification and the specified
+lisse free coefficients on its nonempty open curve. On the geometric
+nonproper curve H_c^0 vanishes. H_c^2 consists of coinvariants with
+twist (−1). In characteristic zero its untwisted dual consists of
+invariants in the dual. In local:four a nonzero invariant would give
+a map from the unramified factor onto the irreducible dual with a
+nontrivial block at infinity. Thus only H_c^1 contributes, with minus
+sign for geometric Frobenius. For compact supports extend by zero on the
+proper compactification before applying proper base change. The Stacks
+trace formula (03UG) is a finite-coefficient comparison, not the sole
+basis of the trace identity in characteristic zero.
+
+In 2.3.1 each closed boundary point is weighted by its degree. On the
+geometric projective line count all geometric points. This gives rank
+times (2 minus the number deleted) minus the sum of the Swan conductors.
+Katz §§1.1–1.6 give the break decomposition. Inertia above max(u,v)
+acts trivially on the tensor of two break spaces. Summing the dimensions
+gives the rank-weighted bound. The index-three change of scale in 1.13.1
+gives Swan three for each pullback at the pole in ternary:curve for p>3.
+The pullbacks have no wild term elsewhere, and the Kummer character
+comes from a cover of degree p−1. The twist cannot remove the nontrivial
+Jordan block at zero. The two small characteristics cost a constant.
+
+For the family over X, the deleted sections are disjoint. Near a fixed
+finite section use the y-coordinate, near the diagonal use x-y, near
+infinity use 1/(x-y). In the last chart the old factor extends lisse by
+the new-centre hypothesis. A fixed constructible fibre complex pulled
+back from a field is universally locally acyclic by Lu–Zheng, Corollary
+2.19 and Theorem 2.16, followed by base change. The coefficients here
+are finite and the stalks are free or zero. See S04d.
+The argument excludes x in S. Evaluate those finitely many fibres separately
+before subtracting them in the Euler characteristic. For the global
+product, y and x-y are independent coordinates before subtracting fibres.
+The additional steps for finite lisse factors, proper pushforward, lissity
+on the base, compact supports and the passage to rational coefficients
+are developed in supplement.txt, S04d–e and local:four, including the
+projection formula for truncated free resolutions and stabilized images. Étale finiteness, comparison
+and ramification inputs still require independent verification.
+
+S05  Möbius twist
+
+https://annals.math.princeton.edu/wp-content/uploads/annals-v175-n2-p03-p.pdf#page=24
+Green–Tao, Annals 175, p. 564, Appendix A, Proposition A.1, equation (A.1).
+Equation (A.1) conjugates the character. Applying it to the conjugate
+character gives the average over [N] of mu times any character modulo q, of size
+O_A(sqrt(q) log^(-A) N). Take N=floor(U), q=d and multiply by N.
+Small U is absorbed in the constant. This is modulus dependence, with no
+primitivity requirement. The bilinear proof absorbs the fixed log power
+from sqrt(d) and variation by enlarging A. The v mask requires a separate
+convolution on v-supported integers and the split at sqrt(L).
+
+S06  Prime density
+
+https://sites.math.rutgers.edu/~zeilberg/EM18/zagier.pdf
+https://doi.org/10.1215/ijm/1255631807
+Zagier, Monthly 104, p. 705, supplies pi(y) ~ y/log y. Rosser and
+Schoenfeld, Illinois J. Math. 6, p. 70, Theorems 5, 6 and 8 give, for
+y at least 319, the three errors 1/(2 log² y), 1/(2 log y) and
+e^gamma/(2 log y) about log log y + B, log y + E and e^gamma log y
+for the reciprocal sum, the log-weighted reciprocal sum and the inverse
+product. Finitely many smaller values in y >= 2 change only constants.
+For a,b in [c,C] with c>0, subtraction at x^a and x^b costs O(1/(c log x))
+uniformly and leaves log(b/a). This does not license putting c=0.
+
+S07  Character conventions
+
+https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=6
+https://doi.org/10.1017/CBO9780511618314.011
+Montgomery–Vaughan §9, Theorem 9.7 and Corollary 9.8, give the complete
+additive transform of a primitive character, including zero for a nonunit
+frequency, with Gauss modulus sqrt(q). Theorem 9.18, printed p. 307, bounds an
+interval sum for a nonprincipal character by O(sqrt(q) log(2q)). In H the
+principal fourth power is removed before completing the induced character.
+For squarefree modulus the CRT splits the unit group into cyclic groups
+of orders p-1. The conductor retains exactly the nontrivial local factors.
+Induction still requires zero extension off all units of the larger modulus.
+The kernel of multiplication by j on the dual has size the product of
+gcd(j,p-1), at most |j|^omega(d) for fixed nonzero j. Orthogonality on
+each factor gives its order on equality and zero otherwise under counting
+measure. None of these squarefree reductions treats an arbitrary prime
+power as a cyclic group without checking its unit group.
+
+S08  Limits and transforms
+
+https://www.math.ucdavis.edu/~gravner/MAT236A/materials/Billingsley-paper.pdf#page=9
+https://dlmf.nist.gov/1.14
+https://dlmf.nist.gov/5.4.E4
+Billingsley, Weak Convergence of Measures, Theorem 2.1, requires boundary
+measure zero for set probabilities. On compact support equality of polynomial
+moments gives equality on continuous functions by uniform approximation.
+Normalize finite nonzero masses before applying the probability theorem.
+Check null boundaries before passing to sharp cutoffs. The exhaustion
+argument precedes the cap in R. NIST DLMF §1.14(i), (iv), in particular
+1.14.35, uses ds/(2 pi i) on the Mellin line. The multiplicative change
+s=1/2+i tau gives d tau/(2 pi). Equation 5.4.4 gives squared gamma modulus
+pi/cosh(pi tau). In T the regularization precedes inversion, with a common
+frequency cutoff. In V the finite-array inversion precedes projection.
+These locators leave the individual majorants, endpoint limits, absolute
+integrability and all transform interchanges subject to audit.
+
+For arithmetic and kernel use Caballer–Dantas–Rodríguez-Vidanes,
+Lemma 2.1, pp. 895–896. Polynomials on the real compact cube contain
+constants and separate all points, so the relation in that lemma is
+equality. The tilted measures are finite. In probes use Axler, 3.31,
+5.28 and 5.32, for the stated integrable majorants and nonnegative
+or absolutely integrable products. In ternary:ls the sliding sum is a
+finite linear combination of translated interval indicators. It belongs
+to L^1 and L^2, exactly the case in DLMF 1.14.8 and Axler 11.82.
+For an unnormalised exponential transform the spectral measure is
+dt/(2 pi). DLMF 1.8.14 uses the negative phase and positive translation.
+The test functions before Poisson are smooth with compact support.
+The gamma integral DLMF 5.9.1 has principal power, real damping > 0
+and exponent real part 1/2 in ternary:mellin. See also that lemma for
+the removal of damping. DLMF 25.2 gives the residue one at the pole
+used with real parameter u/log x in the harmonic mass.
+
+S09  Numerical analysis
+
+https://dlmf.nist.gov/3.5#v
+https://journalofconvexanalysis.com/articles/jca29005/jca29005.pdf#page=2
+https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
+DLMF 3.5.18–21 uses weights given by integrating the cardinal polynomials
+at the roots, and the squared norm of the monic orthogonal polynomial
+times the order-2n derivative at an intermediate point divided by (2n)!.
+The error vanishes through degree 2n-1. On [-1,1] with unit weight the
+monic norm squared is 2^(2n+1)(n!)^4/((2n+1)((2n)!)^2). Rescaling requires
+one length factor for the measure and 2n for the derivative. Fernández-Sánchez et al.,
+Theorem 1.2 with k=1, gives n^2 times the supremum for the first derivative on
+[-1,1]. Multiply by 2/(b-a) on [a,b] and repeat with degree n-1.
+Bounds on the analytic domain and the actual nodes remain separate checks.
+The compiled probe records round-to-nearest, precision and a subnormal
+round trip. Disabling fast-math and contraction is useful evidence but does
+not prove correctly rounded library calls or error propagation. See C08–C09 and the replay record for the checks on actual inputs and outputs.
+
+Historical references
+
+https://doi.org/10.1186/s40687-014-0012-7
+https://arxiv.org/abs/2608.31126
+https://arxiv.org/abs/2612.03693
+The opening identifies 246 as the Polymath comparison and reports 240
+and 176 as claims in the linked preprints. No bound in this paragraph is
+a premise for the proposed theorem. The shift count, signed comparison,
+incidence calculation and cost corrections must follow from this manuscript.
+For the reported claims, sections and theorem pages see editions.txt.
+The evidence records what those authors state, without determining priority.
