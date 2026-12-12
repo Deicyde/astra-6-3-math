@@ -1,0 +1,1398 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amssymb,mathtools,enumitem,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Solovay analysis and the projective consequences of ZF}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\CTM}{\mathsf{CTM}}
+\newcommand{\SA}{\mathsf{SA}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\GB}{\mathsf{GB}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\LM}{\mathsf{LM}}
+\newcommand{\BP}{\mathsf{BP}}
+\newcommand{\PSP}{\mathsf{PSP}}
+\newcommand{\II}{\mathsf{I}}
+\newcommand{\bad}{\operatorname{Bad}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\Hull}{\operatorname{Hull}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\trcl}{\operatorname{tc}}
+\newcommand{\Coll}{\operatorname{Col}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\WO}{\mathrm{WO}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\SSS}{\mathbb S}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\pf}{\mathrel{\Vdash_{\rm pr}}}
+\newcommand{\lv}{\lVert}
+\newcommand{\rv}{\rVert}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\ea}{\longrightarrow}
+\newcommand{\ba}{\overline}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\axiom}[1]{\text{\normalfont\upshape\textquotedblleft #1\textquotedblright}}
+\newcommand{\Fit}{\operatorname{Fit}}
+\newcommand{\Zbase}{\mathsf{B}}
+\newcommand{\Card}{\mathrm{Card}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Sb}{S_b}
+\newcommand{\lh}{\operatorname{lh}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\lcss}{<_{L}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\core}{\mathrm{core}}
+\newcommand{\fst}{\mathrm{fst}}
+\newcommand{\inc}{\hookrightarrow}
+\newcommand{\forcesp}{\mathrel{\Vdash_{\mathrm p}}}
+\newcommand{\Ccl}{\mathsf C_L}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ext}{\mathrm{ext}}
+
+\title[Solovay analysis]{Solovay analysis and the projective consequences of \(\ZF\)}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We give a negative answer, relative to the consistency of \(\ZF\), to the question whether Solovay analysis proves every theorem of \(\ZF\) expressible in second-order arithmetic. The separating sentence is lightface \(\Sigma^1_4\). Under two preliminary hypotheses it asserts a uniform bound on the constructible cofinalities needed to find certain countable levels \(L_\lambda[y]\) for arbitrary reals \(y\). In \(\ZF\) the bound follows from Jensen covering in \(\HOD\). To defeat every proposed bound we code clubs by reals using class forcing. A comparison of generic extensions gives the regularity schemes in the union of the real sorts.
+\end{abstract}
+
+\maketitle
+
+\section{The separating sentence}\label{sec:sen}
+
+Elliot Glazer asked whether all the theorems of \(\ZF\) expressible in second-order arithmetic are provable in Solovay analysis. Write \(\SA\) for formal second-order arithmetic \(Z_2\) with the dependent choice, Lebesgue measurability, Baire property and perfect set schemes for projective definitions, with real parameters. The schemes quantify over the real sort of the structure, including when that sort is used to code a sequence, a null cover or a perfect tree. In the translation \(\varphi^*\) the two sorts are \(\omega\) and \(\calP(\omega)\).
+
+\begin{mainthm}
+There is a lightface \(\Sigma^1_4\) sentence \(\Phi\) such that
+\[
+              \ZF\vdash\Phi^*,\qquad
+   \Con(\ZFC)\ \Longrightarrow\ \Con(\SA+\neg\Phi).
+\]
+\end{mainthm}
+
+In particular, assuming the consistency of \(\ZF\), the implication
+\[
+                   \ZF\vdash\varphi^*
+                     \quad\Longrightarrow\quad \SA\vdash\varphi
+\]
+fails already for \(\Sigma^1_4\) sentences. We use the usual equiconsistency of \(\ZF\) and \(\ZFC\) by passage to \(L\). The construction starts with a countable model, with no external well-foundedness assumption.
+
+The sentence expresses a uniform bound. Subject to two preliminary hypotheses, one countable ordinal \(a\) works for all real parameters \(y\). In set theory a suitable value is \(\omega_2^{\HOD}\). In the model of analysis constructed below, each proposed bound is defeated by a real added for that purpose. The construction has to preserve regularity for projective definitions involving these new reals.
+
+\subsection{The height test}
+
+Let \(\Zbase\) be \(\ZFC\) without Power Set, with full Separation, Collection and the assertion that every set can be well-ordered. Fix ordinary recursive syntax for this theory. For a set of ordinals \(u\) use the constructible hierarchy with \(u\) as predicate. With \(N=L_\lambda[u]\), put
+\[
+\begin{split}
+ \Fit(\lambda,u)\quad\Longleftrightarrow\quad&
+ u\in N,\qquad N\models\Zbase,\\
+ &L_\lambda[v]\models\Zbase
+      \quad\text{for each set of ordinals }v\in N.
+\end{split}
+\]
+We use absolute ordinal tuple coding to treat bounded relations on ordinals as parameters. The axiom codes and the satisfaction relations here refer to set structures.
+
+\begin{lemma}\label{lem:fit}
+If \(\Fit(\lambda,u)\) holds and \(v\in L_\lambda[u]\) is a set of ordinals, then \(\Fit(\lambda,v)\) holds. In a model of \(\ZFC\), if \(\rho\) is regular uncountable and \(u\) is a bounded subset of \(\rho\), then \(\Fit(\rho,u)\) holds.
+\end{lemma}
+\begin{proof}
+The set recursions defining the levels for \(v\) below \(\lambda\) can be performed in \(N\), and agree with the external levels by absoluteness of set satisfaction. Thus \(v\in L_\lambda[v]\subseteq N\). This proves the first assertion, including the condition on further parameters.
+
+For the second, \(\rho\) is regular uncountable in \(L[u]\) and
+\(L_\rho[u]=H_\rho^{L[u]}\). For the inclusion from right to left take, in \(L[u]\), a hull in a high level containing the transitive closure of the given object and a bound for \(u\) pointwise, of size below \(\rho\). The collapse has the same parameter and is an initial segment, by the usual proof of condensation with the entire predicate fixed. For the reverse inclusion bound the size of each earlier level by the size of its index plus \(\aleph_0\). Regularity gives Collection in \(H_\rho\), since a family of fewer than \(\rho\) witnesses there can be taken together in \(H_\rho\). Separation and the other axioms follow in the same structure. This is uniform in the axiom codes, using set satisfaction for \(H_\rho\). Apply the argument again to every set of ordinals in that level, each bounded below \(\rho\).
+\end{proof}
+
+For an ordinal \(a\) define
+\begin{align*}
+ \bad_a(\lambda)\quad\Longleftrightarrow\quad&
+   \cf^L(\lambda)\le a
+   \quad\text{and}\quad
+   L_\lambda\models\axiom{there is a largest infinite cardinal},\\
+ F(a,t,y)\quad\Longleftrightarrow\quad&
+   \exists\lambda<\omega_1\
+        (t<\lambda\land\bad_a(\lambda)\land\Fit(\lambda,y)).
+\end{align*}
+We use only countable \(a,t\) in \(F\) and \(y\) is a real. The cofinality is computed in the full \(L\), whereas the cardinal test is made in the indicated level. Replacing the latter test by noncardinality in the full \(L\) would lose a useful feature in Section~\ref{sec:union}.
+
+Let \(\Ccl\) assert that some countable \(L_\xi\) satisfies \(\ZFC\), and let \(\II\) be inaccessibility to reals, meaning \(\omega_1^{L[x]}<\omega_1\) for all reals \(x\). Our sentence is the negation of
+\begin{equation}\label{eq:theta}
+  \Psi=\II\ \land\ \neg\Ccl\ \land\
+     \forall a<\omega_1\ \exists y\in 2^\omega\
+                         \exists t<\omega_1\ \neg F(a,t,y).
+\end{equation}
+Equivalently the separating sentence \(\Phi=\neg\Psi\) is
+\begin{equation}\label{eq:phi}
+  (\II\land\neg\Ccl)\ \longrightarrow\
+    \exists a<\omega_1\ \forall y\in 2^\omega\
+                       \forall t<\omega_1\ F(a,t,y).
+\end{equation}
+Here and below the quantifiers over countable ordinals are quantifiers over real codes for well-orders.
+
+\begin{lemma}\label{lem:complexity}
+With the indicated coding, \(\Psi\) is \(\Pi^1_4\). In \(\ZF\), if \(\neg F(a,t,y)\), there is no ordinal \(\lambda>t\) at all satisfying \(\bad_a(\lambda)\) and \(\Fit(\lambda,y)\).
+\end{lemma}
+\begin{proof}
+Use well-orders on subsets of \(\omega\) as ordinal codes. On valid inputs \(F\) has a \(\Sigma^1_2\) definition. Supply a code for \(\lambda\), the comparison with \(t\), the constructible levels in the tests and a constructible map from some ordinal at most \(a\) cofinal in \(\lambda\). Supply also the relevant level tables, including the tables for the parameters \(v\) enumerated in \(L_\lambda[y]\). For an entry at a successor level require precisely the subsets defined over its predecessor with parameters. A satisfaction table on integer assignments checks these conditions arithmetically, and likewise the axiom schemes, unions at limits and evaluation of the predicate. All tables are joined into one real. The outstanding universal real tests are well-foundedness of the indicated orders. The constructibility test on the map can use any countable level containing it, irrespective of \(\lambda\).
+
+Here is a single justification both of the countable certificates and of the last assertion. Given any failure of the height bound, work in the constructible model over \(y\) and real codes for \(a,t\). Include a constructible cofinal map witnessing the inequality and a constructible level containing it. All the relevant set computations are absolute. Collapse a countable elementary hull of a sufficiently large set structure there containing this data and all the specified hierarchy and satisfaction computations. The collapse fixes \(a,t,y\) and preserves their comparisons. The images of the level computations are the true computations at the collapsed heights, by transitivity and the recursion clauses. In particular the cofinal map still belongs to a constructible level. The collapsed height is countable and above \(t\). The countable tables are available together in this model of Choice. When \(\lambda\) was already countable one can include its real code as well, so as to fix it. No countable choice in the ambient universe is needed.
+
+The same coding puts \(\Ccl\) in \(\Sigma^1_2\). For \(\II\) use
+\[
+ \forall x\ \exists w\in\WO\
+ \neg\exists v\ \big(v\in L[x]\cap\WO\ \land\ |v|\ge |w|\big).
+\]
+The inner existence assertion is \(\Sigma^1_2\), using a countable level of \(L[x]\) and an initial segment comparison. The last conjunct of \eqref{eq:theta} universally quantifies a real coding \(a\). Invalid codes are exempt and the existential block supplies \(y\) and a well-order for \(t\). This gives the claimed complexity. We fix these syntactic versions for use in nonstandard models.
+\end{proof}
+
+\subsection{Why the bound must be uniform in set theory}
+
+\begin{proposition}\label{prop:zf}
+\(\ZF\) proves \(\Phi^*\).
+\end{proposition}
+\begin{proof}
+Assume \(\II\) and \(\neg\Ccl\), and let \(K=\HOD\). There is no ordinal \(\xi\) with \(L_\xi\models\ZFC\), since otherwise a countable hull in \(L\) and condensation give \(\Ccl\). In particular \(L\) has no inaccessible cardinal and \(0^\#\) does not exist in \(K\), by \cite[Corollary~18.3]{Jech} applied in \(K\).
+
+First
+\[
+                         a=\omega_2^K<\omega_1 .
+\]
+Indeed \(\omega_1\) is an uncountable cardinal of \(K\). If it were one of the first two, it would be regular there and hence regular in \(L\). By \(\II\) it is a limit cardinal of \(L\). Otherwise code its \(L\)-predecessor by a real \(x\), so every smaller ordinal is countable in \(L[x]\), a contradiction. Thus it would be inaccessible in \(L\).
+
+Fix \(y\) and a countable threshold \(t\). By Vop\v enka's argument there is a set-generic extension \(K[G]\) inside the universe containing \(y\). In detail, take the nonempty ordinal-definable subsets of \(2^\omega\) ordered by inclusion. Replace each by its least ordinal definition code, using definitions in rank segments, and use the induced order on the codes. This is a set forcing in \(K\). The codes of the sets containing \(y\) form a filter. For each dense set in \(K\), the union of the subsets coded by its members is ordinal definable and covers all reals, since its complement, if nonempty, gives a condition. The filter recovers \(y\) by the bit tests.
+
+Choose \(\kappa\) regular in \(K\) greater than the size of the forcing there and so large that
+\(\kappa=(\mu^+)^L\) with \(\mu>t\). This is possible since all sufficiently large regulars of \(K\) are successors in \(L\). The cardinal \(\kappa\) stays regular in \(K[G]\). In that extension a club of \(\delta<\kappa\) satisfies
+\[
+             L_\delta\prec L_\kappa,\qquad
+             L_\delta[y]\prec L_\kappa[y].
+\]
+Use the closure points of bounds on Skolem values on lower levels, whose sizes are below \(\kappa\). We also need the full height test. For every set of ordinals \(v\in L_\kappa[y]\), choose its hierarchy through \(\kappa\) and a family of Skolem functions for \(L_\kappa[v]\). Close simultaneously under the bounds for these functions for all such \(v\) in each earlier level and under bounds on their supports. The regularity of \(\kappa\) again suffices. At each such closure point we have
+\(L_\delta[v]\prec L_\kappa[v]\) for all \(v\in L_\delta[y]\) of this kind. Lemma~\ref{lem:fit} at \(\kappa\) now gives \(\Fit(\delta,y)\).
+
+This club contains a club in \(K\). Below a condition forcing clubness, bound, for each \(\xi<\kappa\), the possible values of the next club point using the \(\kappa\)-chain condition. Limit closure points of the ground bound work. In that ground club choose \(\delta>\mu\) of \(K\)-cofinality \(\omega\). Inside \(K\) apply Jensen covering for \(L\) \cite[Theorem~18.30]{Jech} to a cofinal sequence padded to size \(\omega_1^K\). The resulting constructible cover, intersected with \(\delta\), is cofinal there and has order type below \(\omega_2^K\). Consequently \(\cf^L\delta\le a\). Also \(L_\kappa\) sees a largest infinite cardinal, namely \(\mu\), and so does \(L_\delta\). These absolute computations contradict \(\neg F(a,t,y)\) by Lemma~\ref{lem:complexity}.
+\end{proof}
+
+\section{Plan of the countermodel}\label{sec:plan}
+
+For the rest of the proof work over a countable model \(M\) of
+\begin{equation}\label{eq:ground}
+             \ZFC+V=L+\neg\exists\xi\ (L_\xi\models\ZFC).
+\end{equation}
+Given a model of \(\ZFC\), pass to its constructible universe and, if needed, to the first constructible level satisfying \(\ZFC\). The test for a set model here uses all internal axiom codes. By absoluteness of set satisfaction this first level has the required property. Take a countable model by completeness. We write \(L\) for the ground in internal arguments. All its uncountable regular cardinals are successors.
+
+We construct a chain of models of \(\ZFC\) with the same ordinals and the same constructible hierarchy. Each is obtained by a definable class forcing over \(M\). All sets of a predecessor stay sets with the same elements in its successors. Form the structure \(\mathcal R\) with the common integers and the union of the real sorts. Two observations help separate the tasks.
+
+\begin{enumerate}
+\item A relation on the integers belonging to one stage is a well-order in the union exactly when that stage thinks so. An ordinal isomorphism persists, and a failure has a witness in the stage. The same reasoning identifies computations with well-founded countable codes in the union. Collapsing all old ordinals to be countable somewhere later will give \(\II\), while \eqref{eq:ground} rules out \(\Ccl\).
+\item For each regular uncountable ground cardinal \(b\) put \(S_b=\{\xi:\cf^L\xi\ge b\}\). We want a real \(y_b\) such that
+\begin{equation}\label{eq:goal}
+  \lambda>b,\quad\Fit(\lambda,y_b),\quad
+  L_\lambda\models\axiom{there is a largest infinite cardinal}
+              \quad\Longrightarrow\quad \lambda\in S_b.
+\end{equation}
+The assertions about these particular levels persist in every further stage. With \(b>a\) and \(t=b\), this supplies the last conjunct of \eqref{eq:theta}. Only the codes for the bound and the threshold have to become countable in the chain.
+\end{enumerate}
+
+It is useful to see why set forcing over the ground alone cannot give the desired example. Taranovsky \cite{Taranovsky} uses the collapse of all ordinals for the consistency of the perfect set property for coanalytic sets in second-order arithmetic. In that construction every real occurs at a set stage. The same restriction on the reals here would defeat the last conjunct of \eqref{eq:theta}.
+
+\begin{proposition}\label{prop:ordinary}
+Suppose a chain as above makes every ground ordinal countable at some stage, and every real in the union belongs to a set-generic extension of \(M\) inside some stage. Then the union satisfies \(\Phi\). In fact the last clause of \eqref{eq:phi} holds with \(a=\omega_2^M\).
+\end{proposition}
+\begin{proof}
+Fix \(y\) and the order type \(t\) of a well-order code in the union. Work in one such set extension containing \(y\). Repeat the club argument of Proposition~\ref{prop:zf} with \(K=M\), choosing a regular \(\kappa\) in \(M\) above the size of the forcing and with constructible predecessor above \(t\). It produces \(\delta>t\) with \(\Fit(\delta,y)\), a largest infinite cardinal in \(L_\delta\) and \(\cf^L\delta\le\omega_2^M\). In a later stage with \(\delta\) countable, Lemma~\ref{lem:complexity} gives a certificate for \(F(a,t,y)\). Its arithmetic tests and well-orders remain valid in the union.
+\end{proof}
+
+We first describe the two forcings for each \(b\). The preliminary forcing \(\PP_{b,\infty}\) collapses \(b\) and adds clubs through \(S_b\). The forcing \(\QQ_b\) transmits information about these clubs down the cardinals. A set forcing finishes the coding. At a height \(\lambda\) as in \eqref{eq:goal}, the decoding must already work in \(L_\lambda[y_b]\). Coding the clubs in the full \(L[y_b]\) alone would give no such conclusion.
+
+We will work with set-sized systems of such forcings. At a chosen cutoff the low coordinates can be constrained by an arbitrary set order. The higher coordinates are terms on specified alternatives of the preliminary forcing in each column. A simultaneous fusion will prove the forcing theorem and a bound on how subsets of small sets are read. This is the point at which we check the limit conditions for the coding.
+
+The allowed enlargements of these systems are given by projections with a lifting property. Amalgamation gives a forcing relation for projective truth in an eventual union. A special comparison handles an arbitrary real that is set-generic over an earlier stage. For the perfect set property we must also handle a real added by class forcing. Two different cutoffs will reduce that question to two set extensions. A countable inverse limit will handle dependent choice. All enlargement arguments take place over the original ground.
+
+For the dependence of the arguments, the two principal points to check are as follows.
+\begin{enumerate}
+\item The single-column argument of Sections~\ref{sec:prelim}--\ref{sec:decoder} gives the coding, subject to having generic strings with the required density properties. Sections~\ref{sec:pres}--\ref{sec:preserve} supply those strings and prove \(\ZFC\) for a class of forcings closed under the operations used later. In particular the proof of Lemma~\ref{lem:union} uses the decoding lemma for collapsed strings of \emph{earlier} conditions.
+\item The projective predicate of Section~\ref{sec:semantics} is defined before the chain is chosen. Theorem~\ref{thm:compare} identifies its values on intermediate set extensions. Proposition~\ref{prop:two} reduces the perfect set argument to that comparison. Lemma~\ref{lem:dclim} gives the extra closure needed for dependent choice. Only in Section~\ref{sec:chain} do we identify the predicate with satisfaction in the union.
+\end{enumerate}
+
+\paragraph{Conventions about class forcing.}
+Use the classes definable over \(M\) with set parameters. These give a model of G\"odel--Bernays set theory with global choice. In the arguments about a particular forcing, a sequence of dense classes is a definable class of pairs with the index in a set. Pretameness asks, below a strengthening of the condition at hand, for a set of witnesses from each class predense below that strengthening, all these sets collected together. A subclass is predense below a condition if every extension is compatible with some member. We give the needed forcing and preservation arguments below. For background see \cite[Theorems 3.3 and 4.2]{AG}. We verify Power Set separately. We work with preorders, with the stronger condition written first in \(p\le q\).
+
+\subsection{The use of countable ground models}\label{sec:countable}
+
+We include the atomic argument, following the witnessed forcing method of Stanley as in Holy, Krapf and Schlicht \cite[\S2]{HKS}. We work entirely in the ground for this argument. This matters because assuming a countable \emph{transitive} ground would change the consistency bound. Adjoin a formal greatest condition for names if necessary.
+
+For an assertion \(A\) between set names using \(\in,\subseteq,=\), write \(W(p,A)\) if some set of condition--assertion pairs contains \((p,A)\) and has the following supporting sets for every one of its pairs \((q,B)\). All requested pairs must belong to that same set. A supporting condition need only be on a list predense below the indicated cone. It need not itself extend the condition being supported.
+\begin{enumerate}
+\item For \(B\) of the form \(\sigma\in\tau\) require a set of conditions \(r\) predense below \(q\), each with some \((\nu,s)\in\tau\) such that \(r\le s\) and \((r,\sigma=\nu)\) is present.
+\item For \(\sigma\subseteq\tau\), for each \((\nu,s)\in\sigma\) require a set of conditions \(r\) predense below the common cone of \(q,s\), each with \((r,\nu\in\tau)\) present. An empty cone requires nothing.
+\item For equality require, separately for each of the two inclusions, a predense set below \(q\) of conditions paired with that inclusion.
+\end{enumerate}
+Define \(p\forces A\) by density of \(W(r,A)\) below \(p\). This is a first-order definition. Its intended clauses are the three rules just stated, with the subsidiary assertions forced on a dense class on the indicated cone instead of listed on a predense set. For equality this amounts to forcing both inclusions.
+
+First, the intended clause at \(p\) implies \(p\forces A\). For membership, below any given extension find an extension choosing a pair and forcing the equality, then a further one with a set witnessing the equality in the sense of \(W\). At this last condition add the membership assertion supported by the singleton. For inclusion, in each common cone the conditions with \(W\) for the subsidiary membership are dense by definition. Enlarge each such class by conditions incompatible with \(p\) or with \(s\), making it dense everywhere. Apply pretameness to these classes simultaneously below the given extension of \(p\). On the common cone of the resulting strengthening and \(s\) the entries from the incompatible part can be discarded. The retained lists are predense there. Collect their witnessing sets in the ground, take the union and add the root inclusion at the strengthening. Equality uses the same argument for its two lists with no \(s\) restriction. This gives witnesses densely in all three cases.
+
+Conversely, the supporting sets for \(W(p,A)\) imply the intended clause at \(p\) by induction on the two name ranks sorted in decreasing order, with equality above inclusion at a tie. Indeed each subsidiary assertion on a supporting list is forced by induction and the preceding implication. Pass to common extensions to use predensity, since forcing as defined is monotone. The clauses are closed under density by the definition of forcing for the subsidiary assertions. Thus \(p\forces A\) implies its intended clause as well. This proves the recursion without an external induction on the ordinals of the ground.
+
+Work with the quotient of the set names of \(M\) by equality forced in the generic filter. Use membership forced in the filter as its membership relation. The basic equality rules, substitution for atoms, monotonicity and closure under density are verified by induction on the name ranks \emph{in the ground}. These inductions use the given solution as a class predicate. The recursion clauses give, for a name \(\tau\),
+\[
+          [\sigma]\in[\tau]\quad\Longleftrightarrow\quad
+          \exists(\nu,p)\in\tau\ (p\in G\land [\sigma]=[\nu]).
+\]
+For example, in the forward direction the defining dense class of witnesses below a condition forcing membership is met in the filter. The subset clause gives extensionality, since failure of forced inclusion on a cone has a strengthening witnessing the failure by an immediate subname. The same membership rule applies to any given ground class name, in particular to the predicates for the ground and the filter. For each fixed standard formula use the ordinary forcing clauses for conjunction, negation and existence. This gives the truth lemma by external induction on that formula. In particular every condition at which a formula fails to be forced has a strengthening forcing its negation.
+
+Here are some details of preservation in this formulation, cf.\ \cite[Theorem~3.3]{AG}. For a fixed formula, a condition forcing the induction premise
+\(\forall x\,((\forall y\in x\,\varphi(y))\to\varphi(x))\)
+forces every instance \(\varphi(\tau)\), by ground induction on the name rank and the immediate subname rule. This gives Set Induction. Check names have exactly their old members by the same rule. Pairing and Infinity use the usual names.
+
+For Separation on a name \(\tau\), index the dense classes by \((\sigma,s)\in\tau\). Ask for incompatibility with \(s\) or extension of \(s\) deciding the defining formula at \(\sigma\). Pretameness supplies set predense lists below a strengthening of any given condition. Take a name using precisely the positive entries extending \(s\), paired with \(\sigma\). This works below the strengthening and hence suffices by density. For Collection, below a condition forcing totality, ask instead for extension of \(s\) choosing a witnessing name, or incompatibility with \(s\). Choose witnesses for the resulting set of entries in the ground and form their collecting name. These arguments apply with the class predicates. For Union one can separate from the set of evaluations of all the second immediate subnames, formed by pairing these names with the unit.
+
+Choice follows by well-ordering the set of immediate subnames in the ground and taking the first representative of each member. For this argument the evaluation of a set of names is available as a set function by taking its graph name, with pairs of check names and the corresponding names. More generally the relation between ground names and their values is a class predicate given by the analogous class name. The canonical ground order thus supplies a least representative whenever needed.
+
+There are no new ordinals. For a name of name rank \(\rho\), any condition forcing it to be an ordinal forces it to be a subset of \(\check\rho\), by ground induction using the density of decisions of the smaller ordinal values. It consequently forces equality with \(\check\rho\) or membership in it, so extensions giving specific values are dense. This proves the induction and identifies the integers literally, including the nonstandard ones.
+
+All set structures and their satisfaction tables are taken in the relevant models. Agreement on the constructible hierarchy, and on hierarchies over common set parameters, follows by recursion with the ground predicate or with the class of evaluations by the earlier projected generic. In particular this agreement includes satisfaction at all common internal formula codes for set structures. One can prove the needed absoluteness statements by induction in the larger model with these predicates. Semantic arguments about ordinary forcing below a ground condition can equivalently be tested in all generics over a countable ground, by the truth lemma and density of decisions. When used to establish a first-order scheme in the ground, this argument applies to every countable model of the hypotheses, so suffices by completeness.
+
+In particular no satisfaction predicate for a proper class is needed. In later sections the ordinary forcing relations for different presentations are used uniformly for a \emph{fixed} formula. Presentations and their orders will be defined by a single formula with a set parameter. For uniformity take the disjoint lottery sum with an initial choice of presentation. It is pretame once each component satisfies the uniform reduction proved below, since one can first enter a component. In translating names into the lottery sum use the top of that component for the old unit. This yields one ground definition of the forcing relation with the presentation as an argument. Apply this observation first to the family of preliminary forcings, indexed by \(b\), after Section~\ref{sec:prelim}. Only these preliminary relations are used to define the presentations and prove their reduction lemma. Apply the observation a second time to the family of presentations after Section~\ref{sec:preserve}.
+
+\section{The preliminary clubs}\label{sec:prelim}
+
+Fix an uncountable regular ground cardinal \(b\). In this and the next section cardinal indices, cofinalities and sizes, unless explicitly qualified, are in \(L\). Use the collapse of \(b\) to \(\omega\) by finite sequences from \(b\), ordered by extension. Count it as coordinate \(b\). At every regular cardinal \(\kappa>b\) add a club \(C_\kappa\) contained in \(S_b\cap\kappa\). Intervals of coordinates are taken with full support up to any set endpoint. For the full class forcing \(\PP\) every condition has bounded support. A missing coordinate has the empty value.
+
+Write \(\PP_{b,s}\) for the iteration through \(s\), and \(\PP_{b,\infty}\) for the full iteration. In this and the next section abbreviate these by \(\PP_s\) and \(\PP\), respectively, when \(b\) is fixed. In particular \(\PP_{b,b}\) is the collapse. At \(\kappa>b\) allow a name consisting of fewer than \(\kappa\) pairs \((\check\xi,r)\) with \(\xi<\kappa\) and \(r\in\PP_{<\kappa}\), the forcing on all earlier coordinates. The earlier part of the condition must force the name to be a closed bounded subset of \(S_b\cap\kappa\), possibly empty. The stronger condition's earlier part must force end extension. These are set recursions, using set forcing at each step. A strengthening of a prefix can be joined to the unchanged tail, so initial segments are complete. We use the specified names at limits as well.
+
+Each club name has a strict ground bound below its coordinate. We can append a fixed higher point of \(S_b\cap\kappa\), for example a sufficiently large ordinal plus \(b\). Thus the generic union is unbounded, and end extension gives closedness. Each allowed coordinate name is in \(H_\kappa\), by induction since there are fewer than \(\kappa\) earlier coordinates. As \(L\) satisfies \(\GCH\) and each regular uncountable index is a successor, we obtain
+\[
+                    |\PP_s|\le s\qquad(s\ge b\text{ regular}).
+\]
+Indeed all the lower data also have hereditary size below \(s\), for \(s>b\).
+
+\subsection{Mixing and a simultaneous reduction}
+For \(s\) regular with \(s\ge b\), call an extension \emph{pure at \(s\)} if the prefix through \(s\) is unchanged. For \(c\in\PP_s\) below the prefix of \(p\), write \(c*p\) for the result of replacing that prefix by \(c\).
+
+On a maximal antichain below the prefix of \(p\), suppose we have chosen extensions of \(p\), each with the indicated prefix. There is a pure extension giving those tails on the respective alternatives up to forced equality. At \(\kappa>s\) restrict the pairs in each name to the appropriate prefix alternative. To restrict a pair with condition \(r\) to the alternative \(c\), take a maximal antichain among common extensions of \(r\res{\le s}\) and \(c\) in \(\PP_s\), and attach the remaining part of \(r\) to each. This realizes the conjunction with the alternative. There are at most \(s\) new pairs per original pair and at most \(s\) alternatives. Take the union of the restricted names. The size remains below \(\kappa\), and validity and extension follow by induction on the coordinates. This also permits mixing on a partition in \(\RO(\PP_s)\), by refining to an antichain of conditions and using the original term on the unused part.
+
+\begin{lemma}[Pure reduction]\label{lem:pureP}
+Suppose \(s=b\), or \(s>b\) is regular and stays regular after \(\PP_s\). In a set interval through any endpoint \(Y\ge s\), let \(p\) be given and \(D_j\), \(j<s\), be dense sets. There is a pure extension \(q\) of \(p\) at \(s\) such that for each \(j\), on a maximal antichain of prefixes \(c\) below the prefix of \(p\),
+\[
+                         c*q\le d_{j,c}\in D_j .
+\]
+The same holds at a limit endpoint \(Y\) of cofinality greater than \(s\) in the order of conditions bounded strictly below \(Y\).
+\end{lemma}
+\begin{proof}
+Use a name in \(\PP_s\) for an active subset \(I\subseteq s\) with an assignment of the requirements to its members. For \(s>b\), take \(I=C_s\) and assign the dense sets in the increasing enumeration of the club. For \(s=b\), use an increasing cofinal sequence of type \(\omega\) in \(b\) and use the collapse surjection to assign all \(b\) indices to those steps. Whenever \(0<\tau\le s\) is a limit of active indices, \(\cf^L\tau\ge b\), by closedness below \(s\) and regularity at the top.
+
+In a sufficiently large well-ordered \(H_\chi\) choose an increasing chain \(\langle J_i:i<s\rangle\) of elementary substructures of size \(s\), containing \(s+1\) pointwise, the parameters of the construction and the set forcing and prefix calculations. Let \(J_{i+1}\) contain the chain through \(i\) as an element. At \(\kappa>s\) let
+\[
+ d_i(\kappa)=\sup\{\xi+1:\xi\text{ occurs in the }\kappa
+                    \text{-name of a condition in }J_i\}.
+\]
+In the bounded version use this vector only below a growing bound \(h_i<Y\) on supports of conditions in \(J_i\), taking the supremum of their strict support bounds chosen minimally. We may increase this bound to make it strictly larger than those supports. This uses \(\cf Y>s\). In either case \(d_i(\kappa)<\kappa\) and the vectors are strictly increasing where defined. In fact the next structure can compute the earlier vector and form one condition with singletons simultaneously above all its entries. This condition can have bounded support in the bounded version.
+
+Construct ground conditions purely at \(s\) for \(s\) steps. At \(i\), keep the condition as it is on the inactive alternatives. On the active ones first append points above \(d_i(\kappa)\) wherever defined and beyond all the current name bounds there. Split the prefix to decide the assigned \(j\). Below each such alternative the prefixes of full extensions into \(D_j\) are dense, by splicing. Take an antichain, choose the witnessing full extensions and mix their tails. Choose everything by the well-order. This puts the result of step \(i\) in \(J_{i+1}\), since the entire construction so far uses just the fixed data and the chain through \(i\). The assertion includes all the limit steps described next. The ambient \(H_\chi\) can be chosen to contain the sets of possible histories for these set operations, or one can use the definable recursion there with the stated chain as input.
+
+At a nonzero limit \(\tau\le s\) take coordinatewise unions of the earlier club names. Where activity is bounded, the active steps have a last member if nonempty, so the values stabilize. On an alternative of cofinal activity, each affected coordinate \(\kappa\) is eventually in the range of the pushes. In the bounded version this follows from membership of each earlier result in the next structure. At such a coordinate the supremum of the earlier maxima is
+\[
+                         d^-_\tau(\kappa)=\sup_{i<\tau}d_i(\kappa)
+\]
+using the final interval of definition. Indeed the push gives the lower bound at active steps and the next structure gives the upper bound. This point lies below \(\kappa\) and has ground cofinality \(\cf^L\tau\ge b\). Append it on that alternative. Leave unused coordinates empty. At most \(s\) steps were used, so the mixtures and unions obey the size restrictions, and the supports stay bounded in the bounded version. Induction on coordinates verifies that the interpreted earlier values are end extensions and that the new value extends them. This gives a pure lower bound at each limit, including the last.
+
+For each fixed \(j\) split the prefix to decide an active step assigned \(j\) and refine by the antichain of that step. The final mixed extension on that alternative is below its chosen witness, as required.
+\end{proof}
+
+In particular a set of at most \(s\) ordinal names can be read, after one pure extension, by names over \(\PP_s\). Apply the lemma to the decision sets. For a name of arbitrary type we may always use the totalized ordinal value, equal to zero if the value is not an ordinal. This reading gives the usual no-new-sequences conclusion for sequences of ordinals of length \(s\) over the prefix. At \(s=b\) it includes every countable sequence.
+
+\subsection{Cardinal preservation and the class union}
+
+\begin{lemma}\label{lem:pclass}
+The full iteration \(\PP\) is pretame. Its extension satisfies \(\ZFC\), has \(\omega_1=(b^+)^L\), preserves ground cardinals above \(b\) and has \(\GCH\) at every uncountable cardinal. Over a regular prefix \(s>b\) it adds no new \(s\)-sequences of ordinals.
+\end{lemma}
+\begin{proof}
+For set endpoints argue by induction on uncountable regular cardinals above \(b\). The collapse has size \(b\), so it preserves \(b^+\), and no further countable sequences are added. As \(b\) is now countable, this preserves the regularity of \(b^+\). At the successor of a preserved regular \(s>b\) the prefix through \(s\) has size at most \(s\) and the tail adds no \(s\)-sequences.
+
+Consider \(\mu^+\) for singular \(\mu>b\), and choose regulars \(s_i>b\) cofinal in \(\mu\) for \(i<\tau=\cf^L\mu\). A proposed cofinal function from \(\mu\) to \(\mu^+\) restricts on each \(s_i\) to a function in the prefix through \(s_i\). Each range is bounded by the size of that forcing and ground regularity of \(\mu^+\). The sequence of the resulting suprema belongs to a fixed prefix through some regular \(s<\mu\) above \(b\) and at least \(\tau\), by Lemma~\ref{lem:pureP}. That forcing is too small to add a cofinal sequence of this length. This proves preservation of regularity. The singular cardinals stay cardinals as limits of preserved cardinals. These arguments apply through any set endpoint, using completeness or the endpoint itself when it is smaller than a specified prefix.
+
+At a regular \(s>b\) the prefix size and ground \(\GCH\) bound the number of names needed for subsets of \(s\) by \(s^+\). For singular \(\mu\) use the restrictions to the \(s_i\), coding each restriction by the index of a nice name from a ground list of length at most \(s_i^+\) evaluated at the appropriate prefix. The index sequence is in the fixed prefix through \(s<\mu\) as above. The possible sequences in that extension are covered by at most \(\mu^+\) ground names, since the size of the forcing and length of the sequence are below \(\mu\), the entries are below \(\mu\), and \(\mu^{\mu}=2^\mu=\mu^+\) in \(L\). The sequence of evaluations recovers the set.
+
+For pretameness fix a condition and a set-indexed family of dense classes, and a regular \(s>b\) above the support and the size of the family. There is a limit endpoint \(Y\) of cofinality \(s^+\) at which these classes restrict to dense sets in the order of conditions bounded strictly below \(Y\). For each set endpoint take a strict bound on supports of choices of extensions into all the classes from all conditions through that endpoint. Take a closure point of this function of the indicated cofinality, by a strictly increasing construction of length \(s^+\). Apply the bounded version of Lemma~\ref{lem:pureP}. The chosen witnesses are still predense below the resulting condition in the full forcing. Given an extension, refine its \(s\)-prefix to be below an antichain member, keeping the rest unchanged. This now extends the corresponding witness. Only the original comparison of bounded conditions has to take place in the bounded order.
+
+The pretame forcing theorem applies. Every set name, with all subnames, is supported in some set interval. Thus the set universe is the union of the set-prefix extensions. For a set in the extension, a sufficiently high regular prefix already has the set and a surjection onto it from a prefix cardinal at most the cutoff, unless it is empty. No later prefix adds a subset of that ordinal. Its power set, and therefore the power set of the given set, is obtained at that prefix. This supplies Power Set and proves the asserted preservation and reading properties in the class union.
+\end{proof}
+
+\section{Reading names at many cutoffs}\label{sec:diagonal}
+
+All assertions of this section are in \(L\). A simple union of conditions performing the reductions at successive regular prefixes might fail to be closed at singular limits.
+
+\begin{lemma}[Diagonal reduction]\label{lem:diag}
+Suppose \(b\le s\le X\le Y\), with \(s\) regular and \(X\) a cardinal. At each regular \(\nu\in[s,X]\) prescribe at most \(\nu\) many \(\PP_Y\)-names for ordinals. Below any condition there is one extension pure at \(s\) reading each prescribed name at \(\nu\) by a \(\PP_\nu\)-name.
+\end{lemma}
+\begin{proof}
+Induct on \(X\) for all \(s,Y\). If \(s=X\) apply Lemma~\ref{lem:pureP}. For a successor \(X>s\), process the interval up to the predecessor first, then use that lemma at \(X\), preserving everything through \(X\). There are no uncountable regular limit cardinals.
+
+Let \(X\) be singular and put \(\tau=\cf X\). By induction process up to a regular \(\nu_0<X\) at least \(s,\tau\). Keep that prefix for the rest of the construction.
+\begin{enumerate}
+\item If \(\tau>b\), put \(t=\tau\), take strictly increasing regular cutoffs \(\rho_i\) above \(\nu_0\) cofinal in \(X\) for \(i<t\), and use active indices \(i\in C_t\). Use cutoff \(\rho_i\) at such an index.
+\item If \(\tau\le b\), put \(t=b\). Use collapse names for a cofinal sequence of type \(\omega\) in \(b\) and a strictly increasing cofinal sequence of regular cutoffs in \(X\) above \(\nu_0\) of type \(\omega\). Use the latter's \(m\)-th cutoff at the former's \(m\)-th index.
+\end{enumerate}
+These choices are determined by the preserved prefix.
+
+In a well-ordered \(H_\chi\) choose a chain \(J_i\), \(i<t\), as in Lemma~\ref{lem:pureP}, with each next structure containing the earlier chain as an element. In the first case give \(J_i\) size \(\rho_i\) and include \(\rho_i+1\) pointwise. In the second give it size \(X\) and include \(X+1\) pointwise. Define the vectors \(d_i(\kappa)\) of that proof for \(\kappa>\rho_i\) in the first case and for \(\kappa>X\) in the second. They strictly increase on their common domains.
+
+At \(i<t\) act on the active alternatives. Push above \(d_i\) where defined. Then apply the induction hypothesis up through the indicated cutoff, preserving the last processed cutoff, initially \(\nu_0\). If the preceding cutoffs have no largest, start at the first regular above their supremum. This supremum is a singular limit cardinal, so no regular is skipped. One may split on an antichain at \(\nu_0\) deciding which cutoffs are needed, perform the operations and mix back there. Keep the old terms on the inactive alternatives. The reduction just made is retained on that alternative, since all later steps there are pure through the processed cutoff. Use the least choices throughout, so the result of step \(i\) belongs to \(J_{i+1}\). For this purpose the set relations giving the smaller-endpoint reductions can be included among the initial data.
+
+At a limit \(j\le t\) take the unions of club names. On alternatives of bounded activity the values stabilize. For cofinal activity in the first case the regular coordinates below \(\sup_{i<j}\rho_i\) stabilize. At the regular coordinates above this limit the maxima have supremum \(\sup_{i<j}d_i(\kappa)\), by the pushes and the next structures' upper bounds. In the second case cofinal activity is possible only at \(j=t\), and the same description holds with cutoff \(X\). There is no coordinate at the limit cutoff. Append the supremum on the nonstabilized coordinates. Its ground cofinality is \(\cf j\ge b\) on any such alternative. The names still meet the size restrictions, since there are at most \(t\le\nu_0\) steps.
+
+For a fixed \(\nu>\nu_0\), split the prefix at \(\nu_0\) to decide the first active cutoff covering \(\nu\). Mixing the corresponding names for the readings gives a single \(\PP_\nu\)-name. This completes the induction.
+\end{proof}
+
+At singular lengths we need indices which keep the number of competing requests small. A coherent sequence of short clubs, as in the preprint of \cite[\S4]{friedman-square}, suggests using their order types. In the present ground we can construct suitable indices directly.
+
+\begin{lemma}[Indices at singular cardinals]\label{lem:indices}
+In the ground of \eqref{eq:ground} one can assign to each singular cardinal \(\mu\) an ordinal \(e_\mu<\mu\), uniformly computable from the set structure \(L_\mu\). For every limit cardinal \(\rho\) of uncountable cofinality there is a club of cardinals below \(\rho\) on whose singular members these indices are pairwise distinct.
+\end{lemma}
+\begin{proof}
+Use the canonical well-order of \(L\) respecting the order of construction, so \(L_\delta\) is an initial segment for every limit \(\delta\). At any uncountable cardinal \(\mu\) we have \(H_\mu^L=L_\mu\), including at singulars. Indeed one may collapse a hull containing the transitive closure of a given object pointwise, of size below \(\mu\), and use condensation. The reverse inclusion follows from the sizes of the levels. The canonical order on \(L_\mu\) has type \(\mu\), since each proper initial segment has size below \(\mu\).
+
+For a formula \(\theta(y,\vec x)\) let \(F^\mu_\theta\) be the partial function on tuples from \(L_\mu\) taking the least witness \(y\) in this order when there is one in \(L_\mu\). If \(\mu\) is singular, some such function on tuples from a fixed \(L_\xi\), \(\xi<\mu\), has range unbounded in the levels below \(\mu\). Otherwise these bounds give Collection for all formulas in \(L_\mu\). The remaining axioms of \(\ZFC\) already hold there. In particular \(\mu\) is strong limit by \(\GCH\), so power sets of members of \(L_\mu\) have hereditary size below \(\mu\), and every subset of a member belongs to \(L_\mu\). This contradicts \eqref{eq:ground}.
+
+Take the least quantifier depth \(m_\mu\) of a matrix \(\theta\) with this property, then the least formula code and the least \(\xi\) witnessing it. Let \(D\) be the domain of this function restricted to tuples from \(L_\xi\). Define \(e_\mu\) to be the index of
+\[
+                       (\ulcorner\theta\urcorner,\xi,D)
+\]
+in the canonical order. The tuple belongs to \(L_\mu\) by hereditary size. Both the choice of the tuple and its index use only set satisfaction and the canonical order on \(L_\mu\).
+
+Now \(\rho\) as in the statement is singular by \eqref{eq:ground}. Put \(m=m_\rho\). For each \(\zeta<\rho\) the least witnesses in \(L_\rho\) for matrices of depth less than \(m\) on tuples from \(L_\zeta\), wherever defined, all lie in some \(L_{\zeta'}\) with \(\zeta'<\rho\). This follows from minimality and \(\cf\rho>\omega\), since there are only countably many formulas. At limit cardinals \(\delta<\rho\) closed under these bounds, \(L_\delta\) agrees with \(L_\rho\) on all formulas of depth at most \(m\) with parameters in \(L_\delta\), by induction on formulas. Such cardinals form a club, by closing under the bounds and taking limits of cardinals.
+
+For the matrix and level chosen at \(\rho\), intersect this club with the limit points of the entry levels of its witness values on tuples from \(L_\xi\), and work above \(\xi\). This still gives a club since \(\cf\rho>\omega\). At any singular member \(\delta\), the witnesses which already belong to \(L_\delta\) are still the least witnesses there, by the agreement just proved. Their levels are unbounded in \(\delta\). Hence \(m_\delta\le m\).
+
+Suppose two singular members \(\delta<\epsilon\) now have equal indices. The order respects initial segments, so the selected matrix, level and \emph{domain} coincide. On that domain both functions take the least witness in \(L_\rho\), by agreement on the selected matrix and the initial segment property. Their common range lies in \(L_\delta\) and cannot be unbounded in the levels below \(\epsilon\). This proves the lemma.
+\end{proof}
+
+Write \(d_\mu=\cf\mu\). For an infinite cardinal \(a<\mu\) fix \(I_\mu(a)\), the constructibly least strictly increasing cofinal sequence of second successor cardinals \(\beta=\gamma^+<\mu\) of length \(d_\mu\) with
+\[
+                    \gamma>\max\{a,d_\mu,e_\mu\}.
+\]
+We identify the sequence with its range. A second successor is the successor of an infinite successor cardinal.
+
+\begin{lemma}\label{lem:tails}
+For fixed \(a,d,e\) and any set of singular \(\mu>a\) with \((d_\mu,e_\mu)=(d,e)\), the sets \(I_\mu(a)\) have pairwise disjoint final segments.
+\end{lemma}
+\begin{proof}
+Induct on a cardinal bound \(\rho\), first treating the subfamily strictly below \(\rho\). The successor step is immediate. Suppose \(\rho\) is a limit cardinal. It is singular by \eqref{eq:ground}. There is a club of cardinals in \(\rho\) missing the subfamily. If \(\cf\rho=\omega\), use an increasing cofinal sequence of successor cardinals. Otherwise take the club from Lemma~\ref{lem:indices} and cut off the at most one singular member with index \(e\). Partition below \(\rho\) into the intervals between successive club members and an initial interval. Restrict the sets to their respective intervals, and apply induction separately in each interval.
+
+If \(\rho\) itself belongs to the family, then \(I_\rho(a)\cap\mu\) is bounded in each earlier \(\mu\) in the family. Indeed it has order type less than \(d=\cf\mu\). Further shorten the earlier final segments to avoid \(I_\rho(a)\).
+\end{proof}
+
+\begin{corollary}\label{cor:poss}
+Let \(s\ge b\) be regular. For each cardinal \(\mu\) in a set interval starting at \(s\) prescribe a list of at most \(\mu\) names for ordinals. Below any condition there is one extension pure at \(s\) and a ground table assigning each listed name a set of possible values of cardinality at most its corresponding \(\mu\).
+\end{corollary}
+\begin{proof}
+Use a set endpoint large enough for the condition and all names. For singular \(\mu\), split its list into parts of sizes at most \(\beta\) at the successive \(\beta\)'s of a final segment of \(I_\mu(s)\), chosen by Lemma~\ref{lem:tails}. At most \(\beta\) pairs \((d,e)\) can occur at \(\beta\), and at most one part for each pair. Add these parts to the regular lists. Apply Lemma~\ref{lem:diag} and use \(|\PP_\beta|\le\beta\).
+\end{proof}
+
+\section{Coding at successor cardinals}\label{sec:rows}
+
+Work in \(W=L[G]\), where \(G\) is \(\PP_{b,\infty}\)-generic. We use the ground predicate and the generic clubs. Until the end of this section indices such as \(\mu,\mu^+\) refer to cardinals of \(L\), including when \(\mu=b\). Write \(\bad^b(\lambda)\) for
+\[
+       \lambda\notin S_b\quad\land\quad
+       L_\lambda\models\axiom{there is a largest infinite cardinal}.
+\]
+We define a class forcing \(\QQ_b\) in \(W\). We use successor and limit coding in the sense of Jensen's coding theorem, with a different requirement on the initial segments that must be decoded. The use of delays at singular cardinals is suggested by \cite{friedman-delay}.
+
+\subsection{The constructible parameters}
+
+For \(\kappa=\mu^+>b\) call \([\mu,\kappa)\) the interval of row \(\kappa\). For \(\delta\) in this interval let \(\nu_\delta^\mu\) be the least limit ordinal \(\nu>\delta\) such that \(L_\nu\) contains a surjection \(\mu\to\delta\). It is below \(\kappa\) by condensation. Suppress \(\mu\) when unambiguous.
+
+\begin{lemma}\label{lem:quick}
+There are arbitrarily large \(\eta<\mu^+\) such that
+\[
+     \lambda>\eta,\quad L_\lambda\models\Zbase
+                  \quad\Longrightarrow\quad
+                    L_\lambda\models|\eta|\le\mu.
+\]
+\end{lemma}
+\begin{proof}
+Start at any \(\delta_0\in[\mu,\mu^+)\), let \(\delta_{n+1}=\nu_{\delta_n}\) and set \(\eta=\sup_n\delta_n\). In the indicated \(L_\lambda\) the recursion from \(\delta_0\) gives this same sequence, since each finite computation is witnessed below \(\eta\). Taking the least constructible surjections at all steps gives the bound.
+\end{proof}
+
+For regular \(\mu>b\) use a constructible almost disjoint family
+\[
+           \langle B^\mu_{\delta,l}:\mu\le\delta<\mu^+,\,l<\mu\rangle
+\]
+of subsets of the interval of row \(\mu\), each of size \(\mu\). Code the comparison induced on \(\mu\) by the least constructible surjection \(\mu\to\delta\), together with \(l\), by a binary string of length \(\mu\). Take the indices of all proper initial segments of this string in the canonical well-order of \(L_\mu\), discarding the bounded part below the interval. All the segments belong to \(H_\mu^L=L_\mu\) and their indices are below \(\mu\), since every earlier level has smaller cardinality. Distinct pairs give distinct strings, so intersections are bounded. All pairings of ordinals used here may be made by ordering by maximum and then lexicographically.
+
+For singular \(\mu\) abbreviate \(I_\mu(b)\) by \(I_\mu\). Let \(E^\mu_\delta\) be the least constructible surjection
+\[
+                         \mu\longrightarrow L_{\nu_\delta+\mu\cdot\omega}.
+\]
+For \(\beta=\gamma^+\in I_\mu\) set
+\begin{equation}\label{eq:f}
+ f^\mu_\delta(\beta)=\sup\bigl(\{\gamma+1\}\cup
+    \{h(\beta)+1:h\in E^\mu_\delta\,''\gamma,\ %
+             h\text{ a function},\ \beta\in\dom h,\ h(\beta)<\beta\}\bigr).
+\end{equation}
+This ordinal is below \(\beta\). For every function \(h\) in the indicated level, \(h(\beta)<f^\mu_\delta(\beta)\) on a final segment of the \(\beta\in I_\mu\) at which \(h(\beta)<\beta\).
+
+\begin{lemma}\label{lem:locparam}
+Suppose \(\delta<\lambda\), \(L_\lambda\models\Zbase\) and \(L_\lambda\models|\delta|\le\mu\). The definitions of \(B^\mu_{\delta,l}\) and of \(E^\mu_\delta\), in their respective cases, give the true objects in \(L_\lambda\). For the latter assertion it suffices to have the support \(I_\mu\) separately when computing \eqref{eq:f}.
+\end{lemma}
+\begin{proof}
+The least surjection and \(\nu_\delta\) are computed correctly, giving the regular case. For the singular case work in \(L_\lambda\). Take a hull in a sufficiently large limit level containing the surjection as an element and \(\delta+1\) pointwise. Its collapse is a limit level containing the same surjection, of size at most \(\mu\). By minimality \(|\nu_\delta|\le\mu\). Hence there is a surjection from \(\mu\) onto \(L_{\nu_\delta+\mu\cdot\omega}\) in \(L_\lambda\). The constructibly least such surjection agrees with the one in \(L\).
+\end{proof}
+
+\subsection{Conditions}
+
+A condition has bounded support in the successor cardinals \(\kappa=\mu^+>b\). We describe its data at row \(\kappa\). All strings and relations are coded by sets of ordinals using fixed tuple codings.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a string \(t_\kappa\) with domain \([\mu,\ell_\kappa)\), where \(\mu\le\ell_\kappa<\kappa\). A value consists of \(\mu\) bits. One component codes the least constructible well-order on \(\mu\) of type
+\[
+                            \min(C_\kappa\setminus(\xi+1))
+\]
+at argument \(\xi\). A second component is a single bit \(A_\kappa(\xi)\). If \(\kappa\) is a second successor, use also bits \(T_\kappa(\xi,d,e)\) for \(d,e<\mu\).
+
+\item There is a closed set \(J_\kappa\subseteq[\mu,\ell_\kappa]\) with minimum \(\mu\) and maximum \(\ell_\kappa\). For each successive pair \(\delta,\eta\) in \(J_\kappa\) there is a record \(X^\mu_\delta\subseteq\mu\) coding a well-order of \(\mu\) of type \(\eta\), together with \(t_\kappa\res\eta\) on this order. For instance one codes the order and the relation between its elements and the bit indices below \(\mu\), leaving the part of order type \(\mu\) empty in the latter relation. We require for \emph{every} \(\delta\in J_\kappa\), including the maximum,
+\begin{equation*}\tag{R}\label{eq:R}
+ \lambda>\delta,\quad \bad^b(\lambda),\quad
+ \Fit(\lambda,t_\kappa\res\delta)
+                 \quad\Longrightarrow\quad
+                    L_\lambda\models|\delta|\le\mu .
+\end{equation*}
+This is automatic at \(\delta=\mu\) and at any endpoint supplied by Lemma~\ref{lem:quick}. One need only check heights below \(\nu_\delta\), since at all greater heights and at \(\nu_\delta\) the required surjection is present.
+
+\item At row \(\kappa\) there is a set \(R_\kappa\) of fewer than \(\kappa\) pairs \((\delta,l)\) with \(\kappa\le\delta<\kappa^+\), \(l<\kappa\). Each such pair must satisfy
+\[
+           \delta\in J_{\kappa^+}\setminus\{\ell_{\kappa^+}\},
+                         \qquad X^\kappa_\delta(l)=0 .
+\]
+We use sets and their characteristic functions interchangeably.
+\end{enumerate}
+
+If \(\mu\) is singular impose two further conditions at \(\kappa=\mu^+\). For each \(\delta\in J_\kappa\setminus\{\ell_\kappa\}\), on a final segment of \(\beta=\gamma^+\in I_\mu\) the least
+\[
+           \xi\ge f^\mu_\delta(\beta)
+                 \quad\text{with}\quad T_\beta(\xi,d_\mu,e_\mu)=1
+\]
+exists and the following \(\gamma\) bits have been assigned. Writing this least \(\xi\) as \(m_\delta(\beta)\), require for each \(l<\mu\)
+\[
+          T_\beta(m_\delta(\beta)+1+l,d_\mu,e_\mu)=X^\mu_\delta(l)
+\]
+for all sufficiently large such \(\beta\). The bound may depend on \(l\). At the last point of \(J_\kappa\) require
+\begin{equation*}\tag{E}\label{eq:E}
+          \ell_\beta\le f^\mu_{\ell_\kappa}(\beta)
+                        \qquad\text{eventually on }I_\mu .
+\end{equation*}
+
+The trivial row has \(\ell_\kappa=\mu\), \(J_\kappa=\{\mu\}\) and no restraints or records. Requirement \eqref{eq:E} applies also at a trivial row. For any condition it is automatic sufficiently far above the support.
+
+Order the strings, closed sets and records by end extension, retaining every old record. Order the restraint sets by inclusion. When extending a string at \(\kappa\), require
+\[
+             A_\kappa(\xi)=0
+\]
+at every newly assigned \(\xi\in B^\kappa_{\delta,l}\) for \((\delta,l)\) in the \emph{old} \(R_\kappa\). This defines \(\QQ_b\). For regular \(s>b\) the order \(\QQ_{b,>s}\) is defined by omitting the rows through \(s\). All tests at a singular \(\mu>s\) concern final segments above \(s\).
+
+Restriction to rows above \(s\) is a projection. Indeed a stronger upper part can be attached to the unchanged lower part. The only requirement of the lower part on the upper one is that the pairs in \(R_s\) have corresponding zero records in row \(s^+\), and these persist. Conversely, a proposed lower part through \(s\) satisfying the internal row requirements can be joined to any upper part meeting precisely those obligations. The same assertions hold between two cutoffs. In particular two copies of identical lower data except for \(R_s\), with a common stronger upper part, admit the union of the two restraint sets.
+
+\begin{lemma}[Extension of the strings]\label{lem:extend}
+In \(\QQ_b\), or in \(\QQ_{b,>s}\), let \(p\) be given. On any bounded set of rows one may simultaneously
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item increase each length past any prescribed smaller ordinal,
+\item include any specified collection of permitted restraints from records of \(p\), of size less than \(\kappa\) at row \(\kappa\), and
+\item for fewer than \(\kappa\) prescribed triples \((\delta,l,\zeta)\) at row \(\kappa\) with \(X^\kappa_\delta(l)=1\) in \(p\) and \(\zeta<\kappa\), assign a new \(1\) on \(B^\kappa_{\delta,l}\) above \(\zeta\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a bounded interval from the bottom through a regular cardinal covering the support and all requirements. Increase each length in this interval by a single step in its closed set. For each singular \(\mu\) with \(\mu^+\) in the interval choose a final segment of \(I_\mu\) on which \eqref{eq:E} holds at the old endpoint. By Lemma~\ref{lem:tails} take them disjoint for each fixed pair \((d_\mu,e_\mu)\). On that segment prescribe a marker at \(f^\mu_{\ell_{\mu^+}}(\beta)\) for the old length and reserve the following \(\gamma\) positions for its record.
+
+At each \(\beta=\gamma^+\) the number of affected components is at most \(\gamma\), and the reserved positions are bounded below \(\beta\) by regularity in \(W\). Independently put the requested \(1\)'s in the \(A\) components. The relevant almost disjoint sets remain unbounded and their pairwise intersections remain bounded. Since fewer than \(\kappa\) old restraints apply at \(\kappa\), each positive requirement can be met. Put zeros in all other new \(A\) positions.
+
+Choose the new lengths in increasing order, taking endpoints from Lemma~\ref{lem:quick} beyond all prescribed bounds and positions. At \(\kappa=\mu^+\) with \(\mu\) singular, the new length function \(h\) on the rows in \(I_\mu\) is already given. We claim there is \(g\in L_{\mu^+}\) with
+\[
+                      h(\beta)<g(\beta)<\beta
+                       \quad\text{eventually on }I_\mu .
+\]
+In \(W\) there is no \(0^\#\), by \eqref{eq:ground} and absoluteness of \(L\) and \cite[Corollary~18.3]{Jech}. Use Jensen covering \cite[Theorem~18.30]{Jech} on the range of \(h\), padded to uncountable size, to obtain \(Y\in L\) containing it with
+\[
+                  |Y|^W\le\max\{|d_\mu|^W,\omega_1^W\}<\mu.
+\]
+Here \(\omega_1^W=(b^+)^L\) and \(\mu\) is a limit cardinal. Intersect \(Y\) with \(\mu\). At sufficiently large \(\beta\in I_\mu\), \(g(\beta)=\sup\{\xi+1:\xi\in Y\cap\beta\}\) works, by regularity. This constructible function on \(I_\mu\) lies in \(H_{\mu^+}^L=L_{\mu^+}\). Choose the new endpoint \(\eta\) so high that \(g\in L_{\nu_\eta+\mu\cdot\omega}\). Then \eqref{eq:f} gives \eqref{eq:E}.
+
+The rows \(\mu^+\) with singular predecessor are never second successors. Thus their new strings can be filled in completely before their records are written into the reserved positions below. Fill those positions, complete the remaining strings and choose their records. All new endpoints satisfy \eqref{eq:R} by construction. The singular requirements for old records persist, and those strictly above the interval are unchanged on a final segment. Adding the requested restraints finishes the proof.
+\end{proof}
+
+\section{Decoding in a transitive set}\label{sec:decoder}
+
+By a full string on row \(\mu^+\) we mean one of length \(\mu^+\), with closed unbounded \(J_{\mu^+}\) and a record for every member of \(J_{\mu^+}\). The decoding rule at regular \(\mu>b\) is
+\begin{equation}\label{eq:read}
+ X^\mu_\delta(l)=1
+ \quad\Longleftrightarrow\quad
+ \{\xi\in B^\mu_{\delta,l}: A_\mu(\xi)=1\}
+                   \text{ is unbounded in }\mu .
+\end{equation}
+At singular \(\mu\) use the eventual values in the marked blocks of Section~\ref{sec:rows}.
+
+\begin{lemma}\label{lem:gap}
+Suppose \(\lambda>b\), \(\bad^b(\lambda)\) holds and \(L_\lambda\models\Zbase\). Then
+\[
+                       \sigma<\lambda<(\sigma^+)^L
+\]
+for an \(L\)-cardinal \(\sigma\ge b\). Through \(\sigma\) the cardinals, regularities and cofinalities are computed correctly by \(L_\lambda\). The supports \(I_\mu\) at singular \(\mu\le\sigma\) can be computed there uniformly.
+\end{lemma}
+\begin{proof}
+A regular \(L\)-cardinal above \(b\) belongs to \(S_b\). At a limit \(L\)-cardinal the corresponding level has no largest infinite cardinal. This proves the first assertion. Use \(L_\sigma=H_\sigma^L\) for the computations below \(\sigma\), using condensation also when \(\sigma\) is singular. The indices \(e_\mu\) at singular \(\mu\le\sigma\) are computed from the set structures \(L_\mu\) by Lemma~\ref{lem:indices}. In particular the set satisfaction calculation at \(\sigma\) is available in \(L_\lambda\). A true regular cardinal remains regular in the smaller structure.
+
+Suppose \(\sigma\) is singular but \(L_\lambda\) regards it as regular. The set \(L_\sigma\) has all required power sets by \(\GCH\) in \(L\) and the strong limit property. For Collection in \(L_\sigma\), use in \(L_\lambda\) its set satisfaction relation to select witnesses in \(L_\sigma\) on any given domain there. The domain has size below \(\sigma\) and hence the levels of the witnesses have a common bound below \(\sigma\) by the supposed regularity. Thus \(L_\sigma\models\ZFC\), contrary to \eqref{eq:ground}. Consequently \(L_\lambda\) recognizes singularity. The length of a strictly increasing cofinal sequence of regular length below \(\sigma\) in that model is still regular in \(L\), so is the true cofinality. With the indicated parameters, the least constructible cofinal sequences of second successors therefore agree as well.
+\end{proof}
+
+The following lemma applies also to transitive collapses of systems of strings. In it the designated cardinals may be cardinals of an initial segment of \(L\).
+
+\begin{lemma}\label{lem:recover}
+Let \(N=L_\lambda[u]\), with \(\Fit(\lambda,u)\), and write \(D=L_\lambda\). Let \(\sigma<\lambda\) be a cardinal of \(D\). Suppose there are full strings as above on successive rows, ending in a row of predecessor \(\sigma\) and length \(\rho>\lambda\). Suppose the earlier row indices and predecessors are computed in \(D\), and that the following conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Either an initial full row below \(\lambda\) belongs to \(N\), or there is a rule over \(N\) for reading the records at the first row, using parameters in \(N\).
+
+\item The records at the subsequent rows are read from the earlier full strings by \eqref{eq:read} or by the singular rule, as appropriate. At singular predecessors the supports and index pairs are uniformly computable in \(D\) with fixed parameters. Bounded omissions of rows below the initial one are allowed in the singular rule.
+\item At each row to be decoded, for \(\delta<\lambda\) in its closed set, if the string below \(\delta\) belongs to \(N\), then \(D\) computes \(|\delta|\le\mu\) for the predecessor \(\mu\) of that row. In this case the relevant definitions of the almost disjoint sets and of \eqref{eq:f} in \(D\) agree with the ones used in the records. In the first-row alternative of \textup{(i)} the rule need work only in this case.
+\end{enumerate}
+Then every proper initial segment of the last string of length less than \(\lambda\) is in \(N\). If its first component at \(\xi\) codes the least point of a closed \(C\subseteq\rho\) strictly above \(\xi\) by a well-order of that type, then \(\lambda\in C\).
+\end{lemma}
+\begin{proof}
+Use \(\sigma\) as a parameter. In \(N\), its constructible class is \(D\). Proceed by recursion on the rows through the indicated predecessors. At a row of predecessor \(\mu\) start with \(\delta=\mu\) and the empty string. At a point \(\delta\) already reached, (iii) gives the parameters for reading the next record. At a singular predecessor the assertion that a fixed bit is eventually \(1\) is a set computation using the sequence of earlier strings. All sufficiently large required rows occur after the initial row. Thus in each case the recovered subset of \(\mu\) belongs to \(N\) by Separation.
+
+The relation coded by the record is a genuine well-order. Its order type, taken in \(N\), is the true next point of the closed set, and the record supplies the full string below that point. In particular no jump from below \(\lambda\) can reach or pass \(\lambda\). At limits take suprema of the points and unions of the strings. This is a definable recursion, with a default value on any invalid input. At a row below the last one the recursion may be stopped at its index, since the points are strictly increasing and cofinal. Collection gives the sequence of full strings up to each such row and through all predecessors of the last row. At the last row the same recursion for each length below \(\lambda\) suffices. There is no requirement that the last string itself belong to \(N\).
+
+For \(\sigma\le\xi<\lambda\) the first component at \(\xi\) now belongs to \(N\). Its order type must be less than \(\lambda\). Thus \(C\cap\lambda\) is cofinal in \(\lambda\), proving the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:bottom}
+Suppose in an extension with the same ordinals we have \(G\) and full strings on all rows of the column \(b\), with the first components prescribed by the \(C_\kappa\), satisfying \eqref{eq:R} at every listed point and the two decoding rules. Suppose also that the bottom row with its records is a set in the extension. A further set forcing supplies a real satisfying \eqref{eq:goal}.
+\end{proposition}
+\begin{proof}
+Use the initial collapse to fix a bijection \(c:\omega\to b\), given by a real coding a well-order. For \(\delta\in[b,b^+)\) and \(l<b\) code the comparison induced by the least constructible surjection \(b\to\delta\), together with \(l\), by a real using \(c\). The indices of its finite initial segments form an infinite subset \(D_{\delta,l}\) of \(\omega\). Distinct pairs give almost disjoint sets.
+
+Force a real \(z\) by finite binary strings together with finite sets of pairs \((\delta,l)\) for which \(X^b_\delta(l)=0\), increasing both parts and prohibiting new \(1\)'s on the sets of old pairs. Adding a zero pair is dense, and for a one pair writing a \(1\) arbitrarily late on its set is dense by almost disjointness. Thus
+\[
+                   X^b_\delta(l)=1\quad\Longleftrightarrow\quad
+                         |z\cap D_{\delta,l}|=\aleph_0
+\]
+at every record of the bottom row.
+
+Let \(y\) join \(z\) with the code of \(c\). Suppose that \(\lambda>b\) is bad and \(N=L_\lambda[y]\) satisfies the height test. Then \(L_\lambda\models\Zbase\) by taking the empty parameter. Use \(\sigma\) from Lemma~\ref{lem:gap}. At any listed \(\delta<\lambda\) whose string prefix belongs to \(N\), Lemma~\ref{lem:fit} and \eqref{eq:R} give the size bound in \(L_\lambda\). Hence \(N\) computes the indicated \(D_{\delta,l}\) at the bottom, and Lemmas~\ref{lem:locparam} and~\ref{lem:gap} give the other parameters. Lemma~\ref{lem:recover} yields \(\lambda\in C_{\sigma^+}\subseteq S_b\), a contradiction.
+\end{proof}
+
+\section{Presentations of class forcings}\label{sec:pres}
+
+All objects in the definitions below are given by sets in \(L\). The conditions of a forcing form a definable class. By a \emph{cut} we mean a second successor cardinal \(s=u^+\) above all the parameters \(b\) of the columns in question, with \(u\ge b\). In particular \(u\) is regular. For a single column let
+\[
+                        \BB_b(s)=\RO(\PP_{b,s}),
+\]
+where the second subscript on \(\PP\) denotes the prefix through that ordinal.
+
+\subsection{Terms on a Boolean value}
+
+For \(e\in\BB_b(s)\) a term above \(s\) on \(e\) consists of
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a preliminary tail \(p\) on the coordinates above \(s\), given by the restricted names of Section~\ref{sec:prelim}, valid on \(e\),
+\item a \(\PP_{b,\infty}\)-name \(\dot q\) for a condition of \(\QQ_{b,>s}\), valid on \(e\) with \(p\) imposed, and with support bounded by a ground ordinal there.
+\end{enumerate}
+Validity of \(p\) means that for every prefix condition \(c\) with Boolean value below \(e\), the concatenation \(c*p\) is a preliminary condition. For a set endpoint \(Y\) bounding \(p\) let
+\[
+                 e[p]=\bigvee\{\lv c*p\rv_{\PP_{b,Y}}:
+                         c\in\PP_{b,s},\
+                         \lv c\rv_{\PP_{b,s}}\le e\},
+\]
+where the double bars denote the Boolean value of a condition. This asserts that the prefix lies in \(e\) and the ensuing generic realizes \(p\). Values at different bounding endpoints correspond under the complete embeddings. This notation also applies to an initial interval of \(p\). In particular \(e[p\res r]\in\BB_b(r)\) for \(r>s\), where the restriction here and below includes \(r\). It projects onto all of \(e\) since any earlier prefix may be spliced to the tail. The notation \(\dot q\) always denotes a set name.
+
+Require the following normalization. For each higher cut \(r=v^+\), on \(e[p]\) the entire \(\dot q\) through \(r\), including \(R_r\), is given by a \(\PP_{b,v}\)-name. Denote this class of terms by \(\mathcal T_{b,s}(e)\). For terms \((p',\dot q'),(p,\dot q)\) on \(e\), extension requires \(c*p'\le c*p\) for every such \(c\), and forced extension \(\dot q'\le\dot q\) on \(e[p']\). Identify mutually extending terms, taking least constructible representatives. In particular there is a unique term on zero. This convention gives literal restriction maps to smaller Boolean values. We refer to the term with empty preliminary tail and trivial rows as the trivial term.
+
+\begin{lemma}\label{lem:normal}
+The normalization can be obtained by strengthening the preliminary tail alone. Terms can be combined on any partition of \(e\) in \(\BB_b(s)\). At a higher cut \(r=v^+\), the data through \(r\) have a set of representatives. Omitting the top restraint set \(R_r\), at most \(r\) representatives suffice.
+\end{lemma}
+\begin{proof}
+The preliminary middle interval uses at most \(r\) possibilities, by the restricted name sizes. In the preliminary extension the row data through \(r\), except for \(R_r\), have hereditary size at most \(v\). All earlier restraints refer to ordinals below \(r\). These data can be coded by a relation on \(v\) with a marked point, to be decoded by transitive collapse. The remaining \(R_r\) is coded by at most \(v\) pairs of ordinals below \(r^+\), with a domain code. Choose names for the codes, using default values off the given event. These choices can all be made in a sufficiently long set prefix. Indeed the names already given have set support, and the properties of the row data used here are absolute to a sufficiently long prefix containing them and the relevant clubs. Equivalently use set forcing for the codes at such a prefix.
+
+Apply Lemma~\ref{lem:diag} at the regular predecessors \(v\) simultaneously, using only cuts up to and including a cut bounding the support. Larger cuts need no further reduction. For a Boolean event first work on a maximal antichain below \(e\) and mix back at \(s\). Nice names for relations on \(v\) over a forcing of size at most \(v\) number at most \(2^v=r\). The names including the restraint data likewise form a set. The same argument applies to an unrestricted initial two-step condition \((p,\dot q)\) for the whole column, starting the reductions at \(b\). A bound on the support can be forced first whenever necessary.
+
+To combine terms use preliminary mixing at \(s\), and mix the row names on the same alternatives. All upper readings survive, since they use prefixes at least \(s\). At most \(s\) nonzero alternatives occur. This also bounds the combined support.
+\end{proof}
+
+A term has an exact decomposition at a higher cut \(r\). Its middle part consists of \(p\res r\) and the row data on \((s,r]\) on the event \(e'=e[p\res r]\). Its remaining term is in \(\mathcal T_{b,r}(e')\). The middle row data retain the normalization at all intervening cuts. To see that they are well-defined on \(e'\), observe that their names depend only on the prefix through \(r\). Any condition in \(e'\) can be joined to the remaining preliminary tail. Hence all comparisons between such names forced on \(e[p]\) hold on \(e'\). The row tests in the interval use only clubs in the interval and computations absolute over the same ordinals. The sole remaining requirement on the upper term is that the pairs in \(R_r\) be supported by zero records at \(r^+\). Conversely those middle data and any such upper term concatenate to a normalized term. The same argument for comparisons shows that the order decomposes into extension of the middle data and extension of the upper terms on the surviving events.
+
+\subsection{The forcing associated to a presentation}
+
+\begin{definition}\label{def:pres}
+A presentation \(A\) at \(s\) consists of a set of labels \(J\) with types \(b_i\) as above, a set preorder \(D\), and for each \(d\in D,\ i\in J\),
+\[
+                e_i(d)\in\BB_{b_i}(s),\qquad
+                R_i(d)\subseteq[s,s^+)\times s
+                   \quad\text{on }e_i(d).
+\]
+Here \(R_i(d)\) is a prefix name. If \(d'\le d\), then
+\(e_i(d')\le e_i(d)\) and \(R_i(d')\supseteq R_i(d)\) on \(e_i(d')\).
+A condition in \(A\) is a tuple
+\[
+            (d,(h_i)_{i\in J}),\qquad
+                 h_i\in\mathcal T_{b_i,s}(e_i(d)).
+\]
+The first higher row of \(h_i\) must have zero records for all pairs in \(R_i(d)\), forced on its preliminary event. We omit lower data \(d\) with no such tuple. An extension strengthens \(d\) and strengthens each term on the resulting event. All tuples are in the ground.
+\end{definition}
+
+We use \(A\) also for its forcing. A larger cut \(r\) gives the same preorder, up to the stated identifications. Adjoin to \(d\) the middle data of the preceding decomposition, with the requirements \(R_i(d)\) now checked in row \(s^+\). Use the new events \(e_i(d)[p_i\res r]\) and the actual top restraints at \(r\). Every lower order at the old cut is allowed. At the new cut only those restrictions on the intervening data that result from the term definitions and the old requirements are imposed. In particular, at a still larger cut one may append to the last club stems and increase the last restraint sets provided that the required records exist.
+
+Set forcings are presentations with no columns. A cone is a presentation, by taking the cut above the support of its vertex and restricting the lower order. Here and subsequently an upper term may always be taken trivial above a sufficiently large cut for any \emph{given set} of conditions. A set product of presentations, taken in \(L\), is a presentation after passage to a common cut. Indeed take the product of the lower orders and disjoint unions of labels. The projection onto a subproduct is complete by coordinatewise extension.
+
+For the single column \(b\) take the normalized conditions of \(\PP_{b,\infty}*\dot\QQ_b\). At a cut \(s\) the lower data are the actual preliminary prefix \(p\res s\) and the normalized names for the rows through \(s\), with the order described above. The event is membership of that prefix in the generic, and the obligations are \(R_s\). This gives a presentation, denoted \(\EE_b\). To make this precise one may retain the actual prefix as a lower condition and identify row names only on its event. There is a set of representatives of the lower data by Lemma~\ref{lem:normal}. For this application include in the normalization all cuts down to the first one above \(b\). Extensions of the preliminary part alone remain possible. A demand of Lemma~\ref{lem:extend} can be met by strengthening the preliminary condition to choose a name for the extension and then normalizing. Indeed, by the forcing theorem for \(\PP_{b,\infty}\), the preliminary conditions choosing such a name are dense, and normalization leaves the row values unchanged on the stronger event.
+
+\begin{proposition}\label{prop:single}
+In a generic extension by \(\EE_b\) satisfying the forcing theorem and Separation and Collection with the generic predicate, the hypotheses of Proposition~\ref{prop:bottom} hold.
+\end{proposition}
+\begin{proof}
+The preliminary portions generate a \(\PP_{b,\infty}\)-generic filter by the prefix extension observation. Evaluate each row name in that filter and take the unions along the full generic. They give sets at any fixed row, by Separation on the sets of possible entries and records, or by taking a longer condition for each bounded initial segment. In particular the closed sets in the rows are unbounded by Lemma~\ref{lem:extend}, and closed by end extension. All recorded initial segments retain \eqref{eq:R}. A jump at a singular predecessor already has its eventually correct blocks in the condition recording it. A zero at a regular predecessor above \(b\) is eventually restrained. A one has occurrences arbitrarily far out on the specified set by part (iii) of Lemma~\ref{lem:extend}. For a fixed pair and bound, below any condition recording the bit these requirements are dense, by the preceding observation on preliminary names. This gives \eqref{eq:read}. The assertions about the clubs are inherited from the preliminary generic.
+\end{proof}
+
+\subsection{Lower data at a larger cut}
+
+For \(r=v^+>s\) a cut, write \(d_r(p)\) for all the lower data of a condition \(p\) at \(r\). Write \(d_r^-(p)\) for those data with just the \(R_r\)'s removed, keeping the entire old lower condition. Use the equivalence of names on the indicated events and take least representatives separately for the data retained. For \(v\) larger than the cardinalities of \(D,J\), there are at most \(r\) possibilities for \(d_r^-(p)\). Indeed Lemma~\ref{lem:normal} gives at most \(r\) per label, and \(r^{|J|}=r\) in \(L\). For each such value \(x\) there is a bound \(\zeta_x<r\) on all possible entries of the preliminary stems at \(r\), over all its labels. This follows from regularity and the size restriction on those names.
+
+We will also need the following variant at \emph{one specified} \(r\). Start with the data at \(s\), allowing a second shrinking event \(f_i(d)\le e_i(d)\), with the obligations at \(s\) required only on \(f_i(d)\). Take the preliminary part on \(e_i(d)\) throughout \((s,r]\), but the row part on \(f_i(d)\) only, with all the same normalization and ordering rules there. At \(r\) this gives a presentation in the sense of Definition~\ref{def:pres}. The event for its entire upper term is
+\[
+                         e_i(d)[p_i\res r].
+\]
+Impose the actual top restraints only on \(f_i(d)[p_i\res r]\), with the empty requirement elsewhere. The same bounds on \(d_r^-\) and \(\zeta_x\) hold. We refer to this variant in Lemma~\ref{lem:joint} and Section~\ref{sec:perfect}. Even on alternatives with no rows in the middle interval, the preliminary coordinate at \(r\) is available.
+
+\section{Simultaneous reduction for presentations}\label{sec:joint}
+
+Write \(p'\le_r p\) if \(p'\le p\) and \(d_r(p')=d_r(p)\). The notation in this section refers to the data at the specified larger cut, including every actual restraint there.
+
+\begin{lemma}\label{lem:joint}
+Let \(A\) be a presentation at \(s\) and \(r=v^+>s\) a cut with \(v>|D|,|J|\). The assertion also applies to the two-event variant just defined at this \(r\). Suppose \(p\in A\) and \(\langle D_\alpha:\alpha<r\rangle\) is a definable sequence of dense open subclasses. There exist \(q\le_r p\) and sets \(U_\alpha\subseteq D_\alpha\) of size at most \(r\), predense below \(q\), such that for \(w\le q\) and \(a\in U_\alpha\),
+\begin{equation}\label{eq:test}
+                         d_r(w)\le d_r(a)\quad\Longrightarrow\quad w\le a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each pair \((\alpha,x)\) with \(\alpha<r\) and \(x\) a possible \(d_r^-\), assign a distinct index \(i<r\) of cofinality \(v\) above \(\zeta_x\). There are \(r\) such indices above each bound. The assigned indices are in \(S_{b_j}\) for every label \(j\). At each step \(i<r\) in column \(j\) the active alternatives are precisely those on which \(i\in C_r^j\), restricted to the current domain at \(r\). Every operation on the names in column \(j\) uses its own preliminary forcing. We shall not take intersections of clubs from different generic extensions.
+
+\smallskip\noindent
+\emph{Elementary substructures.}
+Let \(z\) contain all fixed parameters, the assignment, enumerations of the labels and the initial condition, and a starting bound on their hereditary sizes, ranks and supports. For a sufficiently large fixed \(m\) let \(\chi_i\), \(i<r\), be successively the least limit cardinals strictly above this bound and the supremum of the earlier terms with
+\[
+                               L_{\chi_i}\prec_{\Sigma_m}L .
+\]
+Use finite reflection in \(L\). For each cardinal \(\mu\) with \(r\le\mu<\chi_i\) put
+\[
+ H_i^\mu=\Hull^{L_{\chi_i}}\bigl(\mu\cup\{\mu,\mu^+,z\}\bigr)
+\]
+using the full elementary Skolem functions of the ordered set structure with its canonical constructible order. The hull has size \(\mu\). Each later hull at the same \(\mu\) contains the earlier ones as elements and as subsets. Indeed \(i<r\le\mu\), and each later level computes the earlier \(\chi_i\)'s by the same finite correctness test relative to itself. The bounded initial sequences exist there since \(L_{\chi_j}=H_{\chi_j}^L\). The earlier hulls are computed by set satisfaction and their size gives containment pointwise. The tables of earlier hulls, with all the smaller cardinal parameters, are likewise elements of the next hulls.
+
+Here and below the choice of \(m\) can be made before starting the recursion. A single step, including a step at a limit, will be specified using the earlier history, levels and hull tables as set arguments, with no mention of \(m\). Use a bound for the fixed formulas giving these operations, their least witnesses and the relevant forcing relations. Include the formulas expressing that a history satisfies those rules with the supplied sequence of levels. To recover the history through \(i\) in \(L_{\chi_{i+1}}\), first identify \(\chi_i\) by the index test, and recover the previous levels also by set satisfaction in \(L_{\chi_i}\).
+ The assertion of existence of the history with these levels as parameter reflects by the choice of \(m\). Its defining operations are absolute there by the same choice. The test of \(\Sigma_m\)-correctness is used to identify the levels only, and need not itself be one of the reflected formulas. In particular the history through step \(i\) and all of its specified outputs belong to every \(H_{i+1}^\mu\) in the indicated range. The input \(z\) can include a fixed integer specifying the chosen finite correctness test.
+
+\smallskip\noindent
+\emph{The successor step.}
+All steps are pure at \(r\). Work above \(r\) on the fixed events of \(p\) at \(r\). On the active alternatives in each column make the following extensions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At each regular \(\kappa\in(r,\chi_i)\) push the preliminary maximum strictly past
+\[
+       d_i(\kappa)=\sup\{\xi+1:\xi\text{ occurs at coordinate }\kappa
+                   \text{ of a name sequence in }H_i^r\}.
+\]
+Here we allow arbitrary bounded sequences of the restricted preliminary names, including the tails occurring in terms. These bounds are below \(\kappa\), and strictly increase for a fixed \(\kappa\) once it is in range. The next hull computes the entire previous vector and contains one sequence of singleton names simultaneously above all its entries. The particular coordinate need not belong to the hull.
+\item Apply Corollary~\ref{cor:poss} to the lists of all preliminary set names in \(H_i^\mu\), for all \(r\le\mu<\chi_i\), using totalized ordinal values. These names can be taken over the set prefix through \(\chi_i\), enlarging the common set endpoint if necessary. Keep the resulting ground table of possibilities, indexed by \(\mu\) and name.
+\item At each row \(\gamma\in(r,\chi_i)\) take as lower bound on the new length the supremum of
+\[
+              \bigcup\{H_i^\mu\cap\gamma:r\le\mu<\gamma,\
+                                             \gamma\in H_i^\mu\}.
+\]
+Use also this bound for the positive occurrences requested below. For all pairs \((\delta,l)\) in those hulls recorded at \(\gamma^+\) in the current condition, require the corresponding restraint at \(\gamma\) if the bit is zero and a new occurrence above the bound if it is one. In particular at \(\gamma=\mu^+\) the bound includes \(\sup(H_i^\mu\cap\mu^+)\). The total number of relevant ordinals and pairs at \(\gamma\) is at most its ground predecessor, since there are at most that many hulls each of at most that size. Lemma~\ref{lem:extend} applies to the part strictly above \(r\).
+\end{enumerate}
+
+In (b) one may first fill a term trivially outside its event. Apply the reduction with prefix \(r\) and restrict back. In (c) use the preliminary forcing theorem below the current term, choosing a name for a suitable extension on each of a maximal antichain of prefix alternatives and strengthening the preliminary tail as needed. Such prefixes are dense on the given event, by splicing followed by a full preliminary extension choosing a name. Bound its support on each alternative and normalize by Lemma~\ref{lem:normal}. Mix back at \(r\). There are only set many choices, all made by the constructible well-order. Leave the terms unchanged on inactive alternatives. These operations preserve all obligations at \(r\).
+
+Let \(u_i\) be the resulting condition. If \(i\) was assigned to \((\alpha,x)\) and there is a condition
+\begin{equation}\label{eq:select}
+               a\in D_\alpha,\qquad a\le u_i,\qquad d_r^-(a)=x ,
+\end{equation}
+choose the least such \(a=a_i\). In each column \(j\) insert the term of \(a_i\) above \(r\) on
+\[
+                         e_j^r(a_i)\wedge [\,i\in C^j_r\,],
+\]
+where \(e_j^r\) is the event of the lower data at \(r\). Retain the term of \(u_i\) elsewhere. This is a strengthening since the inserted term extends the old one on that event. In particular it still supplies all records required by the unchanged lower data of \(p\). Let \(p_i\) denote the result, taking \(p_i=u_i\) if there was no selection. This is the only step involving a choice across columns. It chooses a ground tuple, after which the insertion is made separately in each preliminary forcing. We use the construction at limits in Section~\ref{sec:union} below.
+
+\smallskip\noindent
+\emph{Completion of the reduction assuming the limit lemma.}
+Lemma~\ref{lem:union} gives a pure lower bound at each nonzero limit \(\tau\le r\) by the specified unions. Use the final one for \(q\). For each chosen \(a_i\) append \(i\) to every preliminary \(r\)-stem on its domain, leaving everything else fixed. This is possible since the stems are bounded by \(\zeta_x<i\) and \(i\in S_{b_j}\) in every column. Precisely, append the point on the old event at \(s\) wherever the middle preliminary term is required. The new middle term is stronger and any lower row names are still valid. Let \(a_i^+\) be the resulting member of \(D_\alpha\). Use all such \(a_i^+\) for \(U_\alpha\).
+
+If \(w\le q\) and \(d_r(w)\le d_r(a_i^+)\), every surviving alternative is in the event on which we inserted the upper term of \(a_i\). Consequently \(w\le a_i^+\), proving \eqref{eq:test}. For predensity, given \(w\le q\), first take \(w'\le w\) in \(D_\alpha\) and put \(x=d_r^-(w')\). At the index assigned to \((\alpha,x)\), \(w'\) itself witnesses the existence in \eqref{eq:select}, since \(w'\le q\le u_i\). Append \(i\) to the stems of \(w'\) as well. The resulting upper terms extend those of \(a_i^+\), and the lower parts agree except for their top restraints. Take the union of those restraints. All required records are present in the stronger upper terms and the strings at \(r\) were identical. This gives a common extension of \(w'\) and \(a_i^+\).
+\end{proof}
+
+\section{Verification at limits}\label{sec:union}
+
+\begin{lemma}\label{lem:union}
+In the construction of Lemma~\ref{lem:joint}, at every nonzero limit \(\tau\le r\) the following prescriptions give a condition below all the preceding ones, pure at \(r\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Take the unions of the preliminary club names above \(r\), adjoining the supremum of the maxima wherever they do not stabilize.
+\item Take unions of the strings, the records and the restraint sets above \(r\), closing each \(J_\kappa\) by its supremum.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Argue by induction on the construction. Fix a column, write \(b\) for its type, and work on its event at \(r\). Put
+\[
+                         \Lambda=\sup_{i<\tau}\chi_i .
+\]
+On the alternatives where the active indices are bounded in \(\tau\) all values have stabilized, since the active set is closed below \(r\). On the other alternatives \(\cf^L\tau\ge b\). At each regular \(r<\kappa<\Lambda\) the pushes at the active indices and the membership of the outputs in \(H_{i+1}^r\) give the supremum \(\sup_{i<\tau}d_i(\kappa)\), using the final interval where defined. The vector is strictly increasing there. Thus the supremum is below \(\kappa\) and belongs to \(S_b\). As in Lemma~\ref{lem:pureP} append it on the cofinal alternatives. No coordinate at or above \(\Lambda\) has been used. The restricted names have the required sizes, since \(r<\kappa\). This proves (i).
+
+Fix a preliminary generic through the just obtained condition on an alternative of cofinal activity. We verify (ii) in its extension \(W\). All earlier stages of the recursion have already been verified. In particular our use of the records from these stages does not presuppose the existence of a final lower bound at \(r\).
+
+\smallskip\noindent
+\emph{The ground traces.}
+For each cardinal \(\mu\in[r,\Lambda)\) set
+\[
+          H=H^\mu=\bigcup_{\substack{i<\tau\\ \mu<\chi_i}}H_i^\mu,
+           \qquad \kappa=\mu^+,\qquad \delta=H\cap\kappa .
+\]
+The intersection with \(\kappa\) is an ordinal, by the ground surjections onto ordinals below \(\kappa\) and \(\mu\subseteq H\). It is strictly below \(\kappa\). The hulls and \(H\) are ground sets, since \(\tau\) is a ground ordinal. We have \(H\prec_{\Sigma_m}L_\Lambda\), by the finite correctness of the individual levels and elementarity of their hulls. More explicitly, the hulls agree on the \(\Sigma_m\) formulas with parameters from earlier hulls and have witnesses in the same hull for existential instances true in its level. Induction through the \(m\) blocks gives the assertion for their union. Write bars for images under the transitive collapse of \(H\), and \(\bar\Lambda=\otp(H\cap\Ord)\).
+
+For \(i<\tau\) we have \(\chi_i\in H\), since it belongs to a later hull. The trace \(H\cap L_{\chi_i}\) is fully elementary there, by the set satisfaction relation and definable Skolem functions for \(L_{\chi_i}\) in \(L_\Lambda\). Its collapse is \(L_{\bar\chi_i}\) by condensation. These traces are cofinal in \(H\), so their union shows that the collapse of \(H\) is \(L_{\bar\Lambda}\). For \(i<j<\tau\) the calculation of the earlier \(\chi_i\)'s in \(L_{\chi_j}\), including the correctness test, transfers to \(L_{\bar\chi_j}\) by this full elementarity. In particular \(L_{\bar\chi_i}\prec_{\Sigma_m}L_{\bar\chi_j}\). Passing to the union gives \(L_{\bar\chi_j}\prec_{\Sigma_m}L_{\bar\Lambda}\). Thus the same sequence of \(\bar\chi_i\)'s is definable over \(L_{\bar\Lambda}\) by the original recursion from the collapsed parameters. Each bounded part needed to identify an individual term is already present at a later collapsed level.
+
+Two consequences will be used. First,
+\begin{equation}\label{eq:cof}
+                 \eta\in H\cap S_b\quad\Longrightarrow\quad
+                                    \bar\eta\in S_b .
+\end{equation}
+If \(\cf^L\eta\le\mu\), use a cofinal map in \(H\) with its domain included in \(H\). If \(\cf^L\eta>\mu\), the ordinals \(\sup(H_i^\mu\cap\eta)\) strictly increase once \(\eta\in H_i^\mu\), since the next hull contains the preceding hull as an element. Their supremum has ground cofinality \(\cf^L\tau\ge b\), and this is also the cofinality of \(\otp(H\cap\eta)\).
+
+Second,
+\begin{equation}\label{eq:short}
+ \begin{aligned}
+        &L_{\bar\Lambda}\models \delta=\mu^+,\\
+        &\lambda>\bar\Lambda,\quad L_\lambda\models\Zbase
+                \quad\Longrightarrow\quad
+                    L_\lambda\models|\delta|\le\mu .
+ \end{aligned}
+\end{equation}
+The first assertion follows by collapse of the true ground computation. In particular \(\bar\kappa=\delta\) and \(\mu\) was fixed. For the second, work in \(L_\lambda\) with \(\bar\Lambda\) as a parameter. Reconstruct the collapsed levels by set satisfaction. For sufficiently late \(i\), the image of \(H_i^\mu\) is the full hull in \(L_{\bar\chi_i}\) generated by \(\mu\) pointwise and \(\mu,\delta,\bar z\). Indeed the original hull belongs to a later hull as an element and a subset, and the Skolem construction transfers under the collapse. Its intersection with \(\delta\) is precisely \(H_i^\mu\cap\kappa\), which was fixed pointwise. Thus \(L_\lambda\) can form a sequence of at most \(r\le\mu\) ordinals below \(\delta\) with supremum \(\delta\). Each is already of size at most \(\mu\) in \(L_{\bar\Lambda}\). Collection and Choice in \(L_\lambda\) give the result.
+
+\smallskip\noindent
+\emph{Lifting the traces.}
+Let \(G\) denote the preliminary generic and \(H[G]\) the evaluations of the preliminary names in \(H\). Then
+\begin{equation}\label{eq:lift}
+                   H[G]\cap\Ord=H\cap\Ord .
+\end{equation}
+Indeed each name in \(H\) occurs in an active hull, since the active indices are cofinal. The table in step (b) belongs to the next hull, as does the individual entry for \(\mu\) and the name. Here we take the single table for the preliminary condition filled out by the trivial tail on the unused alternatives, before restriction back to the active event. The entry has size at most \(\mu\), so all its elements belong to the next hull, by a surjection from \(\mu\) in that hull when the entry is nonempty. This proves \eqref{eq:lift}.
+
+We give details of the elementarity used with this lift. For any sufficiently large regular \(\rho\in H\cap\Lambda\), the generic \(G_\rho\) meets every dense subset of \(\PP_{b,\rho}\) in \(H\) in a member of \(H\). Apply \eqref{eq:lift} to the name for the least index of a member in the generic in a ground enumeration of that dense set in \(H\).
+
+In particular for sufficiently large regular \(\rho\) in the trace we have
+\[
+              H[G]\cap H_\rho^W\prec H_\rho^W ,
+\]
+also with the ground predicate and the clubs below \(\rho\). To see this, the set structure on the right is already computed over the prefix through \(\rho\), by Lemma~\ref{lem:pclass}. Use a set name for it in \(H\), obtained for instance from the names for pointed relations on ordinals below \(\rho\). All needed set forcing relations, names for the predicates, and satisfaction for the indicated structure can be calculated in a sufficiently large later \(L_{\chi_j}\). For names of parameters in \(H\), increase the set endpoint in \(H\) if necessary to include their supports. The dense set deciding the existential test and choosing a name for a witness in the affirmative case belongs to \(H\), with a ground choice function for the names. Meeting it in \(H\) gives a witness in \(H[G]\). This is the elementary substructure criterion. It also shows that the collapse of the lift extends the ground collapse, since an element of a ground set in \(H\) that lies in the lift has its index in a ground enumeration in \(H\), by \eqref{eq:lift}. We continue to use bars for this collapse on the relevant set structures.
+
+Each of the earlier upper row conditions in the chosen column, evaluated at \(G\), belongs to \(H[G]\). This follows from the history calculation in the proof of Lemma~\ref{lem:joint} and the inclusion of the label enumeration in \(z\). For any regular row \(\gamma\in H\) above \(r\), the union of the collapsed earlier strings has length \(\bar\gamma\). Indeed each earlier length is in the trace and each element of \(H\cap\gamma\) is eventually passed by a push in (c). The closed sets of the rows are cofinal for the same reason. They are closed below the supremum by end extension.
+
+In particular for \(\gamma=\kappa=\mu^+\) the uncollapsed union has length exactly \(\delta\), since \(H\cap\kappa\) is an initial segment. The collapsed full string on this row is the same string, as its positions are below \(\delta\) and its bits indexed below \(\mu\). The union of the earlier restraint sets has size less than \(\kappa\) by regularity of \(\kappa\) in \(W\) and \(r<\kappa\). The old restraint requirements and completed blocks persist. It remains to check \eqref{eq:E} and \eqref{eq:R} at the new endpoints.
+
+\smallskip\noindent
+\emph{Verification of \eqref{eq:E}.}
+Suppose \(\mu<\Lambda\) is singular above \(r\). On second successors \(\beta=\gamma^+\in(r,\mu)\) the resulting lower lengths form the ground function
+\[
+               h(\beta)=\sup_{i<\tau,\ \gamma<\chi_i}
+                                  \sup(H_i^\gamma\cap\beta).
+\]
+Here the intersections are initial segments with no greatest member. We claim that \(h\in L_{\bar\Lambda+1}\), with the collapse taken for \(\mu\). At all sufficiently late stages the hull \(H_i^\gamma\) belongs to \(H^\mu\) and is a subset of it. Its image is the corresponding hull formed in \(L_{\bar\chi_i}\). The trace below \(\beta<\mu\) is unchanged. Therefore the displayed formula for \(h\) can be evaluated over \(L_{\bar\Lambda}\) using the collapsed parameters and the definition of the \(\bar\chi_i\)'s. One quantifies over the individual bounded computations of these levels, with no need for their sequence to be a set there. This proves the claim.
+
+By \eqref{eq:short}, \(\nu_\delta^\mu\ge\bar\Lambda\). Thus the level enumerated in \eqref{eq:f} contains \(h\). Its eventual domination implies \eqref{eq:E}. There is one more case, the trivial row \(\Lambda^+\). Here \(\Lambda\) is a singular limit cardinal of \(L\). The analogous \(h\) on second successors below \(\Lambda\) is definable over \(L_\Lambda\) by the original, uncollapsed computation. It belongs to \(L_{\Lambda+1}\), so \(f^\Lambda_\Lambda\) eventually dominates it. At larger singulars a final segment of the support is untouched.
+
+\smallskip\noindent
+\emph{Verification of \eqref{eq:R}.}
+Fix \(\kappa=\mu^+<\Lambda\) as above and write \(t\) for the union string at \(\kappa\). Suppose
+\[
+         \delta<\lambda,\qquad \bad^b(\lambda),\qquad
+                    \Fit(\lambda,t).
+\]
+Set \(N=L_\lambda[t]\), so \(L_\lambda\models\Zbase\). For \(\lambda>\bar\Lambda\) use \eqref{eq:short}. Equality is impossible since \(L_{\bar\Lambda}\) has no largest cardinal. Suppose then that \(\delta<\lambda<\bar\Lambda\). Let \(\eta\) be the inverse image of \(\lambda\) in \(H\). By \eqref{eq:cof}, \(\eta\notin S_b\). The assertions about \(L_\lambda\) transfer to \(L_\eta\), including the existence of a largest infinite cardinal. Thus \(\bad^b(\eta)\) holds. By Lemma~\ref{lem:gap} there is a true ground cardinal \(\sigma\) with
+\[
+                            \kappa\le\sigma<\eta<\sigma^+ .
+\]
+Both \(\sigma,\sigma^+\) belong to \(H\). In \(N\) use \(\bar\sigma\) as a parameter.
+
+Apply Lemma~\ref{lem:recover} to the collapsed full strings obtained from the rows in \(H\) from \(\kappa\) through \(\sigma^+\). Its initial string is \(t\). By Lemma~\ref{lem:gap} before collapse, the cardinal list and support parameters in the collapse, through \(\bar\sigma\), are computed correctly by \(L_\lambda\) for this system. In particular satisfaction for each relevant ground level transfers under the collapse. This assertion concerns agreement with the collapsed definitions, irrespective of whether the higher collapsed row indices are true cardinals.
+
+Suppose a listed point \(\zeta<\lambda\) on one of these rows has its string prefix \(u\) in \(N\). By Lemma~\ref{lem:fit}, \(\Fit(\lambda,u)\) holds. Both \(\zeta\) and \(u\) occur in the collapse of an earlier condition. In fact each such listed point occurs in a closed set from some earlier stage, since the full collapsed list below its supremum is the union of those lists. We may therefore uncollapse the assertion \(\Fit(\lambda,u)\) to the corresponding assertion at \(\eta\) about that earlier prefix. More explicitly, take the lifted trace on a sufficiently large \(H_\rho^W\) containing the relevant parameters. The computations of the hierarchies and their satisfaction relations at \(\eta\) belong to that set structure. Their images are the true computations at \(\lambda\) for the collapsed parameter, by transitivity and the recursion for the hierarchies. This justifies transfer in both directions without any assumption about absoluteness of \(\cf^L\) under collapse.
+
+Now \eqref{eq:R} for the earlier condition at the original listed point applies since \(\eta\) is bad. Thus \(L_\eta\) has the requisite size bound. Apply Lemma~\ref{lem:locparam} before collapse and transfer the result to \(L_\lambda\). This proves (iii) of Lemma~\ref{lem:recover} without using \eqref{eq:R} for the new endpoints.
+
+We check (ii) of the same lemma. At a regular predecessor \(\gamma\ge\kappa\) in the trace, take a recorded pair in the collapse and return to its original pair in \(H\). At every sufficiently late active step this pair occurs in \(H_i^\mu\) and its record has been made. A zero bit therefore gives a restraint in an earlier condition, bounding all later occurrences in the collapse. For a one bit the new occurrence required by step (c) lies above any prescribed member of \(H\cap\gamma\) once \(i\) is large enough. Such an occurrence can be found in the trace by elementarity applied to the extended condition with that prescribed bound. This gives \eqref{eq:read} in the collapse. At a singular predecessor take a single earlier condition carrying the record. Its assertion about the eventual marked blocks transfers by elementarity. The assigned bits persist in every later string. This proves (ii).
+
+Finally, the trace of \(C_{\sigma^+}\) collapses to a closed unbounded subset of \(\overline{\sigma^+}\), by elementarity. The first components in the collapsed strings code the next points of this very set, since each component occurs in a string of an earlier condition. Lemma~\ref{lem:recover} gives
+\(\lambda\in\overline{C_{\sigma^+}}\), whence \(\eta\in C_{\sigma^+}\subseteq S_b\), a contradiction. This verifies \eqref{eq:R}.
+
+The argument holds below every preliminary alternative realizing the union of the preliminary terms. The unions for the rows have set names and bounded support. Their readings at each cut above \(r\) are obtained by the same union from the readings at its regular predecessor, since all the activity tests are already made through \(r\). Taking canonical representatives therefore gives the prescribed pure lower bound. This completes the induction and the proof of Lemma~\ref{lem:joint}.
+\end{proof}
+
+\section{The set universe of a presentation}\label{sec:preserve}
+
+For \(G\) generic for \(A\), write \(G_r\) for the upward closure of the lower data \(d_r(p)\), \(p\in G\), at the chosen cut. It is a set in the extension by Separation with the filter predicate. We make no genericity assertion for \(G_r\) on the order of lower data taken by itself.
+
+\begin{proposition}\label{prop:powers}
+Every presentation is pretame and preserves \(\ZFC\). In the circumstances of Lemma~\ref{lem:joint}, if \(\dot x\) is a name for a subset of a ground set \(I\) of size at most \(r\), there is a dense class of conditions below which
+\begin{equation}\label{eq:table}
+                 \dot x^G=\{i\in I:\exists d\in G_r\ ((i,d)\in T)\}
+\end{equation}
+for a ground subset \(T\) of \(I\times D_r\), where \(D_r\) is the set of lower data. In the assertion about \(\dot x\) the strengthening can be taken pure at \(r\). This last assertion holds also at the specified cut of the two-event variant.
+\end{proposition}
+\begin{proof}
+Choose \(r\) sufficiently large for any given definable family of dense classes. Replace each class by its downward closure, keeping a choice of an original member above each of the resulting witnesses. Lemma~\ref{lem:joint} proves pretameness. Hence we have the forcing theorem and the power-set-free theory with the ground and generic predicates, as in Section~\ref{sec:plan}.
+
+Given the name, apply Lemma~\ref{lem:joint} below an arbitrary condition forcing the type, to the decision classes for \(\check i\in\dot x\), \(i\in I\). Use both decisions together with extensions incompatible with the original condition if necessary. Take for \(T\) the pairs consisting of \(i\) and the lower part of a positive member of its predense set. When the pure strengthening \(q\) is in \(G\), a positive answer in the extension is witnessed by such a member of \(G\) by predensity. Conversely if its lower part belongs to \(G_r\), a common extension in \(G\) witnessing this and below \(q\) extends the positive member by \eqref{eq:test}. This proves \eqref{eq:table}.
+
+Fixing \(I\), one can choose \(r\) once, independently of \(\dot x\). The image under \eqref{eq:table} of the ground power set of \(I\times D_r\) is a set, and it contains every subset of \(I\) in the extension, by genericity for each name. Every nonempty set in the extension is the image of a ground set, by evaluation of the immediate subnames of a name for it, assigning a default element where necessary. This proves Power Set and also gives a well-order of each set.
+\end{proof}
+
+\begin{lemma}[Bounded comparisons]\label{lem:small}
+Let \(U\) be a ground set of conditions of \(A\). At all sufficiently large cuts \(r\), compatibility with any specified member of \(U\) depends only on \(d_r(p)\) for the condition \(p\) being tested.
+\end{lemma}
+\begin{proof}
+Choose a cut \(v\) strictly above the original cut \(s\), the supports of \(U\) and all their obligations, and take \(r>v\). Suppose \(d_r(p)=d_r(p')\) and \(w\le p,u\) for \(u\in U\). Keep the data of \(w\) through \(v\), replacing the restraints at \(v\) by the old ones of \(p'\) on the surviving alternatives. Above \(v\) take the terms of \(p'\) restricted to those alternatives. The splice is valid since the retained restraints are supported there, and the old restraints were respected by the change of the strings through \(v\). It extends \(u\), whose upper terms at \(v\) are trivial. It also extends \(p'\). Interchanging \(p,p'\) gives the assertion.
+\end{proof}
+
+Consequently, if below a condition we have set predense lists of decisions for a set of ordinary forcing questions, all tests for forcing a specified answer below that condition can be put on lower data. Indeed forcing the answer is equivalent to incompatibility with all members giving the opposite decision. We can first put the condition defining the cone into the lower data. The assertion holds for any larger cut as well. A relative form of Lemma~\ref{lem:small} will be needed in the comparison of set generics.
+
+\section{Projections and amalgamation}\label{sec:projections}
+
+We give the class of maps to be used in the definition of projective forcing. The arrows point in the direction of enlargement of the generic extension. Thus an arrow \(A\to B\) has an associated projection \(\pi:B\to A\).
+
+\begin{definition}\label{def:arrow}
+Present \(A,B\) at a common cut \(s\). Give an order preserving map \(\pi_0:D_B\to D_A\). For each type \(b\) give a \(\PP_{b,s}\)-name for an injection of the set of labels of type \(b\) of \(A\) into the corresponding set for \(B\). These injections are fixed, independently of the lower conditions. On each alternative identify a label \(i\) with its image \(j\), and require
+\begin{equation}\label{eq:contain}
+ \begin{split}
+ e_i^A(\pi_0 d)&\le e_j^B(d),\\
+ R_i^A(\pi_0 d)&\subseteq R_j^B(d)
+                 \quad\text{on } e_i^A(\pi_0 d).
+ \end{split}
+\end{equation}
+The comparisons are understood on the Boolean value where the match is indicated. Project a condition \(p\) by \(\pi_0\) on lower conditions and by restriction of its terms to the indicated \(A\)-events. Require the following lifting property for full conditions.
+\begin{quote}
+For \(a'\le\pi p\) there is \(p'\le p\) with \(\pi p'=a'\). On every surviving alternative of \(p'\) outside the projected events of \(a'\) the terms of \(p'\) equal the old terms of \(p\).
+\end{quote}
+We call such a map an arrow. All equalities of terms are in the sense of Section~\ref{sec:pres}.
+\end{definition}
+
+The use of the prefix forcing in this definition is just a convenient notation for a matrix of Boolean values. For each old label the possible matches partition the unit, so the restrictions can be mixed. On a projected event the term of a lift is prescribed by \(a'\). Off it, any further strengthening of the retained term is possible without changing the projection, since all requirements on that term persist under strengthening. We do not ask for lifts of arbitrary changes of a lower condition in isolation. Such a change might impose requirements inconsistent with the old upper term.
+
+\begin{lemma}\label{lem:comp}
+Arrows persist under raising the common cut and are closed under composition. For \(p\in B\) the induced map on the cones below \(p,\pi p\) is an arrow. The inclusion of a cone is an arrow, as is projection onto a subproduct in the direction of Definition~\ref{def:arrow}.
+\end{lemma}
+\begin{proof}
+Use the same matrix at a larger cut \(r\). The projection of the middle interval is its restriction to the projected events at \(s\), so is part of the map of lower orders. The new projected events are contained in the new events on the larger side. On their overlap at a matched label the actual restraints at \(r\) are identical. For a lift at \(s\), the terms on each new projected event at \(s\) must agree throughout with the prescribed change. Consequently the through-\(r\) preliminary terms agree there as well, and no further alternatives survive there outside the prescribed new event at \(r\). On the remaining surviving alternatives everything was retained. This proves the lifting property at \(r\).
+
+For composition use a common cut, compose the injections and lift twice. Each surviving alternative outside the final projected events was unchanged in at least the requisite part of the two lifts, so it retains the original term. For the other assertions place cone vertices in the lower data and use the given lifts or coordinatewise extension.
+\end{proof}
+
+\begin{lemma}\label{lem:generic}
+Suppose \(A\to B\). A \(B\)-generic \(H\) projects to an \(A\)-generic \(G\), the upward closure of \(\pi\,''H\). If \(G\) is given and \(\pi p\in G\), there is such an \(H\) containing \(p\) over a countable ground. The extension by \(G\) is identified with a transitive subclass of the extension by \(H\), with membership and all ground sets preserved.
+\end{lemma}
+\begin{proof}
+The inverse image of an open dense class is dense by lifting. For the converse use
+\[
+                    B/G=\{b\in B:\pi b\in G\}.
+\]
+For each ground dense open class \(D\) in \(B\) and \(b\in B/G\), the projections of members of \(D\) below \(b\) are dense below \(\pi b\). Thus \(D\cap(B/G)\) is dense in \(B/G\). Given \(a\in G\), conditions with projection below \(a\) are dense there as well, by lifting a common extension in \(G\). Meet these countably many requirements externally.
+
+In the larger extension the projected filter is a definable class with the ground and filter predicates. Evaluation of each ground \(A\)-name by this class is a set recursion with these predicates. For the identification of the two universes, the atomic forcing theorem in the ground gives equality and membership of the evaluations exactly when forced in \(G\). This can also be seen by induction on the two name ranks in the larger extension, using genericity for the ground dense classes from the atomic recursion. Each element in an evaluation is the evaluation of an immediate subname. The argument is internal in the name ranks, and works also for a nonstandard ground.
+\end{proof}
+
+\begin{lemma}[Amalgamation]\label{lem:amalgam}
+Let \(\pi_i:B_i\to A\) be the projections of two arrows and suppose \(p_i\in B_i\) have compatible projections. There are a presentation \(C\), projections \(\sigma_i:C\to B_i\) of arrows and \(c\in C\) such that
+\[
+       \pi_0\sigma_0=\pi_1\sigma_1,\qquad
+                      \sigma_i c\le p_i\quad (i=0,1).
+\]
+\end{lemma}
+\begin{proof}
+Lift a common extension to assume that \(\pi_i p_i=a\). Go to a common cut above the supports of all three conditions. Their terms are trivial above this cut and there are no obligations there. Work on the cones. The lower data of \(C\) are pairs of lower conditions below the indicated vertices with equal lower projection, ordered componentwise.
+
+Here is the matching of terms. Work for each type on the alternatives of its prefix forcing. For each label \(j\) of \(A\), on the \emph{fixed} event \(e_j^A(a)\) use one new label for its two images. The domain of its term is the union of the two surviving domains there. Use disjoint private labels for the remaining parts of all labels on the two sides. The obligations at a shared label are the union of the obligations of its uses, each taken only on its own domain. This is a presentation, discarding infeasible lower pairs as always. Equivalently use ground labels for all shared and private places, with event zero where a place is unused. The maps on labels so defined are prefix names for injections. The two full projections into \(A\) agree since all later \(A\)-events are contained in the fixed ones. The pair of original lower conditions with trivial terms gives \(c\).
+
+To lift a change on the first side, project it to \(A\) and lift that change on the second side. Use the prescribed first terms on their surviving domains. They agree with the second lift on the new projected events. On any additional overlap the second lift had retained the old terms, so the prescribed first terms strengthen them. Outside the surviving first domains keep precisely the remaining terms. All obligations on the second side are preserved, and the lifting property toward the first side holds. Interchanging the sides finishes the proof.
+\end{proof}
+
+The fixed events in this proof are important. An alternative released by the common projection may still be used on both sides. On such an alternative the two uses continue to have a single term.
+
+\section{Forcing for the union of the real sorts}\label{sec:semantics}
+
+We distinguish ordinary forcing in the extension by \(A\), written \(\forces_A\), from a relation \(p\pf_A\varphi\) defined for each fixed formula of second-order arithmetic. The latter will describe truth in the union. The construction in this section takes place in the ground.
+
+A parameter at \(A\) may be an ordinary set name or a name in an earlier presentation together with an arrow to \(A\). In the latter case evaluate the name using the projected filter. Repeated projection is interpreted by composition. These evaluations are uniformly definable with the ground and generic predicates by Lemma~\ref{lem:generic}. Real names can be totalized by assigning the empty real when the value has the wrong type. Integer parameters can be taken from the ground. We will also use the fact that an expression for a real in the language of an ordinary extension, with fixed defining formula, is represented by an ordinary name on a dense class of conditions. This is the ordinary truth lemma, or the existential forcing clause applied to the assertion of existence of the real. It allows a choice of name below a strengthening.
+
+\begin{definition}\label{def:prforce}
+Use ordinary forcing for the atomic formulas. Conjunction means forcing both conjuncts. Put
+\[
+           p\pf_A\neg\varphi
+           \quad\Longleftrightarrow\quad
+              \text{there is no }p'\le p\text{ with }p'\pf_A\varphi.
+\]
+For \(\exists n\,\varphi(n)\) require that below every \(p'\le p\) there are a strengthening and a ground integer for which the instance is forced. For a real quantifier use
+\begin{equation}\label{eq:prquant}
+\begin{aligned}
+ p\pf_A\exists x\,\varphi(x,\vec u)
+ &\quad\Longleftrightarrow\quad
+       \text{for every }p'\le p\text{ there are }\\
+ & A\longrightarrow B,\quad q\in B,\quad \pi q\le p',
+                \quad\text{and a real name }\tau\text{ at }B\\
+ & \text{such that }q\pf_B\varphi(\tau,\pi^*\vec u).
+\end{aligned}
+\end{equation}
+Here \(\pi^*\) denotes evaluation by projection. The arrow, the condition and the name may all depend on \(p'\).
+\end{definition}
+
+Write \(\forall x\,\varphi\) for \(\neg\exists x\,\neg\varphi\), and similarly on the integer sort. In \eqref{eq:prquant} ordinary names with the default convention suffice. For an expression giving a real by a fixed formula one first strengthens to obtain an ordinary name equal to that expression. This is finite recursion on the given formula. All quantification in the definition, even over the arrows, is first order in the ground. The only ordinary forcing relations needed in the recursion are for fixed formulas in the uniform family of presentations.
+
+\begin{lemma}\label{lem:invariant}
+The relation \(\pf\) is monotone under strengthening. If conditions forcing an assertion are dense below \(p\), then \(p\) forces it. Decisions are dense. One can substitute ordinarily forced equal parameters. For any arrow \(A\to B\),
+\begin{equation}\label{eq:invariant}
+           q\pf_B\varphi(\pi^*\vec u)
+             \quad\Longleftrightarrow\quad
+           \pi q\pf_A\varphi(\vec u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Monotonicity and the density assertion follow by induction from the clauses, including the ordinary density assertion for atoms. For any condition either a strengthening forces the assertion or the condition forces its negation. The atomic case of \eqref{eq:invariant} follows from projection and lifting, since the arithmetic structure on the given parameters agrees in the two ordinary extensions. In particular an ordinarily forced equality persists in every projection to a larger extension. Induction gives the substitution assertion.
+
+For \eqref{eq:invariant} use induction. Conjunction is immediate, and for negation and the integer quantifier use lifting below \(q\) and projection of extensions of \(q\). If \(q\) forces the real existential, lift an arbitrary extension of \(\pi q\) below \(q\) and apply \eqref{eq:prquant}. Compose the two arrows. Conversely, suppose \(\pi q\) forces it. Given \(q'\le q\), apply \eqref{eq:prquant} to \(\pi q'\) to obtain \(A\to B'\) and a witnessing \(q''\) in \(B'\). Amalgamate \(q',q''\) by Lemma~\ref{lem:amalgam}. The projected parameters agree, and the instance at the common condition follows from the induction hypothesis. This verifies \eqref{eq:prquant} below \(q\).
+\end{proof}
+
+For a generic \(G\) on \(A\), write \(\varphi^A_G(\vec u)\) if some member of \(G\) forces the formula in this sense. For a set of arguments in the ordinary extension the corresponding truth predicate is available there by Separation with the ground and generic predicates. More precisely, quantify over ground names evaluating to the arguments and over a condition of \(G\) satisfying the fixed ground definition of \(\pf_A\). Substitution, ordinary equality in the filter and directedness give independence of the names. Under an arrow this predicate agrees for common parameters when the filters project, by \eqref{eq:invariant}. At this point \(\varphi^A_G\) need not be the ordinary satisfaction relation on the reals of \(A[G]\).
+
+\subsection{Dense suborders}
+
+We shall compare two dense suborders of a third presentation. We use only restrictions of the lower order at a fixed cut, retaining the inherited order, events and requirements. The density hypothesis is on \emph{full} conditions. Raising the cut preserves the form of the restriction.
+
+\begin{lemma}\label{lem:dense}
+Let \(A'\) be such a dense suborder of \(A\). For corresponding generics the predicates \(\varphi^{A'}\) and \(\varphi^A\) agree on the same real arguments. Equivalently, at a condition of \(A'\) and for names ordinarily forced to agree under the dense identification, the projective forcing decisions coincide.
+\end{lemma}
+\begin{proof}
+Ordinary generic filters correspond by intersection and upward closure, and either filter is definable from the other. Thus the ordinary extensions agree, including all evaluations under this identification. We record two constructions.
+
+If \(A\to B\), restrict \(B\) to \(\pi b\in A'\). This is a restriction on lower data and is dense by lifting. The projection to \(A'\) is an arrow with the same lifts. All identifications respect projection of the filters.
+
+Conversely suppose \(A'\to B\). Form a presentation \(C\) of pairs \((a,b)\in A\times B\) with
+\[
+                         a\le\pi b\quad\text{in }A
+\]
+and with a single term on the overlap. More explicitly use pairs of lower data with \(d(a)\le\pi_0 d(b)\), the labels and domains of \(B\), and the joint obligations, adding those of \(a\) on its events. Thus on its domains \(a\) has exactly the restrictions of the terms of \(b\). Order the pairs componentwise. The projection onto \(A\) is an arrow. To lift an extension of \(a\), leave the lower data of \(b\) fixed and insert the stronger terms on the new \(a\)-events, retaining the rest. The diagonal \(a=\pi b\) is a lower restriction isomorphic to \(B\), since the upper terms there are shared. It is dense in \(C\). Given a pair, choose \(a'\le a\) in \(A'\), then lift it below \(b\). On the diagonal the two projections correspond under the dense identification.
+
+Now induct on formulas, for all such dense pairs at once. Atoms are ordinary assertions. For conjunction, negation and the integer quantifier use density and the induction hypothesis. For the existential real quantifier, a witness extension on the \(A\) side restricts by the first construction, strengthening to the dense suborder as needed. A witness extension on the \(A'\) side goes to the diagonal of the second construction. In either direction, choose names for the same witnessing real on a further strengthening by ordinary forcing. The induction hypothesis applies to the instance, since the interpretations of all the parameters correspond. For a fully explicit density check in the second direction, given an arbitrary extension in \(A\), first strengthen into \(A'\) and apply \eqref{eq:prquant} there. Its diagonal condition projects below the original extension in \(A\). In the first direction start below the given extension in \(A'\) and use that all subsequent projections which lie in \(A'\) retain the inherited order. This proves the condition assertion, hence also the generic assertion.
+\end{proof}
+
+We allow renaming of data by ground isomorphisms of the indicated presentations, transporting the matches and projections. This does not change any of the arguments.
+
+\section{Set forcing and comparison of generic filters}\label{sec:quotients}
+
+We shall need an assertion stronger than amalgamation over a given presentation. Suppose a generic extension at \(B\) contains a set-generic filter over the projected extension at \(A\). We want projective decisions on the reals of this intermediate set extension to agree with those obtained by adjoining the filter directly to \(A\). The point is that the real or filter in \(B\) need not be given by one of the projections in Definition~\ref{def:arrow}.
+
+\subsection{Equal events}
+
+Say an arrow has equal events if at a common cut the two events in \eqref{eq:contain} are equal, and all unmatched events on the larger side are zero. Write \(W_A=M[G]\), \(W_B=M[H]\) for corresponding ordinary generic extensions.
+
+\begin{lemma}\label{lem:eqdom}
+If the arrow has equal events, \(W_B\) is a set-forcing extension of \(W_A\).
+\end{lemma}
+\begin{proof}
+First, for any arrow the filter \(H\) meets the dense subclasses of \(B/G\) definable over \(W_A\) with the ground and filter predicates and set parameters. Fix a name for the parameters and a condition of \(G\) forcing density. Below any \(b\) projecting below that condition, strengthen \(\pi b\) to force that some particular ground \(c\le b\) lies in the specified class. Such a choice is possible since \(\pi b\) forces \(b\in B/G\). In particular the strengthening forces \(\pi c\in G\). Refine it further below \(\pi c\), and lift this refinement below \(c\). The resulting conditions form a dense family below the indicated projection constraint. Meeting it puts the corresponding \(c\) in \(H\) and verifies membership in the interpreted class. The argument is local below a member of \(H\) projecting below the chosen condition of \(G\).
+
+In \(W_A\) use the separative order on the class \(B/G\). Thus \(b\le^* c\) if every refinement of \(b\) in this class is compatible with \(c\) there. Under equality of events, conditions with identical lower data are equivalent. Indeed if \(b,c\) have those data and \(b'\le b\) is still in \(B/G\), lift a common strengthening of \(\pi b',\pi c\) in \(G\) below \(b'\). Every surviving term of the lift is prescribed by this projection and extends the term of \(c\). Its lower condition also extends that of \(c\). This gives \(b\le^* c\), and conversely.
+
+It follows that the occurring lower data with the induced separative comparison form a set preorder in \(W_A\), by Separation with the two predicates. Its order is well-defined even when no class of representatives has been chosen. The quotient map to its separative quotient sends \(H\) to a generic filter \(K\), taking upward closure. Indeed a dense subset pulls back to a predense class, and the preceding argument applies to its downward closure. Conversely \(H\) consists in \(B/G\) of exactly the conditions whose images are in \(K\). For each \(c\) meet the class of conditions extending \(c\) or incompatible with \(c\). This shows saturation under \(\le^*\).
+
+Thus \(K\in W_B\), and the evaluations of set names from \(W_A\) by \(K\) belong to \(W_B\). In the other direction for each ground set of \(B\)-conditions its intersection with \(B/G\) and the map of this intersection to the set order belong to \(W_A\). Its intersection with \(H\) therefore belongs to \(W_A[K]\). Apply this to the conditions occurring in a name and all its subnames. Evaluation uses only that set restriction, so \(W_B=W_A[K]\).
+\end{proof}
+
+\subsection{A canonical set extension}
+
+Let \(S\) be a nontrivial complete Boolean algebra in \(W_A\). Use Choice there to present it on a ground ordinal, with specified least and greatest elements \(0,1\), and use names for the operations. Work on a cone of \(A\) in \(G\) on which this is forced. By pretameness and genericity choose the cone smaller if necessary to obtain set predense lists of decisions of the comparisons of all pairs of indices. By Lemma~\ref{lem:small} take these tests on lower data. We use the forcing
+\[
+                  Y=A*S=\{(a,h):a\in A,\ 0<h\in S\},
+\]
+with \(h\) an actual ground index other than \(0\). Put \((a',h')\le(a,h)\) if \(a'\le a\) and \(a'\forces_A h'\le_S h\). These are ground conditions and an order on lower data, with the same upper terms as in \(A\). Projection to \(A\) has equal events and the required lifting property, retaining \(h\).
+
+\begin{lemma}\label{lem:canonical}
+Generics for \(Y\) are given by an \(A\)-generic \(G\) and an \(S\)-generic \(K\) over \(W_A\). The resulting filter consists of the pairs with \(a\in G,\ h\in K\). Its ordinary extension is \(W_A[K]\). The construction restricts to smaller cones of the base.
+\end{lemma}
+\begin{proof}
+For a \(Y\)-generic, in \(Y/G\) compare conditions by the \(S\)-order of their indices. A comparison true in \(G\) is forced below a common refinement in \(G\) of the base conditions. Thus the map to \(S^+\) gives the separative quotient, and the assertion follows as in Lemma~\ref{lem:eqdom}.
+
+Conversely the indicated pairs form a filter by the same refinement argument. For an open dense class \(D\) of \(Y\) in the ground, the indices of members of \(D\) with first component in \(G\) form a set of \(W_A\) by Separation. This set is dense in \(S^+\) since for each initial index the projections of its refinements in \(D\) are dense in the base. Hence \(K\) meets it. Restricting \(A\) below \(a_0\) just restricts \(Y\) below \((a_0,1)\).
+\end{proof}
+
+Arbitrary nonempty set preorders in the ordinary extension may be treated by passing to their Boolean completions, including the two-element algebra for trivial forcing.
+
+\subsection{Supports over a fixed projection}
+
+Fix \(A\to B\), with \(G,H\) as before, and a \(B\)-name \(\tau\) whose value is an \(S\)-generic ultrafilter over \(W_A\). The assertion of genericity is an ordinary forcing assertion in \(B\), since the \(A\)-universe can be quantified over by evaluations of ground \(A\)-names. Work below a condition \(b_0\in H\) forcing this, with projection in the base cone just chosen. By pretameness and genericity shrink \(b_0\) to have set predense lists of decisions of \(h\in\tau\) for all indices \(h\). In this subsection take \(B\) to be this cone. Keep \(A\) on the base cone.
+
+In \(W_A\), for \(b\in B/G\), define
+\begin{equation}\label{eq:rho}
+ \begin{split}
+ I_b &= \{h\in S:\text{no }b'\le b\text{ in }B/G
+                                    \text{ forces }h\in\tau\text{ in }B\},\\
+ \rho_b &= \neg\bigvee I_b .
+ \end{split}
+\end{equation}
+This is a set definition using the ground and \(G\). We have
+\begin{equation}\label{eq:support}
+ \rho_b>0,\qquad
+       b\forces_B h\in\tau\ \Longrightarrow\ \rho_b\le h.
+\end{equation}
+Indeed choose a generic through \(b\) projecting to \(G\), by Lemma~\ref{lem:generic}. Its ultrafilter avoids every element of \(I_b\) by the truth lemma and directedness. It avoids their join as well, by set genericity for a maximal antichain refining the family together with the complement of its join. If \(b\) forces \(h\in\tau\), the complement of \(h\) in the given \(S\) belongs to \(I_b\), by the same lifting of generics. Also, if \(0<h\le\rho_b\) there is a \(b'\le b\) in \(B/G\) forcing \(h\in\tau\), directly by \eqref{eq:rho}.
+
+\begin{lemma}\label{lem:relsmall}
+There is a fixed cut \(r\) such that in every projected extension, for \(b,c\in B/G\),
+\[
+                       d_r(b)=d_r(c)\quad\Longrightarrow\quad
+                                  \rho_b=\rho_c .
+\]
+\end{lemma}
+\begin{proof}
+Put the projection at a common cut \(s\). Take cuts \(s<v<r\) with \(v\) above the supports of all the decision lists for \(h\in\tau\). The lists restricted to \(B/G\) are still predense there. Indeed, below a condition in the quotient take the dense class of extensions meeting a list by extending a member. Their projections are dense below the projected condition. Hence one such extension has projection in \(G\), as does the member above it. Thus it suffices to show equality of compatibilities in the quotient with each list member.
+
+Suppose \(w\le b,u\) lies in \(B/G\), where \(u\) is a list member. First strengthen \(w\) in the quotient, lifting a common refinement of \(\pi w,\pi c\) in \(G\). Continue to write \(w\) for the result, so \(\pi w\le\pi c\). Retain the lower data of \(w\) at \(s\). On the projected events of \(\pi w\) at \(s\) keep the entire terms of \(w\). They extend the terms of \(c\) there by the comparison of projections. On the complement in its surviving domains, use the changes of \(w\) through \(v\), restoring the old restraints of \(c\) at \(v\), and attach the unchanged higher terms of \(c\). This is the splice of Lemma~\ref{lem:small}, applied off the projected events, using the equality of the original lower data through \(r\). The alternatives specifying the split are already at \(s\), so the normalization of the intervening names is respected. The result extends \(c,u\) with projection exactly \(\pi w\). Interchange \(b,c\) to finish the proof.
+\end{proof}
+
+For \(d\in D_r^B\) let \(\rho(d)\) in the projected extension be this common value, taking zero if no such condition occurs. The definition uses quantification over ground conditions and the predicate \(G\). Now choose a condition \(a_0\in G\) and a larger cut \(s'\) such that below \(a_0\) all the tests
+\[
+                  a\forces_A 0<h\le\rho(d)
+\]
+are on lower data at \(s'\). This is possible by pretameness and Lemma~\ref{lem:small} applied in \(A\) to this set of questions. The argument \(d\) in these tests is still at \(r\). Take \(s'\) large enough also to express \(a\le a_0\) on lower data.
+
+\subsection{The comparison}
+
+\begin{theorem}\label{thm:compare}
+Let \(A\to B\) be an arrow and let \(H\) project to \(G\). Suppose \(K\in W_B\) is set-generic over \(W_A\) for \(S\). For every fixed projective formula on arguments from \(W_A[K]\) we have
+\begin{equation}\label{eq:compare}
+                    \varphi^B_H(\vec x)
+              \quad\Longleftrightarrow\quad
+                    \varphi^{A*S}_{G*K}(\vec x).
+\end{equation}
+Here the canonical presentation on the right is taken on any base cone in \(G\) as above.
+\end{theorem}
+\begin{proof}
+Take \(\tau\) naming \(K\) and make the reductions just described. At the cut \(s'\) consider pairs
+\[
+                         ((a,h),b)\in Y\times B
+\]
+with \(a,\pi b\le a_0\), where \(Y=A*S\). In each matched column use one term on the union of the \(a\)- and \(b\)-domains, with both obligations on their respective events. Unmatched columns of \(B\) are retained. Thus on the overlap the terms are identical. Use the componentwise order. Define two restrictions by
+\begin{align*}
+ Z_B:\quad & \pi b\le a,\qquad b\forces_B h\in\tau ,\\
+ Z_Y:\quad & a\le\pi b,\qquad a\forces_A 0<h\le\rho(d_r(b)).
+\end{align*}
+These are restrictions on lower conditions. Indeed the comparisons between \(a,\pi b\) reduce to lower comparisons by sharing of terms, and the other tests were put on lower data. Thus the two orders and their union \(Z\), with the inherited order on pairs, are presentations.
+
+The projection \(Z_B\to B\) is that of an arrow. Lift an extension of \(b\) keeping the lower part of \((a,h)\) fixed and inserting the new terms on the surviving \(b\)-events. This may strengthen the terms of \(a\), and \(\pi b\le a\) persists with the new values. The projection \(Z_Y\to Y\) is likewise that of an arrow. Lift an extension of \((a,h)\) keeping the lower part of \(b\) fixed, updating the terms on the new \(a\)-events. The projected comparison again holds, and the support test persists by monotonicity in \(a\) and the unchanged \(d_r(b)\).
+
+We check that both orders are dense in \(Z\). Start in \(Z_Y\). In an \(A\)-generic through \(a\), \(b\) belongs to the quotient and \(0<h\le\rho_b\). Find \(b'\le b\) there forcing \(h\in\tau\), and lift a common projected refinement in the filter to arrange \(\pi b'\le a\). These are ground witnesses. Use \(b'\), keeping the lower data of \((a,h)\) and updating the overlap as above. This gives a condition in \(Z_B\).
+
+Starting in \(Z_B\), \(\pi b\) forces \(0<\rho(d_r(b))\le h\) by \eqref{eq:support}. Choose \(a'\le\pi b\) and an index \(h'\) forced by \(a'\) to be this positive value. Use \((a',h')\), updating the terms of \(b\) on the surviving \(a'\)-events and retaining its lower data. Call the result \(b'\). Then \(a'\le\pi b'\), since the lower comparison is unchanged and the terms coincide on the \(a'\)-events. Thus \(a'\) forces \(b'\) to occur in the quotient, with support still \(\rho(d_r(b))\) by Lemma~\ref{lem:relsmall}. We have reached \(Z_Y\).
+
+Choose \(b\in H\) in the restricted cone with \(\pi b\le a_0\). The pair \(((\pi b,1),b)\) belongs to \(Z_B\), so by Lemma~\ref{lem:generic} a generic for \(Z_B\) projecting to \(H\) on this cone exists. Pass to \(Z\) and then \(Z_Y\) by the two dense identifications. The generated filters on \(A\) by the two routes agree. Indeed pairs from \(Z_B\) have \(\pi b\le a\), and pairs from \(Z_Y\) have the reverse inequality, with both kinds cofinal in the filter. The indices of the pairs on the \(Y\) side generate exactly \(K\). For any such pair, a stronger \(Z_B\) pair in the filter has index forced into \(\tau\) by its \(B\)-condition, and the comparison of indices holds in \(G\). Thus the generated ultrafilter is included in \(K\), which suffices. This identifies the \(Y\)-generic as \(G*K\). Lemmas~\ref{lem:invariant} and~\ref{lem:dense}, including their application to cones, give \eqref{eq:compare}.
+\end{proof}
+
+\section{Two cuts for the perfect set argument}\label{sec:perfect}
+
+\begin{proposition}\label{prop:two}
+Given \(A\to B\), there are presentations and commuting arrows
+\[
+\begin{array}{ccc}
+ A &\longrightarrow B\longrightarrow& C\\
+ \big\downarrow &&\big\uparrow\\
+ E &\longrightarrow& D
+\end{array}
+\]
+Every condition in \(B\) has a preimage in \(C\). For any corresponding generic filters,
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(W_C\) is a set-generic extension of \(W_D\),
+\item \(\RR^{W_D}=\RR^{W_E}\),
+\item \(W_E\) is a set-generic extension of \(W_A\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Work at a common cut \(s\) for \(A\to B\). Index the construction by the labels of \(B\). On each alternative distribute the terms of \(A\) to their images under the given injection, giving unused parts of labels event zero. This lets us write the matching as identity. In every projection back to \(A\) we use the original injection and mix the restrictions back onto the original labels. In particular no injection in the reverse direction is needed. In what follows write \(e_A,e_B\) for the events at \(s\) on a given label, with the lower arguments implicit.
+
+Form \(C\) with the lower data of \(B\), but take terms on the unit event at \(s\) on each label. Impose the old obligations just on \(e_B\). The projection to \(B\) is by restriction, and an extension lifts by insertion on its surviving events. All conditions of \(B\) have lifts, by using trivial terms on the complements.
+
+Choose a cut \(r=v^+>s\) large enough for Lemma~\ref{lem:joint} with the lower data of \(A\) at \(s\) and all the labels. Present \(C\) at \(r\). On each label denote the middle preliminary term by \(p\) and write \(e'=[p]\) at \(r\). This is the event for the upper term of \(C\).
+
+Define \(D\) to be the two-event variant of Section~\ref{sec:pres}, with lower data from \(A\) at \(s\), preliminary middle terms on the unit, and middle row terms only on \(e_A\). Its terms above \(r\) are on \(e'\), with the actual top obligations on \(e'\wedge e_A\) only. Project \(C\) to \(D\) by projecting the old lower data, keeping the middle preliminary part, restricting the middle rows to \(e_A\), and retaining the whole remaining term. The events at \(r\) are equal.
+
+To check lifting, suppose an extension in \(D\) is given. It prescribes an extension in \(A\) by restriction throughout to the new \(e_A\). Lift the latter below the old \(B\)-projection by the original arrow. Take its lower data at \(s\) for the new \(C\)-condition. Use the prescribed middle preliminary terms everywhere and the prescribed middle row terms on the new \(e_A\). On its complement use the old middle row terms of \(C\), with the stronger preliminary part imposed. Above \(r\) take exactly the prescribed \(D\)-terms.
+
+On the new \(e_A\) the result agrees with the prescribed \(A\)-extension. On every other surviving \(B\)-alternative, the lift from \(B\) had retained the old terms. The new preliminary terms strengthen the old ones there, and the upper terms strengthen the old upper terms on the new \(e'\). In particular they preserve the zero records required by the retained middle restraints, including where those restraints have been omitted from \(D\). This verifies all requirements and gives the desired lift. Part (i) follows by Lemma~\ref{lem:eqdom}.
+
+In \(E\) keep exactly the lower data of \(D\) at \(r\), and restrict the upper terms to \(e'\wedge e_A\). The projection from \(D\) is by this restriction. To lift, insert the prescribed terms there, retaining the old terms on the remaining surviving alternatives, where there are no new obligations. All lower data have the same feasibility in both orders by trivial extension off \(e_A\). To project \(E\) onto \(A\) forget the middle preliminary terms off \(e_A\). At \(r\) this is an equal-event projection. An extension in \(A\) lifts by retaining the previous middle preliminary terms outside the new \(e_A\), a split made at \(s\). This proves (iii). Both routes to \(A\) have restricted the same terms on the same alternatives.
+
+Finally, apply Proposition~\ref{prop:powers} to a \(D\)-name for a real at this very \(r\). The hypotheses hold for \(D\) because its middle preliminary terms are on the unit, with their \(r\)-stems still free. The lower data in \eqref{eq:table} are identical for \(D\) and \(E\). Moreover the upward closures of the lower parts of the two generic filters coincide, by the definition of the projection. Formula \eqref{eq:table} therefore puts the real in \(W_E\). This proves (ii).
+\end{proof}
+
+The two cuts are used for different purposes. Extending the preliminary domains at \(s\) permits equality of events at \(r\) in the first comparison. The free club coordinate at \(r\) then gives the reduction which reads the reals in the second comparison.
+
+\section{Collecting witnesses}\label{sec:choice}
+
+A projective assertion of totality gives a possible extension supplying an answer to any given argument. To obtain dependent choice we must collect the answers along an entire sequence in one model.
+
+\begin{lemma}\label{lem:many}
+In the ground let a set of arrows \(A\to B_j\), \(j\in J\), and conditions \(b_j\in B_j\) be given. Write \(a_j=\pi_j b_j\). There is an arrow \(A\to A^+\) with onto projection such that, for every corresponding generic pair \(G,G^+\) and every \(j\) with \(a_j\in G\), the extension by \(G^+\) contains, as a projected extension on a cone, an extension by a \(B_j\)-generic through \(b_j\) projecting to \(G\). The statements about projection are uniform for \(j\in J\).
+\end{lemma}
+\begin{proof}
+Use a single cut above all the supports, all old cuts and the indicated vertices. At this cut \(a_j,b_j\) have trivial upper terms and empty obligations. For each \(j\), identify the matched parts of \(B_j\) with the corresponding labels of \(A\) on the fixed events of \(a_j\), as in Lemma~\ref{lem:amalgam}. Give every remaining part its own private label. In particular we may keep the actual labels of \(A\) as labels of \(A^+\) with the identity injection. Use fresh labels disjoint from them for all other parts.
+
+As lower data keep a lower condition of \(A\) and a finite set of active indices. For each active \(j\) take a lower condition under \(b_j\) with projection the current lower condition of \(A\). For each inactive \(j\) keep the full starting events of \(b_j\) with no obligations. On each label take the union of all its uses as domain and of their requirements as obligations, including always the contribution of \(A\). Order by extension of the \(A\)-data, addition of active indices, and extension of the data for indices already active. The domains shrink. Use the usual terms and discard infeasible data.
+
+Projection to \(A\) is onto by taking no active indices and extending trivially outside its domains. Lift a change of \(A\) in each active presentation by the given lifts. They agree on the new \(A\)-events, and retain the old terms on all remaining surviving parts. Inactive indices impose no requirements. This gives the prescribed lift. Once \(j\) is active we likewise have an arrow with projection to \(B_j\). One can take the whole lower restriction to conditions having \(j\) active, or work below any one such condition. For a \(B_j\)-extension use the projected \(A\)-change, with the prescribed \(B_j\)-terms also on every additional part used by that extension. All other active presentations retain their previous terms there in the first lift, so accept the extra strengthening. This is the argument of Lemma~\ref{lem:amalgam}. Both routes to \(A\) agree.
+
+Suppose now that the actual \(A\)-projection is below \(a_j\) and \(j\) is inactive. Lift this projection below \(b_j\), and use the resulting lower condition to activate \(j\). On the projected events the terms are already the required ones. On the remaining surviving parts of this request the lift had trivial terms, so the terms already present are permissible strengthenings. Thus one can activate \(j\) below the given condition. This proves the required density when \(a_j\in G\), and proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:onestep}
+Fix a formula \(\psi(x,y,\vec u)\) and suppose
+\[
+                         p\pf_A \forall x\,\exists y\,\psi(x,y,\vec u).
+\]
+For each sufficiently large prescribed cut \(r\) there are \(q\le_r p\), an arrow \(A\to A^+\) as in Lemma~\ref{lem:many}, and \(p^+\) projecting to \(q\), such that below \(p^+\) every real of the projected \(A\)-extension has a witness in the \(A^+\)-extension for the predicate \(\psi^{A^+}_{G^+}\).
+\end{lemma}
+\begin{proof}
+First reduce at \(r\) the dense class of conditions choosing an ordinary name for the set of reals. It is dense by Proposition~\ref{prop:powers} and the ordinary forcing theorem. The set of all immediate subnames of the names chosen for the predense family, totalized as real names, covers the reals below the pure strengthening. Denote this set of names by \(U\).
+
+For each \(\sigma\in U\) the projections of conditions in \eqref{eq:prquant} witnessing \(\exists y\,\psi(\sigma,y,\vec u)\) are dense below \(p\). Otherwise a strengthening of \(p\) forces the negation of the instance and the identity arrow contradicts the hypothesis. Moreover the projections can be taken exact, since any further strengthening of a projection lifts. Thus for each \(\sigma\) these projections constitute a definable open dense class below \(p\). Reduce all these classes at one larger cut above \(|U|\), using Lemma~\ref{lem:joint} and allowing incompatibility with \(p\) outside its cone. The result \(q\) is still pure at \(r\).
+
+Discard the entries incompatible with \(p\). The remaining lists are predense below \(q\), since \(q\le p\). For each member of each remaining list choose an arrow, a condition and a witnessing name with precisely that projection. Apply Lemma~\ref{lem:many} to this set of requests, and lift \(q\) with no indices active. In any resulting generic extension through the lift, an arbitrary old real has some name in \(U\). Its predense family is met, the corresponding request is activated, and its instance holds by \eqref{eq:invariant}. This is uniform for the set of requests by the ground definitions and the forcing theorem.
+\end{proof}
+
+\subsection{A limit of projections}
+
+Suppose we have a sequence of arrows \(A_n\to A_{n+1}\) in \(L\), with label sets nested by the identity inclusions as in Lemma~\ref{lem:many}. Let \(\pi_{m,n}\) be the composite projection for \(n\le m\). Move to a common cut above all these data.
+
+Use the set of coherent sequences of lower data, ordered componentwise. On each label take the union of the events from its first appearance onward and the union of the obligations on their respective domains. Both are increasing along a coherent sequence. Use one term on the union and keep the feasible sequences. A coherent sequence of full conditions gives such a condition by mixing on the successive differences of the events, and conversely. Provided there is a condition, call this presentation \(A_\omega\).
+
+The projections to each \(A_n\) are projections of arrows. To lift an extension at \(n\), project to the earlier stages, and lift exactly at successive later stages below the corresponding members of the given coherent sequence. On a label alternative first used beyond stage \(n\) in the new sequence, its old term is retained at the first use and copied thereafter. This proves the lifting property at the common cut. The argument is set recursion in \(L\), choosing least lifts. The supports of a tuple of terms obtained this way have a common set bound.
+
+\begin{lemma}\label{lem:dclim}
+Starting with \(A_0,p_0\) as in Lemma~\ref{lem:onestep}, one can recursively choose \(A_n,p_n\), taking the step of that lemma at each \(n\), so that \(A_\omega\) has a condition \(p_\omega\) projecting below each \(p_n\).
+\end{lemma}
+\begin{proof}
+At step \(n\) the indicated totality assertion still holds, by \eqref{eq:invariant} and monotonicity. We specify the cuts to be used. Fix a sufficiently large finite \(m\), and an initial bound containing all the fixed data. Choose \(\chi_n\) to be the least limit cardinal above the bound and the earlier \(\chi_i\)'s with \(L_{\chi_n}\prec_{\Sigma_m} L\). Use for \(r_n\) a cut above \(\chi_n\), the current data, all earlier cuts and all earlier supports, large enough for the first reduction in Lemma~\ref{lem:onestep}. Take the least choices at this and all further parts of step \(n\), with no active indices at its end. Thus
+\begin{equation}\label{eq:puress}
+                        \pi_{n+1,n}p_{n+1}\le_{r_n}p_n .
+\end{equation}
+
+As in the proof of Lemma~\ref{lem:joint}, take \(m\) large enough for the fixed formulas specifying a step from the previous data and a supplied ordinal \(\chi_n\), including the least choices in the two reductions. The reductions may be specified by their conclusions, using the first-order relations for our fixed formula. The correctness test is used separately to choose the sequence of levels. In particular the finite history through step \(n\) belongs to \(L_{\chi_{n+1}}\), by reflection with the list of supplied ordinals. The same applies to the composite projections and their values so far. Put
+\[
+                 \Lambda=\sup_n\chi_n=\sup_n r_n .
+\]
+This is a singular limit cardinal. The sequence of finite histories is definable over \(L_\Lambda\) from the initial parameters and the index of the finite correctness test. Indeed the \(L_{\chi_n}\)'s can be identified by the test relative to \(L_\Lambda\) by agreement on the relevant formulas, as in Section~\ref{sec:joint}. Every individual finite computation with the supplied levels is available and correct there.
+
+Fix \(n\), and consider \(\pi_{j,n}p_j\) for \(j\ge n\). This sequence decreases and stabilizes through each cut below \(\Lambda\), by \eqref{eq:puress} and the fact that projection at a raised cut is a map of lower data there. Take the stabilized data below \(\Lambda\) and use trivial coordinates above \(\Lambda\). To be explicit, on each bounded interval take the readings through a cut at which they have stabilized. They agree on their surviving events, so give a preliminary sequence of restricted names and a set name for the rows by union of the successive intervals. The readings at all intervening cuts are preserved. Every requirement on a row below \(\Lambda\) is checked within some such interval. There is no row at \(\Lambda\).
+
+It remains to verify \eqref{eq:E} at the trivial row \(\Lambda^+\). For each fixed label of \(A_n\) and large second successor \(\beta=\gamma^+<\Lambda\), take the first \(j\ge n\) with \(r_j>\beta\). Use the reading of the length at \(\beta\) in \(\pi_{j,n}p_j\) by a preliminary prefix name through \(\gamma\), with a default where needed. The supremum \(h(\beta)\) of its possible values below \(\beta\) is less than \(\beta\), since \(|\PP_{b,\gamma}|\le\gamma\). Choose the reading canonically. The preceding definition of the finite histories, including these set forcing computations, makes \(h\) definable over \(L_\Lambda\). Hence
+\[
+               h\in L_{\Lambda+1},\qquad
+               h(\beta)<f^\Lambda_\Lambda(\beta)
+                           \quad\text{eventually on }I_\Lambda .
+\]
+This proves \eqref{eq:E}. At larger singulars all sufficiently high coordinates are trivial.
+
+We have obtained a condition of \(A_n\) below \(p_n\). The conditions for successive \(n\)'s project to one another, as can be checked at each cut below \(\Lambda\) by stabilization, with trivial terms above. They form a ground sequence by the same uniform construction. At a common cut larger than all these data the coherent sequence gives \(p_\omega\) as desired.
+\end{proof}
+
+\begin{corollary}\label{cor:dc}
+Suppose \(p\pf_A \forall x\,\exists y\,\psi(x,y,\vec u)\) and a starting real \(x_0\) is named at \(A\). Below every extension of \(p\) there is an arrow and a condition projecting below that extension, in whose ordinary generic extension there is a real coding a sequence beginning with \(x_0\) and satisfying the projected predicate \(\psi\) on consecutive terms.
+\end{corollary}
+\begin{proof}
+Use the given extension as \(p_0\). In the generic extension by \(A_\omega\) through \(p_\omega\) the sequence of sets of reals of the projected extensions exists. Indeed each of these sets is obtained by testing, on the set of all reals there, for evaluation of a ground name in the corresponding projected filter. This is a single formula with the predicates available in that extension. By the same argument the relation given by \(\psi^{A_\omega}\) on pairs of reals is a set. By Lemma~\ref{lem:onestep} and \eqref{eq:invariant} every real in the \(n\)-th set has a related successor in the next. Use ordinary dependent choice there and code the sequence by one real.
+
+All indices in this argument run through the internal \(\omega\). The recursions constructing the sequence of projections, the lifting of names and the tests for the fixed \(\psi\) are uniform set and class definitions. In particular, for any internal \(n\) the step from \(A_n\) to \(A_{n+1}\) is an instance of the same lemma with the same fixed formula. There is no recursion on a varying formula of length \(n\).
+\end{proof}
+
+\section{The chain of extensions}\label{sec:chain}
+
+Return to the countable ground \(M\) of \eqref{eq:ground}. Construct externally a chain of presentations and arrows
+\[
+                         A_0\longrightarrow A_1
+                          \longrightarrow A_2\longrightarrow\cdots
+\]
+starting with the trivial forcing, and generic filters \(G_i\) projecting to one another. This chain is distinct from the internal sequence used in Lemma~\ref{lem:dclim}. Write \(W_i=M[G_i]\) and take the union of the real sorts, with their common integers, to form \(\mathcal R\).
+
+We require the following property. For each \(i\), each ground arrow \(A_i\to B\) and \(b\in B\) with \(\pi b\in G_i\), some later \(A_k\) admits an arrow \(B\to A_k\) such that the composite projection to \(A_i\) is the one in the chain and the projected \(B\)-filter contains \(b\).
+
+To arrange this, schedule the countably many ground requests for each stage once it has been constructed. Consider a relevant request at a later stage \(j\ge i\), and denote projection to \(A_i\) by \(\pi_{j,i}\). Below a member of \(G_j\) projecting below \(\pi b\), the following class is dense. Take the projections into \(A_j\) of conditions of amalgamations of \(A_j,B\) over \(A_i\) whose other projection is below \(b\). Density follows by applying Lemma~\ref{lem:amalgam} to any stronger condition and \(b\). This is a ground definable class, so it contains a member of \(G_j\). Use the associated amalgam as \(A_{j+1}\) and lift \(G_j\) through the chosen condition by Lemma~\ref{lem:generic}. This meets the request.
+
+In particular every ordinal is countable in some \(W_i\), by taking an ordinary set collapse over \(M\). Every set of an earlier \(W_i\) becomes countable at a later stage, since it has a well-order in \(W_i\). For each \(b\) the chain also contains as a projected extension a generic extension by \(\EE_b\).
+
+\begin{lemma}[Truth in the union]\label{lem:truth}
+For every formula \(\varphi\) of second-order arithmetic and arguments from \(W_i\),
+\[
+                  \mathcal R\models\varphi(\vec x)
+                    \quad\Longleftrightarrow\quad
+                         \varphi^{A_i}_{G_i}(\vec x).
+\]
+The assertion holds also for any presentation with an arrow to some stage, using the projected filter.
+\end{lemma}
+\begin{proof}
+Induct on the fixed formula. For atoms use ordinary truth, for negation and conjunction use density of decisions and directedness. For an integer existential use the common integers and the dense class of witnessing conditions below any condition forcing the existential.
+
+If a real existential holds in the union, a witness lies in some later stage. By induction the instance holds there for the projective predicate. The identity arrow witnesses the existential below any condition forcing that instance, so \eqref{eq:invariant} gives the existential at the original stage. Conversely, given a forcing condition for the existential in \(G_i\), the projections of witnessing conditions in \eqref{eq:prquant} are a definable dense class below it. Meet that class in \(G_i\) and apply the requirement on the chain to the resulting arrow and condition. By \eqref{eq:invariant} the instance holds at the later stage, hence in the union by induction. The additional assertion follows once more by \eqref{eq:invariant}.
+\end{proof}
+
+\begin{corollary}\label{cor:z2}
+The structure \(\mathcal R\) satisfies \(Z_2\) and projective dependent choice with real parameters.
+\end{corollary}
+\begin{proof}
+For comprehension take a stage containing the parameters. On the integers the truth predicate of Lemma~\ref{lem:truth} is available in that stage by Separation, as observed after Lemma~\ref{lem:invariant}. This gives the required real, and induction follows from induction there for the resulting set of integers.
+
+For dependent choice take the parameters and starting real at stage \(i\), and use Lemma~\ref{lem:truth} to obtain \(p\in G_i\) forcing totality. By Corollary~\ref{cor:dc} the projections of the indicated conditions are dense below \(p\). One can take as the ground definition that the condition ordinarily forces the existence of the coded sequence with the fixed ground predicate for the instances. Meet this class in \(G_i\) and apply the requirement on the chain. The sequence supplied by the projected extension at a later stage works by Lemma~\ref{lem:truth}, for all its internal indices. For relations on a definable domain one may send an input off the domain to a default real. Dependence on the previous finite sequence is handled by coding that sequence into the current real.
+\end{proof}
+
+\section{Regularity and the separating sentence}\label{sec:finish}
+
+Let \(W=M[G]\) be a projected extension in the chain, by a presentation \(A\) with an arrow to a stage \(A_i\). Let \(\varphi(x,\vec u)\) be a formula with parameters from \(W\).
+
+\begin{lemma}\label{lem:boole}
+Suppose \(S\) is a nontrivial complete Boolean algebra of \(W\) and \(\sigma\in W\) an \(S\)-name for a real. There is \(h_\varphi\in S\) such that for every \(S\)-generic ultrafilter \(K\) over \(W\) belonging to a stage \(W_j\), \(j\ge i\),
+\[
+            \mathcal R\models\varphi(\sigma^K,\vec u)
+                  \quad\Longleftrightarrow\quad h_\varphi\in K .
+\]
+\end{lemma}
+\begin{proof}
+Use the canonical presentation \(Y=A*S\) on a cone in \(G\), taking names for \(\sigma,\vec u\) as necessary. In \(W\) form the two sets \(D^+,D^-\) of positive indices \(h\) for which there is \(a\in G\) with \((a,h)\) forcing in the sense of \(\pf_Y\) the assertion or its negation on the indicated arguments. Here the real is the evaluation of \(\sigma\) by the canonical set filter. Allow any ordinary name forced by \((a,h)\) to be this evaluation. This is a definition by Separation with the ground and filter predicates.
+
+The union of the two sets is dense. For each initial \(h\), the projections of extensions choosing the name and deciding the assertion are dense in \(A\) on the cone, by the ordinary forcing theorem and Lemma~\ref{lem:invariant}. Two indices from opposite sets are incompatible, since a common positive lower bound would give a common extension at a strengthening in \(G\) forcing the comparisons. Take \(h_\varphi=\bigvee D^+\). Every such \(K\) meets \(D^+\cup D^-\), so this value gives the decision at \(G*K\). By Theorem~\ref{thm:compare} for the composite arrow to \(A_j\), and then Lemma~\ref{lem:truth}, this is the decision in \(\mathcal R\).
+\end{proof}
+
+\begin{proposition}\label{prop:reg}
+The structure \(\mathcal R\) satisfies \(\LM\) and \(\BP\) for projective sets with real parameters.
+\end{proposition}
+\begin{proof}
+Use Cantor space, first with product measure and then with category. In a stage \(W\) containing the parameters take for \(S\) the Borel algebra modulo the ideal of null or of meager sets, and for \(\sigma\) the canonical real. Choose in \(W\) a Borel representative for each Boolean value, in particular a representative \(B\) for \(h_\varphi\).
+
+All the Borel codes of \(W\) in the ideal, with witnesses to nullity or meagerness, can be enumerated in one later stage. There their union is covered by a single coded null or meager set \(N\). These witnesses persist. For example one may use open covers of summably small measure or countable covers by closed nowhere dense sets. The Borel inclusions are absolute to further stages, since emptiness of a coded Borel set can be certified by a rank on a tree and nonemptiness by a point and its evaluation.
+
+For any real \(x\) in the union outside \(N\), take in a stage containing it the indices of old representatives containing \(x\). These form an ultrafilter on \(S\), since possible failures of the Boolean identities belong to old coded sets in the ideal. It meets every old maximal antichain, since in \(W\) each such antichain is countable and the representatives cover the space modulo the ideal. Thus it is a generic \(K\) over \(W\), and \(\sigma^K=x\) by the cylinder tests. Lemma~\ref{lem:boole} gives
+\[
+           x\notin N\quad\Longrightarrow\quad
+        \big(\mathcal R\models\varphi(x,\vec u)\ \longleftrightarrow\
+                         x\in B\big).
+\]
+This suffices for both schemes. In the category case replace \(B\) by an open set modulo a further coded meager set. In the measure case use ordinary Borel approximation in the stage containing the codes. The proofs for the real line use its Borel algebras in the same way, with bounded rational intervals for the real and with finite measure on bounded pieces. All the countable witnesses thus obtained are reals in the union.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Suppose \(W\) is as in Lemma~\ref{lem:boole} and a set-generic extension \(W[K]\) inside a later stage contains a real \(x\notin W\) with \(\mathcal R\models\varphi(x,\vec u)\). Then the set defined by \(\varphi\) contains a coded perfect set in \(\mathcal R\).
+\end{lemma}
+\begin{proof}
+Take the complete Boolean algebra and a name \(\sigma\) for \(x\) in \(W\). By Lemma~\ref{lem:boole} and the ordinary set forcing theorem there is \(0<h\in K\) with
+\[
+            h\le h_\varphi,\qquad
+            h\forces_S \sigma\notin\check{\RR}^{\,W},
+\]
+where the check name is for the set of old reals.
+
+In \(W\), every nonzero condition below \(h\) has two refinements deciding incompatible finite initial segments of \(\sigma\). Otherwise the condition would decide each bit, yielding a real of \(W\). Keep the set table of the Boolean values of the finite initial segment tests. In a later stage enumerate all the dense open subsets of \(S^+\) in \(W\). By recursion on the binary tree, starting at \(h\), take successive pairs of refinements deciding incompatible longer segments, both belonging to the next dense open set. The table in question and the splitting assertion about it are absolute, being set data and bounded tests.
+
+The segments determine a continuous injection of Cantor space with perfect image. This conclusion holds in every further stage. More explicitly the assigned segments extend their ancestors, split incompatibly at each fork and have lengths at least the depth. Every infinite path through their downward closure traces a unique branch of choices. Each branch in the union belongs to some later stage and there generates an \(S\)-generic filter over \(W\) containing \(h\). Its value of \(\sigma\) is the corresponding path by the table. Lemma~\ref{lem:boole} puts all these paths in the given set. This proves the claim.
+\end{proof}
+
+\begin{proposition}
+The structure \(\mathcal R\) satisfies \(\PSP\) for projective sets with real parameters.
+\end{proposition}
+\begin{proof}
+Choose \(A=A_i\) containing the parameters, in the sense that they belong to \(W_A=W_i\). If all the reals of the defined set are in \(W_A\), their collection is a set there by the truth predicate of Lemma~\ref{lem:truth}. It becomes countable at a later stage.
+
+Otherwise take \(B=A_j\), \(j\ge i\), with a real \(x\) in the given set in \(W_B\sm W_A\). Apply Proposition~\ref{prop:two} to the arrow from \(A\) to \(B\). Since projection to \(B\) is onto, the requirement on the chain realizes this \(C\) as a projected extension at a later stage over the given \(B\)-filter.
+ If \(x\notin W_D\), use Lemma~\ref{lem:split} for \(W_D\subseteq W_C\). If \(x\in W_D\), then \(x\in W_E\) by part (ii) of the proposition. Use the same lemma for \(W_A\subseteq W_E\). In both cases the parameters lie in the smaller model and all the projected extensions used occur inside the chain. This proves the perfect set property.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+The assertion in \(\ZF\) is Proposition~\ref{prop:zf}. For the consistency assertion take the chain just constructed. It satisfies \(\SA\) by Corollary~\ref{cor:z2} and the regularity results. We verify \eqref{eq:theta} with the coding of Lemma~\ref{lem:complexity}.
+
+For each \(x\) in the union, \(\omega_1^{L[x]}\) as computed in a stage containing \(x\) is a ground ordinal. The same \(L[x]\) is computed in all later stages. At a later stage take a real well-order of this type. No real coding a constructible-over-\(x\) well-order of at least that type can occur, since a certificate for one would already hold at a stage containing its codes. This gives \(\II\). Similarly a certificate for \(\Ccl\) would give an \(L_\xi\models\ZFC\) in a stage of the chain, contrary to \eqref{eq:ground}. In these assertions a code for a well-order in a stage is correct in the union exactly when the stage regards it as a well-order, as observed in Section~\ref{sec:plan}. The table computations are arithmetic in the codes, and refer to the common internal syntax.
+
+Finally, given a well-order code of type \(a\) in the union, take a regular uncountable \(b>a\) in the ground. There is a projected generic extension by \(\EE_b\) in the chain. By Proposition~\ref{prop:single} we have the full strings there. At a stage containing that extension the required coding at the bottom in Proposition~\ref{prop:bottom} is ordinary set forcing. The chain realizes it at a later stage, by Lemma~\ref{lem:canonical} and the requirement on the chain, working on a cone where the chosen presentation of the set forcing applies. The resulting real \(y_b\) satisfies \eqref{eq:goal}. Indeed all the club, record and height tests for the given objects persist between stages, since their ground ordinals and the hierarchies over the indicated set parameters are unchanged.
+
+Take \(t=b\), coded by a real in a sufficiently late stage. Any certificate for \(F(a,t,y_b)\) in the union would hold in a stage containing the codes and give \(\lambda>b\) with \(\Fit(\lambda,y_b)\), a largest infinite cardinal in \(L_\lambda\), and
+\[
+                          \cf^L\lambda\le a<b.
+\]
+This contradicts \eqref{eq:goal}. Thus \(\mathcal R\models\Psi\), as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AG}
+C.~Antos and V.~Gitman,
+\emph{Modern class forcing},
+\href{https://victoriagitman.github.io/files/ClassForcing.pdf}{authors' manuscript}.
+
+\bibitem{friedman-square}
+S.~D.~Friedman,
+\emph{A simpler proof of Jensen's coding theorem},
+\emph{Ann. Pure Appl. Logic} \textbf{70} (1994), 1--16.
+\href{https://arxiv.org/abs/math/9211204}{Preprint version}.
+
+\bibitem{friedman-delay}
+S.~D.~Friedman,
+\emph{Coding without fine structure},
+\emph{J. Symbolic Logic} \textbf{62} (1997), 808--815.
+\href{https://arxiv.org/abs/math/9509208}{Preprint version}.
+
+\bibitem{HKS}
+P.~Holy, R.~Krapf and P.~Schlicht,
+\emph{Characterizations of pretameness and the Ord-cc},
+\href{https://doi.org/10.1016/j.apal.2018.04.002}{Ann. Pure Appl. Logic \textbf{169} (2018), 775--802}.
+
+\bibitem{Jech}
+T.~Jech, \emph{Set Theory}, third millennium edition, revised and expanded,
+\href{https://doi.org/10.1007/3-540-44761-X}{Springer, Berlin, 2003}.
+
+\bibitem{Taranovsky}
+D.~Taranovsky,
+\emph{Perfect subset property for co-analytic sets in ZF\textbackslash P},
+\href{https://taranovsky.github.io/other/PerfectSubsetsAndZFC.html}{online note}, 2004, revised 2005.
+
+\end{thebibliography}
+
+\end{document}
