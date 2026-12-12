@@ -1,0 +1,1528 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.95in,centering]{geometry}
+\usepackage{amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The Baire property and dependent choice of length omega one},
+            pdfsubject={Set theory and forcing}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Coh}{\mathbb C}
+\newcommand{\UM}{\mathbb U}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\DC}{\mathrm{DC}}
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\Mideal}{\mathcal M}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Mat}{\mathcal D}
+\newcommand{\Edge}{\mathcal E}
+\newcommand{\Hstr}{\mathfrak H}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bv}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\RO}{RO}
+\newcommand{\ie}[2]{e^{#2}_{#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[The Baire property and dependent choice]{The Baire property and dependent choice\\ of length \(\omega_1\)}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 03E35, 03E25. Secondary 03E15, 03E40.}
+\keywords{Baire property, dependent choice, amalgamation, countable chain condition}
+\begin{document}
+
+\begin{abstract}
+We construct a ccc forcing extension in which every set of reals
+definable from ordinals and a sequence of \(\omega_1\) ordinals has
+the Baire property, and \(\add(\Mideal)>\omega_1\).
+In this extension \(L(\Pow(\omega_1))\) satisfies \(\DC_{\omega_1}\)
+and every set of reals in it has the Baire property.
+The forcing alternates products of Universal Meager forcing with
+amalgams indexed by trees. The edges identify a whole earlier stage
+together with one Cohen real. To prove the chain condition we construct
+a sequence of automorphisms that carries finite approximations of
+a condition into a generic filter. We require each restriction of
+the sequence to certain earlier subalgebras to belong to the
+corresponding intermediate extension.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{intro}
+
+Let \(\Mideal\) be the ideal of meager subsets of \(2^\omega\), and
+\(\add(\Mideal)\) the least size of a family in this ideal with
+nonmeager union, when working with choice. A set has
+the Baire property if its symmetric difference with some open set
+belongs to \(\Mideal\). We use \(\DC_{\omega_1}\) in the following sense.
+If \(X\ne\varnothing\) and \(R\subseteq X^{<\omega_1}\times X\)
+satisfies
+\[
+   (\forall s\in X^{<\omega_1})(\exists y\in X)\ R(s,y),
+\]
+then there is an \(x\in X^{\omega_1}\) such that
+\(R(x\res\xi,x(\xi))\) for every \(\xi<\omega_1\).
+In particular, a choice at a limit stage may depend on the entire
+preceding sequence.
+
+Shelah's construction in \cite{S} gives the consistency of the Baire
+property for all sets of reals with ordinary dependent choice without a
+large cardinal hypothesis. Judah and Shelah \cite[Theorems 1.1 and
+1.2]{JS} considered two strengthenings. The first increases the length
+of dependent choice to \(\omega_1\). The second retains choice, asks for
+regularity of the projective sets, and increases the additivity of
+\(\Mideal\). Their paper was retracted in \cite{R}. We give a proof of
+the two consistency assertions by a different construction.
+
+\begin{thm}\label{main}
+In \(\ZFC\) there is a complete Boolean algebra \(B\) satisfying the
+countable chain condition such that in the generic extension by \(B\)
+the following hold.
+\begin{enumerate}
+\item[\rm (i)] Every subset of \(2^\omega\) definable from ordinals
+and a member of \({}^{\omega_1}\Ord\) has the Baire property.
+\item[\rm (ii)] \(\add(\Mideal)>\omega_1\).
+\end{enumerate}
+\end{thm}
+
+For a single first-order version of (i), use definitions over
+\(V_\theta\) with parameters in \(V_\theta\). The ordinal \(\theta\)
+is an external parameter of the uniform satisfaction test. Reflection
+gives the instance for each formula of the universe.
+
+\begin{cor}\label{cons}
+Each of the following theories is consistent relative to \(\ZF\).
+\begin{enumerate}
+\item[\rm (a)] \(\ZF+\DC_{\omega_1}+\) every set of reals has the
+Baire property.
+\item[\rm (b)] \(\ZFC+\) every boldface projective set of reals has
+the Baire property \(+\) every union of \(\omega_1\) meager sets
+is meager.
+\end{enumerate}
+\end{cor}
+
+The two models will be \(L(\Pow(\omega_1))\) in the forcing extension
+and the extension itself, respectively. The parameter in (i) is
+important here. Regularity for definitions with a single real parameter
+would suffice for the projective assertion, but the proof of (a) uses
+all subsets of \(\omega_1\) in the extension.
+
+\subsection*{The chain condition}
+Suppose \(A\) is an earlier complete subalgebra of \(P\) and two
+copies of the product of \(A\) with Cohen forcing are given in \(P\).
+We want to move one copy onto the other by an automorphism of a
+larger algebra. One can do this by amalgamating copies of \(P\).
+The difficulty is to prove ccc when \(A\) is large and \(P\) has
+itself been obtained by this procedure. Even a single amalgamation
+involves a product of quotients. Ccc of the factors alone gives no
+general preservation theorem for this operation.
+
+We use a tree of copies in which every possible attachment occurs
+\(\omega_1\) times at every vertex. To see the purpose of the
+multiplicity, fix a vertex \(v\). A finite condition in one component
+off \(v\) has an upper projection \(c\) at \(v\). The join of its
+copies in the other components of the same type is exactly \(c\),
+viewed in the amalgam. This remains true after deleting countably
+many such components. Consequently, once the projection belongs to
+the generic at \(v\), one may realize the condition in a fresh
+component.
+
+Here is how we use this fact. Work with countable elementary
+submodels \(N\prec M\) and an indexed antichain in \(N\).
+For \(\xi\in (M\cap\omega_1)\setminus N\) approximate the diagram of
+\(M\) by maps \(\tau_n\) which fix \(N\) and take \(\xi\) outside \(M\).
+In a generic containing \(p_\xi\) we construct ground automorphisms
+\(h_n\) fixing \(p_\xi\) for which
+\[
+                  h_n(p_{\tau_n(\xi)})\in G
+                  \quad\text{for all sufficiently large }n .
+\]
+This contradicts incompatibility. The choice of \(h_n\) may depend
+on \(G\). The main point of the argument is that we can control
+which part of \(G\) is needed to choose the sequence of restrictions
+of the \(h_n\). Without this control a convergent sequence of trees
+used at the next forcing step could lie outside the model in which
+the forcing is computed.
+
+Sections~\ref{tools} and~\ref{system} define the iteration.
+Section~\ref{groups} treats individual automorphisms.
+The extension theorem for sequences is proved in
+Section~\ref{extension}, and the ccc argument is completed in
+Section~\ref{ccc}. Sections~\ref{regularity} and~\ref{inner}
+prove Theorem~\ref{main} and Corollary~\ref{cons}.
+
+\section{Two forcing constructions}\label{tools}
+
+Work in a ground model \(W\) of \(\ZFC\). Write \(p\le q\) when
+\(p\) is stronger than \(q\), and identify a forcing with a dense
+subset of its Boolean completion when convenient. All Boolean
+embeddings are complete and unital. For \(e:A\to B\) write
+\[
+ \pi_e(b)=\bigwedge\{a\in A:b\le e(a)\}.
+\]
+Thus \(\pi_e\) preserves joins and
+\begin{equation}\label{adj}
+ b\wedge e(a)>0\ \Longleftrightarrow\ \pi_e(b)\wedge a>0,
+ \qquad
+ \pi_e(b\wedge e(a))=\pi_e(b)\wedge a .
+\end{equation}
+For an inclusion we also write \(\pi_A\).
+If \(G\) is \(B\)-generic, put \(e^*G=\{a:e(a)\in G\}\).
+The symbol \(A\otimes\Coh\) denotes the completion of
+\(A^+\times 2^{<\omega}\), where \(\Coh\) is the Cohen algebra.
+Its rectangles are denoted \(a\times[s]\).
+
+\subsection{Amalgams over a tree}
+For embeddings \(e:A\to B\), \(f:A\to C\), the free amalgam
+\(B*_{A}C\) is the completion of the iteration of \(A\) followed by
+the product of the two quotients. We use the ground presentations of
+the quotients. For instance, in the \(A\)-extension by \(H\) the
+first consists of the \(b\in B^+\) such that \(\pi_e(b)\in H\),
+with the inherited order. A dense set in the amalgam consists of
+pairs \((b,c)\) with \(\pi_e(b)\wedge\pi_f(c)>0\), ordered
+coordinatewise. Indeed, decide both quotient conditions and meet
+the initial \(A\)-condition into the first coordinate. The two
+copies of \(A\) agree. Each side is a complete subalgebra and the
+projection of \(c\) onto \(B\) is \(e(\pi_f(c))\), by
+\eqref{adj}. These are the usual Boolean amalgams, cf.\
+\cite[pp.~640--641]{RS}.
+
+Let \(\Tr\) be a nonempty tree in the graph-theoretic sense. Give
+each vertex \(v\) an algebra \(P_v\) and each edge \(vw\) an algebra
+\(A_{vw}=A_{wv}\) with embeddings \(j_{vw}:A_{vw}\to P_v\) and
+\(j_{wv}:A_{vw}\to P_w\). Fix a finite connected subtree \(F\) and
+entries \(b_v\in P_v\) for \(v\in F\). To eliminate a leaf \(w\)
+adjacent to \(v\), replace \(b_v\) by
+\begin{equation}\label{leaf}
+                   b_v\wedge j_{vw}(\pi_{j_{wv}}(b_w))
+\end{equation}
+and delete \(w\). Call the tuple positive if the last value is
+nonzero. Entries equal to one may be added to connect the support.
+
+\begin{lem}\label{free}
+The completion of the positive finite tuples, ordered by extension
+of the support and coordinatewise strengthening, has the following
+properties.
+\begin{enumerate}
+\item[\rm (i)] The test is independent of the order of elimination.
+Writing \(e_v\) for the induced vertex maps, the tuple represents
+\(\bigwedge_{v\in F}e_v(b_v)\). These meets are dense.
+\item[\rm (ii)] Every nonempty connected subtree gives a complete
+subalgebra. The projection of a tuple to it is obtained by adjoining
+the path to the subtree if necessary and eliminating the vertices
+outside it by \eqref{leaf}.
+\item[\rm (iii)] An isomorphism of the trees, together with vertex
+isomorphisms inducing the same isomorphism on both ends of each
+edge, induces an isomorphism of the completions.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For a fixed last vertex the reductions of disjoint subtrees commute.
+Changing the last vertex across one edge amounts to reducing the two
+halves first, say to \(b,c\) at the endpoints. Both tests say that
+the two projections to the edge have positive meet. This proves
+independence. Adding a path of ones changes no test. The meet of two
+tuples is tested by taking coordinatewise meets on their connected
+hull, with missing coordinates set equal to one. This gives exactly
+the criterion for a common strengthening, by monotonicity of the
+test. It also proves the asserted representation by a meet in the
+completion.
+
+Let \(S\) be a connected subtree. The reduced tuple \(q\) on \(S\)
+has the property that a tuple \(r\) on \(S\) is compatible with the
+original tuple \(p\) exactly when it is compatible with \(q\).
+Indeed, reduce first all components outside \(S\) in the joint
+test. Thus every maximal antichain on \(S\) is predense in the
+whole tree, and the stated compatibility equivalence identifies
+\(q\) with the upper projection. Applying this to a single edge
+gives the specified identifications. Finally the test commutes with
+the isomorphisms in (iii).
+\end{proof}
+
+\subsection{Universal Meager forcing}
+Write \(T|m=T\cap 2^{\le m}\). A condition in \(\UM\) is a pair
+\((m,T)\) with \(m<\omega\) and \(T\subseteq 2^{<\omega}\) a nonempty
+pruned tree with nowhere dense body. The order is
+\[
+ (l,S)\le(m,T)\quad\Longleftrightarrow\quad
+ l\ge m,\quad S\supseteq T,\quad S|m=T|m .
+\]
+See \cite[p.~588]{RS}. A finite family \((m_j,T_j)\) has a common
+extension exactly when
+\begin{equation}\label{test}
+                 \Big(\bigcup_j T_j\Big)|m_k=T_k|m_k
+                    \quad\text{for every } k .
+\end{equation}
+Take the union at the maximum height. In particular \(\UM\) is
+\(\sigma\)-centered, by grouping conditions with equal frozen parts.
+Every finite-support product of copies of \(\UM\) is ccc by the
+\(\Delta\)-system lemma.
+
+\begin{lem}\label{tail}
+Suppose \((T_n:n<\omega)\) and \(T\) are trees as above and
+\(T_n|l=T|l\) eventually for each \(l\). Then
+\[
+       (m,T)\Vdash_{\UM}
+       (\exists k<\omega)(\forall n\ge k)\ (m,T_n)\in\dot G .
+\]
+\end{lem}
+
+\begin{proof}
+Below \((l,S)\le(m,T)\), choose \(k\) so that \(T_n|l=T|l\) for
+\(n\ge k\). Put \(S'=S\cup\bigcup_{n\ge k}T_n\).
+Given a string \(s\), extend it to a string \(t\notin S\).
+Then \(t\notin T\), so all but finitely many \(T_n\) omit \(t\).
+Extend \(t\) further to miss each remaining tree. Thus \(S'\) is
+nowhere dense, and \((l,S')\) extends the condition in question
+and every \((m,T_n)\) for \(n\ge k\).
+\end{proof}
+
+We will apply Lemma~\ref{tail} inside the model over which the
+product is taken. The whole sequence of trees must be available
+there in order to form \(S'\).
+
+\section{The system of Boolean algebras}\label{system}
+
+Put \(\kappa=\omega_1^W\) and \(\lambda=\omega_2^W\).
+We construct a continuous system in the sense of finite supports
+\[
+       (B_\alpha,\ie{\beta}{\alpha}:\beta\le\alpha\le\lambda)
+\]
+of complete Boolean algebras and complete embeddings. We identify
+a stage with its canonical image at every later stage except when
+the embedding matters. Put \(B_0=\{0,1\}\). At a nonzero limit
+\(\alpha\), take the completion of \(\bigcup_{\eta<\alpha}B_\eta\).
+The inclusions are complete, since each maximal antichain of an
+earlier algebra is predense in every later member of the union.
+
+Along with \(B_\alpha\) we define groups
+\(\Gamma_\alpha(E)\le\Aut(B_\alpha)\) for \emph{countable}
+\(E\subseteq\alpha\), increasing with \(E\). Write
+\[
+ \Gamma_\alpha=\bigcup_{E\in[\alpha]^{\le\aleph_0}}\Gamma_\alpha(E).
+\]
+An argument \(E\) in a group at a smaller stage is understood to
+mean its intersection with that stage. Put
+\(\Gamma_0(\varnothing)=\{\id\}\). At a nonzero limit put
+\(g\in\Gamma_\alpha(E)\) if \(g\in\Aut(B_\alpha)\) and for some
+\(\rho<\alpha\)
+\begin{equation}\label{tailgroup}
+  g[B_\eta]=B_\eta,\qquad g\res B_\eta\in\Gamma_\eta(E)
+                  \quad(\rho\le\eta<\alpha).
+\end{equation}
+There are two successor operations, performed in the following
+order for \(\lambda\) rounds. Their ranks are \(i=2\cdot\xi\)
+and \(i=2\cdot\xi+1\), respectively, for \(\xi<\lambda\).
+
+\subsection{The tree at an even rank}
+For \(\beta\le i\) put \(H_\beta=B_\beta\otimes\Coh\).
+The set of oriented types at rank \(i\) consists of all tuples
+\[
+           t=(\beta,k,j_0,l,j_1)
+\]
+where \(k,l\in\Gamma_i\) and \(j_0,j_1:H_\beta\to B_i\) are
+complete embeddings satisfying
+\(j_m(b\times 1)=\ie{\beta}{i}(b)\) for \(m=0,1\).
+The endpoint embeddings of \(t\) are \(k j_0\) and \(l j_1\), in
+that order. Reversal exchanges the two pairs. In particular the
+maps at the endpoints need only agree with the canonical inclusion
+on \(B_\beta\) up to the indicated automorphisms.
+
+Take a tree \(\Tr_i\) with root \(r\) and exactly \(\kappa\)
+neighbors of each oriented type at each vertex. We use
+the Cayley graph of the free group on \(\kappa\) generators for
+each type, assigning to \(x\to xs\) the type of the generator \(s\)
+and to the opposite orientation the reverse type. This gives
+\(\kappa\) neighbors even when a type is its own reverse.
+With no types the tree is a singleton. Give each vertex a copy
+of \(B_i\) and take for \(B_{i+1}\) the algebra of
+Lemma~\ref{free} with the specified edges. Write \(e_v:B_i\to B_{i+1}\)
+for the inclusion at \(v\) and take \(\ie{i}{i+1}=e_r\).
+In particular, on an edge \(v\to w\) of type \(t\),
+\begin{equation}\label{edgeid}
+                  e_v k j_0=e_w l j_1 .
+\end{equation}
+
+A presentation of a member of \(\Gamma_{i+1}(E)\) consists of a
+tree automorphism \(\sigma\) and maps \(g_v\in\Gamma_i(E)\) for
+all vertices, subject to the following conditions.
+If \(i\notin E\), then \(\sigma(r)=r\). For every edge denote its
+endpoint maps by \(a,b\) and those of its image, in the corresponding
+order, by \(a',b'\). There must be an isomorphism \(u\) from the
+edge algebra to the image edge algebra such that
+\begin{equation}\label{edgeiso}
+                    g_v a=a'u,\qquad g_w b=b'u .
+\end{equation}
+The induced action is \(g e_v=e_{\sigma(v)}g_v\).
+It is an automorphism by Lemma~\ref{free}. Membership means that
+such a presentation exists. The type itself need not be invariant.
+
+For later use, delete an edge \(v w\) and root the component of
+\(w\) at \(w\). Call it the forward component of \(v\to w\).
+Any two forward components are isomorphic as rooted trees with
+their internal types preserved. At every vertex there are still
+\(\kappa\) children of every type, since at most one neighbor has
+been excluded. Matching children of each type recursively proves
+the assertion, also with an isomorphism on a given finite rooted
+subtree prescribed. In particular the deleted incoming types can
+differ.
+
+\subsection{The product at an odd rank}
+In the extension by \(B_i\) take the finite-support product
+\(\prod_{\nu<\kappa}^{\rm fs}\UM\), with all factors equal to the
+full \(\UM\) of this one extension. Let \(B_{i+1}\) be the completion
+of the resulting two-step iteration. A member of \(\Gamma_{i+1}(E)\)
+is obtained from \(a\in\Gamma_i(E)\) by transport of names, followed
+by a ground permutation of \(\kappa\). To make the transport explicit,
+represent a tree name by an array \(t=(t_s:s\in 2^{<\omega})\) of
+Boolean values of membership. Then \(a t=(a(t_s):s\in 2^{<\omega})\).
+The order of the iterand is invariant under this transport.
+
+At a successor we fix a dense presentation by finite conditions.
+At a tree step these are the positive tuples with connected finite
+support containing the root. At a product step use
+\begin{equation}\label{rawproduct}
+               (b,(\nu,m_\nu,t_\nu)_{\nu\in F}),
+\end{equation}
+where \(b\in B_i^+\), \(F\subseteq\kappa\) is finite and
+\(1\Vdash_{B_i}\) each \(t_\nu\) names an allowed tree.
+To obtain this form, strengthen the predecessor to decide the
+finite support and the heights and give the tree names fixed legal
+values elsewhere. At a nonzero limit \(\alpha\) use pairs \((\eta,c)\) with
+\(\eta<\alpha\), \(c\in B_\eta^+\), of value \(\ie{\eta}{\alpha}(c)\).
+Write \(P_\alpha\) for these presentations, including the trivial
+condition at zero, and \([p]_\alpha\) for the Boolean value of a
+presentation \(p\). The distinction matters when two presentations
+give the same value.
+
+\begin{lem}\label{ambient}
+The \(\Gamma_\alpha(E)\) are groups increasing with \(E\). For
+\(\eta\le\alpha\), every \(g\in\Gamma_\eta(E)\) extends to a member
+of \(\Gamma_\alpha(E)\) preserving all \(B_\gamma\) with
+\(\eta\le\gamma\le\alpha\). At a tree step, for each \(w\) there
+is a member of \(\Gamma_{i+1}(\{i\})\) carrying the root to \(w\)
+with identity vertex maps.
+\end{lem}
+
+\begin{proof}
+Compose presentations or take their inverses. At a limit use the
+larger of two thresholds in \eqref{tailgroup}. Monotonicity follows
+by induction. Two countable bounds have a countable union, so
+\(\Gamma_\alpha\) is a group as well.
+
+For extension at a product step use the identity permutation. At
+a tree step put \(g\) at the root and the identity elsewhere. Match
+outgoing edges by the bijection of types
+\begin{equation}\label{change}
+            (\beta,k,j_0,l,j_1)\longmapsto
+            (\beta,gk,j_0,l,j_1).
+\end{equation}
+Match the forward components by their internal types. Equation
+\eqref{edgeiso} holds with \(u=\id\), and no exceptional rank was
+added. Continue by coherent union on the dense bounded algebras
+at limits. Finally left translations of the free group preserve
+oriented labels and act transitively on the vertices.
+\end{proof}
+
+All these data are obtained by set recursion. The types at rank
+\(i\) use only the groups already defined at \(i\). Neither the
+existence of the system nor Lemma~\ref{ambient} uses ccc.
+
+\section{Automorphisms fixing a countable model}\label{groups}
+
+Choose a sufficiently large regular \(\chi\) and an expansion
+\(\Hstr\) of \(H_\chi\) in a countable language with the entire system,
+the presentations, and a well-order as named data. Take a countable
+\(M\prec\Hstr\). We define subgroups \(L_\alpha=L_\alpha(M)\) of
+\(\Gamma_\alpha(M\cap\alpha)\) at \emph{all} stages, including
+\(\alpha\notin M\).
+
+\begin{defn}\label{localdef}
+Let \(L_0=\{\id\}\). At a product step take a presentation with
+predecessor in \(L_i\). If \(i\in M\), the permutation must fix
+\(M\cap\kappa\) pointwise. At a tree step put
+\[
+ S_i=\begin{cases}
+        \Tr_i\cap M & i\in M,\\
+        \{r\} & i\notin M .
+      \end{cases}
+\]
+Require a presentation fixing \(S_i\) pointwise and having vertex
+maps in \(L_i\) at those vertices. At other vertices only membership
+in \(\Gamma_i(M\cap i)\) is required. Finally \(L_\alpha\) at a
+limit consists of the automorphisms preserving every earlier
+\(B_\eta\) and restricting there to a member of \(L_\eta\).
+\end{defn}
+
+The set \(S_i\) is a connected subtree containing the root, by
+definability of finite paths. Composition and inversion show that
+these are groups. Since the root map at every tree belongs to
+\(L_i\), each \(L_\alpha\) preserves all earlier stages and restricts
+to their respective \(L_\eta\).
+
+\begin{lem}\label{normalize}
+For \(\alpha\in M\), the group \(\Gamma_\alpha\cap M\) normalizes
+\(L_\alpha\).
+\end{lem}
+
+\begin{proof}
+Induct on \(\alpha\in M\). For \(g\in\Gamma_\alpha\cap M\) choose
+a countable bound \(E\in M\) and, at a successor, a presentation
+in \(M\). Then \(E\subseteq M\). At a product successor the index
+permutation maps \(M\cap\kappa\) onto itself. At a tree successor
+write \((\sigma,g_v)\) for the presentation and \((\rho,h_v)\) for
+one witnessing \(h\in L_\alpha\). The local map of \(ghg^{-1}\)
+at \(\sigma(v)\) is
+\[
+                         g_{\rho(v)}h_v g_v^{-1}.
+\]
+For \(v\in S_i\) one has \(\rho(v)=v\), \(g_v\in M\), and
+\(\sigma[S_i]=S_i\). Apply induction at \(i\). Off \(S_i\) all three
+factors have the required common bound \(M\cap i\).
+
+At a limit \(\alpha\in M\) choose \(\rho_0\in M\) witnessing
+\eqref{tailgroup} for \(g\) and \(E\). Induction at \(\rho_0\)
+handles the restriction to \(B_{\rho_0}\), including every earlier
+stage. Proceed through \([\rho_0,\alpha)\), verifying that the
+restriction of \(ghg^{-1}\) belongs to the required \(L\). At limits
+this follows from the previous restrictions. At \(i+1\in M\) apply
+induction to \(g\res B_{i+1}\in M\). If \(i+1\notin M\), then
+\(i\notin E\). At a tree of this rank the restriction of \(g\)
+has a presentation fixing the root, with the bound \(E\cap i\)
+on all vertex maps. The conjugate fixes the root and its root
+map has already been verified at \(i\). At a product of this rank
+there is no condition on the permutation. This proves inclusion
+in \(L_\alpha\), and applying it to \(g^{-1}\) gives equality.
+\end{proof}
+
+\begin{lem}\label{fix}
+Suppose \(B_\eta\) is ccc for all \(\eta<\alpha\). For
+\(\alpha\in M\) every \(h\in L_\alpha\) fixes \([p]_\alpha\) for
+\(p\in P_\alpha\cap M\). If \(B_\alpha\) is also ccc, it fixes
+\(B_\alpha\cap M\) pointwise.
+\end{lem}
+
+\begin{proof}
+Induct on \(\alpha\). The first assertion at a tree successor follows
+from the second assertion for the vertex entries at the predecessor,
+since all vertices and entries in a finite tuple from \(M\) belong
+to \(M\). At a product successor the indices are fixed, as are the
+predecessor value and every entry of every tree array, by the same
+induction. At a limit use the bounded presentation in \(M\). When
+\(B_\alpha\) is ccc, for \(b\in B_\alpha\cap M\) choose in \(M\)
+a countable family of presentations whose values form an antichain
+with join \(b\). Each presentation belongs to \(M\), proving the
+second assertion.
+\end{proof}
+
+\begin{lem}\label{lift}
+Suppose \(B_\eta\) is ccc for \(\eta<\alpha\). Then every member
+of \(L_\gamma\), \(\gamma\le\alpha\), extends to one of \(L_\alpha\).
+Independently, at a tree successor \(\alpha=i+1\) the following
+finite prescriptions extend to a member of \(L_\alpha\). To extend
+a specified earlier action at \(\gamma\le i\) as well, require the
+prescribed root map to extend that action.
+\begin{enumerate}
+\item[\rm (i)] On a finite connected subset of \(S_i\) containing
+the root, prescribe maps \(h_v\in L_i\) satisfying \eqref{edgeiso}
+on all its edges with the vertices fixed.
+\item[\rm (ii)] At any such \(v\), prescribe images of finitely
+many edges from \(v\) to vertices outside \(S_i\), injectively,
+again outside \(S_i\), according to \eqref{change} with \(g=h_v\).
+One may prescribe internal type-preserving isomorphisms of the
+corresponding forward components, with identity vertex maps there.
+\end{enumerate}
+All prescriptions are ground data.
+\end{lem}
+
+\begin{proof}
+Proceed by induction on the upper stage. The product step and
+coherent union at limits are immediate. At a tree step we have at
+least the root map, by induction to \(i\). We first extend to
+\(S_i\). If \(i\in M\), let \(v\to w\) be an edge in \(S_i\) of
+type \((\beta,k,j_0,l,j_1)\) whose near map \(h_v\) is known.
+All the type data are in \(M\). Put
+\[
+              q=k^{-1}h_vk,\qquad u=q\res B_\beta .
+\]
+By Lemma~\ref{normalize}, \(q\in L_i\) and \(u\in L_\beta\).
+For every string \(s\), \(j_0(1\times[s])\in B_i\cap M\).
+Lemma~\ref{fix} gives
+\begin{equation}\label{cylinder}
+              q j_0(b\times[s])=j_0(u(b)\times[s])
+                        \qquad(b\in B_\beta).
+\end{equation}
+The rectangles are dense, so the action induced on the edge is
+\(u\otimes\id\). By induction extend \(u\) to \(\tilde u\in L_i\).
+Then \(h_w=l\tilde u l^{-1}\in L_i\) induces the same action, using
+\eqref{cylinder} for \(j_1\). Recursively assign the maps outwards
+from the prescribed subtree. There is a unique preceding neighbor
+at each new vertex.
+
+At every \(v\in S_i\) match the remaining edges leaving \(S_i\)
+using \eqref{change}. Removing the countably many neighbors in
+\(S_i\) and finitely many prescribed neighbors leaves \(\kappa\)
+of each type on both sides. Match forward components as in
+Lemma~\ref{ambient}. The other vertex maps are identities, so
+the common bound on exceptional ranks holds. This also covers
+\(i\notin M\), when the first part of the argument is vacuous.
+\end{proof}
+
+\subsection{Joins over copies}
+Fix a tree rank \(i\), a vertex \(v\), and a finite tuple on a forward
+component at \(v\). Its projection to \(v\) is \(c\in B_i\).
+For each neighbor \(w\) of the same oriented type let \(d_w\) be
+the value of a copy of this tuple in the corresponding component,
+using any fixed internal type-preserving isomorphism.
+
+\begin{lem}\label{supply}
+For any infinite ground set \(I\) of such neighbors,
+\[
+                        \bigvee_{w\in I}d_w=e_v(c).
+\]
+If the near endpoint \(k j_0\) is replaced by \(a k j_0\) for
+\(a\in\Gamma_i\), keeping the far endpoint and the internal data,
+the projection of the resulting tuple is \(a(c)\).
+\end{lem}
+
+\begin{proof}
+Each \(d_w\) has projection \(c\). Given a positive finite tuple
+below \(e_v(c)\), include the path to \(v\) and choose \(w\in I\)
+in a direction unused by this tuple. Its projection at \(v\) is
+nonzero and below \(c\), so adjoining the copy at \(w\) leaves the
+joint test positive. Density gives the equality. For the second
+assertion only the last application of \eqref{leaf} changes.
+\end{proof}
+
+\begin{lem}\label{orbit}
+Suppose \(i\notin M\), all stages through \(i\) are ccc, and
+\(a\in L_i\). For every \(b\in B_{i+1}\),
+\[
+ \bigvee\{h(b):h\in L_{i+1},\ h\res B_i=a\}
+                    =a(\pi_{B_i}(b)),
+\]
+where the right side is viewed in \(B_{i+1}\).
+\end{lem}
+
+\begin{proof}
+Fix a lift \(\tilde a\) of \(a\) by Lemma~\ref{lift}. The other
+lifts, together with \(\tilde a\), are exactly the maps \(u\tilde a\)
+where \(u\in L_{i+1}\) fixes \(B_i\) pointwise. Since
+\(\pi_{B_i}(\tilde a(b))=a(\pi_{B_i}(b))\), it suffices to treat
+\(a=\id\).
+Both sides preserve arbitrary joins in \(b\), so it suffices to treat
+a finite condition. Every term on the left lies below the right
+side.
+
+At a tree, \(S_i=\{r\}\). Group entries in each component off the
+root into one tuple. The projection is the meet of the root entry
+and all the component projections. In a generic containing this
+meet use Lemma~\ref{supply} successively to realize the component
+tuples at distinct neighbors of the required types. The finitely
+many matches extend by Lemma~\ref{lift} to a ground automorphism
+fixing the root algebra pointwise. Its image of the condition is in
+the generic.
+
+At a product the projection of \eqref{rawproduct} is \(b\) in that
+notation. In the predecessor extension, for each condition of
+\(\UM\) and each finite set of indices it is dense to put that
+condition at a new index. Hence in the product generic we may
+realize all the entries at distinct new indices. The finite
+injection between ground ordinals belongs to the ground model
+and extends there to a permutation. This again places a term of
+the join in every generic containing the right side.
+\end{proof}
+
+\section{Extension of sequences of automorphisms}\label{extension}
+
+Fix countable \(N\prec M\prec\Hstr\) with \(N\in M\). All references
+to \(N,M\), to the groups \(L_\alpha(M)\), and to the sets of
+names below are to objects of \(W\).
+
+\subsection{Approximating the diagram}
+
+\begin{lem}\label{diagram}
+There are maps \(\tau_n:M\to H_\chi\), \(n<\omega\), in \(W\)
+such that \(\tau_n\res N=\id\),
+\(\tau_n[M\setminus N]\cap M=\varnothing\), and for every formula
+\(\varphi\) and every finite tuple \(\bar x\) from \(M\),
+\begin{equation}\label{elementary}
+ \Hstr\models\varphi(\bar x)\ \Longleftrightarrow\
+ \Hstr\models\varphi(\tau_n\bar x)
+                  \qquad\text{for all sufficiently large }n .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Enumerate the true formulas with parameters from \(M\). Conjoin
+the first \(n\), leaving the parameters from \(N\) fixed and
+replacing each distinct parameter from \(M\setminus N\) by a
+distinct variable. If there are variables, no countable set meets
+every realizing tuple in at least one coordinate. For otherwise,
+by elementarity such a set could be found in \(N\), and hence would
+be contained in \(N\). The original tuple avoids it. In particular
+a realization avoiding the countable set \(M\) exists. Use its
+coordinates for the required images, and fill unused positions
+arbitrarily subject to the two image requirements. Including
+negations gives \eqref{elementary}.
+\end{proof}
+
+Fix such a sequence of maps. In particular, for a fixed function
+\(f\in N\) and \(x\in M\) in its domain, we have
+\(\tau_n(f(x))=f(\tau_n x)\) eventually. We shall also use
+\eqref{elementary} for varying stages, for example for the
+equality
+\[
+ \tau_n\big(\pi_{B_i}^{B_{i+1}}(b)\big)
+       =\pi_{B_{\tau_n i}}^{B_{\tau_n i+1}}(\tau_n b)
+       \qquad (i\in M,\ b\in B_{i+1}\cap M).
+\]
+Here and below eventual assertions involving images include the
+assertion that the expressions are defined on a tail. No single
+\(\tau_n\) is assumed to preserve the entire diagram.
+
+\subsection{Restriction to intermediate extensions}
+For \(\alpha\in N\) let \(\Edge_\alpha\) consist of the embeddings
+\[
+       f=k\ie{\beta}{\alpha}:B_\beta\longrightarrow B_\alpha,
+       \qquad \beta\in N,\quad\beta\le\alpha,\quad
+       k\in\Gamma_\alpha\cap N .
+\]
+For \(h\in L_\alpha\), Lemma~\ref{normalize} defines a unique
+\(R_f(h)\in L_\beta\) by
+\begin{equation}\label{restriction}
+       hf=f R_f(h), \qquad
+       R_f(h)=(k^{-1}hk)\res B_\beta .
+\end{equation}
+This notation is also used term by term on sequences. The families
+of embeddings are closed under composition. Indeed, if
+\(d=l\ie{\gamma}{\beta}\in\Edge_\beta\), extend \(l\) by
+Lemma~\ref{ambient} and elementarity to
+\(\bar l\in\Gamma_\alpha\cap N\). Then
+\(fd=k\bar l\ie{\gamma}{\alpha}\) and \(R_{fd}=R_d R_f\).
+
+\begin{defn}\label{good}
+Let \(G\) be \(B_\alpha\)-generic, \(\alpha\in N\).
+A sequence \(\vec h=(h_n:n<\omega)\) of members of the ground
+group \(L_\alpha\) is \emph{admissible for \(G\)} if the following
+two conditions hold.
+\begin{align}
+ & b\in B_\alpha\cap M\cap G\ \Longrightarrow\
+              h_n(\tau_n b)\in G\text{ eventually};                 \label{compare}\\
+ & R_f(\vec h)\in W[f^*G]\qquad(f\in\Edge_\alpha).                      \label{location}
+\end{align}
+The identity in \eqref{location} requires \(\vec h\in W[G]\).
+We say that \(\vec h\) is \emph{admissible on \(P_\alpha\)} if
+\eqref{location} holds and \eqref{compare} is required only for
+\(b=[p]_\alpha\) with \(p\in P_\alpha\cap M\).
+\end{defn}
+
+For an admissible sequence, applying \eqref{compare} also to the
+complement gives eventual equivalence of the two membership tests.
+If \(B_\alpha\) is ccc, admissibility on \(P_\alpha\) suffices for
+admissibility. Indeed for \(b\in B_\alpha\cap M\cap G\) take in
+\(M\) a countable maximal antichain below \(b\) from the dense
+presentation, with a presentation for each entry. Some
+\([p]_\alpha\) from it belongs to \(G\), with \(p\in M\), and
+\(\tau_n([p]_\alpha)\le\tau_n b\) eventually.
+
+\begin{lem}\label{pull}
+If \(\vec h\) is admissible for \(G\) and \(f:B_\beta\to B_\alpha\)
+belongs to \(\Edge_\alpha\), then \(R_f(\vec h)\) is admissible for
+\(f^*G\).
+\end{lem}
+
+\begin{proof}
+For \(b\in B_\beta\cap M\cap f^*G\) apply \eqref{compare} to
+\(f(b)\), using \(f\in N\) and \eqref{restriction}.
+For \(d\in\Edge_\beta\), apply \eqref{location} to \(fd\), noting
+\((fd)^*G=d^*(f^*G)\).
+\end{proof}
+
+We make precise how the quantifier over sequences in
+Definition~\ref{good} is used. For a stage \(\gamma\), let
+\(\Mat_\gamma\) be the following set formed in \(W\). Its members
+are arrays
+\[
+          d:\omega\times L_\gamma\longrightarrow B_\gamma
+\]
+whose rows are partitions of unity, with zero entries allowed.
+For \(H\) generic over \(B_\gamma\), let \(d[H](n)\) be the unique
+\(t\) with \(d(n,t)\in H\).
+
+\begin{lem}\label{matrix}
+The sequences of members of \(L_\gamma\) in \(W[H]\) are precisely
+the \(d[H]\) for \(d\in\Mat_\gamma\). Moreover the following assertion
+about a \(B_\alpha\)-generic \(G\) is absolute between \(W[G]\)
+and any further forcing extension containing it, with the ground
+sets fixed. For \(f:B_\beta\to B_\alpha\) in \(\Edge_\alpha\),
+\begin{equation}\label{coded}
+\begin{split}
+ &\text{for every } d\in\Mat_\beta \text{ with }d[f^*G]\text{
+ admissible for }f^*G,\\
+ &\text{there exists }D\in\Mat_\alpha\text{ with }D[G]\text{
+ admissible on }P_\alpha\\
+ &\hspace{40mm}\text{and }R_f(D[G])=d[f^*G].
+\end{split}
+\end{equation}
+The same holds for full admissibility in the conclusion.
+\end{lem}
+
+\begin{proof}
+For the first assertion take Boolean values of the decisions of
+each term of a name. If necessary, make the name constantly the
+identity sequence off a condition forcing the required type.
+Conversely an array reads a sequence in \(W[H]\).
+
+In a larger extension, \eqref{location} for \(g:B_\eta\to B_\gamma\)
+and \(\vec h\) at \(H\) is expressed by
+\[
+   (\exists d\in\Mat_\eta)(\forall n<\omega)\
+                   g\big(d(n,R_g(h_n))\big)\in H .
+\]
+In \eqref{coded} all evaluations can therefore be written using
+quantifiers bounded by fixed ground sets, the indicated filters
+and \(\omega\). This proves the asserted absoluteness. In particular,
+if \eqref{coded} holds in the extension by a vertex algebra, we
+can use it in the extension by the whole amalgam and obtain a
+witness read in the vertex extension. No chain condition on the
+amalgam is used.
+\end{proof}
+
+\begin{thm}[Extension theorem]\label{extend}
+Let \(\alpha\in N\) and suppose that \(B_\eta\) is ccc for every
+\(\eta<\alpha\). Let \(G\) be \(B_\alpha\)-generic. For
+\(\beta\in N\cap\alpha\), every sequence admissible for
+\(G_\beta=G\cap B_\beta\) extends term by term to a sequence
+admissible on \(P_\alpha\) for \(G\). If \(B_\alpha\) is ccc, the
+extension is admissible for \(G\), and one can prescribe the
+restriction through any \(f\in\Edge_\alpha\) in place of the inclusion.
+\end{thm}
+
+\begin{proof}
+We induct on \(\alpha\in N\), always with the same \(N,M,\vec\tau\).
+At zero use the identity sequence. At a ccc stage the passage from
+\(P_\alpha\) to \(B_\alpha\) was proved after
+Definition~\ref{good}. For \(f=k\ie{\beta}{\alpha}\), first work
+with \(k^*G\), extend through the inclusion, and conjugate by \(k\)
+using Lemma~\ref{pull} for \(k^{-1}\). When \(\beta=\alpha\) the
+inclusion case is tautological. Thus only the assertion for
+\(\beta<\alpha\) through the inclusion, on \(P_\alpha\), needs
+proof. Every invocation of the induction hypothesis at a strictly
+earlier stage has its full conclusion. We use
+Lemma~\ref{matrix} whenever the ambient extension is larger than
+the one providing a sequence.
+
+\subsection*{Product successor}
+Suppose \(\alpha=i+1\) is a product step, so \(i\in N\).
+Extend the given sequence to a sequence \((a_n)\) admissible for
+\(G_i\), using induction if \(\beta<i\). Denote the coordinate
+filters of the product generic over \(W[G_i]\) by \(U_\nu\).
+
+Fix \(p\in P_\alpha\cap M\) of the form \eqref{rawproduct}
+with \([p]_\alpha\in G\). The transformed predecessor
+\(a_n(\tau_n b)\) is in \(G_i\) eventually. For a fixed entry
+\((\nu,m,t)\) of \(p\), the approximating index is \(\tau_n\nu\)
+and the height is eventually \(m\). Write \(T\) for the value of
+\(t\) at \(G_i\) and \(T_n\) for the value of \(a_n(\tau_n t)\)
+there. At any initial indices with undefined expressions take
+\(T_n\) to be the fixed ground tree of initial segments of the
+constant zero sequence. For every fixed string \(s\),
+\[
+   s\in T_n\ \Longleftrightarrow\
+       a_n(\tau_n(t_s))\in G_i\ \Longleftrightarrow\ s\in T
+                          \qquad\text{eventually}.
+\]
+The first equivalence uses \eqref{elementary}, the second uses
+\eqref{compare} at \(i\) in both directions. Moreover
+\((T_n:n<\omega)\in W[G_i]\) by \eqref{location} at \(i\) for
+the identity, since \(\vec\tau\) and \(t\) are ground data.
+
+If \(\nu\in N\), the index is unchanged. Since \((m,T)\in U_\nu\),
+Lemma~\ref{tail} inside \(W[G_i]\) implies
+\((m,T_n)\in U_\nu\) eventually. For indices in \(M\setminus N\)
+we need only simultaneous compatibility of the transformed entries
+at each index. In fact take any fixed finite family of such \(p\)'s
+whose Boolean values belong to \(G\). Group their entries by the
+original index. Each group satisfies \eqref{test}, so by finite
+convergence the transformed group also satisfies it eventually.
+Distinct indices stay distinct eventually, and the images of all
+indices in \(M\setminus N\) lie outside \(M\). Each transformed
+group has a common strengthening in \(W[G_i]\). By finite support,
+for any condition in this model there are arbitrarily many
+indices outside \(M\) whose coordinate filter contains it. We may
+thus permute the finitely many moving indices to distinct such
+places by a ground permutation fixing \(M\cap\kappa\). This proves
+simultaneous success on the given finite family for all large \(n\).
+
+Enumerate \(P_\alpha\cap M\) in the ground, allowing repetitions. At \(n\), use the
+longest initial segment of length at most \(n\) for which there is
+a permissible permutation making the transformed values of all
+members true in \(G\) that were originally true in \(G\). More
+explicitly, require
+\[
+      [p]_\alpha\in G\ \Longrightarrow\
+                h_n(\tau_n([p]_\alpha))\in G
+\]
+for each member of the segment, where \(h_n\) lifts \(a_n\) with
+that permutation. Require defined expressions for the true entries.
+For a fixed presentation the equality
+\(\tau_n([p]_\alpha)=[\tau_n p]_\alpha\) holds eventually.
+Every fixed initial segment is therefore feasible eventually.
+Choose ground witnesses using a ground well-order. The resulting
+sequence is in \(W[G]\) and satisfies the required comparison.
+
+For \(k\in\Gamma_\alpha\cap N\), \(k\) preserves \(B_i\) and
+\(k\res B_i\in\Gamma_i\cap N\). Thus every restriction in
+\eqref{location} to a stage at most \(i\) is precisely the
+restriction supplied by \((a_n)\). At the top,
+\(W[k^*G]=W[G]\). This proves \eqref{location}.
+
+\subsection*{Tree successor}
+Let \(\alpha=i+1\) be a tree step. Put \(G_v=e_v^*G\) for
+\(v\in\Tr_i\), and write \(S=\Tr_i\cap N\). In particular
+\(G_r=G_i\). We first choose sequences
+\[
+           (a_{v,n}:n<\omega)\in W[G_v]\qquad (v\in S)
+\]
+admissible for their respective filters, with exact agreement on
+every edge in \(S\) at every \(n\). At the root take a sequence
+extending the prescription at \(\beta\) by induction.
+
+Suppose \(v\to w\) is the next edge directed away from the root,
+of type \((\gamma,k,j_0,l,j_1)\). Since \(v,w\in N\), its data
+are in \(N\). Put \(f=k\ie{\gamma}{i}\) and
+\(d=l\ie{\gamma}{i}\). By \eqref{edgeid},
+\[
+          f^*G_v=d^*G_w=H,\qquad
+          u_n=R_f(a_{v,n}) .
+\]
+By Lemma~\ref{pull}, \((u_n)\) is admissible for \(H\) and belongs
+to \(W[H]\). Apply the induction hypothesis at \(i\), in
+\(W[G_w]\), to get a sequence admissible for \(G_w\) with
+\(R_d(a_{w,n})=u_n\) for every \(n\). In particular
+\begin{equation}\label{compatible}
+\begin{split}
+ a_{v,n} k j_0 &= k j_0 (u_n\otimes\id),\\
+ a_{w,n} l j_1 &= l j_1 (u_n\otimes\id).
+\end{split}
+\end{equation}
+Both identities follow from \eqref{cylinder}. The agreement on the
+prefix comes from the prescription, and agreement on the remaining
+Cohen cylinders comes from Lemma~\ref{fix} at \(i\).
+Every nonroot vertex in \(S\) has just one preceding edge. Hence
+we may carry out this recursion in \(W[G]\), choosing at each step
+a ground array as in Lemma~\ref{matrix}. No common ground sequence
+of these choices is asserted.
+
+We next prove the finite assertion needed to construct individual
+ground automorphisms. Take a nonempty finite family of \(p\in P_\alpha\cap M\)
+with \([p]_\alpha\in G\). Form the union of their supports and meet
+their entries at repeated vertices. This gives a finite rooted
+subtree \(F\) and entries \(b_v\) with \(b_v\in G_v\). All this
+finite data belongs to \(M\). The set \(F_0=F\cap N\) is a
+connected rooted subtree. In the approximating tuple, for all
+large \(n\), its vertices are unchanged, and all vertices of
+\(F\setminus F_0\) have distinct images outside \(M\). All
+incidences and the formation of meets are preserved by
+\eqref{elementary}. For \(v\in F_0\),
+\begin{equation}\label{stay}
+                        a_{v,n}(\tau_n b_v)\in G_v
+                        \qquad\text{eventually}.
+\end{equation}
+
+For every edge \(v\to w\) leaving \(F_0\) in \(F\), project the
+\emph{whole} component of \(F\) beyond this edge to \(v\).
+Call the resulting element \(c_{vw}\). It is in \(B_i\cap M\)
+and in \(G_v\), by Lemma~\ref{free}. The same finite operations on
+the approximating component give \(\tau_n c_{vw}\) eventually.
+In particular
+\[
+                         a_{v,n}(\tau_n c_{vw})\in G_v
+                            \qquad\text{eventually}.
+\]
+If the approximating edge has near map \(k'j'_0\), change it to
+\(a_{v,n} k'j'_0\), retaining the far map. Lemma~\ref{supply}
+identifies the last displayed element as the projection of a copy
+with this changed type. By that lemma one can choose such a copy
+in \(G\) at a new neighbor outside \(S_i=\Tr_i\cap M\).
+Do this for the finitely many departing edges, avoiding previously
+chosen neighbors. Each application concerns a ground join, since
+the finite demand, the individual map \(a_{v,n}\), and the finite
+exclusions are ground objects. Taking the joint projection at each
+departing edge is essential, since separate projections of two
+entries need not determine the projection of their meet.
+
+By Lemma~\ref{lift}, for every sufficiently large \(n\) these
+matches and the maps on \(F_0\) extend to one \(h_n\in L_\alpha\).
+Indeed the matches are of the form \eqref{change}, and
+\eqref{compatible} gives the compatibility on \(F_0\).
+Equation~\eqref{stay} and the choice of copies give the simultaneous
+comparison for the finite family. In this argument one may also
+prescribe \(a_{v,n}\) on \emph{any} additional finite rooted
+subtree of \(S\). The moving branches are outside \(S_i\), and
+the additional maps already agree along their edges.
+
+Exhaust \(S\) in the ground by increasing finite rooted subtrees
+\(S^{(n)}\). At \(n\) insist on the maps \(a_{v,n}\) on \(S^{(n)}\) and
+take the longest feasible initial segment of the first \(n\)
+presentations of \(P_\alpha\cap M\), as in the product step.
+For the empty segment Lemma~\ref{lift} always applies. The finite
+assertion just proved implies eventual success on each fixed
+segment, even with \(S^{(n)}\) prescribed. Choose a witnessing ground
+presentation in \(W[G]\). This selection uses only finitely many
+prescribed ground maps at any one index. In particular the root
+map is prescribed at every index.
+
+It remains to check \eqref{location}. Let
+\(f=k\ie{\gamma}{\alpha}\) with \(\gamma\le i\) and take a
+presentation of \(k\) in \(N\). For some \(v\in S\) and
+\(q\in\Gamma_i\cap N\) we have
+\(k e_r=e_v q\). Write \(d=q\ie{\gamma}{i}\). Then
+\(f^*G=d^*G_v\), and for all \(n\) with \(v\in S^{(n)}\),
+\[
+                        R_f(h_n)=R_d(a_{v,n}).
+\]
+The right hand sequence belongs to \(W[d^*G_v]\).
+Changing finitely many terms to ground elements preserves this
+membership. At \(\gamma=\alpha\) the extension is \(W[G]\)
+itself. This completes the tree step.
+
+\subsection*{Limit stage}
+Let \(\alpha\) be a nonzero limit in \(N\) and put
+\(\delta=\sup(N\cap\alpha)\). Choose in \(W\) a strictly increasing
+sequence \((\beta_j:j<\omega)\) in \(N\cap\alpha\) cofinal in
+\(\delta\), with \(\beta_0=\beta\). Write \(G_\eta=G\cap B_\eta\)
+for \(\eta\le\alpha\). Starting with the given sequence, choose
+\[
+      \vec a^{\,j}=(a^j_n:n<\omega)\in W[G_{\beta_j}],
+        \qquad a^{j+1}_n\res B_{\beta_j}=a^j_n
+                              \quad(j,n<\omega),
+\]
+each admissible for its own generic. At step \(j+1\) apply the
+induction hypothesis there. Lemma~\ref{matrix} allows the successive
+choices of the arrays in \(W[G]\).
+
+We shall start \(h_n\) at some \(\beta_{j(n)}\) with
+\(a^{j(n)}_n\), where \(j(n)\) tends to infinity. If
+\(\delta=\alpha\), put \(j(n)=n\) and extend arbitrarily by
+Lemma~\ref{lift}. The additional construction for \(\delta<\alpha\)
+is as follows.
+
+Let \(J=M\cap[\delta,\alpha)\). For \(i\in J\) we have \(i\notin N\),
+and so \(i_n=\tau_n i\notin M\). Fix increasing finite exhaustions
+\[
+             J=\bigcup_{j<\omega}J_j,\qquad
+             M\cap B_{i+1}=\bigcup_{j<\omega}F^i_j\quad (i\in J)
+\]
+in \(W\), starting with empty sets. Choose \(j(n)\) to be the
+largest \(j\le n\) for which \(i\mapsto i_n\) is strictly increasing
+from \(J_j\) into \([\beta_j,\alpha)\), with
+\[
+       \tau_n(i+1)=i_n+1,\qquad
+       \tau_n[F^i_j]\subseteq B_{i_n+1}\quad(i\in J_j).
+\]
+Every fixed \(j\) is eligible eventually by \eqref{elementary},
+since \(\beta_j,\alpha\in N\). Thus \(j(n)\to\infty\).
+
+At index \(n\) put \(j=j(n)\). Starting with \(a^j_n\), proceed
+through the finitely many \(i_n\) for \(i\in J_j\) in increasing
+order, using Lemma~\ref{lift} between them. Suppose that we have
+reached \(i_n\) with action \(a\in L_{i_n}\). For \(m\le j\) put
+\[
+             b^i_{m,n}=\bigwedge
+             \{\tau_n b:b\in F^i_m\cap G_{i+1}\},
+             \qquad \bigwedge\varnothing=1.
+\]
+The filter used to select this family is \(G_{i+1}\) at the
+\emph{original} rank. Choose the largest \(m\le j\) for which
+\begin{equation}\label{eligible}
+           a\big(\pi_{B_{i_n}}(b^i_{m,n})\big)\in G_{i_n}.
+\end{equation}
+The empty family is eligible. By Lemma~\ref{orbit} and genericity
+we can extend \(a\) to \(h\in L_{i_n+1}\) with
+\(h(b^i_{m,n})\in G_{i_n+1}\). The join there is a ground join
+even though the chosen \(a\) and the finite family depend on
+the generic. Having dealt with all these ranks, extend to \(L_\alpha\)
+by Lemma~\ref{lift}. This gives \(h_n\). Each term is ground,
+and the sequence can be chosen in \(W[G]\).
+
+We verify the comparison by induction on the \emph{original}
+\(\eta\in M\cap\alpha\). With \(\eta_n=\tau_n\eta\) the assertion
+is that for each \(b\in M\cap B_\eta\cap G_\eta\),
+\begin{equation}\label{pointwise}
+           (h_n\res B_{\eta_n})(\tau_n b)\in G_{\eta_n}
+                                 \quad\text{eventually}.
+\end{equation}
+If \(\eta<\delta\), fix \(j\) with \(\eta<\beta_j\).
+Eventually \(\eta_n<\beta_j\), and
+\(h_n\res B_{\beta_j}=a^j_n\) by coherence. Apply the comparison
+at \(\beta_j\) to \(\ie{\eta}{\beta_j}(b)\) and use
+\eqref{elementary} on this inclusion.
+
+If \(\eta\ge\delta\) is a limit, ccc at \(\eta<\alpha\) gives in
+\(M\) a countable antichain of bounded refinements with join \(b\).
+For a true member of it choose \(\theta\in M\cap\eta\) and
+\(c\in M\cap B_\theta\cap G_\theta\) with
+\(\ie{\theta}{\eta}(c)\le b\). Apply \eqref{pointwise} at \(\theta\)
+and transfer the inequality by \eqref{elementary}. The maps \(h_n\)
+preserve the inclusions, giving \eqref{pointwise} at \(\eta\).
+
+Finally let \(\eta=i+1>\delta\). Fix \(m\), independently of
+\(n\), and put \(F=F^i_m\cap G_{i+1}\). This is a finite subset of
+\(M\), hence an element of \(M\), even though the generic has chosen
+it. Thus
+\[
+            c=\pi_{B_i}\Big(\bigwedge F\Big)
+                          \in M\cap B_i\cap G_i .
+\]
+By \eqref{elementary}, \(\tau_n c=\pi_{B_{i_n}}(b^i_{m,n})\)
+eventually. By \eqref{pointwise} at \(i\), condition
+\eqref{eligible} holds eventually for this \(m\), since the action
+used at \(i_n\) is exactly \(h_n\res B_{i_n}\). Also \(i\in J_{j(n)}\)
+and \(m\le j(n)\) eventually. The chosen family therefore includes
+\(F\) eventually. This proves \eqref{pointwise} at \(i+1\).
+There is no requirement of uniformity in \(m\). The ordinal
+\(\delta\) is a limit, so these cases exhaust the induction.
+
+For \(p=(\eta,c)\in P_\alpha\cap M\) at the top limit, we have
+\(\eta\in M\cap\alpha\), \(c\in M\) and eventually
+\(\tau_n([p]_\alpha)=\ie{\eta_n}{\alpha}(\tau_n c)\).
+Since \(h_n\) respects this inclusion, applying
+\eqref{pointwise} at \(\eta\) proves comparison on \(P_\alpha\).
+In particular we have not decomposed an arbitrary element of
+\(B_\alpha\) into countably many bounded conditions.
+
+For \eqref{location}, take \(f=k\ie{\gamma}{\alpha}\in\Edge_\alpha\)
+with \(\gamma<\alpha\). Choose in \(N\) a threshold from
+\eqref{tailgroup} for \(k\). Fix \(j\) with \(\beta_j\) above this
+threshold and \(\gamma\). Then
+\(q=k\res B_{\beta_j}\in\Gamma_{\beta_j}\cap N\). With
+\(d=q\ie{\gamma}{\beta_j}\) we have \(f^*G=d^*G_{\beta_j}\) and
+\[
+                     R_f(h_n)=R_d(a^j_n)
+                           \qquad (j(n)\ge j).
+\]
+Thus the sequence differs finitely from one in the required
+extension. At \(\gamma=\alpha\) use \(W[k^*G]=W[G]\).
+The restriction to the prescribed stage \(\beta_0\) has been
+maintained throughout. This proves the limit step and the theorem.
+\end{proof}
+
+\section{The countable chain condition}\label{ccc}
+
+\begin{thm}\label{chain}
+Every \(B_\alpha\), \(\alpha\le\lambda\), is ccc.
+\end{thm}
+
+\begin{proof}
+Suppose \(\alpha\) is the least stage at which ccc fails.
+Choose a sequence \(\vec p=(p_\xi:\xi<\kappa)\) in \(P_\alpha\)
+whose values are pairwise incompatible. This is possible by density.
+Take \(N\prec M\prec\Hstr\) countable with \(\alpha,\vec p\in N\)
+and \(N\in M\). For example, choose \(N\) first and then take \(M\)
+containing \(N\) as an element. Since \(N\) is countable, \(N\subseteq M\).
+Put \(\xi=N\cap\kappa\), an ordinal in \(M\setminus N\), and
+\(b_\zeta=[p_\zeta]_\alpha\). Fix maps from Lemma~\ref{diagram}.
+For all sufficiently large \(n\),
+\begin{equation}\label{distinct}
+            \tau_n\xi\in\kappa\setminus M,\qquad
+            \tau_n b_\xi=b_{\tau_n\xi}.
+\end{equation}
+Indeed the indexed family and the evaluation map are fixed
+parameters in \(N\).
+
+Work below \(b_\xi\). By Theorem~\ref{extend} applied at \(\alpha\)
+to the identity sequence at zero, the generic \(G\) admits a sequence
+\((h_n)\) admissible on \(P_\alpha\). Since \(p_\xi\in M\),
+\[
+              h_n(b_{\tau_n\xi})\in G\quad\text{eventually},
+              \qquad h_n(b_\xi)=b_\xi\in G\quad(n<\omega).
+\]
+The first assertion follows from \eqref{distinct} and comparison,
+and the second from the first part of Lemma~\ref{fix}. But the two
+elements have zero meet, since \(h_n\) is an automorphism and
+\(\tau_n\xi\ne\xi\). This is impossible.
+
+Only the strict predecessors of \(\alpha\) were assumed ccc.
+In particular, at a possible first failure at a tree we used finite
+tuples, and at a possible first failure at a limit we used bounded
+presentations. Neither use entails the second part of
+Lemma~\ref{fix} at \(\alpha\).
+\end{proof}
+
+\begin{cor}\label{bounded}
+Let \(B=B_\lambda\). Every element of \(B\) belongs to some
+\(B_i\), \(i<\lambda\). Every \(B\)-name forced to be a sequence
+of \(\omega_1\) ordinals is equivalent to a \(B_i\)-name for some
+\(i<\lambda\). The same holds for names for reals.
+\end{cor}
+
+\begin{proof}
+Take a maximal antichain of bounded conditions below a given
+element, or, for each entry of the name, a maximal antichain
+of bounded conditions deciding that entry. By Theorem~\ref{chain} the antichains
+are countable. Their union is supported in a bounded stage,
+since \(\operatorname{cf}(\lambda)=\omega_2\).
+Use completeness of that stage to take the joins.
+\end{proof}
+
+The chain condition gives the following consequence for the
+quotients which occur in the construction. For an embedding
+\(f:H\to B_i\) and an \(H\)-generic \(U\), write
+\(Q_f(U)=\{b\in B_i^+:\pi_f(b)\in U\}\) in the ground order.
+
+\begin{cor}\label{mixed}
+Let \(i<\lambda\) be a tree rank, \(\beta\le i\) and
+\(H=B_\beta\otimes\Coh\). Let \((f_t:t\in I)\) be a ground
+family of embeddings \(H\to B_i\) of the form \(f_t=k_t j_t\),
+where \(k_t\in\Gamma_i\) and \(j_t\) extends the canonical
+inclusion of \(B_\beta\). Then \(H\) forces
+\(\prod^{\rm fs}_{t\in I}Q_{f_t}(\dot U)\) to be ccc.
+\end{cor}
+
+\begin{proof}
+First take a nonempty finite \(I\). Choose \(t_0\in I\) and form
+a star in \(\Tr_i\) with one vertex per index. Place \(t_0\) at
+the center and use on its edge to \(t\) the endpoints \(f_{t_0}\)
+and \(f_t\). Repetitions are allowed since every type has infinitely
+many copies. The positivity test for entries \(b_t\in B_i\) is
+\[
+                       \bigwedge_{t\in I}\pi_{f_t}(b_t)>0.
+\]
+Indeed apply \eqref{leaf} at the center, then \eqref{adj}.
+This is the dense tuple presentation of \(H\) followed by the
+finite product of the indicated quotients. Decide the entries and
+absorb the \(H\)-condition into the central entry. By
+Lemma~\ref{free} this iteration has a completion isomorphic to
+a complete subalgebra of \(B_{i+1}\). Thus it is ccc, whence
+\(H\) forces the finite product to be ccc.
+
+In the \(H\)-extension take a \(\Delta\)-system of finite supports
+from any uncountable indexed family of conditions. The finite root
+is a ground set, so two restrictions there are compatible by the
+finite case. These two conditions are compatible on their union.
+\end{proof}
+
+The assertion concerns the specified embeddings into this system.
+It uses no Knaster hypothesis on the quotients.
+
+\section{Cohen reals over an earlier stage}\label{regularity}
+
+Put \(V=W[G]\), where \(G\) is \(B\)-generic, and let
+\(G_i=G\cap B_i\). For \(\beta<\lambda\) write \(H=H_\beta\)
+and let \(\dot z\) be the canonical Cohen real of \(H\).
+We consider embeddings \(j:H\to B\) over \(B_\beta\), that is,
+\(j(b\times 1)=b\) for \(b\in B_\beta\).
+
+\begin{lem}\label{evaluation}
+Fix a formula \(\varphi\) and a finite tuple \(\dot a\) of
+\(B_\beta\)-names. There exists \(u\in H\) such that for every
+embedding \(j:H\to B\) over \(B_\beta\),
+\begin{equation}\label{common}
+              \bv{\varphi(\dot a,j(\dot z))}_B=j(u).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For two such embeddings \(j_0,j_1\) let \(b_0,b_1\) be the two
+Boolean values on the left of \eqref{common}, computed in \(B\).
+Choose a tree rank \(i\ge\beta\) with \(b_0,b_1\in B_i\)
+containing both ranges. Indeed, by Corollary~\ref{bounded} we
+need only bound the two values and all \(j_m(1\times[s])\),
+since \(B_i\) contains \(B_\beta\) and is complete in \(B\).
+The two maps into \(B_i\) remain complete embeddings, and the
+projections of \(b_0,b_1\) to the respective ranges are unchanged.
+
+We claim
+\begin{equation}\label{disjoint}
+               \pi_{j_0}(b_0)\wedge\pi_{j_1}(\neg b_1)=0.
+\end{equation}
+Use an edge from \(r\) to \(w\) with near endpoint \(j_1\) and
+far endpoint \(j_0\), with both auxiliary automorphisms equal to
+the identity. By Lemma~\ref{ambient} a translation with identity
+vertex maps takes \(r\) to \(w\) and extends to \(g\in\Aut(B)\).
+Consequently
+\[
+           g j_0=e_w j_0=e_r j_1=j_1 ,
+\]
+where we have identified the root algebra with its canonical
+image. In particular \(g\) fixes \(B_\beta\) pointwise, and
+invariance of the forcing relation gives \(g(b_0)=b_1\).
+If the meet in \eqref{disjoint} were positive, the one-edge
+test would give \(e_w(b_0)\wedge e_r(\neg b_1)>0\).
+This says \(g(b_0)\wedge\neg b_1>0\), a contradiction.
+
+Take the same embedding at both ends. For its value \(b\), the
+projections of \(b\) and \(\neg b\) have join one and, by
+\eqref{disjoint}, meet zero. Hence \(b=j(\pi_j(b))\).
+For two embeddings \eqref{disjoint} now gives
+\(\pi_{j_0}(b_0)\le\pi_{j_1}(b_1)\). Interchanging them gives
+equality. This proves the lemma, with any choice of \(u\) if
+there are no embeddings.
+\end{proof}
+
+The next lemma handles an input which happens to be Cohen in one
+generic extension. The original name for it may only be forced
+Cohen below a condition. Even a name forced Cohen over
+\(W[G_\beta]\) might always take values in a fixed proper cylinder.
+
+\begin{lem}\label{unital}
+If \(z\in V\) is Cohen over \(W[G_\beta]\), there is an embedding
+\(j:H\to B\) in \(W\) over \(B_\beta\) for which \(j(\dot z)^G=z\).
+\end{lem}
+
+\begin{proof}
+Take a name \(\dot x\) for \(z\) at a bounded stage \(i\ge\beta\).
+By strengthening below a member of \(G_i\) and defining the name
+elsewhere we may suppose that it names a real everywhere.
+Being Cohen over \(W[G_\beta]\) can be tested against the ground
+set of \(B_\beta\)-names for dense open subsets of \(2^{<\omega}\),
+using arrays of Boolean values indexed by strings. This test is
+absolute between \(W[G_i]\) and \(V\). There exists \(p\in G_i\)
+forcing that \(\dot x\) passes it.
+
+In one later product choose a coordinate for a bit \(e\), and
+distinct other coordinates indexed by \(\omega\) for the successive
+bits of \(d\in 2^\omega\). The bit of a coordinate is one if
+\(\langle 0\rangle\) belongs to the union of the frozen parts.
+Either bit can be decided by a height-one condition, for instance
+using a tree with a single branch. The real \(d\) is forced Cohen
+over the predecessor of the product. Indeed, decide the bits on
+the finitely many relevant coordinates already used, extend them
+to an initial segment, then extend this segment into a given dense
+open set using unused coordinates. Also, for every nonzero
+predecessor condition \(a\), every string \(s\), and both values
+of \(\epsilon\),
+\begin{equation}\label{bits}
+           a\wedge\bv{e=\epsilon}\wedge\bv{d\in[s]}>0 .
+\end{equation}
+
+For each \(\epsilon\in 2\), mix the name \(\dot x\) on
+\(p\wedge\bv{e=\epsilon}\) with the name for \(d\) on its
+complement. Call the resulting name \(\dot y_\epsilon\).
+The pair \((\dot G_\beta,\dot y_\epsilon)\) is forced to induce
+an \(H\)-generic filter \(\dot F_\epsilon\) over \(W\). Thus
+\[
+                j_\epsilon(t)=\bv{\check t\in\dot F_\epsilon}_B
+                         \qquad(t\in H)
+\]
+defines a unital complete homomorphism fixing \(B_\beta\).
+Completeness follows because the filter meets every ground
+maximal antichain. For a positive rectangle \(a\times[s]\),
+its image contains the positive value in \eqref{bits} with
+\(e=1-\epsilon\). Hence \(j_\epsilon\) is injective by density
+of the rectangles. Both embeddings are in \(W\). Taking for
+\(\epsilon\) the actual bit \(e\) gives the desired value of the
+real, since \(p\in G_i\).
+\end{proof}
+
+\begin{lem}\label{cover}
+For every \(\beta<\lambda\), there is in \(V\) a meager
+\(F_\sigma\) set covering the interpretations in \(V\) of all
+closed nowhere dense sets coded in \(W[G_\beta]\).
+\end{lem}
+
+\begin{proof}
+Use a coordinate of a later product. Write \(T^*\) for the union
+of the frozen parts of its generic conditions. Heights are
+unbounded. Each node has extensions at all greater heights, and
+given a string it is dense to freeze a longer string extending it
+outside the tree. Hence \(T^*\) is pruned and nowhere dense.
+Every side tree in the filter is contained in \(T^*\), by
+directedness and unboundedness of the heights.
+
+For \(u\in 2^\omega\) of finite support let \(u+x\) denote
+coordinatewise addition modulo two. We claim that
+\[
+            C=\bigcup_{u\text{ of finite support}}(u+[T^*])
+\]
+works. Fix a closed nowhere dense tree code \(F\) in the
+predecessor of this product. We may take \(F\) pruned, omitting
+the empty case. Given \((m,T)\), choose \(s\in T\cap 2^m\).
+For each \(t\in F\cap 2^m\) translate the part of \([F]\)
+in \([t]\) by the finite flip taking \(t\) to \(s\), and adjoin
+its tree to \(T\). The resulting finite union is pruned and
+nowhere dense and agrees with \(T\) through height \(m\).
+This is a strengthening witnessing the required inclusion by
+tree containments. The latter persist in further extensions, so
+the argument covers new branches through the old codes as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{chain} gives ccc. Let \(A\subseteq 2^\omega\) be
+defined in \(V\) by \(\varphi(a,z)\) with the stated parameters.
+Choose names bounded by some \(\beta<\lambda\) by
+Corollary~\ref{bounded}, using check names for ordinal parameters.
+Take \(u\) as in Lemma~\ref{evaluation}. In \(W[G_\beta]\) form
+the open code
+\[
+       O=\bigcup\{[s]:(\exists a'\in G_\beta)\
+                                      a'\times[s]\le u\}.
+\]
+For \(z\) Cohen over that model, the filter on \(H\) induced by
+\(G_\beta,z\) contains \(u\) exactly when \(z\in O\), by density
+of rectangles deciding \(u\). Lemma~\ref{unital} realizes this
+filter as \(j^*G\), since both filters agree on the rectangles.
+By \eqref{common}, \(z\in A\) exactly when \(z\in O\).
+
+Every input failing to be Cohen over \(W[G_\beta]\) belongs to
+the closed nowhere dense complement of the union of cylinders
+of some dense open set of strings in that model. Lemma~\ref{cover}
+therefore covers \(A\mathbin{\triangle}O\) by one meager set.
+The argument applies in particular to the single formula evaluating
+satisfaction over \(V_\theta\) with a formula index and parameters.
+
+Finally, for a family of \(\omega_1\) meager sets in \(V\), choose
+covers by countable unions of closed nowhere dense sets. Code all
+the trees by one subset of \(\omega_1\). By Corollary~\ref{bounded}
+this code is in one bounded extension. Being a pruned nowhere dense
+tree is absolute, as witnessed by the tests on finite strings.
+Lemma~\ref{cover} covers the entire family, giving (ii).
+\end{proof}
+
+\section{The inner model}\label{inner}
+
+Work in \(V\). Let \(D=\Pow(\omega_1)^V\) and \(K=L(D)\), using
+the constructible hierarchy with transitive base
+\(K_0=D\cup\{D\}\), successor levels
+\(K_{\eta+1}=\operatorname{Def}(K_\eta)\), and unions at limits.
+By the constructible-universe theorem with a transitive set as
+base, \(K\) is an inner model of \(\ZF\). It contains all the reals,
+so \(\omega_1^K=\omega_1^V\), and \(\Pow(\omega_1)^K=D\).
+It also sees \(\omega_1\) as regular, by regularity in \(V\).
+
+\begin{lem}\label{codes}
+Every set of reals in \(K\) has the Baire property in \(K\).
+Moreover for every nonempty \(X\in K\) there are in \(K\) an ordinal
+\(\gamma\) and a surjection \(\gamma\times D\to X\).
+\end{lem}
+
+\begin{proof}
+Every element of \(K\) has a finite tree of definitions. A leaf
+specifies \(D\) or one of its elements. At a successor level use
+a formula index and the preceding level as labels, with the
+immediate subtrees coding the finitely many parameters. For a
+parameter-free formula include \(D\) as an unused parameter. This
+description follows by induction on levels, since at a limit every
+element has appeared earlier. Evaluation uses only satisfaction for
+set-sized structures, and the base \(D\) is definable in \(V\).
+Consequently membership in the set denoted by a code is expressed
+in \(V\) by one formula with ordinal parameters and finitely many
+subsets of \(\omega_1\). These subsets can be combined into a
+single one, using a fixed definable pairing of \(\omega_1\) with
+itself, for instance by maximum and then lexicographic order.
+Finite lists of ordinal labels can likewise be coded by an ordinal.
+
+For \(A\in K\), \(A\subseteq 2^\omega\), Theorem~\ref{main}
+supplies an open set and a sequence of closed nowhere dense sets
+covering the symmetric difference. Their codes can be combined
+into one real, which is in \(K\). Verification is absolute since
+the two models have the same reals. This proves the first assertion.
+
+For the second, work inside \(K\) and bound the levels needed to
+code the members of \(X\) by a single ordinal, using transitivity
+of the levels. The finite trees of ordinal and integer labels with
+subset parameters left blank form a well-orderable set. Enumerate
+them by an ordinal \(\gamma\), and use one element of \(D\) to fill
+the blanks. Evaluate the resulting code, redirecting any invalid
+code or value outside \(X\) to a fixed \(x_0\in X\).
+\end{proof}
+
+\begin{prop}\label{choice}
+\(K\models\DC_{\omega_1}\).
+\end{prop}
+
+\begin{proof}
+Let \(X,R\) witness the hypotheses of dependent choice in \(K\),
+and in \(K\) fix a surjection \(f:\gamma\times D\to X\) as above.
+For each history \(s\) in the domain of \(R\) put
+\[
+       m(s)=\min\{\zeta<\gamma:(\exists d\in D)\
+                                 R(s,f(\zeta,d))\}.
+\]
+This computation is absolute for histories in \(K\) because
+\(R,f,\gamma,D\) are the same sets in both models.
+
+In \(V\), fix a well-order of \(D\). At stage \(\xi<\omega_1\)
+with history \(s\), take its first \(d_\xi\) witnessing the
+minimum \(m(s)\), and play \(x_\xi=f(m(s),d_\xi)\).
+We verify by induction, including limit stages, that the recursion
+is defined and the current history belongs to \(K\).
+For every \(\eta\le\omega_1\) for which the preceding choices have
+been made, the sequence \((d_\xi:\xi<\eta)\) has a code in \(D\),
+namely
+\[
+           \{\langle\xi,\nu\rangle:\xi<\eta,\ \nu\in d_\xi\}
+\]
+with the fixed pairing. In \(K\), from this code and \(\eta\),
+recursively compute the least ordinal label at each history and
+apply \(f\) using the decoded subset for that stage. One may use
+a fixed fallback value on invalid data. By absoluteness of \(m\),
+this recursion recovers the actual history, so no fallback is used.
+If \(\eta<\omega_1\) the seriality in \(K\) now supplies the next
+choice. At \(\eta=\omega_1\) the whole play belongs to \(K\).
+\end{proof}
+
+The same argument gives the scheme for definable serial class
+relations on histories. In \(K\), recursively choose strictly
+increasing ranks \(\theta_\xi\) for \(\xi<\omega_1\), with each
+successor larger than the least ranks of possible replies to
+all countable histories from \(V^K_{\theta_\xi}\). Replacement
+bounds these ranks. At \(\theta=\sup_{\xi<\omega_1}\theta_\xi\),
+regularity of \(\omega_1\) bounds the entries of any such history
+from \(V^K_\theta\) in an earlier rank. Restrict to \(V^K_\theta\)
+and apply Proposition~\ref{choice}.
+
+\begin{proof}[Proof of Corollary~\ref{cons}]
+For (a) use Lemma~\ref{codes} and Proposition~\ref{choice}. For
+(b) work in \(V\) and use Theorem~\ref{main}. The boldface
+projective assertion follows uniformly by satisfaction for the
+structure of second-order arithmetic with its full real sort and
+real parameters. The results on \(2^\omega\) transfer to the
+real line by passing to homeomorphic dense \(G_\delta\) subspaces
+with meager complements.
+
+Finally, \(\Con(\ZF)\) implies \(\Con(\ZFC)\) by the constructible
+universe. The argument over \(\ZFC\) uses the forcing theorem for
+a set forcing and, for (a), an inner-model interpretation. Thus
+the consistency implication requires no assumption of a transitive
+set model.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{JS}
+H.~Judah and S.~Shelah,
+\href{https://doi.org/10.1007/BF02760952}{Baire property and axiom of choice},
+\emph{Israel J. Math.} \textbf{84} (1993), 435--450.
+Retracted, see \cite{R}.
+
+\bibitem{RS}
+A.~Ros{\l}anowski and S.~Shelah,
+\href{https://doi.org/10.1007/s00153-004-0213-7}{Sweet \& sour and other flavours of ccc forcing notions},
+\emph{Arch. Math. Logic} \textbf{43} (2004), 583--663.
+
+\bibitem{S}
+S.~Shelah,
+\href{https://doi.org/10.1007/BF02760522}{Can you take Solovay's inaccessible away?},
+\emph{Israel J. Math.} \textbf{48} (1984), 1--47.
+
+\bibitem{R}
+S.~Shelah,
+\href{https://doi.org/10.1007/s11856-020-2083-z}{Retraction of \emph{Baire property and axiom of choice}},
+\emph{Israel J. Math.} \textbf{240} (2020), 443.
+\end{thebibliography}
+\end{document}
+
+
