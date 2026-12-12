@@ -1,0 +1,3263 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,63,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Pairing, halving and doubling infinite sets in ZF},
+  pdfsubject={Two relative consistency results in set theory without choice},
+  bookmarksnumbered=true}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{}{\thesection\quad #1}}
+\fancyhead[L]{\small\textcolor{ink}{\nouppercase{\rightmark}}}
+\fancyhead[R]{\small\textcolor{ink}{\thepage}}
+\renewcommand{\headrulewidth}{0.25pt}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.8em}}
+\renewcommand*\l@part[2]{\addvspace{.65em}%
+  \noindent{\bfseries #1}\par\nobreak\smallskip}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\B}{\mathbb B}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Syl}{\operatorname{Syl}_2}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\val}[1]{\lVert #1\rVert}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\WE}{\mathsf{WE}}
+\newcommand{\ME}{\mathsf{ME}}
+\newcommand{\SE}{\mathsf{SE}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\mathsf t}
+\title{\textcolor{ink}{Pairing, halving and doubling\\ infinite sets in ZF}}
+\author{}
+\date{12 December 2026 \quad$\cdot$\quad Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are three natural senses in which an infinite set can be even.
+It can be partitioned into pairs, it can be partitioned into two
+equipotent sets, or it can be put in bijection with two copies of
+itself. We separate the three universal assertions in pure ZF,
+relative to the consistency of ZF. The first separation holds with
+dependent choice. For the second we construct finite towers of
+groups in which restriction makes finite multiplicities of moving
+orbit types even, while some positive finite multiplicity survives
+to the last level. We realize this obstruction in a symmetric
+extension. To halve arbitrary sets there, we analyze how local names
+return under elementary affine transformations and add matchings
+on the resulting classes of names.
+\end{abstract}
+\section{The three assertions}\label{s:start}
+
+Write $X\sim Y$ for the existence of a bijection and put $2=\{0,1\}$.
+A set is infinite if it is not in bijection with a natural number.
+Each assertion below concerns every infinite set~$X$.
+\begin{description}
+\item[Weak evenness $(\WE)$.] $X$ admits a partition into pairs.
+\item[Moderate evenness $(\ME)$.] $X\sim 2\times Y$ for some set $Y$.
+\item[Strong evenness $(\SE)$.] $X\sim 2\times X$.
+\end{description}
+A \emph{pairing} is a fixed-point-free involution, or equivalently the
+partition into its orbits. An \emph{oriented pairing} specifies a
+first point in each pair. We call it a \emph{halving}. Its two sides
+are equipotent by the partner map. Conversely, a bijection between
+the two sides of a partition gives an oriented pairing. Using the
+set of pairs for $Y$ shows the equivalence with the formulation of
+$\ME$ above. Taking $Y=X$ and then forgetting the orientations gives
+$\SE\Rightarrow\ME\Rightarrow\WE$ in $\ZF$.
+
+\begin{theorem}\label{t:main}
+If $\ZF$ is consistent, so are both theories
+\[
+ \ZF+\DC+\WE+\neg\ME,\qquad
+ \ZF+\ME+\neg\SE .
+\]
+Thus, assuming consistency, both implications are strict over $\ZF$.
+\end{theorem}
+
+The first model answers the universal pairing question of
+Hamkins on MathOverflow \href{https://mathoverflow.net/questions/69461/}{69461}.
+The second answers the question of jiahui on MathOverflow
+\href{https://mathoverflow.net/questions/516973/}{516973}.
+Consider a group acting on two disjoint copies of one transitive
+set. Exchanging the copies and distinguishing the first gives
+an equivariant halving. An equivariant doubling requires that the
+multiplicity of any orbit type
+that occurs be infinite. The difficulty in using this observation
+is that the assertion to be forced concerns \emph{all} infinite
+sets. Moreover, an automorphism of a forcing does not in general
+act on the interpreted elements of a set at a fixed generic filter.
+
+\subsection*{Plan of the proof}
+Part~I constructs the first model independently. We keep a supply
+of changes of bits that exchange the two points in a given row.
+When adding pairings we need compatible changes of prescribed parity.
+A finite hitting-set argument and the Sylow theory of finite groups
+supply them in two different ranges of rows.
+
+Part~II proves the group theorem for the second model. The groups
+depend on independent binary matrices. These matrices let us control
+homomorphisms into quotients of arbitrary subgroups, as required for
+the orbit argument. Part~III gives the passage to pure sets. The
+algebraic theorem handles labels on which the row groups act at a
+fixed generic filter. Additional affine symmetries provide copies
+of other labels and protect the set that fails to double. The two
+ways of making copies are related to the two support cases in
+Halpern and Howard~\cite{HH}.
+
+We use set forcing in a universe with choice. We order conditions
+with the stronger condition smaller, use $\val{\varphi}$ for Boolean
+values, and write $p\le b$ when a condition forces a Boolean event
+$b$. A \emph{positive} event has nonzero Boolean value. A generic
+filter and its translates serve as notation for Boolean calculations.
+The appendix supplies the conventions and the foundational arguments
+for the consistency implications, including the preparation of a
+ground with CH and the use of hereditarily symmetric names.
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\part{Pairing without halving}\label{part:w}
+
+\section{The forcing requirement}
+We start with the countable row supports and the two
+parity classes of a row of Cohen bits from the notes
+\emph{Pairing versus halving in pure ZF}. We allow a return
+that changes this row to change higher rows too. The additional coordinates will
+record matchings on arbitrary countable systems of labels.
+A \emph{near matching} leaves at most one vertex unmatched.
+We start in $\ZFC+\mathsf{CH}$, put $\kappa=\omega_1$, and use the ground group
+\[
+ G=[\kappa\times\omega]^{<\omega},\qquad
+ N_i=\{g\in G:g\subseteq[i,\kappa)\times\omega\},\qquad
+ \chi_i(g)=|g\cap(\{i\}\times\omega)|\bmod 2 .
+\]
+Here the group law is symmetric difference. A support bound $\beta$ means
+invariance under $N_\beta$. All support bounds are below $\kappa$.
+In particular every supported object has countable $G$-orbit.
+
+Throughout the construction $G$ acts on a complete ccc Boolean forcing
+algebra $\B$. Its conditions and Boolean values have support bounds.
+It completely extends the algebra for independent Cohen rows
+$(x_i:i<\kappa)$, with $G$ acting by the indicated changes of bits.
+We preserve
+\[
+ 0<p\in\B,\ i<\kappa
+ \quad\Longrightarrow\quad
+ \exists g\in N_i\quad \chi_i(g)=1,\quad p\wedge gp>0 . \tag{R}
+\]
+The initial algebra has (R) by using a fresh bit in row $i$ below a
+finite condition. At a finite-support limit (R) follows from density
+of the conditions from earlier stages.
+
+\begin{lemma}\label{negative}
+In the symmetric model for the filter generated by the $N_\beta$,
+(R) implies that the tagged union of the pairs of parity classes of
+the finite-change orbits of the raw rows cannot be halved.
+\end{lemma}
+\begin{proof}
+In row $i$ identify two finite modifications of $x_i$ if their difference
+has even size. There are two classes. An odd change in that row swaps
+them, as names up to forced equality. The tagged family of unordered
+pairs has an invariant name, and a named individual class has support
+bound $i+1$. Its constituents have hereditarily symmetric names.
+The union projects onto $\kappa$. Here one may name each modified
+real by the Boolean membership values of its bits. The induced
+action permutes these names literally, so the collections of
+names give the stated invariant names.
+
+If halves and a bijection have common support bound $\beta$, fix
+$i\ge\beta$. If the two classes in row $i$ can lie on opposite
+sides, strengthen to decide which one belongs to each side.
+A compatible odd $N_i$-translate from (R) exchanges the classes
+and fixes the halves, a contradiction. Thus both are on one side.
+Decide the image of one of them toward the other side under the
+bijection or its inverse. Its row $j$ differs from $i$. Use the map
+from the higher of the two rows toward the lower, reversing the decided
+equation if necessary. With $k=\max(i,j)$, apply (R) to the deciding
+condition. The $N_k$-translate changes the source class and fixes the
+lower target, contrary to injectivity. This uses automorphisms of
+conditions and names throughout.
+\end{proof}
+
+\section{Countable bundles and finite hitting sets}
+We use $x$ for the generic filter on the current Boolean algebra.
+An expression at $gx$ is evaluated at the translated filter. In
+particular a condition on both $x$ and $gx$ denotes a Boolean meet.
+Identities between such names mean forced equality. An assertion
+on a positive set means an assertion below a nonzero Boolean value.
+We work in the full forcing interpretation of ZFC in constructing
+each next iterand.
+
+Our input is a subset $B_x$ of $\NN$, given by a forcing name, and
+bijections
+\[
+ c(g,x):B_x\longrightarrow B_{gx},\qquad
+ c(g'g,x)=c(g',gx)c(g,x).
+\]
+We call this a countable bundle. We allow a map of its labels to the
+countable ground tag set $G/N_\beta$, equivariant for translation
+on the tags. The problem is to choose a near matching in each tag.
+We assume some $\gamma\ge\beta$ satisfies $c(g,x)=\mathrm{id}$ for
+$g\in N_\gamma$, and that these changes leave the numerical tags
+unchanged. The bundle, its transported labels and all the resulting
+Boolean coefficients are then coded by countably many values, since
+$c(gu,x)=c(g,x)$ for $u\in N_\gamma$ by commutativity and the cocycle
+law. Tag equalities and membership coefficients are included in the
+code. Equivariance of any added structure means that its value at
+$gx$ is the transport of its value at $x$, now using the lifted action
+on the extended forcing.
+
+A finite $N$-invariant subbundle is a name $F_x\subseteq B_x$, forced
+finite, with $c(g,x)F_x=F_{gx}$ for $g\in N$. Its size can vary and its
+fiber can be empty. All such names coded on the numerical labels have
+support bounds as codes, since a countable list of Boolean values does.
+The translates of one finite subbundle under the bundle action form a
+countable family as well, by increasing the bound to include $\gamma$.
+
+\begin{lemma}\label{avoid}
+Suppose $N=N_i$, and $Y$ is an $N$-invariant bundle with no finite
+$N$-invariant subbundle nonempty on a positive set. Given $p>0$ and a
+finite list $A_x\subseteq Y_x$ on $p$, some $g\in N$ with $\chi_i(g)=1$
+has a positive subcondition on which
+\[
+              x,gx\in p,\qquad c(g,x)A_x\cap A_{gx}=\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+For an empty test use (R). Otherwise strengthen to a nonempty finite
+list. If the conclusion fails, form at $x$ the two families
+\[
+  \mathcal A_x^e=
+  \{c(g,g^{-1}x)A_{g^{-1}x}:g\in N,\ g^{-1}x\in p,\ \chi_i(g)=e\}
+  \quad(e=0,1).
+\]
+These are forcing names obtained by a set-sized union. On the
+saturation of $p$ at least one family is nonempty, and in fact both
+are nonempty with Boolean value one there. Otherwise, on the invariant
+domain where exactly one occurs, its parity gives two disjoint parts
+interchanged by all odd elements of $N$. A nonzero one of those parts
+would violate (R). Each member of either family meets each member of
+the other. To see this, apply the assumption of failure to the odd change between
+their two origins. This assertion holds in Boolean semantics because
+any counterexample can be strengthened to decide the two ground
+group elements.
+
+For a nonempty family of nonempty finite sets having a finite
+set meeting every member, the union of all such hitting sets of
+minimum cardinality is
+finite and nonempty. If the minimum is $k$, start with the empty set
+and at every node of depth less than $k$ branch over the elements of
+one unhit edge. Every minimum hitting set follows a branch of this
+finite tree using its own elements until all $k$ are used.
+Here any member of one family meets every member of the other. Take
+the union of the two canonical finite sets just described, using the
+empty set off the saturation. Transport can exchange the two families
+and preserves this union. It is a forbidden finite subbundle.
+\end{proof}
+
+\section{Finite returns and their inverse limit}
+The following construction is used at one stage and concerns only
+countably many finite coordinates. Suppose a subgroup $N=N_r$ fixes
+the indices of a countable list of finite invariant subbundles $F_l(x)$.
+Suppose $G$ permutes the list, by $\lambda(g)$, compatibly with label
+transport. Enumerate the points of each finite fiber in numerical
+order. The action on the fibers is then given in slots by permutations,
+together with reindexing by $\lambda(g)$. Use a separate factor
+$\Sym(m)$ for each $(l,m)$, using identity slot maps for inactive sizes
+and the actual permutation for $m=|F_l(x)|$. For $r\le j<\gamma$
+also record $\chi_j$ in a two-element factor. Thus we have a countable
+product $P$ of finite groups and transport maps of frames of the form
+\[
+   b(g,x)\lambda(g),\qquad b(g,x)\in P.
+\]
+Here the permutation in the target coordinate $(\lambda(g)l,m)$
+is the map from positions in the source enumeration to positions
+in the target enumeration when the size is $m$. Reindexing leaves
+parity factors in place. Composition of the enumerated maps gives
+\[
+ b(g'g,x)=b(g',gx)\lambda(g')\bigl(b(g,x)\bigr).
+\]
+For $g\in N$ there is no reindexing and $b$ is an ordinary cocycle.
+For arbitrary $g$ the corresponding transport on subgroups of $P$
+is $H\mapsto b(g,x)\lambda(g)(H)b(g,x)^{-1}$.
+If $r=\gamma$, use no parity factors.
+
+For $M=N$ or $M=N_j$ with $r\le j<\gamma$, and a finite set of
+coordinates $J$ of $P$, put
+\[
+ T_{M,J}(p)=\{t\in P_J:\exists g\in M\
+     \val{x,gx\in p,\ b(g,x)|_J=t}>0\}.
+\]
+Here $P_J$ is the finite product and $p>0$. The Boolean value under
+the quantifier is $p\wedge g^{-1}p\wedge\val{b(g,x)|_J=t}$.
+Conditions on which
+$T_{M,J}$ stays constant under all further strengthening are dense
+by minimizing its finite cardinality. Two such conditions with
+nonzero meet give the same set, by passing to the meet. The stable
+values therefore define
+a name $H_{M,J}(x)$. If a condition forces $t\in H_{M,J}$, a return
+of type $t$ exists below that condition, also after any strengthening.
+
+\begin{lemma}\label{groups}
+The stable values form the projections of a closed subgroup
+$H_M(x)\le P$. They are transported under $G$ by the displayed frame
+transport. With $H=H_N$, each $H_{N_j}$ is normal in $H$ and projects
+onto the $j$th parity factor. Each $H$ acts on the union of the
+$F_l(x)$ with finite orbits, and $G$ transports those orbits.
+\end{lemma}
+\begin{proof}
+On a stable $p$ the identity occurs and inverses occur by reversing
+returns. For closure under multiplication choose a return of type $a$
+and a positive $q$ at its source such that the chosen change carries
+$q$ into $p$ with type $a$. Inside $q$ find a return of type $b$ and
+compose it with the chosen change to get $ab$. Projection to fewer
+slots commutes with $T_{M,J}$, by deciding the remaining finite slots
+on a stronger condition. Taking a condition stable for both projections
+gives the same compatibility for the subgroups. To extend a chosen
+element of a finite projection, successively include the remaining
+coordinates one at a time and lift by surjectivity. The inverse
+limit therefore has the claimed finite projections. In subsequent
+extensions a closed
+group is read from these finite projections as an inverse limit.
+
+For covariance under a fixed $g$, compare returns in $p$ and $gp$ by
+conjugating their arrows by $g$. On the finitely many slots in question
+first decide the changes of frames for $g$ on $p$, reindexing the
+source slots as needed. They then agree at both ends of every return
+in $p$. The resulting return sets are conjugate by those frame maps.
+All $M$ are normal in $G$. The comparison holds on every further
+strengthening and its translate, so stability on the source
+projection gives stability on the target projection.
+Passing to stable conditions proves
+covariance as an identity of names for each $g$.
+
+Fix $j$ and $J$, and decide $H_{N_j,J}$ on a condition stable for
+$N,J$. Every $N$-return there normalizes the decided group by
+covariance. Thus $H_{N_j,J}\lhd H_{N,J}$, where inclusion follows
+from $N_j\subseteq N$. Projection onto parity follows from (R) on a
+stable condition with the $j$th parity slot included. Taking inverse
+limits gives the assertions about closed groups.
+
+Each $t\in H$ acts within the finite fibers in their numerical slots.
+These actions agree on overlaps. Indeed, decide any two fibers and
+their actual ordered lists on a condition. Any proposed inconsistency
+on their slots would be realized by an $N$-return there. Actual
+transport of a common label is single valued. The same argument applies
+to inverses. Hence the orbits are finite (each lies in any one fiber
+containing its point). Covariance transports this action and its orbits.
+\end{proof}
+
+\section{Adjoining matchings on one invariant part}
+Continue with a $G$-invariant residual bundle $B$ in the input. If it
+is nonempty on a positive set, let $r\le\gamma$ be least such that it
+has a finite $N_r$-invariant subbundle $F$ nonempty on a positive set.
+Such a bound exists because $N_\gamma$ acts trivially on the numerical
+labels. One may use a singleton on its membership domain. In fact
+$r\ge\beta$. Otherwise the finite nonempty set of tags of $F$ can be
+decided as a fixed ground set $V$ on a condition. A returning change in
+$N_r$ must translate $V$ onto itself in $G/N_\beta$. Its projection
+belongs to the finite difference set $V-V$. For each of its finitely
+many possibilities with odd $r$th row, decide one raw bit moved in
+that row by that possibility. The strengthened condition has no odd
+$r$-return, contradicting (R).
+
+Use all distinct bundle translates of $F$ as the list $(F_l)$.
+It is countable. The group $N=N_r$ fixes each index since $G$ is abelian.
+Let $Y_x=\bigcup_l F_l(x)$. This is a $G$-invariant part, nonempty
+on a positive set. For $j<r$, Lemma~\ref{avoid} applies to $Y$ with
+$N_j$, by minimality of $r$. Form the groups in Lemma~\ref{groups}.
+Call the $H$-orbits in $Y_x$ the cells. Each cell lies in a single
+tag since $N_r$ fixes the tags, and deciding the tags of the finitely many
+points in a tested fiber transfers this fact to its finite return group.
+
+In the full forcing extension over $x$, use the following space of
+choices as the next iterand (forcing by nonempty basic open sets).
+\begin{enumerate}
+\item Choose a Sylow pro-$2$ subgroup $S$ of $H(x)$, meaning a
+closed subgroup projecting to a Sylow $2$-subgroup in each finite
+coordinate projection of $H(x)$. Give these subgroups the topology
+of agreement on finite projections.
+\item On each cell choose a maximum matching fixed by $S$. Such a
+matching exists because the number of maximum matchings on $n$ points is
+$(n-1)!!$ for even $n$ and $n!!$ for odd $n$. Indeed pair a fixed
+vertex first in the even case and choose the omitted vertex first
+in the odd case. This number is odd. Since the image of $S$ is
+a finite $2$-group, all nontrivial orbits on the matchings have
+even size, so some matching is fixed.
+\item In each tag match the set of odd cells. Use a perfect matching
+when this set is infinite and a maximum matching when it is finite.
+These edges pair the single residual vertices of the corresponding cells.
+\end{enumerate}
+All these choices are possible in the full extension, which has choice.
+They specify a near matching on $Y$ separately in each tag. The
+action on the space is transport of the indicated structures.
+
+We detail its forcing presentation. A cylinder tests a finite projection
+of $S$, choices on finitely many cells, and finitely many edges of the
+odd-cell matching. In a tag with finitely many odd cells we
+specify their whole maximum matching when testing that coordinate.
+For an infinite list of odd cells every finite partial matching
+extends. The condition that a specified cell matching be $S$-fixed
+uses just the projection on one finite fiber containing the cell.
+Thus, after deciding finitely many numerical data in the base, the
+permissible $S$'s for a cylinder are a clopen subset of the Sylow
+space given by a finite projection. Code a cell by its finite
+set of numerical labels, a fiber by its list index, and a tag by
+its finite set of bits below $\beta$. All tests are thus coded
+in a fixed countable ground set. This is a countable basis.
+Existence of a point in a cylinder is exactly the finite test just
+described, including consistency of the prescribed edges. The
+projection of $\Syl(H)$ onto a finite coordinate quotient consists of all Sylow
+2-subgroups there. These statements also show directly that the
+generic gives total matchings of the required sizes and a compatible
+Sylow subgroup. For example, testing the partner of a given odd cell
+in an infinite list is dense. At the Sylow coordinate take the inverse
+limit of its finite projections.
+
+We use the profinite Sylow facts in the full ZFC extension. Sylow
+pro-$2$ subgroups exist and are conjugate, their images in finite
+coordinate quotients are Sylow, and every closed subgroup with
+finite $2$-group projections is contained in one.
+Here is a proof sufficient for this use.
+In a finite group of order $2^a m$ with $m$ odd, left translation on
+the $2^a$-element subsets has an orbit of odd size. Indeed the
+coefficient of $x^{2^a}$ in $(1+x)^{2^a m}$ is odd by reduction
+modulo two. The stabilizer has order divisible by $2^a$ and acts
+freely on the selected subset, so has order $2^a$. Call such a group
+a Sylow subgroup. A $2$-subgroup acting on the odd set of left cosets
+of a Sylow subgroup fixes a coset, proving inclusion in a conjugate
+and hence conjugacy for Sylows. A surjection sends a Sylow to a
+Sylow, since the index of its image divides an odd number. Conjugacy
+then gives lifting.
+
+In the countable product use successively larger finite projections
+exhausting the coordinates. A compatible sequence of Sylows gives
+the closed subgroup of all elements satisfying those projections.
+For containment, require each projection to contain that of the
+given closed pro-$2$ group. For conjugacy, require a conjugator
+on each projection. In either case every finite initial set of
+requirements can be met at its largest level. A coherent solution
+exists by choosing at each step an extension admitting arbitrarily
+long continuations, possible by finite branching. This also proves
+the lifting assertion for a prescribed Sylow on finitely many
+coordinates. In particular if $L\lhd H$ is closed,
+$S\cap L$ is Sylow in $L$. To see this, put a Sylow of $L$ in some Sylow of $H$
+and conjugate that latter subgroup to $S$. Normality keeps the
+conjugated Sylow of $L$ inside $L$. Thus the intersection, itself
+a closed subgroup with $2$-group projections, contains a Sylow
+of $L$ and has the required projections.
+
+\begin{proposition}\label{repair}
+The two-step forcing just defined completely extends the base,
+lifts the $G$-action, and preserves every instance of (R).
+The numerical tests in the iterand are fixed by $N_\gamma$.
+\end{proposition}
+\begin{proof}
+Transport permutes the fibers and cells, conjugates the Sylows and
+transports both sorts of matching. It gives isomorphisms of the
+cylinder posets satisfying the action law. The usual two-step action
+therefore extends to the Boolean completion. Every fiber is nonempty,
+giving completeness of the base embedding. For $g\in N_\gamma$ the
+label maps, reindexing and all recorded parity changes are identity
+since $F$ is invariant under $N_r$ and $\gamma\ge r$.
+Thus such a $g$ fixes each numerical test in the forcing sense. For
+$j\ge\gamma$, decide the numerical test on a base condition and use
+its $N_j$-return. Identical numerical tests are compatible on the
+overlap.
+
+For the other rows consider a positive two-step cylinder. Strengthen
+its base condition $p$ to decide its finite numerical requirements
+and their feasibility. Include in its vertex list $A$ the whole of
+every cell tested by either type of matching. If a finite odd-cell
+list is tested, include all its cells. This is finite. One may decide
+the actual labels on $p$ and choose a fiber containing each cell.
+All subsequent calculations on such lists use finitely many slots.
+
+First suppose $r\le j<\gamma$. In the full interpretation on $p$
+choose a Sylow $S$ and matching data satisfying the cylinder. By
+Lemma~\ref{groups} and the Sylow intersection fact there is
+$t\in S\cap H_{N_j}$ with odd $j$th parity. Conjugation by $t$
+preserves $S$, and $t$ fixes every selected matching on a cell.
+It preserves each cell setwise and hence fixes the selected edges
+between cells. Decide on a stronger base condition the finite
+projections of $t,S$ and the group on one finite set $J$ including
+the parity slot, the Sylow test, and slots for the tested cell
+matchings and vertices. Decide also the ordered lists in the
+fibers used to read the action on those vertices. The
+decided projection of $t$ lies in $H_{N_j,J}$. A genuine $N_j$-return
+realizing it exists inside that stronger condition. On the overlap the
+translated and original cylinders are compatible because the selected Sylow
+projection is carried to the same projection and the prescribed
+matching data agree. To justify using only a projection of $S$, any
+Sylow with the selected projection on all these slots satisfies the
+same finite tests, and such a lift exists on the overlap. This gives
+the required odd return upstairs.
+
+Now let $j<r$. By Lemma~\ref{avoid} there is $g\in N_j$ of odd $j$th
+parity such that $p$ and $gp$ overlap on a positive $q$ where their
+two vertex lists are disjoint. For empty lists just use (R) to find
+the overlap.
+On $q$ write $C_1$ for the transported cylinder from $gp$ and $C_0$
+for the original cylinder. They need not have the same Sylow projection.
+Choose, in the full interpretation there, permissible Sylows $S_1$
+for $C_1$ and $S_0$ for $C_0$. Some $t\in H$ conjugates $S_1$ to
+$S_0$. Acting by $t$ keeps each cell of the first list inside itself.
+The lists are disjoint unions of whole cells. Consequently the
+transported cell matchings of $C_1$ can coexist with those of $C_0$
+at $S_0$. Their odd-cell edges can also coexist. In an infinite list
+they use disjoint vertices, and a tested finite list was specified
+in its entirety. Thus $tC_1$ is compatible with $C_0$.
+
+Here too this calculation needs only a finite projection. Decide
+both cylinders' numerical data on $q$, including the reindexed slots
+in $C_1$. In one finite $J$ include the two Sylow tests and the
+slots sufficient to read the action on all their tested cells.
+Strengthen $q$ to decide the projections of $t,S_1,S_0$ on $J$,
+the projected group, the finite lists and their matching data,
+including the ordered fibers used to read the action.
+The projection of $t$ belongs to $H_{N,J}$, so some $k\in N$ realizes
+it on a return inside this stronger $q$. Both ends of that return
+satisfy the same decided data. Conjugacy on $J$ gives the required
+Sylow projection at the target. All its lifts give the same feasibility
+tests there. The preceding disjointness check makes the remaining
+cylinder tests compatible. Since the source of this $k$-return is
+in $gp$, the change $kg$ gives a return to the original cylinder.
+It belongs to $N_j$ and $\chi_j(kg)=1$, since $k\in N_r$ and $j<r$.
+This proves (R) in every case.
+\end{proof}
+
+\section{Iteration and arbitrary sets}
+One input bundle is treated by removing the whole part $Y$ after
+Proposition~\ref{repair}, retaining the near matchings on its tags.
+At a limit take the residual outside the union of the removed parts.
+Each part is equivariant, so this is again a bundle with the original
+bound $\gamma$. This procedure finishes after countably many steps.
+Indeed, if it lasted for $\omega_1$ steps, take their finite-support
+limit. It is ccc since each added poset has a forced countable dense
+presentation. The removed parts are pairwise disjoint, and each is
+nonempty on a positive Boolean value. For each choose a numerical
+label with positive membership value. For one label there would be
+uncountably many pairwise disjoint nonzero Boolean values in the
+limit. This is impossible. In each tag the remaining singletons of
+the separate near matchings have a well-order by their removal stages.
+Pair successive elements of this well-order, leaving at most one
+(for ordinal positions use adjacent finite offsets from zero or a
+limit). This yields an equivariant near matching in every tag.
+
+Start with the Cohen row algebra and schedule all bounded input codes
+through $\omega_1$ successive rounds, doing the countable construction
+above for one scheduled input in each round. We record the size and preservation details.
+Use finite supports, including within rounds. The initial Cohen poset
+has pairwise compatible uncountable subfamilies in each uncountable
+family by the finite $\Delta$-system lemma. Iterands after it have
+countable dense bases. Code their
+conditions by integers, with availability and compatibility decided in
+the preceding forcing. A finite-support limit here is the union of the earlier posets with
+the inherited complete embeddings, followed by Boolean completion.
+An earlier maximal antichain remains predense in this union
+because every condition belongs to some stage at which it is
+already predense. A two-step condition consists of a base condition and a name for a
+nonempty cylinder, ordered by strengthening both. On a translated
+base condition use the transported cylinder. This gives a coherent
+action on the completions since inclusions are preserved and the
+inverse is given by the inverse group element. There is a dense
+presentation by an initial
+Cohen condition and finitely many decided numerical choices. One can
+decide the highest undecided coordinate and make any necessary
+strengthenings at earlier coordinates, continuing downward. Equivalently,
+prove density by induction on the largest coordinate of a finite
+condition. A delta-system with agreeing root choices and compatible
+initial conditions is pairwise compatible, by taking unions above
+a common initial extension. Thus all the limits used here are ccc.
+The tail-invariance of the new tests and bounded support for the old
+conditions give a bound for each condition in this dense presentation.
+Any Boolean value is a supremum of a countable antichain of such
+conditions, so has a bound as well. The actions on finite-support
+limits are induced by the coherent actions on the stages.
+
+At any round there are at most $\aleph_1$ Boolean values, since the
+dense presentation has size at most $\aleph_1$ and the ground satisfies CH.
+There are at most $\aleph_1$ possible bounded input codes there, since each requires only
+$\beta,\gamma<\omega_1$ and the countably many Boolean entries
+for membership, tags and transports. Ground bookkeeping handles every
+earlier code at a later round. For example assign each pair of
+countable ordinals (round of origin, code index) a distinct later round
+by recursion in a listing of length $\omega_1$. Noncodes require no
+action. For the choices one can use a single ground well-order
+of codes. The dense presentations can all use finite functions on
+fixed sets of size $\aleph_1$ (index a step by its round and its
+position in the round). Boolean values are coded by subsets of
+these presentations, and bundle data and subbundles by sequences
+of such codes. Thus no class choice is needed.
+
+Conversely any bounded input code in the final algebra
+has already appeared at a countable round. Each of its countably many
+Boolean entries has a countable deciding antichain. All their finite
+supports are together bounded in the iteration. For each fixed
+choice of group elements, the code laws use countable Boolean
+operations and the coherent actions on the entries, so hold already
+at the earlier stage. In particular, invariance under
+an individual tail element is absolute along the complete embeddings.
+An equivariant near matching, once added, remains one.
+
+\begin{theorem}\label{t:we}
+$\operatorname{Con}(\mathrm{ZF})$ implies the consistency of pure
+$\mathrm{ZF}+\mathrm{DC}$ in which
+every infinite set admits a pairing and some infinite set admits
+no halving.
+\end{theorem}
+\begin{proof}
+Take the hereditarily symmetric names for the final Boolean algebra
+and the filter generated by $(N_\beta)_{\beta<\omega_1}$. This is a
+normal countably complete filter. The symmetric-model theorem gives
+ZF. We verify DC using the ccc and countable completeness. In detail, for a
+countable sequence of internal objects in the full extension, one may
+choose names for its terms by countably many antichains of conditions
+with hereditarily symmetric representatives (work below a condition
+where such representatives exist, bounding their ranks first).
+For a serial relation on an internal set one can use just the
+constituent names of that set. The chosen representatives and antichain
+conditions have one common support bound, by the ccc and regularity
+of $\omega_1$. Mixing gives a hereditarily symmetric sequence name.
+One may apply this argument to a branch selected in the full extension
+through an internal serial relation. Lemma~\ref{negative} provides
+the unhalvable set.
+
+For universal pairing let $\dot X$ be any hereditarily symmetric name
+with support bound $\beta$. Divide the names that appear as possible
+members of $\dot X$ into $N_\beta$-orbits. This is a ground set of
+countable orbits because a representative is fixed beyond some countable
+bound, which also fixes all its translates. Well-order the orbits in
+the ground as $(O_\alpha)_{\alpha<\theta}$. For a generic filter $x$,
+assign to $B_{\alpha,x}$ the elements of $X$ represented in $O_\alpha$
+and in no earlier orbit. This forms a partition of $X$ invariant
+under $N_\beta$ in the forcing sense. The equality and membership tests
+may use arbitrary names and earlier orbits. Each test is nevertheless
+a single Boolean value of our ccc algebra.
+
+Enumerate each $O_\alpha$ in the ground and represent each value in
+$B_{\alpha,x}$ by its first numerical representative there. Thus the
+points of this part have distinct numerical labels. Transport under
+$N_\beta$ acts by translating the representative name and taking
+the first label for the same translated value. This gives a cocycle because the
+equality relation on representatives is preserved under translation,
+and choosing the first representative twice gives the same label.
+Choose $\gamma\ge\beta$ fixing every name of $O_\alpha$ beyond
+$\gamma$. Its tail acts identically on the numerical labels of this
+part, since $\dot X$ and every earlier orbit as a set are fixed by
+$N_\beta$.
+
+To apply the full-group bookkeeping, take disjoint copies of this
+presentation at the countably many translates indexed by $G/N_\beta$.
+Concretely identify a tag with its representative $s$ using only rows
+below $\beta$. At $x$ the labels of tag $s$ are the original labels
+at $s^{-1}x$. If $gs=s'h$ with $s'$ the new tag representative and
+$h\in N_\beta$, use the original transport for $h$ at $s^{-1}x$.
+This is a full $G$-bundle by the action law. Its tail $N_\gamma$ acts
+identically. Code the pairs (tag, label) by integers in the ground. This is
+exactly a bounded input code, so there is a near matching in each tag.
+At the identity tag it is $N_\beta$-equivariant.
+
+Decoding the labels gives an internal near matching of this part.
+Explicitly use all ordered pairs of representative names in $O_\alpha$
+with the Boolean values saying that their decoded values form a matched
+edge. This name is literally fixed by $N_\beta$ by equivariance and has
+hereditarily symmetric constituents. Ground choice selects codes for
+these matchings for all $\alpha<\theta$. Every decoded name has the
+\emph{same} support bound $\beta$. Their tagged family is therefore
+internal. Its unmatched points inject into $\theta$, one per part. An
+infinite well-orderable residual set is pairable by ordering it
+by its infinite initial ordinal, a limit ordinal, and pairing
+adjacent finite offsets. A finite even remainder is immediate.
+If the residual set is finite odd and $X$ is infinite, infinitely
+many edges have been matched. Apply DC to extension by one more
+edge on finite lists of distinct edges with ordered endpoints.
+Re-pair the resulting countably many endpoints together with
+the finite residual set. This proves universal pairing and gives
+the first consistency implication by the appendix.
+\end{proof}
+
+\clearpage
+\part{Parity and finite multiplicity}\label{part:g}
+\section{The group theorem}
+We now start afresh in $\ZFC+\mathsf{CH}$. Add binary colorings by
+Cohen forcing as described below. For a group $K$ a \emph{type} means the
+isomorphism class of a nonempty transitive $K$-set, coded by the
+conjugacy class of a point stabilizer. A type is \emph{moving}
+if its sets have more than one element. Multiplicity counts the
+orbits of that type, regardless of their individual cardinalities.
+
+\begin{theorem}\label{t:group}
+In the indicated Cohen extension there are locally finite $2$-groups
+of cardinality at most $\aleph_1$
+\[
+ H^{h}_0\ge H^{h}_1\ge\cdots\ge H^{h}_h,\qquad 1\le h<\omega.
+\]
+Put $H^{h}_j=1$ for $j>h$. They have the following properties.
+\begin{enumerate}
+\item For each $i<\omega$, $H^{h}_{i+1}\le[H^{h}_i,H^{h}_i]$.
+\item For any set $I$ of rows with $1\le h_d<\omega$, form
+\[
+  G_i=\bigoplus_{d\in I}H^{h_d}_i \qquad(i<\omega).
+\]
+In any $G_i$-set every moving $G_{i+1}$-type of finite multiplicity
+has even multiplicity.
+\item For each $h$, some $H^{h}_0$-set $X^h$ has a moving
+$H^{h}_h$-type of multiplicity between $1$ and $2^h$, inclusive.
+\end{enumerate}
+The conclusions persist in every countably closed forcing extension,
+including for new actions.
+\end{theorem}
+
+A transitive $K$-set with point stabilizer $J$ identifies with $K/J$
+by $kJ\mapsto kx$. Two stabilizers give the same type exactly when
+they are conjugate, by changing the chosen point. In particular, if
+an action has the parity property in part~2, the moving part admits
+an equivariant oriented pairing in a universe with choice. Pair up
+the orbits of each type and choose an equivariant bijection between
+each pair. All fixed points can be well-ordered and paired up to at
+most one. Part~3 will rule out a doubling. Any equivariant bijection
+maps each orbit onto an isomorphic orbit, so a positive finite
+multiplicity cannot equal twice itself.
+
+Here is the idea of the proof. To lose an odd number of orbits of
+a specified type under passage to a fixed set would require a
+commuting $2$-group to preserve an individual orbit while moving its
+points. This yields a homomorphism to a section of the acting group.
+We design long matrix commutators that kill the relevant elements
+in every such homomorphism. The last step uses a diagonal subgroup
+to keep the multiplicity of one type finite.
+
+\section{Colorings and matrix groups}
+
+\subsection{The colorings}
+Force by finite partial binary functions on
+$\omega\times\omega_1\times\omega_1$, and denote the resulting matrices
+by $c_i$ for $i<\omega$. The finite $\Delta$-system argument gives the
+countable chain condition. For each $i$, use free column and row spaces
+on $\omega_1$, with the pairing
+\[
+ f_\xi(e_\eta)=c_i(\xi,\eta).
+\]
+Denote this pair of spaces by $A_i$. The pairing is nondegenerate
+in both directions, by specifying finitely many new bits against any
+given nonzero finite sum.
+
+\begin{lemma}\label{l:colors}
+Given an uncountable family of pairwise disjoint injective tuples of
+ordinals below $\omega_1$ of one finite length, one can select any
+prescribed finite number of its members, in labelled positions, with
+arbitrarily prescribed values of finitely many $c_i$ on pairs of
+entries from \emph{different} selected tuples, in either direction.
+One can repeat this uncountably often using disjoint selections.
+\end{lemma}
+\begin{proof}
+Below a condition naming such a sequence of length $\omega_1$, extend
+it separately for each index to decide that tuple. Thin the finite
+sets of ordinals appearing in the conditions and tuples to a
+$\Delta$-system, with identical decisions on the common part.
+The conditions are pairwise compatible, so after finitely many
+deletions all tuple entries are outside the common part.
+Any finite selection now leaves all the specified cross entries free.
+This proves the assertion below every condition. Deleting countably
+many tuples still leaves an uncountable family, giving the repetition.
+\end{proof}
+
+The coloring forcing has size $\aleph_1$. It preserves CH since each
+real is read from countably many countable antichains and
+$\aleph_1^{\aleph_0}=\aleph_1$ in the ground. The lemma survives
+countably closed forcing. Given a name for a sequence as in the lemma,
+build a descending sequence of conditions of length $\omega_1$
+deciding its tuples in order. At each limit used in the construction
+only countable closure is needed. Apply the lemma in the ground
+to the sequence of decisions. A condition sufficiently far down
+the sequence forces any one resulting finite selection. Applying
+this below arbitrary conditions, then removing countably many tuples
+at a time in the extension, proves the full assertion.
+
+\subsection{Conventions}
+All vector spaces in Part~II are algebraic over $\F$. Each column space $V$
+has a specified nondegenerately paired row space $V^\vee$. Use
+direct sums and finite tensor products on both sides, with the
+induced pairings. Besides the $A_i$, use the one- and two-dimensional
+standard pairs. In particular $V^\vee$ need not be the full dual.
+Write $vf$ for the operator $x\mapsto f(x)v$. Restricted to
+any finite-dimensional subspace of columns the paired rows give
+the whole dual, since otherwise a nonzero column would annihilate
+them all. The converse holds with rows and columns exchanged.
+This verifies nondegeneracy for finite tensors by testing on
+finite-dimensional subspaces containing all the factors in the
+tensors at hand. It also shows that finite sums of rank-one
+operators realize the indicated tensor spaces faithfully.
+
+A slot diagram is a partially ordered set $T$ with a paired space $V_a$
+at each slot. We use diagrams with no infinite strictly increasing
+or decreasing sequence. Write
+\[
+ N(T,V)=1+\bigoplus_{a<b} V_a\otimes V_b^\vee .
+\]
+This is a group on $\bigoplus_a V_a$, with the usual matrix product.
+In particular the direct sum in its definition requires only
+finitely many nonzero strict blocks, each a finite sum of elementary
+tensors. The entry in row $a$, column $b$ acts from $V_b$ to $V_a$.
+Every finite collection of its strictly upper triangular parts is
+supported on finitely many slots and generates a finite nilpotent
+algebra. Indeed, a nonzero product follows a strictly increasing
+path in that finite set, so only bounded-length words are needed.
+The span is finite over $\F$, and inversion uses a finite geometric
+series. The strict group is generated by elementary edges. On the
+finite set of slots used by a matrix, order the slots linearly
+extending the partial order and fill the strict entries by increasing
+distance from the diagonal. Products contributing corrections
+increase this distance. The natural pair of representations is the column
+representation and the contragredient row representation.
+The elementary edge $1+vf$ from $b$ to $a$ has $v\in V_a$ and
+$f\in V_b^\vee$. We use $[x,y]=xyx^{-1}y^{-1}$. For $a<b<c$,
+\begin{equation}\label{e:path}
+ [1+vf,1+wg]=1+f(w)vg
+\end{equation}
+when the first edge uses $a,b$ and the second $b,c$.
+The same rule holds if the last edge is a column translation, by
+adjoining a one-dimensional last slot.
+
+We also use $N(T,V)\rtimes D$ where $D$ is a direct sum of
+groups acting diagonally. Each slot space is a finite tensor product
+of passive spaces and natural column spaces of specified factors of
+$D$. The row actions are dual. The same factor may act at many
+slots. The elementary diagonal group of order two acts by the
+transvection
+\[
+ S=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\]
+on its two-dimensional factors. Our expressions are built by a finite
+number of nested matrix constructions, starting with these cyclic
+groups and trivial groups. Direct sums may have arbitrarily many
+summands. At each matrix construction the simultaneous diagonal
+action is faithful, since each factor acts in a specified nonzero
+tensor factor and all scalars in $\F^\times$ are $1$. Indeed,
+if a product of linear automorphisms fixes every pure tensor, it
+preserves every line in each factor, hence fixes it pointwise here.
+A passive paired space is allowed to be built from the preceding
+pairs by sums and tensors, forgetting any action.
+
+These groups are locally finite $2$-groups. For finitely many generators
+the diagonal projections generate a finite $2$-group by induction.
+Take all conjugates of their upper triangular parts under that group
+and use the finite nilpotent algebra observation. The same conclusion
+holds for extensions by elementary abelian translation modules, by
+taking the span of finitely many finite orbits.
+
+We say that a representation is triangular if it has an exhaustive
+increasing filtration by invariant subspaces indexed by ordinals
+such that $(g-1)$ carries each layer into the union of the earlier
+ones (zero at the first layer). Equivalently one can assign grades
+to spanning vectors so that $(g-1)$ lowers grade into the span of
+strictly lower grades. Sums, submodules, quotients and finite tensor
+products preserve this property. For tensors take the lexicographic
+order on tuples of grades, since every changed term decreases at
+least one grade and increases none. For columns, put the internal
+grades of each slot in order of its predecessor rank in $T$. For
+rows use the reverse order on the diagram, ranked by successors.
+These rules give triangularity by induction.
+
+Every diagram below has predecessor ranks at most $\omega$. The
+column grades have a uniform countable ordinal bound for any fixed
+finite construction depth. Indeed, starting with a countable bound,
+take a countable supremum of the bounds for finite tensor lengths
+and then order $\omega+1$ copies of that bound in sequence.
+The rows may need larger ordinals.
+
+\subsection{Two diagrams using a specified color}
+
+The group $P_i$ has one initial slot $l$ and one last slot $r$,
+both one-dimensional. For each $k,m\ge1$ place a fresh chain between
+them with $2km$ edges. Different chains share just their endpoints.
+Divide this chain into $k$ blocks, each consisting of two successive
+segments of $m$ edges each. Mark the slot between the two segments
+in each block. All intermediate slots carry $A_i$, tensored at
+marked slots with the standard two-dimensional pair. Take the full
+group $N$ of this diagram and a single involution acting simultaneously
+by $S$ at all marked slots. Write $P_i=N\rtimes\langle S\rangle$.
+The corner
+\[
+ z=1+e_l f_r
+\]
+is central. Sending the generator of a cyclic group of order two to
+$z$ embeds its standard paired module on the two endpoints. The
+remaining summands are fixed under this cyclic subgroup.
+
+For any positive ordinal $\beta$, make a rooted tree starting at a
+one-dimensional slot $o$ with height label $\beta$. At any slot $a$
+of label $\rho$ and for each $\sigma<\rho$ and $k,m\ge1$, attach
+a fresh path of $2km-1$ new slots, all of label $\sigma$. Use the
+same intermediate spaces and marks as above, understanding that an
+extra final translation will supply edge number $2km$. Make these
+attachments also at the internal slots of every path, using fresh
+slots at each attachment. Formally the tree is the union of its
+finite stages of adding the prescribed paths at newly created vertices.
+Each vertex has finitely many ancestors. An infinite branch would
+have to enter infinitely many fresh paths and thus strictly decrease
+the height label infinitely often. Write
+\[
+ F_i(\beta)=N\rtimes\langle S\rangle,\qquad L_i(\beta)
+ \text{ for its column module}.
+\]
+The root vector is fixed. The height labels do not increase along
+a path away from the root.
+
+\section{Detecting a corner in sections}
+
+A section of $K$ is a quotient of a subgroup of $K$. We need to
+rule out nontrivial images of one specific element in arbitrary
+sections, even when the subgroup or kernel has no connection with
+the matrix presentation.
+
+Fix $i$. Say that a matrix expression \emph{avoids $i$} if none of
+its spaces at any depth use $A_i$. We allow a second kind of factor
+\[
+ N(T,V)\rtimes D
+\]
+in which every slot has finitely many ancestors, $D$ avoids $i$ and
+each element of $D$ acts on only finitely many slots. In this second
+kind the passive spaces in the $V_a$ may use $A_i$. Suppose that
+\begin{equation}\label{e:test}
+ K\longrightarrow \bigoplus_{\nu} K_\nu
+ \quad\text{has abelian kernel,}
+\end{equation}
+where every $K_\nu$ either avoids $i$ or is of the second kind.
+Depths may vary with $\nu$. For clarity, depth zero consists of
+abelian groups. Each operation $N(T,V)\rtimes D$ adds one to
+an upper bound on the depth of $D$, with a trivial diagonal
+permitted. Direct sums of bounded depth use the same bound. A
+factor in~\eqref{e:test} is always a finite-depth expression,
+with the paired spaces constructed in Section~8. In the two
+path diagrams a segment with unmarked interior may have marked
+endpoints.
+
+\begin{lemma}[Long segments]\label{l:segment}
+Consider a segment with unmarked interior of a chain in either diagram
+using color $i$, with $m_d=2\cdot3^d$ edges. Its endpoints may
+be marked, and the last edge may be a translation. At an endpoint
+internal to the full chain use a variable basis index of $A_i$ and,
+if marked, a prescribed nonzero two-dimensional vector or covector.
+At an external endpoint use a prescribed vector or covector.
+For a translation one may use a fixed additional tensor coefficient.
+On a tree path starting at an old vertex the starting slot acts as
+an external endpoint, even if it was marked on an earlier path.
+
+Assign, arbitrarily, to each elementary edge used in the construction
+an element of a direct sum of groups avoiding $i$, of matrix depth
+at most $d$ (depth zero is abelian). There is a word in the edges
+whose value in the source is the single edge joining the endpoints
+with the specified endpoint data, and whose value on the assigned
+elements is the identity. The assignment is given on the set of
+all possible edges and may vary arbitrarily with their indices.
+The variable endpoint indices can be
+obtained in $\omega_1$ trials, pairwise disjoint between trials and
+distinct within each trial.
+\end{lemma}
+
+\begin{proof}
+At depth zero take a commutator of the two edges, with contraction
+$1$ at the middle slot, using~\eqref{e:path}. At positive depth split
+into three successive segments. Project each target factor to its
+diagonal, keeping abelian factors as they are. Apply the preceding
+depth to each of the three segments for these projections. The new
+assigned words now have values in a direct sum of upper triangular
+groups. Write their values as $1+A$.
+
+Take uncountably many triples of trials, one for each segment, making
+all variable endpoint indices distinct across the triples and within
+each triple. This is possible by avoiding countably many indices
+at a time. For each of the three positions write $A$ as a finite
+sum of rank-one terms, each with a specified row and column slot,
+including the address of the direct summand. Thin so the numbers
+of terms are fixed and all equalities between the slot addresses
+within a triple have fixed truth values. Thin the finite address sets
+to a $\Delta$-system. A contraction between terms of different
+triples can be nonzero only at a common slot in the root.
+
+Here is the precise control needed at those slots. Expand their
+vectors and covectors in finitely many elementary terms in the
+specified sums and tensors. Keep the addresses for direct sums,
+the finite-dimensional basis choices and the ordinal indices of all
+matrix pairings. Thin to common finite expression patterns and to
+a $\Delta$-system on the addresses and indices, including also the
+variable source endpoints. For clarity, the patterns can be fixed
+by descending the expressions at the finitely many common slots.
+At a direct sum only an address shared across trials can contribute
+to a cross contraction. Thin its finite address lists to a
+$\Delta$-system and continue only inside the common summands.
+At a tensor descend through the finitely many factors. In the
+present constructions this takes finite depth. Record all values
+of pairings within a triple and against the finitely many common
+indices. There are only countably many finite patterns, and the
+values to be recorded at a fixed pattern are finite binary tables.
+The variable source endpoints avoid the common indices after thinning.
+Here the fixed expression shapes refer only to summands shared
+between trials. The internal shape of a private summand matters
+only through the recorded contractions within its own trial.
+
+We can now select as many triples as needed so that every cross
+contraction between target terms at two distinct triples depends
+only on the two segment positions and the two term numbers, independent
+even of the order of the triples. Indeed require all the finitely
+many relevant $c_j$ with $j\ne i$ to be zero between distinct
+petals, in both directions. Equalities of addresses across petals
+already have fixed answers. All desired color-$i$ contractions between
+variable source endpoints in different triples are still free, by
+Lemma~\ref{l:colors}.
+
+For each segment position $j=1,2,3$ use $M$ trials, all $3M$
+trials coming from distinct triples, and put
+\[
+ 1+X_j=\prod_{s=1}^M(1+A_{j,s})
+\]
+in the target, in the displayed order of the trials. We choose $M$
+a sufficiently large power of two. The following cancellation
+explains why the number of trials can be chosen in advance.
+
+A nonzero product of rank-one terms follows a strictly increasing
+path of slots. A change of trial must pass through a common slot.
+Thus there are at most as many changes as common slots, and a run
+in a single trial is bounded by the fixed number of slots per
+triple. Let $b$ bound the resulting length, and take $M>b$.
+Expand a positive power $X_j^p$. Each summand has the form
+\[
+  v_{\mathrm{first}}\,
+  \biggl(\prod f_{\mathrm{previous}}(v_{\mathrm{next}})\biggr)
+  f_{\mathrm{last}} .
+\]
+Fix the term numbers, the division into the $p$ nonempty factors,
+and the order and equality pattern of the trial indices. The
+indices must be strictly increasing within each factor.
+The scalar in parentheses is constant for a fixed pattern, including
+any zero contractions. A pattern using $s$ distinct trials occurs
+$\binom Ms$ times. Any contributing pattern has $0<s<M$, so this
+number is even, by $(1+x)^M=1+x^M$ over $\F$.
+
+In particular, when such a power is between terms from two other
+segment positions, the two outside contractions are also constant
+for that pattern and the whole sum vanishes. This proves
+\[
+ X_a^p X_b^q X_c^u=0
+ \qquad(a\ne b,\ b\ne c,\ p,q,u\ge1),
+\]
+including $a=c$. Here one fixes the outer terms before summing
+the middle power, so their two outermost vectors do not vary
+in the cancellation. Expand
+$[[1+X_1,1+X_2],1+X_3]$ using finite geometric series. In the expansion after the
+constant term, monomials missing any variable cancel, since setting
+that variable to zero gives the identity. Equivalently expand first
+in noncommuting formal power series and truncate above the nilpotence
+bound for the finite slot set. Every remaining monomial has at
+least three consecutive runs of different neighboring variables.
+Hence the commutator is the identity.
+
+In the source the product for each position adds its rectangular
+edges. Prescribe the color-$i$ contractions to give a single $1$
+between the first and second lists, and a single $1$ between the
+second and third lists using the same middle trial. Set the other
+joins to zero. Formula~\eqref{e:path} gives exactly the requested
+edge. The two internal cuts for the recursion have unmarked slots.
+In particular the prescribed contractions there require only bits
+of $c_i$. Lemma~\ref{l:colors} gives arbitrarily many disjoint repetitions
+as claimed.
+\end{proof}
+
+\begin{lemma}[Section test]\label{l:section}
+Assume~\eqref{e:test}. Every homomorphism from $P_i$ into a section
+of $K$ kills $z$. The following version holds also. In
+$L_i(\beta)\rtimes F_i(\beta)$ take a vertex $a$ of height $\rho$
+and fix $\sigma<\rho$. Use the subgroup generated by the switch,
+the elementary edges on all fresh paths of label $\sigma$ starting
+at $a$ (including the edges out of $a$), and the terminal translations
+on these paths. Every homomorphism of this group into a section of
+$K$ kills all translations at $a$. The same conclusion holds with
+the translation vectors tensored with a fixed coefficient.
+\end{lemma}
+
+\begin{proof}
+Write the section as $J/B$ with $J\le K$ and $B\lhd J$. Choose
+a lift $s\in J$ of the image of the switch, once for all lengths.
+In~\eqref{e:test} only finitely many factors have nonidentity
+$s$-projection. Make a finite list consisting of their factors
+avoiding $i$ and the diagonals of their factors of the second kind.
+Let $d$ bound the depths of this list. In each relevant factor of
+the second kind let $A$ be the finite set of slots touched by the
+upper triangular part of $s$ or moved by its diagonal, together with
+all their ancestors. Let $b$ bound all these finite sizes, taking
+$b=0$ for an empty list.
+
+Take $m=m_d$ and $k=2(b+1)$. Lift the images of the elementary
+edges arbitrarily into $J$. Use Lemma~\ref{l:segment} on each of
+the $2k$ segments, with their lifts projected to the finite list.
+Call the two resulting words in one block $u,v$, in order. Use
+the block word
+\[
+                       Z=[[u,S],v].
+\]
+In the source, for $u=1+A_0$ the inner commutator is
+$1+A_0+SA_0S^{-1}$. At the marked join take a two-dimensional
+row $f$ such that $f,fS^{-1}$ are independent and take a column
+$w$ with $f(w)=1$ and $fS^{-1}(w)=0$. Thus just the original term
+contributes, even if the starting slot $a$ itself is marked.
+Arrange all the joins between successive segments to have their
+$A_i$-contraction equal to $1$. To do this, group the uncountable
+trials for all the segments into tuples with disjoint variable
+indices, then choose one different tuple per segment by
+Lemma~\ref{l:colors}. Each block word gives its full edge.
+When the first endpoint is $a$, its vector may be any prescribed
+vector at $a$.
+
+Every lifted block word projects to the identity in factors missed
+by $s$, and in the finite list. In a remaining factor it belongs
+to $N$ and has nonzero strict entries only in rows from $A$.
+Indeed, pass to the quotient of the column space by the span of
+the slots in $A$. This is a representation since $A$ is closed
+under predecessors, and $s$ is identity there. The algebra of
+strict entries confined to these rows has all products of length
+$>b$ zero, since the successive target slots in a nonzero product
+must be distinct members of $A$. Commutators of weights $u,v$ in $1+$ this algebra
+lie in $1+$ its $(u+v)$th power when the inputs lie in $1+$ its
+$u$th and $v$th powers. This follows by commuting the inputs
+modulo the $(u+v)$th power.
+
+Combine the first $b+1$ blocks by successive commutators and do
+the same with the remaining blocks, leaving a single block unchanged.
+Both lifted results belong to the abelian kernel of~\eqref{e:test}.
+Their commutator is the identity. The corresponding word in the
+source is $z$ or the desired translation, by~\eqref{e:path}.
+Taking images in $J/B$ proves the lemma. The lift of the switch
+was fixed before the length of the path was chosen. This is what
+allows the target to have summands of unbounded depth.
+\end{proof}
+
+\section{Parity under restriction}
+
+For this section let $K$ satisfy~\eqref{e:test}. Fix a $K$-type
+whose multiplicity in the set under discussion is finite. Whenever
+we restrict to a $K$-invariant subset the number of orbits of that
+type is still finite. We will compare these numbers modulo two.
+
+\begin{lemma}\label{l:parity}
+Suppose a locally finite $2$-group $B$ acts commuting with $K$,
+and $C\lhd B$ is killed by every homomorphism of $B$ into a section
+of $K$. Passing to $\Fix(C)$ preserves the parity of the multiplicity.
+It suffices that $C$ be generated by elements killed by such
+homomorphisms.
+\end{lemma}
+\begin{proof}
+On the finite list of orbits of the specified type, $B$ acts through
+a finite $2$-group. Every list member fixed by $B$ gives a homomorphism
+to $\Aut_K(K/J)\simeq N_K(J)/J$ for a point stabilizer $J$.
+Indeed a commuting bijection is determined by the image of $J$,
+which must have stabilizer $J$, and right multiplication by the
+inverse of a normalizer element gives all these bijections.
+Thus $C$ fixes that entire orbit pointwise. The list members lost
+form a union of nontrivial $B$-orbits, by normality. Each has even
+size.
+\end{proof}
+
+\begin{lemma}[Root translations]\label{l:root}
+Suppose $F=F_i(\beta)$ acts commuting with $K$, and translations
+by $L_i(\beta)\otimes W$ also act, with $F$ and $K$ normalizing
+them through the first and second tensor factors respectively.
+Suppose $W$ has triangular grades $<\beta$ under $K$. Then passing
+to the fixed set of $e_o\otimes W$ preserves the parity in question.
+These statements allow actions with kernels.
+\end{lemma}
+\begin{proof}
+Work just on the complement of that fixed set. It is invariant
+under all the actions since the root vector is fixed and translations
+commute. Write $W_\sigma$ for filtration level $\sigma$ and
+$L_{\ge\sigma},L_{>\sigma}$ for sums over slots of the indicated
+height labels. These sums are $F$-invariant. At step $\sigma<\beta$
+pass to the points fixed by
+\[
+ E_\sigma=L_{>\sigma}\otimes W_\sigma .
+\]
+Before this step we have already imposed all $E_\delta$ for
+$\delta<\sigma$. On that locus the action of
+\[
+ B_\sigma=(L_{\ge\sigma}\otimes W_\sigma)\rtimes F
+\]
+commutes with $K$. Indeed each commutator of a translation with
+$K$ has its $W$-coefficient in an earlier layer and is therefore
+already trivial. This locus is invariant under $B_\sigma$.
+The subgroup $E_\sigma$ is normal there. For each slot of height
+$>\sigma$ use the fresh paths of label $\sigma$ and any chosen
+$w\in W_\sigma$ in Lemma~\ref{l:section}. This kills the generators
+of $E_\sigma$ in every section of $K$, so Lemma~\ref{l:parity}
+applies. At limit steps take intersections. The descending sublists
+of a finite list stabilize. At the end all root translations are
+trivial on the remaining locus, so the complement on which we
+started has become empty.
+\end{proof}
+
+\subsection{Expanding an old group}
+
+We define an enlargement $G^+$ of a given matrix expression $G$,
+using color $i$. Each natural paired representation embeds in the
+new one, with an invariant paired complement for the old group.
+The construction also works on direct sums by expanding individual
+factors.
+
+Replace a cyclic group of order two with $P_i$, using the corner
+embedding. For a matrix level $G=N(T,V)\rtimes D$ first expand
+$D$ to $D^+$, replacing the natural modules in its slots by their
+enlargements. Denote the new spaces at this intermediate step by
+$\widetilde V_a$. A passive space remains unchanged. For each
+nonsink slot $a$ introduce an independent group $F_i(\beta_a)$,
+with column $L_a$ and root $r_a$. At a sink take $L_a=\F$ and
+$r_a=1$ with trivial group. Define
+\[
+ V'_a=L_a\otimes\widetilde V_a,\qquad
+ G^+=N(T,V')\rtimes
+ \left(D^+\times\bigoplus_{a\text{ nonsink}}F_i(\beta_a)\right).
+\]
+The old columns and rows use the root and its coordinate functional
+in the added factor, together with the paired embeddings into
+$\widetilde V_a$. They preserve contractions. Extending old strict
+operators by zero on the complementary slots gives the group
+embedding, with old diagonal embedded in $D^+$. The complementary
+subspaces are invariant under the old group. The same construction
+at any further step preserves a fixed initial root column and a
+fixed one-dimensional last slot if the old diagram had those
+properties, in particular the central corner of an expanded $P_i$. Indeed, the root remains fixed
+by each new diagonal action, and the functional on the last slot is
+fixed by the contragredient action.
+
+For each nonsink $a$ take $\beta_a$ large enough that the grades of
+\begin{equation}\label{e:row}
+ W_a=\widetilde V_a\otimes\bigoplus_{b>a}(V'_b)^\vee
+\end{equation}
+under the old diagonal and the old upper triangular action on the
+later slots are $<\beta_a$. There is no dependence problem.
+On the first tensor the old diagonal has the already chosen action.
+On the second, order the later slots by successor rank, using the
+triangular filtrations of the $\widetilde V_b^\vee$ within a slot.
+All $L_b^\vee$ are trivial under the old diagonal, so their sizes
+do not affect the bound, and every strict row action goes to a
+strictly later slot. Thus the grades are bounded before any
+$\beta_a$ is selected. For spaces and diagrams of size at most
+$\aleph_1$ the ranks and these ordinal bounds can all be taken
+below $\omega_2$. In fact ranks are formed using at most $\aleph_1$
+predecessors per step, and the grade bounds use sums of at most
+$\aleph_1$ ordinals of cardinality at most $\aleph_1$ and finite
+lexicographic products. Choose a positive bound of this size for
+each $\beta_a$. The path construction has at most $\aleph_1$
+vertices by induction on its finite stages. All spaces, groups and
+coefficient algebras in a fixed tower therefore have size at most
+$\aleph_1$, using finite sums, words and products at each operation.
+
+\begin{proposition}\label{p:expand}
+The embedded $G$ lies in $[G^+,G^+]$. Suppose $K$ includes $G$ as a
+direct factor, satisfies~\eqref{e:test}, and a $K$-action extends
+to the action obtained by replacing this factor with $G^+$.
+Then one can pass to a $K$-invariant subset of $\Fix(G)$ preserving
+the parity of every finite $K$-type multiplicity. The subset is
+invariant under any other group commuting with the expanded action
+and the other factors of $K$. This holds also for a direct sum of such
+replacements, even if depths across summands are unbounded.
+\end{proposition}
+\begin{proof}
+For a cyclic factor the old generator is the corner, a commutator
+by~\eqref{e:path}. The enlarged group commutes with the old action
+since the corner is central. Use Lemmas~\ref{l:section}
+and~\ref{l:parity}. For direct sums well-order the factors and
+impose their fixed sets successively, taking intersections at limits.
+The other factors preserve every fixed set already imposed.
+
+At a matrix level process the nonsink slots in a well-order with
+predecessors first. At $a$ impose the fixed set of the whole
+additive row subgroup
+\[
+                    r_a\otimes W_a .
+\]
+Each generator of this subgroup is a commutator in $G^+$.
+For example take a strict matrix in the added $F_i(\beta_a)$
+carrying a nonroot vector to $r_a$ by its strict part, and commute
+it with a row translation using that nonroot vector. The old row
+lies in the imposed subgroup.
+
+Here are the normalization details. The full row $L_a\otimes W_a$
+is abelian. Earlier imposed row subgroups together generate a group
+normalized by $K$, by the expanded diagonal and by this full row.
+Indeed multiplying two strict entries through a common slot retains
+the target vector of the earlier row. A contribution from the left
+by an old incoming row has its target in an earlier root tensor.
+On the earlier fixed locus these incoming rows therefore disappear.
+For example, writing $X$ for an old incoming strict entry and
+$Y$ for an entry of the full row, the extra term $XY$ has target
+in the earlier imposed root row and $YX=0$. Conjugation by an
+added diagonal preserves the earlier root target spaces. Thus
+the calculation can be made modulo the subgroup already imposed.
+The column action on the target of row $a$ is now just diagonal,
+and the action on its sources is the contragredient on the later
+slots. This is the action of~\eqref{e:row}. The added $F_i(\beta_a)$
+commutes there with $K$, since it fixes the root column on outgoing
+old rows, commutes with the old diagonal, and the incoming old
+rows act trivially. Lemma~\ref{l:root} now proves the parity claim
+for this step.
+
+On the resulting fixed locus the old $N$ is trivial and the expanded
+diagonal still acts. Apply the induction to $D\le D^+$ with the
+other factors of $K$ retained. To be precise, here the acting old
+group can be taken to be $D$ times those other factors, a subgroup
+of $K$. Its sections are sections of $K$, so the same tests apply.
+Its orbits and their isomorphisms on this locus are exactly those
+for $K$, since $N$ acts trivially. The procedure ends in a subset of $\Fix(G)$, as desired.
+Every locus was obtained by imposing fixed sets from the expanded
+action, which gives the stated invariance.
+\end{proof}
+
+\section{The finite towers}
+
+Fix $h\ge1$. We describe all the groups in this row. Here and below
+an expansion from level $j+1$ to $j$ uses color $j$.
+
+\subsection{The diagonal groups}
+
+For $0\le a<h$ put a group
+$D^a_a=F_a(\omega_1)$ at level $a$, with natural column $L_a$.
+At smaller levels $j<a$ let $D^a_j$ be the successive expansions,
+and at levels $j>a$ put $D^a_j=1$. Call the full level-zero column
+$\widehat L_a$, its fixed root $r_a$, and its root functional
+$\ell_a$. Thus $L_a\subseteq\widehat L_a$.
+At level zero write
+\[
+ D^a_0=N_a\rtimes B_a,\qquad C_a=N_a\rtimes\langle S_a\rangle ,
+\]
+where $N_a$ is the entire strict group on the enlarged tree and
+$S_a$ is the original switch. In $B_a$ this switch is central.
+For $a=0$ it is the original diagonal group generator. For $a>0$
+it is the corner in the expansion of that generator. Later
+expansions preserve this central corner, as observed above.
+The other diagonal factors are independent. In particular
+$C_a\lhd D^a_0$ and $D^a_a\le C_a$.
+
+At level $h$ put an independent copy of
+\[
+                         R=\prod_{a<h}N_a .
+\]
+Its slot spaces are now \emph{passive}, with trivial initial
+diagonal. Expand it successively down to level zero, obtaining
+$R_j$ with $R_h=R$. Put
+\[
+ D_j= R_j\times\prod_{a<h} D^a_j,\qquad
+ C=R\times\prod_{a<h} C_a\ \le D_0 .
+\]
+We identify $R$ with its original copy inside every $R_j$.
+Each factor of $R_j$ has a tree with finitely many ancestors per
+slot. Its diagonal actions were introduced at individual slots.
+Further expansion of those actions still acts separately at the
+same slots, so every diagonal element moves only finitely many slots.
+
+\subsection{A module detecting the subgroup \texorpdfstring{$C$}{C}}
+
+We need a triangular function module $U\le\F^{D_0}$, with
+$(d u)(g)=u(d^{-1}g)$. It will have the following properties.
+\begin{enumerate}
+\item Its grades are countable ordinals, it contains the constants,
+and every $C_a$ fixes it pointwise.
+\item Put $q(u)=u\res R$, $Q=q(U)$ and $T=\ker q$. Then $T$ is
+$C$-invariant, and for each $d\notin C$ some $t\in T$ has $t(d)=1$.
+\item For $V=\bigotimes_{a<h}\widehat L_a$ and
+$\ell=\bigotimes_{a<h}\ell_a$, the functions
+$b\mapsto\ell(b^{-1}v)$ for $v\in V$, $b\in R$, lie in $Q$.
+Here the factors of $R$ act in their original representations on
+$\widehat L_a$. The space $Q$ is closed under products.
+\end{enumerate}
+
+To construct $U$, take the unital algebra generated by the following
+matrix coefficients, pulled back to $D_0$. For each factor of $R_0$
+use all coefficients
+\[
+                    g\longmapsto f(g^{-1}v)
+\]
+of its full column and paired row space. For each $D^a_0$ use
+the projection to $B_a$, followed by the individual diagonal
+factors. Use all coefficients of factors independent of $S_a$.
+On the factor containing $S_a$ omit the factor entirely if it
+equals $\langle S_a\rangle$. Otherwise $S_a=1+u_0 f_0$ is the
+central corner, with $u_0$ and $f_0$ individually fixed. Use those
+coefficients with either $v\in\ker f_0$ or $f(u_0)=0$.
+
+Left translation varies the column by the group action. Thus all
+these spaces of coefficients are invariant and are sums of images of
+triangular modules with countable grades. Finite products come from
+tensor products, so the bounds on column grades give property~1.
+The restriction to $R$ of the enlarged representations contains
+the original paired representations with invariant complements.
+Taking products and sums gives property~3. Invariance of $T$ follows
+because $C$ acts on restrictions by left translation by its $R$
+component.
+
+For the rest of property~2 consider first a diagonal factor carrying
+a central corner. If the selected coefficients agree with those of
+the identity, $g^{-1}-1$ vanishes on $\ker f_0$ and has range in
+$\F u_0$. Nondegeneracy of the pairing suffices for the latter
+assertion, since the rows vanishing on $u_0$ separate the quotient
+by its span. Hence $g$ is the identity or the corner. The full
+coefficients on each independent factor separate that factor from
+the identity. Subtracting the constant value therefore detects
+any failure of membership in a $C_a$.
+
+In an expanded factor of $R_0$ take the decomposition of each slot
+as its old paired space plus its paired complement. On the embedded
+old strict group every diagonal block is identity, and every strict
+block vanishes on the source complement and takes values in the
+old target. Conversely these conditions characterize that group.
+Indeed faithfulness eliminates the diagonal group, and projecting
+a finite sum of rank-one terms to old targets and old source rows
+yields an old strict matrix. The restrictions just listed mean
+precisely that projection changes no block. A failure, tested on
+$g^{-1}$, is seen by a single coefficient, minus its constant value
+on the old group. This proves property~2.
+
+\subsection{The groups and the positive restriction property}
+
+Write $r=\bigotimes_{a<h}r_a$. Inside $V$ use the nested subspaces
+\[
+ V_j=\bigotimes_{a<h}V_{j,a},\qquad
+ V_{j,a}=
+ \begin{cases}
+ \F r_a& a<j,\\
+ L_a& a=j,\\
+ \widehat L_a& a>j .
+ \end{cases}
+\]
+In particular $V_0=V$ and $V_h=\F r$. In the action of $D_j$ on
+$V_j$ only the $D^a_j$ act on the corresponding columns.
+The $R_j$ act trivially on $V_j$. They act on $U$ through $D_0$
+as defined above. Set
+\[
+                        H^h_j=(V_j\otimes U)\rtimes D_j .
+\]
+All the embeddings are compatible and the groups are locally finite
+$2$-groups. Part~1 of Theorem~\ref{t:group} follows for the
+diagonals by Proposition~\ref{p:expand}. For translations,
+$V_{j+1}\otimes U$ is contained in the root translations for
+$F_j(\omega_1)$ acting at the $j$th column at level $j$.
+This group fixes $U$ pointwise. Commuting nonroot translations
+with an elementary edge to the root produces all these root
+translations.
+
+Fix $i$ and any sum of rows, and put $K=G_{i+1}$. It satisfies
+\eqref{e:test} by forgetting the top translations in all rows, with
+abelian kernel. The surviving $D^a_{i+1}$ use only colors $>i$.
+The expanded copies of $R$ may use $A_i$ in their passive spaces,
+but every diagonal was added using only colors $>i$, and each
+element acts on finitely many slots. Thus these factors are of
+the second kind.
+
+Take any $G_i$-set. In each row with $h>i$ use the factor
+$F_i(\omega_1)$ at level $i$ and write its translation space as
+\[
+ L_i\otimes W,\qquad
+ W=\bigotimes_{a<i}\F r_a\ \otimes\
+        \bigotimes_{i<a<h}\widehat L_a\ \otimes\ U .
+\]
+The factor commutes with $K$, including the later translations
+which use its fixed root. The $K$-action on $W$ has countable
+grades by the column bounds and the construction of $U$.
+Apply Lemma~\ref{l:root} to impose all root translations in this
+row. Their subgroup is normalized by $D_i$ and contains the
+translations in $H^h_{i+1}$. Do this in every row by transfinite
+recursion. The resulting set is invariant under all the diagonals,
+and the translations of $K$ act trivially.
+
+The old diagonal factors at level $i+1$ have their expansions
+available at level $i$. Apply Proposition~\ref{p:expand} to their
+direct sum. As before the old diagonal action gives exactly the
+same types on the current locus as the action factoring through
+it. At the end $K$ acts trivially. Every moving type of finite
+multiplicity therefore had even multiplicity, proving part~2.
+
+\subsection{A type that survives with finite multiplicity}
+
+For this row use the auxiliary action of $R=\prod_{a<h}N_a$ on
+$V$ via the original $N_a$ acting on the $\widehat L_a$.
+Denote the corresponding copy in $\prod_{a<h}C_a$ by $\iota(R)$.
+Define a linear map $p:V\otimes U\to Q$ on elementary tensors by
+\[
+ p(v\otimes u)(b)=\ell\bigl(\iota(b)^{-1}v\bigr)\,q(u)(b),
+                     \qquad b\in R .
+\]
+Property~3 makes this well defined. Since $p(r\otimes u)=q(u)$,
+it is onto already on $V_h\otimes U$. The diagonal subgroup
+$\Delta=\{(b,\iota(b)):b\in R\}\le C$ acts equivariantly for $p$
+with the left action of $R$ on $Q$. Indeed replacing $v$ by
+$\iota(c)v$ and translating $u$ by $(c,\iota(c))$ replaces $b$
+by $c^{-1}b$ in both factors. Hence
+\[
+              J=\ker p\rtimes\Delta\le H^h_0 .
+\]
+Use $X^h=H^h_0/J$ with the left action. The stabilizer at $J$
+in $H^h_h=(\F r\otimes U)\rtimes R$ is
+\[
+                        A=r\otimes T.
+\]
+It is normal in $H^h_h$, and is proper since $q(1)\ne0$.
+Consequently a point has this orbit type precisely when its
+$H^h_h$-stabilizer equals $A$.
+
+Let $(w,d)J$ be such a point. For every $t\in T$ conjugating
+the translation $r\otimes t$ by $(w,d)^{-1}$ gives
+$r\otimes d^{-1}t$ in $\ker p$. Thus $q(d^{-1}t)=0$ and
+in particular $t(d)=0$. Property~2 forces $d\in C$.
+
+It remains to count double cosets with $d\in C$. By right
+multiplication by $\Delta$ first remove the $N_a$ parts of the
+primary components, leaving a product of the $h$ switches with
+exponents in $\{0,1\}$ in row order.
+Left multiplication by $R$ can remove the remaining $R$ component.
+There are at most $2^h$ resulting diagonal representatives $s$.
+For each one,
+\[
+ (V\otimes U)=(r\otimes U)+s(\ker p).
+\]
+Indeed the root subspace $r\otimes U$ is invariant under $s$ and
+already maps onto $Q$ under $p$. Left root translations and right
+multiplication by $\ker p$ therefore remove the full translation
+part. We have at most $2^h$ orbits of the specified moving type and
+at least the orbit of $J$. This proves part~3 and finishes
+Theorem~\ref{t:group}.
+
+In fact this multiplicity is $2^h$. For any switch word $s$ the
+point $(0,s)J$ still has stabilizer $A$ in $H^h_h$. Indeed
+$R\cap s\Delta s^{-1}=1$ by injectivity of the primary projection
+of $\Delta$, and $s$ fixes $r\otimes U$ pointwise. The homomorphism
+$C\to\prod_{a<h} C_a/N_a$ kills both $R$ and $\Delta$, so distinct
+switch words give distinct double cosets.
+
+One can also see the divisibility from part~2. At each step the
+moving part of a restricted action is two copies of an action
+of the new group. On further restriction points already fixed
+remain fixed. Repeating on one copy at a time shows that the
+moving part at level $h$ consists of $2^h$ copies of an $H^h_h$-set.
+
+
+All arguments in this part can be repeated in a countably closed
+extension with the same groups. The spaces use finite algebraic
+operations and the ordinal bounds still give filtrations. The only
+selection property required of the particular colorings is
+Lemma~\ref{l:colors}, whose preservation was proved above. In
+particular the section test applies even to newly formed subgroups
+and quotient maps.
+
+\clearpage
+\part{Halving without doubling in pure ZF}\label{part:pure}
+
+\section{The auxiliary affine group}\label{s:affine}
+
+From now on work in the Cohen extension of Part~II. Put
+$\mu=\aleph_1$, $\lambda=\aleph_2$ and $\theta=\aleph_3$ in this
+universe. We have $\mu^{\aleph_0}=\mu$ and
+$\lambda^{\aleph_0}=\lambda$, the latter by bounding the range of
+a countable sequence below $\lambda$.
+
+Use a set $\mathcal R$ of rows, with $\mu$ rows of each positive
+finite height. Write $h_r$ for the height of row $r$ and put
+\[
+ \HH_i(F)=\bigoplus_{r\in\mathcal R\setminus F}H^{h_r}_i,\qquad
+ \HH=\HH_0(\varnothing).
+\]
+A subscript on a row group always indicates its level in the tower.
+For $U\subseteq\mathcal R$, write $\HH[U]$ for the product with
+finite support of the level-zero factors on $U$.
+
+We will represent the points of a regular row action by disjoint
+sets of subsets of $\omega_1$. To prevent extra information from
+the subsets giving a doubling we use translations in an auxiliary
+space. For a finite list of requirements on the rows, we can
+turn off translations on just the required rows by using a polynomial
+that vanishes there. An independent set of coordinates, called
+\emph{slots}, will be used to analyze which translations can
+identify local representatives of an element. The same linear
+transformation of the slots acts in every row.
+
+Here is the role of the next several sections. A condition will
+make countably many requests at coordinates of a forcing. Each
+coordinate has a finite location for the group of slot permutations.
+Moving requests to disjoint locations gives the amalgamations
+in Sections~\ref{s:keys}--\ref{s:sewing}. For a name, a finite
+support for that permutation group alone would contain too little
+information. Instead we record two spaces of elementary motions
+that return a local value of the name to itself. Lemma~\ref{l:glue}
+turns those local comparisons into invariance under a subgroup.
+When the spaces are full, this suffices to apply the group theorem.
+Otherwise Lemma~\ref{l:copies} gives many distinct values with
+the same restricted spaces. These are the values among which we
+can add matchings while protecting the obstruction to doubling.
+
+\subsection{Coefficients and slots}
+
+Take a field $k$ of characteristic two and cardinality $\mu$, for
+example rational functions in $\mu$ indeterminates over $\FF$.
+Fix an identification of $\mathcal R$ with the elements of $k$.
+Let $D$ be the free $k$-space with basis the sequences of natural
+numbers of finite support, indexed starting at digit $0$. We use
+the standard coordinate pairing. Splitting off $i$ initial digits
+identifies $D$ with $k^{(\omega^i)}\otimes D$ where here $\omega^i$
+denotes the set of $i$-tuples. Write $D_i$ for the subspace on
+which those initial digits are zero. With $C=k[t]$ put
+\[
+ C_Z=\{f\in C:f(r)=0\ (r\in Z)\},\qquad
+ V(i,Z)=D_i\otimes C_Z ,
+\]
+where $Z$ is finite. We write $v(r)\in D_i$ for evaluation in row
+$r$. All these vector spaces have countable dimension over $k$.
+
+Use the following countable-dimensional unital $k$-algebra $E$ of
+row- and column-finite matrices on $D$. Start with the finite
+matrix units and the following basis maps.
+\begin{itemize}
+\item $U$ prepends a zero digit.
+\item For each $d\ge1$ and $0\le j<d$, the map $V_{d,j}$ replaces the
+first digit $n$ by $dn+j$ and leaves the rest unchanged.
+\item Include the shift $n\mapsto n+1$ of the first digit.
+\end{itemize}
+Close under transpose, algebra operations and
+$P\mapsto I_1\otimes P$, which repeats the same operator after the
+first digit. Equivalently take the span of the countable set of
+expressions formed without scalar multipliers, since all added
+operations distribute over linear combinations in each input.
+Put $E_i=I_i\otimes E$ using the first $i$ digits, so that
+$E_{i+1}\subseteq E_i$. We use $U_i=I_i\otimes U$ and $U_i^\tr$
+for its transpose. For $l\ge i$ we have
+\begin{equation}\label{e:generate}
+ E_i=\text{the algebra generated by }E_l,\ U_i,\ U_i^\tr.
+\end{equation}
+Indeed, putting $d=l-i$, compress $I_l\otimes P$ by $U_i^d$ on the
+right and $(U_i^\tr)^d$ on the left to obtain $I_i\otimes P$.
+
+Let $I$ be a set of $\lambda$ slots, unrelated to the diagrams of
+Part~II. The group $\Gamma_i[B]$ acts
+on $D^{(I)}$ off a finite $B\subset I$, fixing the summands in $B$
+with no entries between them and the rest. It is generated by
+\begin{itemize}
+\item invertible matrices on finitely many slots outside $B$, with
+entries and inverse entries in $E_i$, extended by the identity,
+\item permutations of the slots outside $B$ of at most countable
+support, acting without changing any digits.
+\end{itemize}
+Every element is the product of one transformation of each kind
+since permutations normalize the first group. Permutations alone
+in the second item form the group $P[B]$.
+
+\begin{lemma}\label{l:elementary}
+Every transformation of the first kind is a product of elementary
+transvections on slots outside $B$. Additional finitely many slots
+may be used in the product.
+\end{lemma}
+\begin{proof}
+Work in the union of the finite general linear groups over $E_i$
+and use elementary matrices with one off-diagonal entry in the ring.
+A block shear is elementary in this sense up to taking a product,
+since all the corresponding single entries multiply to zero in
+pairs. The matrix $\operatorname{diag}(g,g^{-1})$ is elementary
+up to products. Indeed, multiplying an upper, lower and upper
+block shear with respective entries $g,g^{-1},g$ gives the
+off-diagonal matrix with entries $g,g^{-1}$ in characteristic two.
+Use the same formula for the block swap. Thus the elementary
+subgroup is normal, since we can conjugate any finite elementary
+product by $g$ using $\operatorname{diag}(g,g^{-1})$ with a fresh
+second block. The quotient is abelian and product there can be
+computed by block sum, by moving one block to fresh positions.
+
+For a matrix $g$ on $d$ slots let $g^\infty$ repeat it on digit $i$
+of those slots, using one copy for each value of that digit and the
+original tail operators starting at $i+1$. It belongs to the group
+by our closure rule. On two blocks of $d$ slots, $g\oplus g^\infty$
+is conjugate to $1\oplus g^\infty$ after adjoining a further identity
+block. To see the conjugacy, send the original $g$ to slice zero
+of the repeated block by prepending a zero, and send slice $n$ of
+the old repeat to slice $n+1$ by shifting that digit. Send the
+extra identity block isomorphically to the two remaining identity
+blocks by splitting even and odd digits. These maps and their
+inverses use entries of $E_i$. Cancellation in the quotient gives
+the assertion.
+\end{proof}
+
+\subsection{Supports and elementary transformations}
+
+Write
+\[
+ A(i,B,Z)= V(i,Z)^{(I\setminus B)}\rtimes\Gamma_i[B],
+ \qquad
+ \A=A(0,\varnothing,\varnothing),\qquad \G=\HH\times\A .
+\]
+Here vectors are translations and the linear action applies to
+the $D$ factor. In any row $r$ the affine formula is $w\mapsto
+g_{\rm lin}w+v(r)$ for $g=(v,g_{\rm lin})$. The group $\G$ has
+size $\lambda$. Our support groups will be
+\begin{equation}\label{e:support}
+ W=\HH_i(F)\times A(i,B,Z),\qquad
+ F\subseteq\mathcal R\text{ countable},\quad Z\subseteq F
+ \text{ finite},\quad B\subset I\text{ finite},\quad i<\omega .
+\end{equation}
+They generate a normal filter of subgroups. Increase $i$ and take
+unions of the parameters for finite intersections. Permutations
+reindex $B$. For conjugation by a finitary affine transformation
+add its finitely many slots to $B$, and for conjugation by a row
+group element add its finitely many rows to $F$. In particular
+we can increase $i$ by one and add one chosen slot to $B$.
+
+For $A=A(i,B,Z)$, let columns $a$ be finite columns of $E_i$
+outside $B$. Let rows $b$ be finite rows of $E_i$ outside $B$ with
+an additional constant term $b_0\in V(i,Z)$, where the subscript
+$0$ denotes the constant position, disjoint from $I$. Write $e_s$
+for the unit column at a slot and $\epsilon_s$ for the unit row
+with zero constant term. Use affine block multiplication, adjoining
+a last coordinate, so $ba$ omits $b_0$, while $ab$ has translation
+part $ab_0$. Concretely the augmented matrices act on
+$(D\otimes C)^{(I)}\oplus k$, with the entries of $E_i$ acting
+on $D$ and the constant column applied to the last scalar.
+Transport sends a column to $g_{\rm lin}a$, abbreviated
+$ga$, and a row to $bg^{-1}$ including its constant term. A slot
+is \emph{fresh} for given data when outside the indicated set of
+slots and the slots occurring in the data. Put
+\[
+ x(a,s)=1+a\epsilon_s,\qquad
+ y(t,b)=1+e_t b,\qquad
+ z(t,d,s)=1+e_t d\epsilon_s .
+\]
+The endpoint $s$ is outside $a$, the endpoint $t$ is outside $b$,
+and the two slots in $z$ are distinct. Each transformation is in
+$A$ when all its slots are outside $B$ and $d\in E_i$.
+They are involutions. At a fresh endpoint, conjugation by $g$
+transports the direction as above, with the endpoint reindexed
+by the permutation part. In particular, if $ba=0$ and $u$ is fresh,
+\begin{equation}\label{e:affcomm}
+ [x(a,u),y(u,b)]=1+ab .
+\end{equation}
+
+\section{Forcing by countable sets of requirements}\label{s:plans}
+
+We give the form of the entire forcing before describing the tasks
+added at its later stages. A \emph{key} is a coordinate of a stage.
+It has a ground set of at most $\mu$ symbols. The group $\G$ permutes
+the keys in each stage, with specified bijections of symbol sets
+satisfying the action law. The following two requirements concern
+the action on these ground sets.
+\begin{enumerate}
+\item[(K1)] For each key $q$, some $\Gamma_l[N]$ with $N$ finite
+fixes $q$ and every symbol there.
+\item[(K2)] For each key $q$ and row $r$, either $\HH[\{r\}]$ fixes
+$q$ and every symbol there, or every translation $e_s v$ with
+$v(r)\ne0$ at a sufficiently fresh slot moves $q$. Here and below
+a translation means the affine map with that translation vector
+and identity linear part. In (K2) the exceptional slots may be
+taken finite for each key and row.
+\end{enumerate}
+At a stage, for each key specify in the preceding Boolean algebra
+which countable sets of its symbols are allowed. The empty set is
+always allowed. We require heredity under subsets, closure under
+increasing countable unions, and equivariance of the truth values
+for the action on keys and symbols. For instance a countable set
+of symbols can describe a partial matching, with tests of equality
+between its vertices made in the preceding algebra.
+
+A condition, also called a \emph{plan}, is a countable set of
+key-symbol pairs. Its restriction to the stages before any one
+stage must force that the lists at that stage are allowed. Use
+literal inclusion of plans, with larger lists stronger. At a limit
+use the same definition, checking each earlier stage. Thus we need
+no choice of names for a varying enumeration of symbols.
+
+\begin{lemma}\label{l:plans}
+The actions lift to the plans and their Boolean completions. The
+forcings are countably closed, satisfy the $\lambda$-chain condition,
+and completely extend all their initial segments. A countable
+family of plans can be combined by union if at each key the union
+of the lists is already one of its lists.
+\end{lemma}
+\begin{proof}
+All assertions about legality follow by induction on the stage.
+For the union assertion, the combined prefix strengthens the prefix
+that forced legality of the selected list. For increasing unions
+of plans use closure of the allowed lists. Any extension of a
+prefix can be joined to the original tail, giving complete projection
+by restriction. Equivariance gives the action, with inverse the
+action of the inverse. Among $\lambda$ plans take a $\Delta$-system
+of their countable sets of keys of size $\lambda$ by the appendix.
+On its root there are at most $\mu^{\aleph_0}=\mu$ possible lists
+taken together. Thin to constant root lists and use the union
+assertion.
+\end{proof}
+
+All Boolean values at an initial stage are identified with their
+images under these complete embeddings. If a symbol on its own can
+be added in the preceding interpretation, we can first strengthen
+that prefix to force legality and carry along the old tail, provided
+the enlarged list at the key is legal. We use this observation in
+density arguments.
+
+\subsection{The raw sets and the obstruction to doubling}
+
+In row $r$ take a regular copy of $H^{h_r}_0$ as a label set,
+using disjoint tags for rows. For each label $a$ there and each
+$w\in D^{(I)}$ use a key $(a,w)$ for a subset $u_{a,w}$ of
+$\omega_1$. Its symbols prescribe single binary values, with
+consistency as the only requirement. These are all the keys at
+the initial stage. The row group acts by left translation on $a$
+and the auxiliary group acts on $w$ by the affine formula evaluated
+at $r$. Bit positions and values are unchanged. Both (K1) and (K2)
+hold. The sets $u_{a,w}$ are pairwise distinct by density, since
+a countable plan leaves a fresh bit. Their names are symmetric by
+using $Z=\{r\}$ and freezing the slots of $w$. Put
+\[
+                   u_a=\{u_{a,w}:w\in D^{(I)}\}.
+\]
+The names $u_a$ are permuted as the regular row labels, and are
+fixed by $\A$. Use canonical names made from the Boolean membership
+values throughout. The family in braces is nonempty and families
+for different $a$ are disjoint.
+
+We next prove the elementary facts about keys that will give
+both the negative assertion and the analysis of arbitrary names.
+
+\section{Locations of keys and projections of plans}\label{s:keys}
+
+\begin{lemma}\label{l:location}
+For each key $q$ there is a least finite $M=\loc(q)$ such that
+$P[M]$ fixes $q$. For some $l$, $\Gamma_l[M]$ fixes $q$ and
+all its symbols.
+\end{lemma}
+\begin{proof}
+For finite $M,N$, $P[M]$ and $P[N]$ generate $P[M\cap N]$.
+They generate every transposition outside the intersection by
+using a spare slot. After a finite permutation correcting the
+images of $M\cup N$, a permutation fixing the intersection fixes
+the union. This gives a least finite support by (K1).
+The kernel of the action on symbols in the stabilizer of $q$ is
+normal in that stabilizer. Conjugate the subgroup in (K1) by
+permutations fixing $M$ to see that this kernel contains all
+of $\Gamma_l[M]$. Indeed a countable set of slots outside $M$ can
+be avoided when placing the finitely many extra exceptional slots.
+\end{proof}
+
+For the moment use directions of the full group $\A$. Define $S_q$
+to consist of columns $a$ for which $x(a,s)$ fixes $q$ at a fresh
+$s$, and $T_q$ to consist of rows $b$ for which $y(t,b)$ does so at
+a fresh $t$. Freshness here excludes $\loc(q)$ as well as the
+slots of the direction. One such endpoint is equivalent to every
+such endpoint, by permutations. These spaces and the spaces of
+directions for names below will be called \emph{profiles}.
+
+\begin{lemma}\label{l:keyspaces}
+The spaces $S_q,T_q$ are $k$-linear. A fresh shear fixing $q$ fixes
+its symbols pointwise. Under $g\in\A$ the spaces transform to
+$gS_q,T_q g^{-1}$, and the row groups leave profiles unchanged.
+
+For finite $M\supseteq\loc(q)$ each space splits as its part on
+$M$ plus the direct sum of independent entries in a common unital
+$k$-algebra $J_q\subseteq E$ at slots outside $M$. Constant terms
+are included in the part on $M$. We have $E_l\subseteq J_q$ for
+some $l$. A slot $s$ is outside $\loc(q)$ exactly when
+$e_s\in S_q$ and $\epsilon_s\in T_q$.
+
+In particular if $s$ is fresh for $q,a$ and is absent from
+$\loc(x(a,s)q)$, then $x(a,s)$ fixes $q$ and its symbols. The dual
+assertion holds for $y(t,b)$.
+\end{lemma}
+\begin{proof}
+Scale the fresh slot by a nonzero scalar in the kernel of
+Lemma~\ref{l:location}. Conjugation gives every nonzero scalar
+multiple of a fixing direction. The commutator with such a scaling
+gives a nonzero multiple in the kernel, by choosing the scalar
+different from $1$. All multiples then lie in the kernel. Products
+at a common fresh endpoint add directions. Conjugate at an endpoint
+away from the finite part of $g$ to prove the transformation law.
+The row groups commute with $\A$.
+
+For a column in $S_q$ subtract its image by $1+e_t\epsilon_s$,
+where $s\notin M$ and $t$ is fresh. This isolates the entry at $s$
+on slot $t$. Permutations give it anywhere outside $M$.
+The row argument uses $1+e_s\epsilon_t$. The two coefficient spaces
+agree since the test for a single entry in either one is the same
+$z(t,d,s)$ at distinct fresh slots. They contain $E_l$ and are
+closed under multiplication by commuting two successive elementary
+matrices through a third fresh slot.
+
+If $s$ is outside the location, both stated unit directions are
+available. Conversely the two shears to and from a fresh slot with
+coefficient $1$ generate the swap with $s$. If such a swap fixes
+$q$, the least location is invariant under the swap, hence misses
+$s$. Finally, absence of $s$ after the column shear gives
+$x(a,s)^{-1} e_s=e_s-a\in S_q$. Subtract $e_s$ and use the
+kernel assertion. Pulling back $\epsilon_t$ gives the row version.
+\end{proof}
+
+A plan is \emph{on $M$} if every one of its keys has location
+contained in $M$. Write $p|M$ for the sublist on those keys. This
+restriction makes sense even when different keys have different
+levels $l$ in (K1).
+
+\begin{lemma}\label{l:project}
+$p|M$ is a plan. If a Boolean value is fixed by $P[M]$ and is
+forced by $p$, it is forced by $p|M$.
+\end{lemma}
+\begin{proof}
+We use finite $M$, and the same proof works for countable $M$.
+Induct on the length of the forcing. The legality test for any
+retained list is fixed by $P[M]$ by Lemma~\ref{l:location}, so
+projection of the preceding stages gives legality. Now any plan
+extending $p|M$ can be combined with a translate of $p$ by $P[M]$.
+Move all the countably many location slots outside $M$ away from
+the other plan, by swapping them with a disjoint fresh set.
+Locations are equivariant under slot permutations
+by their definition. Common keys therefore occur only in $p|M$,
+with symbols fixed. This proves the assertion about truth values,
+since a plan forcing the opposite would give a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:hide}
+If an event is invariant under translation by $e_s v$ at every
+sufficiently fresh $s$ and $v(r)\ne0$, it is invariant under
+$\HH[\{r\}]$.
+\end{lemma}
+\begin{proof}
+If this fails, choose $h$ in that row group and a plan $p$ deciding
+the event one way with $hp$ deciding it the other way. Translate
+$p$ by $e_s v$ with $s$ outside all locations in both plans and
+all exceptional sets from (K2) for keys of $p$. On a common key
+with $hp$ the translation must have fixed the original key and
+symbols by the last assertion of Lemma~\ref{l:keyspaces}, applied
+to a constant row. By (K2) the row group fixes this key and its
+symbols as well. Hence the common lists agree, so the plans can
+be joined. This contradicts translation invariance.
+\end{proof}
+
+\begin{proposition}\label{p:negative}
+In the symmetric interpretation of any forcing so constructed,
+$\SE$ fails.
+\end{proposition}
+\begin{proof}
+In each row realize $X^{h_r}$ of Theorem~\ref{t:group} by replacing
+every label in each left coset by its $u_a$. Take the tagged union
+$X$ of these sets of cosets. It projects onto the infinite row set
+and has an invariant name with hereditarily symmetric constituents.
+For a named map with support~\eqref{e:support}, each Boolean entry
+of its graph between $2\times X$ and $X$ is fixed by $A(i,B,Z)$.
+For any $r\notin F$ use a nonzero basis vector of $D_i$ tensored
+with $\prod_{z\in Z}(t-z)$ in Lemma~\ref{l:hide}. Thus each entry
+is also fixed by the full level-zero row group at $r$. On the
+other hand the subgroup $H_i^{h_r}$ transports the entries as it
+transports the displayed labels, by the support of the map.
+Together these say that the interpreted graph is equivariant for
+this action on labels. This conclusion holds even when we test
+bijectivity on just a positive condition.
+
+Choose a row of height $h\ge\max(1,i)$ outside $F$ and restrict to
+$H^h_h$. All other rows are fixed. A moving type of finite positive
+multiplicity in this row has twice that multiplicity on $2\times X$.
+This precludes an equivariant bijection.
+\end{proof}
+
+\section{Local representatives and their return directions}\label{s:returns}
+
+We now work at any stage before the end of the construction. Fix
+$W$ as in~\eqref{e:support} and write $A=A(i,B,Z)$. We treat a
+single orbit of names. The exact input needed for that purpose is
+a ground transitive $W$-set of indices $L$, with Boolean values
+$E_{\alpha\beta}$ for $\alpha,\beta\in L$ in the current algebra.
+These form an equivariant partial equivalence relation, meaning
+\[
+ E_{\alpha\beta}=E_{\beta\alpha},\qquad
+ E_{\alpha\beta}\wedge E_{\beta\gamma}\le E_{\alpha\gamma},\qquad
+ gE_{\alpha\beta}=E_{g\alpha,g\beta}.
+\]
+The index $\alpha$ is available on $E_{\alpha\alpha}$. In the
+full forcing interpretation take the equivalence classes of
+available indices. We will often use the following distinction.
+Equivariance alone gives transport of these classes between
+generic filters. If a subgroup $J$ also fixes each Boolean entry
+individually, we have
+\[
+    E_{j\alpha,j\beta}=jE_{\alpha\beta}=E_{\alpha\beta}
+    \qquad(j\in J).
+\]
+Consequently at a \emph{single} filter, $[\alpha]\mapsto[j\alpha]$
+is well defined on the available classes and gives a $J$-action.
+This observation applies to any $J$-invariant sublist of indices
+on which the same hypotheses hold.
+
+Assume some index is fixed by $\Gamma_m[M]$
+for finite $M\supseteq B$ and $m\ge i$. This holds for every
+index with possibly larger $M$, by conjugation. A diagram can
+always be presented on $W/\Gamma_m[M]$ by pulling the relation
+back along the map sending the identity coset to the given index.
+
+A \emph{section} is a partial choice of a class on a Boolean
+domain, specified by indices on pieces covering that domain and
+agreeing on overlaps. We only distinguish sections by their domain
+and their values there. Thus we can restrict and glue sections.
+Transport by $g\in W$ sends a class represented by $\alpha$ on
+a piece $b$ to the class of $g\alpha$ on $gb$. This is well-defined
+by equivariance. Equalities of sections are always tested where
+both are defined. We will replace available indices locally by
+sections which have many symmetries on their entire domains.
+
+\subsection{Definition of the return spaces}
+
+Let $\tau$ be a section. Define $S_\tau$ to be the Boolean-valued
+set of columns $a$ of $A$ for which the following test succeeds.
+Take the supremum of the plans $p$ in the domain of $\tau$ for
+which there exists a countable exceptional set $N$ containing $B$
+and the slots of $a$ such that, for all $c\in k$ and all $s\notin N$,
+\begin{equation}\label{e:return}
+       p\wedge x(ca,s)p\ \le\ \val{\tau=x(ca,s)\tau}.
+\end{equation}
+That supremum is the membership value of $a$ in $S_\tau$.
+Define $T_\tau$ by the same rule for $y(t,cb)$ and rows $b$ of $A$.
+Call a plan in the test a witness. A strengthening of a witness
+is a witness. The profile here is relative to $A$, so that only
+directions in $A$ are tested.
+
+Local equality of sections gives equal profiles there, by further
+restricting witnesses to the equality event. Conjugation at fresh
+endpoints shows that transport of the section transports its
+profile on the translated domain by the action on directions.
+In this assertion the membership values themselves are translated.
+Slot permutations need only reindex the countable excluded sets.
+The $\HH_i(F)$ part acts trivially on directions.
+If we use a smaller group $A(i',B',Z')$ with increased parameters,
+the new profile is obtained by intersection with its direction
+spaces, since discarding extra finitely many endpoints is allowed.
+
+For example consider a raw label $u_{a,w}$ in row $r$.
+Its distinct translates are indexed by their raw keys, since
+different keys give different subsets of $\omega_1$. Every column
+passes the test, as $w_s=0$ at a fresh slot. A row $b$ passes
+exactly if
+\[
+                    b_0(r)+\sum_j b_j w_j=0.
+\]
+Indeed this sum is the change at the fresh target. A nonzero
+change cannot pass the overlap test vacuously. For any plan,
+take the endpoint outside all its locations. An overlap of the
+two lists at a key implies that the shear fixed that key and its
+symbols by Lemma~\ref{l:keyspaces}, so the two plans are compatible.
+The same observation applies to the column tests.
+
+\begin{lemma}[Addition of directions]\label{l:add}
+On their domains the profiles of sections are pairs of vector spaces over $k$.
+More precisely, suppose a plan $p$ witnesses several columns,
+and that the test for each is valid at a specified slot $s$
+outside their slots and the locations of $p$. Then the sum test
+is valid at $s$ as well. The same holds for rows.
+\end{lemma}
+\begin{proof}
+For finitely many columns $a_j$ put $X_j=x(a_j,s)$, absorbing
+scalars into the columns. They commute. Fix a plan $r$ strengthening
+both $p$ and $(\prod_j X_j)p$. Choose separate fresh slots $u_j$
+for all data including $r$, where the tests hold, and put
+$D_j=x(a_j,u_j)$. Consider the path of translates of $p$ obtained
+by multiplying successively by all $D_j$, then all $X_j$, then
+removing the $D_j$. All these multiplications commute.
+
+The plans on the path can be joined with $r$. Between any two
+path positions cancel the common transformations. A coincidence
+of keys then identifies a key of $p$ with the image of another
+key $q$ of $p$ by a sum of shears at distinct endpoints, combining
+the entries at $s$. Pull back the unit column of each endpoint
+using Lemma~\ref{l:keyspaces}. Since that endpoint is absent in
+both original locations, the corresponding direction belongs to
+$S_q$. Thus each shear fixes the key and symbols. For comparison
+with $r$ during the middle part, the absence of all $u_j$ in $r$
+gives $a_j\in S_q$ for every $j$ on any common key. So the
+assignments there agree with $p$. During insertion or removal the
+same argument for the extra endpoints gives agreement with the
+respective end plan. Lemma~\ref{l:plans} applies.
+
+The common extension forces equality along the path by the
+individual tests. As $r$ was arbitrary, the required overlap
+forces equality. To prove closure under sums in the Boolean
+interpretation, take a common strengthening of the finitely many
+witnesses locally and exclude their countably many exceptional
+slots. Scalar closure is part of the definition. For rows use
+unit rows and the same argument, with endpoint slots now targets.
+\end{proof}
+
+\subsection{Making the profile constant locally}
+
+Fix an index section $\tau$ with $\Gamma_m[M]$ fixing it and its
+domain. In this section $M$ is finite and contains $B$.
+Call slots outside $M$ high. Call a direction low if supported
+on $M$, always allowing a constant term for a row. We can use
+$m\ge i+1$ by increasing it.
+
+\begin{lemma}[Projection of witnesses]\label{l:low}
+For a low direction with witness $p$, the plan $p|M$ witnesses
+the direction at every high endpoint.
+\end{lemma}
+\begin{proof}
+Let $X=x(ca,s)$ with $s$ high and $a$ low. Take a plan $r$
+extending $p|M$ and $X(p|M)$. Use a permutation fixing $M$ to
+place the locations of $p$ outside $M$ on fresh slots for $r,s$,
+choosing the preimage of $s$ outside the exceptional set for
+the test. Call the resulting plan $p'$. It has the required test
+at $s$ since the permutation fixes $\tau$. A key from $p'$ with
+a fresh outside location there retains that location slot under
+$X$, since $X$ fixes both its unit directions. So $p'$ and $Xp'$
+meet $r$ only through the two prescribed restrictions. On their
+own common keys the missing endpoint $s$ gives identical symbols
+by Lemma~\ref{l:keyspaces}. Joining the three plans proves the
+overlap test. The domain of $\tau$ is forced by $p|M$ by
+Lemma~\ref{l:project}. The row argument is identical with unit
+rows in place of unit columns.
+\end{proof}
+
+\begin{lemma}[Splitting]\label{l:split}
+On its domain, $S_\tau$ splits into its low part and arbitrary
+finite columns of entries from a single subspace of $E_i$ on
+the high slots. The same holds separately for $T_\tau$.
+\end{lemma}
+\begin{proof}
+Suppose $q$ forces that a column $a$ belongs, and $d$ is one
+of its entries at a high slot. We claim that $q|M$ forces
+$e_t d\in S_\tau$ for any high $t$. Given $r\le q|M$, permute
+the high slots of $a$ and the high locations of $q$ to slots
+fresh for $r,t$. Write $a',q'$ for the results and let $y$ be
+the new slot of $d$. Put $g=1+e_t\epsilon_y$. Both the permutation
+and $g$ fix $\tau$. We can join $r,q',gq'$. Indeed, $t$ is absent
+from the original keys of $q'$, so collisions between the latter
+two plans are harmless by the missing endpoint test. The image
+of a key with $y$ in its location still has $y$, since pulling
+back $e_y,\epsilon_y$ gives $e_y-e_t,\epsilon_y$ and the original
+key admits $e_t$. Other fresh locations also persist. On keys
+on $M$ the transformation $g$ fixes the symbols. Thus comparisons
+with $r$ also work. Subtract the two columns $ga',a'$ on the
+common extension and use Lemma~\ref{l:add}. This proves the claim.
+
+For a row use $1+e_y\epsilon_t$ and the dual calculation.
+Subtracting the high entries gives membership for the low
+remainder in each case. The assertions for an arbitrary ground
+direction imply the full statement since a direction has finite
+support and all its entries are ground elements.
+\end{proof}
+
+\begin{lemma}[High entries]\label{l:high}
+Suppose $q$ is on $M\cup\{y\}$, $y$ high, and witnesses $e_y d$
+at every endpoint outside this set. For distinct high $t,s$ and
+all $c\in k$,
+\[
+     (q|M)\wedge z(t,cd,s)(q|M)\ \le\ \val{\tau=z(t,cd,s)\tau}.
+\]
+The same conclusion holds starting from $d\epsilon_y$ as a row
+direction.
+\end{lemma}
+\begin{proof}
+Write $Z_*=z(t,cd,s)$ and fix a plan $r$ extending both $q|M$
+and $Z_*(q|M)$. By a permutation fixing $M$ we may place $y$
+fresh for $r,t,s$. Write $q$ for the permuted plan. Set
+\[
+         T=1+e_y cd\epsilon_s,\qquad g=1+e_t\epsilon_y .
+\]
+We join $r$ with the translates $Z_*^w g^u T^v q$ for
+$u,v,w\in\{0,1\}$.
+
+First consider a key $a$ of $q$ and write $L=Z_*^w g^u T^v$. If $y$
+is missing from the location of $La$, then pulling back its two
+unit directions gives
+\[
+    e_y-u e_t\in S_a,\qquad \epsilon_y+vcd\epsilon_s\in T_a .
+\]
+The splitting for actual keys over $M\cup\{y\}$ implies that
+$y$ was absent to begin with. If $v=1$, the second membership
+also gives $cd\in J_a$. Hence $g^u T^v$ fixes this key and its
+symbols. The list in question comes from $Z_*^w(q|M)$, as required
+for comparison with $r$.
+
+For a comparison of two of these translates, suppose
+$T^{-v}Z_*^{w'-w}g^{u'-u}T^{v'}a$ is a key of $q$. Since $t$ is absent
+from its location, pulling back $\epsilon_t$ and subtracting
+$\epsilon_t\in T_a$ gives
+\[
+          (u'-u)\epsilon_y+\bigl(w'-w+(u'-u)v'\bigr)cd\epsilon_s\in T_a .
+\]
+Consequently $T^{-v'}Z_*^{w'-w}g^{u'-u}T^{v'}$ fixes $a$ and its symbols
+by the row test at $t$. The remaining transformation is
+$T^{v'-v}$, which fixes them by the missing endpoint $s$.
+This proves simultaneous compatibility.
+
+On the common extension apply the witness first on $gq,gTq$
+and then on $Z_*q,Z_*Tq$. Since $g\tau=\tau$ and $gTg^{-1}=Z_*T$,
+these two comparisons give
+\[
+           \tau=g\tau=gT\tau=Z_*T\tau=Z_*\tau .
+\]
+This proves the required overlap statement. For a row witness
+use $T=1+e_t cd\epsilon_y$ and $g=1+e_y\epsilon_s$ instead.
+Now the two pullbacks at $y$ are $e_y-v e_t cd$ and
+$\epsilon_y+u\epsilon_s$. In the comparison of two translates
+pull back $e_s$ and subtract $e_s$. In characteristic two the
+result is the column
+\[
+       (u'-u)e_y+\bigl(w'-w+(u'-u)v'\bigr)e_t cd\in S_a.
+\]
+This gives the fixing column shear at $s$, after which the remaining
+$T^{v'-v}$ fixes the key and symbols by the missing endpoint $t$.
+The same two comparisons of sections apply.
+\end{proof}
+
+\begin{proposition}[Uniform witnesses]\label{p:uniform}
+Densely in the domain of $\tau$ there are plans $p$ on $M$ forcing
+a constant ground profile $\Pi=(S,T)$, such that $p$ witnesses every
+column and row of the profile at every high endpoint outside that
+direction. More precisely, any plan in the domain has an extension
+below one of these $p$.
+
+Both high coefficient spaces are one algebra $J$, with
+$E_m\subseteq J\subseteq E_i$. The low column space is a right
+$J$-module and the low row space a left $J$-module. If $a\in S$ and
+$b\in T$, then $ba\in J$.
+\end{proposition}
+\begin{proof}
+The two low spaces and the two high entry spaces have countable
+bases, since their ambient spaces have countable dimension.
+Countable closure adds no countable sequence of ground elements.
+Locally decide those bases, and use a descending countable sequence
+to obtain witnesses for all their entries, testing each high basis
+entry at one chosen high slot $y$. The choices can be made since
+the tests are suprema of plans. Take a common extension $p_*$ and
+put $p=p_*|M$. The assertion of the specified profile is invariant
+under $P[M]$ by the splitting, so still holds on $p$.
+
+For low directions apply Lemmas~\ref{l:low} and~\ref{l:add}.
+For a high basis direction first project to $M\cup\{y\}$ by
+Lemma~\ref{l:low} with this enlarged finite set, then apply
+Lemma~\ref{l:high}. This gives every high elementary shear with
+coefficient in either basis, including all its scalar multiples.
+Here a test for the high elementary shear can be viewed equally as
+a row test or a column test. Apply Lemma~\ref{l:add} again to obtain
+all the stated overlap tests.
+
+Each low or high elementary generator just obtained preserves
+$\Pi$. Indeed $p$ and its image overlap by the missing endpoint
+criterion for keys, and the two sections agree there. Locality and
+transport give equality of their constant profiles. Also
+$\Gamma_m[M]$ fixes $\tau$, so the high spaces contain $E_m$.
+Applying a high generator to a unit column and inversely to a
+unit row shows both high spaces contain its coefficient, so the
+spaces agree. Acting on another high column shows closure under
+products. Applying $x(a,s)$ with low $a\in S$ to $e_s d$,
+$d\in J$, shows $ad\in S$. Use $y(t,b)$ on rows for the other
+module assertion. Applying $x(a,s)$ to a low row $b$ by inverse
+multiplication gives the high entry $-ba$. This proves the last
+claim for low directions, hence for all directions by splitting.
+\end{proof}
+
+\section{Extending the local symmetries}\label{s:sewing}
+
+For a profile $\Pi$ from Proposition~\ref{p:uniform} put
+$\Delta(\Pi)=\Stab_A(\Pi)$. Let $\D(\Pi)$ be generated by $P[M]$,
+the shears $x(a,s),y(t,b)$ using low $a\in S,b\in T$ and high
+endpoints, and $z(t,d,s)$ for $d\in J$ at distinct high slots.
+All these transformations preserve $\Pi$.
+
+\begin{lemma}\label{l:normal}
+$\D(\Pi)$ is independent of enlargement of $M$, is normal in
+$\Delta(\Pi)$, contains $\Gamma_m[M]$, and
+$[\Delta(\Pi):\D(\Pi)]\le\mu$. Transport takes $\D(\Pi)$ to the
+group defined the same way for the transported profile. If
+$K=A(i+1,B\cup\{*\},Z)$, where $*\notin B$ is one more slot,
+and $\Pi'$ is the restriction to $K$, then
+$\D(\Pi')\subseteq\D(\Pi)$ and the preceding assertions hold
+also for $\Pi'$ in $K$.
+\end{lemma}
+\begin{proof}
+The finitary generators can equivalently be taken to be
+\[
+               1+ab,\qquad a\in S,\quad b\in T,\quad ba=0.
+\]
+Indeed use~\eqref{e:affcomm} at a fresh endpoint and split each
+direction into its low and high terms. The original generators
+are included since high unit directions are available.
+The new description is covariant under the entire affine group.
+Enlarging $M$ does not change the permutation contribution, since
+a permutation fixing $M$ can be corrected on finitely many further
+slots by a finite permutation off $M$, and the latter is generated
+by the high elementary matrices. Conjugation by a finitary affine
+element thus respects the description by first using permutations
+off its slots as well. A slot permutation just reindexes the
+description. This proves covariance and normality.
+Lemma~\ref{l:elementary} and $E_m\subseteq J$ give the inclusion.
+
+Modulo $P[M]$ on the right, the permutation part can be made finite
+by matching its values on $M$. Conjugating a remaining finitary
+representative by $P[M]$ can then place all its slots outside
+$M$ in a fixed countably infinite set. For an element of $\Delta$
+these operations preserve its coset modulo the normal subgroup
+$\D$. Only $\mu$ finitary representatives on those slots are
+possible, proving the index bound.
+
+For restriction enlarge $M$ to contain $*$ and take $m\ge i+1$.
+Splitting, the module properties, the product assertion and
+containment of $E_m$ persist on intersection with the new spaces
+of directions. The generators preserve this intersection since
+they are in $K$ and preserve the old spaces. The description by
+$1+ab$ and permutations gives the inclusion and the same proof
+applies. In particular this description does not depend on which
+original profile restricted to $\Pi'$.
+\end{proof}
+
+The tests so far give equalities on individual overlaps. To glue
+over a group one has to prove equality on the overlap for an
+arbitrary product. Intermediate translates of a condition need
+not be compatible with a given common extension of the two end
+conditions. We supply the extra transformations used to handle
+this point.
+
+\begin{lemma}[Gluing]\label{l:glue}
+With $p,\tau,\Pi$ as in Proposition~\ref{p:uniform},
+\[
+      p\wedge gp\ \le\ \val{\tau=g\tau}\qquad(g\in\D(\Pi)).
+\]
+Consequently the translates of $\tau$ restricted to $p$ glue to
+a section $\sigma$ with constant profile $\Pi$ on
+$\bigvee_{g\in\D(\Pi)}gp$, fixed on its whole domain by $\D(\Pi)$.
+\end{lemma}
+\begin{proof}
+Move permutations off $M$ to the right, where they fix $p$ and
+$\tau$. Write the remaining word as $g_1\cdots g_n$ in the original
+three kinds of elementary generators, and $F_j=g_1\cdots g_j$,
+$F_0=1$. Fix a plan $r$ extending $p,F_n p$.
+We describe a finite path of transformations from $1$ to $F_n$.
+All new slots will be outside $M$, the word and the locations in $r$.
+
+For each of the $n$ steps use a separate list of auxiliary shears.
+Each list has one copy of every generator of the whole word.
+Copy a low generator with its same direction and a new endpoint.
+Copy a high generator with its same coefficient and two new slots.
+Use pairwise distinct new slots for every such occurrence.
+For a selection of copies let
+\[
+       d=1+A_1+B_1+C_1=(1+A_1)(1+B_1)(1+C_1),
+\]
+where $A_1$ is the sum of the strict parts $a\epsilon_s$ of the
+low column copies, $B_1$ the sum of $e_t b$ of the low row copies,
+and $C_1$ that of the high copies. All products of these three
+strict parts vanish except possibly $B_1 A_1$. In particular
+$d^{-1}=1-A_1-B_1-C_1+B_1 A_1$.
+
+The path consists of transformations $F_j d$. At $F_0$ insert
+the first list one copy at a time. Cross step $j$ from $F_{j-1}d$
+to $F_j d$ with precisely list $j$ present. At $F_j$ insert the
+next list one copy at a time before removing list $j$ one copy at
+a time. At $F_n$ just remove the last list. The empty word needs
+no argument. At every interior position $0<j<n$ at least one
+whole list is present.
+
+For consecutive transformations $f,f'$ on this path, $f^{-1}f'$
+is a shear to which the uniform test applies. For a crossing use
+$d^{-1}g_jd$. A low column changes to $a-B_1 a$, a low row to
+$b+b A_1$, and a high test is unchanged. All extra entries are
+in $J$ by the product assertion. When inserting a column copy,
+$d^{-1}d'$ uses its column minus $B_1$ times that column. Inserting
+a row or a high copy gives that copy itself. Removal uses the
+inverse. In every case the test endpoint is high and outside the
+direction.
+
+We check that $r$ and all $F_j d p$ can be joined. Consider a
+common key
+\[
+                  F_j d q=F_l d' q'
+\]
+with $q,q'$ keys of $p$. First discard from $d$ the copies absent
+from $d'$, without changing the indicated key or its symbols.
+Here are the details. At a private column copy $a\epsilon_s$,
+slot $s$ is absent in the location on the right, because all
+transformations there leave its two unit directions unchanged.
+Pulling the unit column back on the left gives
+$e_s-a+B_1 a\in S_q$. Split over $M$ by
+Lemma~\ref{l:keyspaces}. Thus $a\in S_q$ and all the entries of
+$B_1 a$ belong to $J_q$. At a private row copy $e_t b$, pulling
+back the unit row gives $\epsilon_t+b\in T_q$, hence $b\in T_q$.
+At a private high copy its coefficient belongs to $J_q$ by the
+unit test at either endpoint. If $d_0$ retains just the shared
+copies, $d_0^{-1}d$ consists of the private terms with the
+additional correction $-B_{\rm shared} A_{\rm private}$.
+These transformations all fix $q$ and its symbols. More explicitly
+one can take the private columns first in the product, then the
+private rows and high tests, and finally the correction, whose
+entries are in $J_q$. The identical argument discards the private
+copies on the other side.
+
+For $j=l$ we are done. Adjacent positions can now be compared by
+$d_0^{-1}g_j d_0$ or its corresponding step or inverse, a single
+shear as above. Its endpoint is missing in both original keys, so
+the comparison fixes the key and symbols by
+Lemma~\ref{l:keyspaces}. For positions more than one step apart
+no copies are shared. An interior position then had a full list.
+The private-copy calculation shows that its original key and
+symbols are fixed by every original generator, since the test
+endpoints of those generators are also high. Thus the comparison
+works here as well. If only the two end positions occur, after
+discarding copies the two lists are both included in $r$.
+Finally, in comparison with $r$ itself every copy is private.
+Again at an interior position all generators fix the key and
+symbols, and at an end use the corresponding end plan. Thus at
+any common key all lists agree or are included in the list of
+$r$ there. Lemma~\ref{l:plans} gives the desired joint extension.
+
+On it the sections at consecutive path positions agree by the
+uniform tests. This proves the assertion below arbitrary $r$.
+Translate the assertion to all pairs of group elements and glue.
+The profile remains constant since all the generators preserve it.
+\end{proof}
+
+\section{Making copies with a common restricted profile}\label{s:copies}
+
+We keep $A=A(i,B,Z)$ and fix once and for all a slot $*\notin B$
+for this group. Put $K=A(i+1,B\cup\{*\},Z)$. A profile is
+\emph{full} if it contains all columns and rows of $A$. In that
+case $\D(\Pi)=A$, by elementary generation and the availability of
+all constant rows. For a nonfull profile we shall keep the
+restricted profile fixed and vary the original one.
+
+\begin{lemma}[Copies]\label{l:copies}
+Let $\Pi$ be a nonfull profile as in Proposition~\ref{p:uniform},
+or a translate of one by $A$. Let $p$ be any plan. There are
+$\mu$ transformations $h_\alpha\in A$, supported on one common
+finite set of slots, with the following properties.
+\begin{enumerate}
+\item The profiles $h_\alpha\Pi$ are pairwise distinct and their
+restrictions to $K$ are all $\Pi|K$.
+\item $p$ and any countably many of the $h_\alpha p$ have a common
+extension.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a finite $M\supseteq B\cup\{*\}$ witnessing the splitting
+of $\Pi=(S,T)$, and $m\ge i+1$ with $E_m\subseteq J$. This is
+possible also for a translate, by reindexing and including all
+slots of the finitary part. We give families indexed by $\mu$
+scalars $c$ with the following property for every key $q$ of $p$.
+Either all transformations fix $q$ and its symbols, or the images
+of $q$ are pairwise distinct. This suffices. Recursively select
+$\mu$ parameters, avoiding collisions of images of the second kind
+with any keys of $p$ or of previously selected images. At every
+step only countably many values are forbidden. Then all common lists
+agree, so Lemma~\ref{l:plans} applies.
+
+Use only finitely many additional slots, all high and outside every
+location in $p$. In both constructions we use the two transformations
+\begin{equation}\label{e:probes}
+      z(y,cU_i,s),\qquad z(y',cU_i^\tr,s')
+\end{equation}
+on four distinct such slots. If the comparison of two different
+parameters on these slots preserves the profile of a key $q$,
+with all other operations disjoint from these slots, applying the
+comparison to $e_s,e_{s'}$ gives $U_i,U_i^\tr\in J_q$. Thus
+$E_i\subseteq J_q$ by~\eqref{e:generate} and (K1), increasing $l$
+there to at least $i$. The same calculation for $\Pi$ gives $J=E_i$.
+
+\subsection*{Case 1. A missing high entry or a missing constant}
+Assume $J\ne E_i$, or some pure constant row $v\in V(i,Z)$ is
+missing from $T$. If there is such a $v$, include a translation
+by $c e_f v$ on a new slot $f$. In addition to~\eqref{e:probes}
+and this possible translation, use
+\[
+                  1+c(e_*\epsilon_a+e_b\epsilon_*)
+\]
+for two more new slots $a,b$. This is invertible since the strict
+part has cube zero. All these operations have disjoint slot sets.
+Denote their product by $p_c$ and the finite set of new slots
+they use by $L$. Choose one further fresh slot $o$.
+
+Let $\delta$ be a linear isomorphism carrying the summands on
+$\{*\}\cup L$ onto the summand on $*$ by entries over $E_i$,
+and the summand on $o$ onto those on $L\cup\{o\}$ by entries
+over $E_m$, identity elsewhere. Use the residue classes of digit
+$i$, respectively $m$, as in the maps $V_{d,j}$ and their
+transposes. Set $h_c=\delta p_c$. In testing membership of a
+$K$-column in $h_c S$ we apply $h_c^{-1}$ on columns. A $K$-row
+is tested in $T h_c^{-1}$ by multiplying it by $h_c$. Since the
+column and row are zero at $*$, these tests ignore $p_c$ completely,
+including the translation. They just move the entries on
+$L\cup\{o\}$ to $o$ by the indicated compression on columns and
+its row counterpart. The entries belong to $J$ before this change
+if and only if they do afterwards, since the maps in both directions
+have entries in $E_m\subseteq J$. This proves the restriction claim.
+
+Equality of two original profiles would imply $p_d^{-1}p_c$ preserves
+$\Pi$ for $d\ne c$. The two tests~\eqref{e:probes} force $J=E_i$,
+and the test on $\epsilon_f$ forces $v\in T$ if a translation was
+used. This is impossible. For a collision of images of a key $q$
+the same argument gives $E_i\subseteq J_q$ and the corresponding
+constant direction in $T_q$ if used. Applying the comparison to
+$e_a$ and inversely on $\epsilon_b$ gives $e_*\in S_q$ and
+$\epsilon_*\in T_q$. Indeed their new terms at $*$ have nonzero
+coefficient $c-d$, and other new terms are on fresh slots with
+scalar coefficients.
+
+It follows that all the finitary linear transformations used here
+fix $q$ and its symbols. To see this in detail, $*$ is now outside
+$\loc(q)$. Elementary transformations with entries in $E_i$ between
+slots outside $\loc(q)$ fix $q$ and its symbols by the high entry
+test, and one may take all extra slots in
+Lemma~\ref{l:elementary} there. The translation, if used, also
+fixes $q$ and its symbols. Thus every $h_c$ fixes them.
+
+\subsection*{Case 2. Only low linear directions are missing}
+Here $J=E_i$ and all pure constants are present. Put $N=M\setminus B$.
+Use the two isometries $L_1,L_2$ splitting digit $i$ into even and
+odd values, with $Q_1,Q_2$ their transposes. For $c\in k$ put
+\[
+             L_c^\circ=(1-c^2)L_1+cL_2,\qquad
+             Q_c^\circ=Q_1+cQ_2 .
+\]
+Then $Q_c^\circ L_c^\circ=1$. Select $\mu$ parameters with
+$1+cd\ne0$ for any two distinct selected parameters, possible by
+recursion. For $c\ne d$ thus selected, the two columns of coefficients
+$(1-c^2,c)$ and $(1-d^2,d)$ are independent, since their determinant
+is $(d-c)(1+cd)$. The two rows $(1,c),(1,d)$ are independent too.
+
+On every slot in $N$ embed the old summand into itself by
+$L_c^\circ$. Extend to an invertible linear transformation on $N$
+and one new slot, whose inverse projected to the old $N$ is
+$Q_c^\circ$ on each summand in $N$ and zero on that new slot.
+Indeed the kernel of $Q_c^\circ$ is the image of $-cL_1+L_2$,
+complementary to the image of $L_c^\circ$. Split the new slot
+into $|N|+1$ copies by residue classes and use them for these
+kernels and the new slot itself. All matrices and inverses have
+entries in $E_i$. Let $h_c$ be this transformation together with
+the two tests~\eqref{e:probes} on disjoint new slots.
+
+Testing a $K$-column $a$ uses $Q_c^\circ a$ on $N$ and there
+is no restriction on the high entries. Each entry of $a$ commutes
+with $Q_c^\circ$ and $L_c^\circ$ since it acts identically across
+digit $i$. Thus for the column on $N$ membership is unchanged, by
+the right $E_i$-module property and $Q_c^\circ L_c^\circ=1$.
+Likewise the row test uses $bL_c^\circ$ on $N$, so membership is
+unchanged by the left module property. Constants are unrestricted.
+This proves the restriction claim.
+
+If $h_c\Pi=h_d\Pi$, then for every column $a$ on $N$ over $E_i$,
+\[
+       Q_c^\circ a\in S\quad\Longleftrightarrow\quad Q_d^\circ a\in S.
+\]
+The two columns can be independently prescribed by the independence
+of the coefficient rows, using $L_1,L_2$ to assemble $a$. Hence
+every such column belongs. The analogous row test uses independent
+prescriptions of $bL_c^\circ,bL_d^\circ$ assembled with $Q_1,Q_2$.
+This would make the profile full.
+
+For a collision on a key $q$ the tests~\eqref{e:probes} first give
+$E_i\subseteq J_q$. Apply the same argument to columns and pure
+linear rows on $N$, splitting the key spaces over $M\cup\loc(q)$.
+It follows that the unit column and row at each slot in $N$ belong
+to the key spaces. Thus $\loc(q)$ misses $N$ and all transformations
+in the construction fix the key and its symbols as in Case~1.
+This completes the proof.
+\end{proof}
+
+\section{Adding the halvings}\label{s:add}
+
+We solve one diagram from Section~\ref{s:returns} by adding
+keys satisfying (K1) and (K2). We seek an oriented pairing with
+at most one exception, equivariant for
+\[
+                  W'=\HH_{i+1}(F)\times K.
+\]
+This smaller group depends on the support of the set and on
+the one slot $*$, irrespective of the larger support of the
+index being treated.
+
+\subsection{Decomposing the diagram}
+
+Take all the sections of Lemma~\ref{l:glue} for a chosen initial
+index. Their domains cover its availability in the Boolean sense.
+Include all $W$-translates of each such section to form a family.
+Well-order the families in the ground. In each family restrict
+all domains by deleting the values represented in earlier families.
+This operation is equivariant. In particular each restricted
+base section retains its $\D(\Pi)$ symmetries. The new families
+cover the diagram and their interpreted sets of classes are disjoint.
+
+Consider one family with base section $\sigma$ of profile $\Pi$.
+Its partial labels can be indexed by
+\[
+              \Omega=W/\D(\Pi),\qquad
+              w\D(\Pi)\longmapsto w\sigma ,
+\]
+where we embed the subgroup into the affine factor. This is an
+indexing with possible repetitions. We give an index $w\D(\Pi)$
+the ground profile $w\Pi$. Two available labels representing the
+same class must have the same profile, by locality. The
+$\HH_i(F)$ factor leaves these ground profiles unchanged.
+
+Suppose first that $\Pi$ is full. All labels are then invariant as
+sections under $A$. Their domains and equality values are fixed by
+$\HH_i(F)$ by Lemma~\ref{l:hide}, using the polynomial with roots
+$Z$. In particular the available labels, modulo equality, carry
+a genuine $\HH_i(F)$-action at a fixed generic filter. If nonempty
+they form one orbit. Apply Theorem~\ref{t:group} with the rows off
+$F$ to give an $\HH_{i+1}(F)$-equivariant halving up to one point.
+This can be chosen as a function only of the table of domains and
+equalities, the group action on indices, and ground well-orders.
+For example order the classes by least index, order the orbits by
+their least elements, and use the least possible image of the least
+point when choosing a bijection of transitive sets. A well-ordered
+infinite set can be paired by reindexing by its initial ordinal and
+using adjacent finite offsets at zero or limit ordinals. Equivalently
+one can leave at most one terminal exception in the given order and
+absorb it along the first $\omega$ points if the order is infinite.
+All choices can use just the given well-orders and ordinal operations.
+The table itself is fixed by $A$ and the row group, so the result
+is equivariant for $W'$. No key is needed in this case.
+
+\subsection{The cells for a nonfull profile}
+
+Group the ground indices $\Omega$ into cells according to the
+restriction of their profiles to $K$. Equality of labels cannot
+cross between cells. The group $K$ transports cells, and the whole
+row factor of $W$ preserves each. Fix a cell of restricted profile
+$\Pi'$ and abbreviate $\Delta'=\Delta(\Pi')$ and $\D'=\D(\Pi')$,
+computed in $K$. Its stabilizer in $K$ is $\Delta'$. By
+Lemma~\ref{l:normal}, $\D'$ fixes every index in this cell, since
+it lies in $\D(w\Pi)$ for each index there.
+
+\begin{lemma}\label{l:smallcell}
+Each cell has at most $\mu$ indices. The permutations of its indices
+induced by $\Delta'$ form a group of size at most $\mu$.
+\end{lemma}
+\begin{proof}
+The second assertion follows from the index bound for $\D'$.
+The set $\Omega$ has at most $\mu$ orbits under $K$. The row part
+has size at most $\mu$. On the affine part we may multiply on the
+right by slot permutations off $M$, making the permutation part
+finite. By conjugating with permutations off $M\cup\{*\}$ we may
+place the remaining finite slots outside this set within a fixed
+countably infinite set. Such a conjugation uses a permitted left
+and right multiplication. Thus there are at most $\mu$ double
+cosets. Inside one $K$-orbit the indices in a given cell form a
+single $\Delta'$-orbit when nonempty.
+\end{proof}
+
+Write $\Pi'=(S',T')$ and put
+\[
+ U=\{r\in\mathcal R:\text{some pure constant row }v\in T'
+                                  \text{ has }v(r)\ne0\}.
+\]
+The subgroup $\D'$ contains translation by $e_s v$ for every such
+$v$ and every sufficiently fresh $s$. Since it fixes all the cell
+indices, it fixes their domain and equality table. By
+Lemma~\ref{l:hide} the table is invariant under $\HH[U]$.
+In particular the groups
+\[
+      J_0=\HH_i(F)\cap\HH[U],\qquad
+      J_1=\HH_{i+1}(F)\cap\HH[U]
+\]
+act on the available labels modulo equality at a fixed generic.
+This is the point at which we use Part~II in the full extension
+at the current stage. The forcing so far is countably closed by
+Lemma~\ref{l:plans}.
+
+On each $J_0$-orbit choose a $J_1$-equivariant halving up to at
+most one point. As in the full case the moving $J_1$-orbits pair
+by type. Require one exception exactly when the set of $J_1$-fixed
+points is finite and odd. Call a $J_0$-orbit requiring an exception
+an \emph{odd orbit}. Its exceptional point is fixed by $J_1$.
+
+\begin{lemma}\label{l:many}
+In the preceding forcing interpretation the number of odd orbits
+in the cell is either zero or $\mu$.
+\end{lemma}
+\begin{proof}
+Otherwise, by Lemma~\ref{l:smallcell} some plan could force a
+nonempty countable list exhausting them. Strengthen to decide
+representative indices for the whole list by countable closure.
+Let $w\D(\Pi)$ be one such index and $p$ the resulting plan.
+Apply Lemma~\ref{l:copies} to $w\Pi$ and $p$. Each $h_\alpha p$
+forces the corresponding translated index to be in an odd orbit
+in this same cell. Indeed $h_\alpha$ commutes with the row groups,
+and on the labels in question the test for oddness compares just
+their $J_0$-translates with each other and with their $J_1$-translates.
+This test transports even though $h_\alpha$ need not preserve the
+entire cell. More explicitly, the $J_0$-orbit of any represented
+point uses only indices $jw\D(\Pi)$ with $j\in J_0$, all of which
+have the same original profile. After translation they are still in
+the specified cell, with their table transported. Choose a translated
+profile $h_\alpha w\Pi$ different from all profiles on the countable
+list. The common extension with $p$ contradicts exhaustion, since
+a $J_0$-orbit has just one original profile.
+\end{proof}
+
+\subsection{One key and all its translates}
+
+We describe ground symbols and their legality, to keep control of
+the number of symbols as well as of their stabilizers. Work first
+at one cell chosen from each $K$-orbit of cells. Put
+\[
+ J_2=\HH_{i+1}(F)\cap\HH[\mathcal R\setminus U],\qquad
+ L_*=(\HH[U]\times J_2)\times\Delta'\ \le\ \G .
+\]
+The subgroup $J_2\times\Delta'$ permutes the cell indices, commutes
+with $J_0$, and transports the Boolean table accordingly. Choose
+a ground well-order of the index set and include its translates
+by this subgroup as orders. There are at most $\mu$ such orders
+by Lemma~\ref{l:smallcell}. For each order use the deterministic
+rule above to produce, from the table, a proposed oriented pairing
+on each $J_0$-orbit with the required exception convention. More
+explicitly take least representatives in that order, enumerate
+$J_1$-orbits of each type by their least representatives, pair
+the resulting lists, and choose equivariant bijections by least
+possible images. On the fixed points use the induced order. The
+rule commutes with simultaneously transporting the table and
+the order.
+
+Use the following two kinds of symbols at the key.
+\begin{enumerate}
+\item An index together with one of these orders assigns to its
+$J_0$-orbit the proposed solution for that order.
+\item An ordered pair of indices specifies two odd orbits in the
+indicated order. This will pair their exceptional points.
+\end{enumerate}
+A list is allowed when all mentioned indices are available,
+assignments to a single orbit agree as solutions, and the specified
+ordered pairs of distinct odd orbits form a partial oriented
+matching after repetitions are removed. The second kind may occur
+before the individual solutions have been chosen. These tests are
+hereditary and closed under increasing countable unions. The key
+has at most $\mu$ symbols. On its symbols let $J_2\times\Delta'$
+act by transport of indices and orders and let $\HH[U]$ act
+trivially. The tests are equivariant since $\HH[U]$ fixes every
+entry of the table, and $\D'$ acts trivially on all symbols.
+
+By density the generic union assigns a solution to every available
+orbit and pairs all odd orbits. Indeed after deciding the status
+of an index one can add a solution if needed. For an unpaired odd
+orbit there is a fresh odd orbit by Lemma~\ref{l:many}, since only
+countably many have been used. Strengthen the earlier prefix to
+decide a witness index. These are requirements one index at a
+time. Joining the two kinds of assignments gives a halving of the
+cell. It is $J_1$-equivariant on the interpreted classes, since the
+points paired in the last step are fixed by $J_1$. Thus the trivial
+action on symbols by $\HH[U]$ gives exactly the required covariance
+for $J_1$ on the labels.
+
+For the full forcing action take one key at every coset of $L_*$
+in $\G$. Transport the symbols and tests to all these keys.
+Formally the symbols at $gL_*$ are the classes $[g,s]$ with
+$[gl,s]=[g,ls]$ for $l\in L_*$. The legality value is the
+$g$-translate of the one at the initial key. Equivariance under
+$L_*$ makes this unambiguous. Use independent copies for different
+chosen tasks. For the solution of this family, the $K$-translates
+of the initial key give one key per cell in its orbit. The resulting
+solutions agree under the stabilizer as just proved, so together
+they are $W'$-equivariant.
+
+We verify the two key requirements. At the initial key (K1)
+follows from $\D'\supseteq\Gamma_m[M]$ for an appropriate enlarged
+finite $M$ and level $m$. For (K2) take $r\notin U$. A pure
+translation fixing the key must be in $\Delta'\subseteq K$. If
+it is at a fresh slot $s$, its inverse acting on $\epsilon_s\in T'$
+shows that its constant direction belongs to $T'$. That direction
+must vanish at $r$. For $r\in U$ the full row group fixes the
+symbols by construction. At a translated key conjugation costs
+finitely many slots in (K1). In (K2) a row factor is normal in
+$\G$, and a translation at a fresh slot is conjugated just by
+reindexing its slot, with the same evaluations. This proves (K1)
+and (K2) everywhere.
+
+We have proved the following.
+\begin{proposition}\label{p:add}
+For any set of diagrams at the current stage, append a single
+stage of keys satisfying \textup{(K1)} and \textup{(K2)} to supply
+each diagram with a $W'$-equivariant oriented pairing up to at
+most one point.
+\end{proposition}
+\begin{proof}
+Take all the keys just described, with separate tags for the
+diagrams and the well-ordered families. In each diagram only the
+full-profile families can have leftovers, at most one per family.
+Their indices well-order the leftovers equivariantly. Pair them
+in this order up to at most one point. Boolean coefficients for
+the resulting oriented relation on available indices are equivariant
+and are constant on equivalence classes in each variable. These are
+the promised solution data.
+\end{proof}
+
+\section{The iteration and all infinite sets}\label{s:finish}
+
+After the raw stage make $\theta$ successive additions as in
+Proposition~\ref{p:add}. At each stage treat all diagrams over
+the current algebra on $W/\Gamma_m[M]$, for all parameters as
+above. Fix one choice of $*$ for each $B$, uniformly over all
+stages. Use plans of countable size throughout, including at
+limits. Each stage concerns a set of tasks, since it suffices
+to use the indicated ground index sets and Boolean tables. All
+auxiliary well-orders and lists can be chosen by ordinary set
+recursion with choice. For example, at a given stage all the
+possible witnesses, lists, well-orders and their coded outcomes
+form sets from the preceding data. One may recursively form the
+set of all permitted histories at each length up to $\theta$
+(at limits take coherent sequences), well-order their union and
+then make choices along one history. This uses no global choice.
+
+The final forcing has the properties of Lemma~\ref{l:plans}.
+Every diagram with parameters as above in the final algebra
+occurs at an earlier stage. It has at most $\lambda$ Boolean
+entries, each given by an antichain of at most $\mu$ plans.
+Their countable stage supports are together bounded below
+$\theta$. The equations on the entries hold already there, by
+completeness of the equivariant embeddings. The obtained halving
+up to one persists since the requirements of being such a solution
+are Boolean tests on ground indices.
+
+Take the symmetric interpretation for~\eqref{e:support}. For a
+hereditarily symmetric name $\dot X$ fixed by $W$, split its set
+of constituent names into $W$-orbits. Well-order these orbits in
+the ground. In each orbit use the Boolean availability event that
+a constituent represents an element of $\dot X$ which occurs in
+no earlier orbit, and use equality on that event. This concerns
+membership of the represented element, regardless of which
+coefficient of $\dot X$ witnesses it. The table is equivariant.
+A representative is fixed by some $\Gamma_m[M]\le W$ by hereditary
+symmetry. Thus we have a diagram covered by the bookkeeping.
+An arbitrary ground orbit, even one of high-rank names, has been
+reduced to an index set of size at most $\lambda$.
+
+Decode the solution of each diagram by forming all ordered pairs of
+constituent names with the Boolean values saying that they represent
+the two ends of an oriented edge. If the coset indexing had repetitions
+use the supremum for each pair of names. The resulting name is fixed
+literally by $W'$ and is hereditarily symmetric. The same $W'$
+works for every orbit. In particular the family of the decoded
+relations tagged by orbit indices has a hereditarily symmetric
+name. So does the family of underlying parts, using their
+availability coefficients. Thus we obtain a partial halving of $X$
+and an internal injection from the remainder to the ordinal of
+orbit indices. Pairing in that order leaves at most one point.
+
+We still need to absorb a possible last point. The support filter
+here has a finite slot parameter. We prove the needed countable
+selection separately.
+
+\begin{lemma}\label{l:di}
+Every infinite set in this symmetric interpretation has a countably
+infinite subset there.
+\end{lemma}
+\begin{proof}
+Use the families from the scheduled diagrams for $\dot X$.
+These are covers by disjoint sets of represented classes, indexed
+by a ground well-order of orbits and their families. Later forcing
+preserves their domain and equality tables. In particular, labels
+with distinct profiles at the stage of the diagram remain distinct
+whenever both are available. We will use the profiles from that
+stage throughout this proof.
+
+Suppose a nonfull family is nonempty. Densely on this event in the
+preceding forcing for that diagram, fix a plan $p$ forcing one of
+its labels available and deciding one original constituent name
+representing it. Apply Lemma~\ref{l:copies} to this plan and the
+original profile of the label. There is a common extension with
+countably many translates of $p$ giving pairwise distinct profiles,
+hence pairwise distinct represented elements of $X$. These
+elements are represented by the corresponding translates of the
+single chosen constituent name. The transformations use one fixed
+finite set of slots and no row movements. Enlarge the slot support
+of that name by this finite set. The resulting support works for
+all translates since it commutes with these transformations.
+Consequently their sequence has a hereditarily symmetric name.
+The density assertion passes through the complete embedding, so
+it applies in the final forcing as well.
+
+Otherwise every nonempty family is full. Each of its sections,
+including its availability event, is invariant under $A$. On the
+labels it gives one genuine $\HH_i(F)$-orbit, with all indices
+available if any is. We claim that each point of such an orbit is
+fixed, at the given generic, by $\HH_j(F')$ for some $j\ge i$ and
+countable ground $F'\supseteq F$. Take a label section $\rho$ representing
+the point, and an original constituent name $\dot a$ agreeing
+with it there. Take a common support of $\dot a$ and $\dot X$
+by increasing the parameters to $j,B',Z',F'$. The event of
+availability and agreement of $\rho$ with $\dot a$ is invariant
+under $A(j,B',Z')$, since $\rho$ is $A$-invariant as a section
+and $\dot a$ has this smaller support. This comparison is in
+the final forcing, with the original names. By
+Lemma~\ref{l:hide} it is fixed by $\HH[\mathcal R\setminus Z']$.
+On that event each element of $\HH_j(F')$ therefore takes $\rho$
+to a label still agreeing with $\dot a$. Thus the point is fixed
+by $\HH_j(F')$, with this possibly increased level.
+
+If the orbit is infinite, choose countably many elements of
+$\HH_i(F)$ taking this point to distinct points. These choices are
+ground choices locally since countably closed forcing adds no
+countable sequences of ground elements. Exclude also the countably
+many rows used by those elements. The resulting subgroup at level
+$j$ commutes with them, so fixes all the selected points. It suffices
+to select the corresponding label sections on the event that they
+are available, pairwise distinct and fixed as classes by this
+subgroup.
+
+If all these orbits are finite, infinitely many must occur. Select
+countably many nonempty families and one label section in each.
+Again the sequence of chosen ground indices is a ground sequence.
+On an individual finite orbit all but finitely many row factors
+have abelian image. Distinct factors commute and there are only
+finitely many subgroups of the finite permutation group, so a
+nonabelian image cannot recur. By part~1 of Theorem~\ref{t:group},
+outside the exceptional rows the next level fixes that orbit.
+The union of the selected finite exception sets is countable
+and is in the ground locally.
+
+For clarity, in either case localization need not put a deciding
+plan in the support. In the finite-orbit case, for each chosen
+family use the event that it
+is nonempty and that the indicated next-level subgroup fixes
+every label in it. These events are $A$-invariant. They are
+also invariant under that next-level row subgroup since the
+equality table is fixed by $\HH_i(F)$. The same invariance holds
+for the event in the infinite-orbit case, using its indicated
+subgroup. On the respective events the selected sections are
+invariant as partial classes under the common smaller support
+group. Decode the sequence graph using pairs of each natural
+number and each original candidate name with the Boolean value
+of agreement with the selected section on the event. This support
+permutes the candidates with their coefficients. The resulting
+sequence exists internally on the event and takes distinct values.
+Such events cover both cases.
+\end{proof}
+
+\begin{theorem}\label{t:me}
+If $\ZF$ is consistent then so is $\ZF+\ME+\neg\SE$.
+\end{theorem}
+\begin{proof}
+The symmetric interpretation satisfies $\ZF$ by the appendix.
+For infinite $X$ with one point left over from the partial halving,
+take a countably infinite subset by Lemma~\ref{l:di}. Include
+its partners where defined and the leftover point. This is
+countably infinite, as seen by interleaving the lists and dropping
+repetitions. Re-pair it in order with the earlier point first in
+each pair. The other pairs remain intact. This proves $\ME$, and
+Proposition~\ref{p:negative} gives $\neg\SE$. Together with
+Theorem~\ref{t:we} this proves Theorem~\ref{t:main}.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{c:ac}
+In the second model the reals can be well-ordered and countable
+choice fails. More precisely, for the set $X$ in
+Proposition~\ref{p:negative} and each $n<\omega$, there exists
+a partition into $2^n$ indexed equipotent parts with specified
+bijections from the first part to the others, but there is no
+sequence making these choices for all $n$.
+\end{corollary}
+\begin{proof}
+The forcing of Part~III is countably closed. Thus all its reals
+are from the ground of that part, which has a well-order of them.
+The well-order has a canonical ground name. For each fixed $n$
+iterate $\ME$ finitely many times, using that the half of an
+infinite set is infinite. This gives the stated decompositions.
+The sets of possible decompositions form a sequence by Replacement.
+If they had a choice function, take a common support
+\eqref{e:support} of the resulting sequence. As in
+Proposition~\ref{p:negative}, each part and each specified
+bijection is equivariant on the coset labels under the terminal
+group of any row of height $h\ge\max(1,i)$ outside $F$.
+Fix one such row and set $n=h+1$. The specified bijections
+give equal multiplicities of the distinguished moving type
+on the $2^{h+1}$ parts. Their sum would be divisible by $2^{h+1}$,
+but it equals $2^h$ by Section~11.4.
+\end{proof}
+
+\bigskip
+\appendix
+\section{Foundations of the two interpretations}\label{s:foundations}
+
+We include the set-theoretic background to specify exactly the
+consistency strength used. We use classical first-order logic and the
+ZF schemes, with parameters. In particular we use recursion on set
+well-orders and on well-founded set relations. For the latter, two
+partial solutions defined on predecessor-closed domains agree on
+their intersection by taking a minimal disagreement. At a minimal
+failure of existence of a solution on the predecessors and the point
+itself, the unique predecessor solutions can be collected by
+Replacement and united, then extended by one step. This proves the
+recursion rule, including the rank and satisfaction recursions below.
+For a set with predecessors given by membership, apply it to the
+transitive closure, obtained by iterating union through $\omega$.
+
+\subsection{A ground with choice}
+In $\ZF$ define the class of ordinal-definable sets using codes
+$(\alpha,n,\vec\xi)$ for a unique definition in $V_\alpha$ by the
+formula numbered $n$ with a finite tuple of ordinals below $\alpha$.
+Truth in each $V_\alpha$ is defined by recursion on formulas, using
+the actual membership relation on the set $V_\alpha$ and ranging
+quantifiers over that set. Order codes first by $\alpha$, then
+formula number, tuple length and lexicographic order. Every nonempty
+class of codes given by a formula has a least member and initial
+segments are sets.
+
+For any fixed formula defining a unique set in the universe from
+ordinals there is such a code. Close a rank containing the parameters
+and the result under witnesses for the finite list of existential
+subformulas, writing universal quantifiers by negated existentials.
+At a step, for every tuple in the current rank and every listed
+existential true of it take the least rank containing a witness.
+Their supremum plus one, increased past the current rank, provides
+the next rank by Replacement, without choosing witnesses.
+At the supremum of $\omega$ such steps, induction on the subformulas
+gives agreement with the universe. This also shows that unique
+definitions from finitely many coded parameters have codes, since
+their codes can be used as ordinal parameters.
+
+Let $\mathrm{HOD}$ consist of sets which, together with all members
+of their transitive closures, have codes. It is a definable transitive
+class containing the ordinals. For a fixed formula relativize its
+quantifiers to this class. Pairing, Union, Infinity and Separation
+hold there because the required sets in the universe are uniquely
+defined from coded parameters and their constituents are in the
+class. For Power Set take the subset of the actual power set
+consisting of class members. For Replacement form the image in
+the universe by the relativized definition. In both cases the same
+coding argument applies. Extensionality and Foundation follow by
+transitivity. The well-order by least codes on any given set of
+the class is itself in the class, so choice holds. This proves the
+required interpretation of $\ZFC$ in $\ZF$.
+
+\subsection{Boolean forcing and symmetry}
+
+For precision, complete a poset using downward closed sets, with
+$\neg U$ the set of conditions with no extension in $U$. The
+regular sets $U=\neg\neg U$ form the complete Boolean algebra with
+meet intersection, complement $\neg$ and join double negation of
+union. Indeed double negation is closure under density below a
+condition. It is idempotent, and two downward closed sets dense
+below a condition have intersection dense there by successive
+strengthening. These facts give the Boolean laws and the stated
+arbitrary suprema. A condition represents the regularization of
+its cone. Such elements are dense and intersection is nonzero
+exactly for compatible conditions. Automorphisms act on this algebra.
+For the prefix projections used above, the inclusion of the earlier
+forcing in the later one preserves incompatibility and maximal
+antichains. Indeed, a common extension projects to a common extension.
+Given a later condition, strengthen its prefix below a member of
+the earlier antichain and lift the strengthening. This proves
+predensity. Sending an earlier regular open event to the join
+of its conditions in the larger algebra therefore preserves
+complements and arbitrary joins.
+
+Here are details of the interpretation used in both constructions.
+They also prove the symmetric-model assertion in this setting
+(compare~\cite[Definition 2.7 and Theorem 2.9]{K}).
+A name $u$ is a set of pairs $(v,b)$ with earlier names $v$ and
+Boolean coefficients $b$. Use automorphisms recursively on names
+and on the coefficients. A name is symmetric if its stabilizer
+contains a support group, and hereditarily symmetric if the same
+is true recursively of its constituent names. A normal filter
+of subgroups makes this class closed under the action. It contains
+the canonical names $\check a$ of ground sets, with constituent
+names $\check v$ for $v\in a$, all coefficients $1$. The same
+conventions with the trivial group give the full interpretation.
+
+For either class define
+\begin{align*}
+ \val{u\in v}&=\bigvee_{(w,b)\in v} b\wedge\val{u=w},\\
+ \val{u\subseteq v}&=\bigwedge_{(w,b)\in u}
+                           (\neg b\vee\val{w\in v}),\\
+ \val{u=v}&=\val{u\subseteq v}\wedge\val{v\subseteq u}.
+\end{align*}
+These recursions descend in the ranks of names, comparing the
+sorted finite lists of ranks from largest to smallest. Boolean
+connectives interpret the logical operations. For existential
+quantification take the join of the values for names in the
+chosen class. For each fixed formula this is a set of values by
+Separation in the algebra. The interpretation is covariant under
+the automorphisms by induction.
+
+For clarity, reflexivity follows by induction on name rank.
+Transitivity of equality and substitution in membership follow
+together by induction on triples of ranks. To transfer a membership
+across equality of the containers, expand the membership as a join
+and use the subset clause on each contributing constituent. Compose
+the resulting constituent equalities by transitivity at smaller
+ranks. To replace the member, compose its equality with each
+contributing equality, again at smaller ranks. For transitivity
+of equality transfer each constituent membership across the second
+equality by the preceding smaller-rank case, in both directions.
+This proves substitution for all formulas by logical induction.
+In particular bounded existential quantifiers over $u$ reduce to
+joins over $(v,b)\in u$ weighted by $b$. These rules validate
+ordinary first-order deductions with equality, since a universal
+meet lies below every instance, generalization preserves value
+one, and the propositional rules are Boolean identities.
+
+We recall the witnesses for the set axioms in the symmetric class.
+Extensionality follows from the subset test. Pairing uses the
+two names with coefficients one, and Union flattens two levels
+of constituents by meeting their coefficients. The empty set and
+$\omega$ use ground names. For Separation intersect each coefficient
+with the formula value at its constituent. These operations preserve
+a common support of the parameters. For Power Set take with
+coefficient one all symmetric subnames obtained by decreasing the
+coefficients of a fixed name $u$. The collection is a set fixed by
+the stabilizer of $u$. It suffices since any symmetric $v$ forced
+to be a subset on some event is represented there by decreasing
+each $(w,b)$ to $(w,b\wedge\val{w\in v})$.
+
+For Collection, for each constituent argument and each achievable
+value of the formula with a witness, take the least name rank at
+which that value occurs. These ranks form a set, so all the joins
+can use witnesses below one ordinal bound. The name containing
+all hereditarily symmetric names below that bound with coefficient
+one is invariant. It gives the required collecting set, and
+Separation gives Replacement. For Foundation, below an event
+asserting nonemptiness choose a member of least possible name rank
+having positive membership on a subevent and strengthen to that
+membership. A further possible member of both the chosen member
+and the original set would give a constituent of smaller rank with
+positive membership. This gives Foundation by density. In the full
+interpretation we also have choice, since a ground well-order of
+the constituent names gives an enumeration on the available indices
+and one can use the first index for each value. The enumeration
+graph uses all constituent pairs with their original coefficients.
+The two classes agree on atomic and bounded tests on symmetric
+parameters. Ordinals are locally ground ordinals by rank induction.
+In detail, on the event that a name represents an ordinal, its
+constituents there are locally ground ordinals smaller than the
+rank bound of the name. Thus it is an initial segment of a ground
+ordinal and one can decide the least omitted ordinal, or equality
+with the bound. The ground ordinals themselves are ordinals by
+the membership recursion. Finiteness and infinitude of an internal
+set agree in the two interpretations, since a finite list of its
+members can locally be named by finitely many constituents.
+
+In the full interpretation names on disjoint Boolean pieces can
+be mixed by intersecting coefficients with their pieces and taking
+the union. A family agreeing on overlaps can first be made disjoint
+by subtracting preceding pieces in a well-order. Refining a join
+to an antichain of witnessing pieces in this way proves the usual
+existential witness rule for full forcing, choosing representatives
+of bounded ranks as for Collection. In the symmetric interpretation
+we have used mixing only with a verified support, or by specifying
+all graph entries equivariantly. Full forcing calculations with $x$
+a generic filter mean precisely these Boolean operations, with
+$x\in p$ denoting the event $p$ and evaluation at $gx$ pulling
+events back by $g^{-1}$. For instance a two-step forcing is obtained
+from pairs of an old condition and a name for an available nonzero
+new condition. Predensity calculations can be performed in the old
+interpretation and lifted by strengthening the first coordinate
+to witness a choice for the second. When the second condition has
+a countable numerical basis, deciding one basis member below it
+is dense by the bounded existential rule.
+
+To obtain CH if needed, in the full interpretation over the ground
+with choice force with countable partial maps from $\omega_1$ to
+the set of ground reals, ordered by extension. The union along a
+descending sequence of length $\omega$ is a condition. Such countable
+closure adds no countable sequence of ground elements, by deciding
+the successive terms on a descending sequence and taking a lower
+bound. Thus $\omega_1$ is preserved and there are no new reals.
+The generic union maps $\omega_1$ onto the reals by the dense
+requirements for each argument and each value, giving CH by
+Cantor's diagonal argument.
+
+All these interpretations apply to each formula and each instance
+of a scheme. A formal contradiction from a target theory would
+use finitely many instances and would yield in the preceding theory
+that zero equals one in a nontrivial Boolean algebra, or a
+contradiction by relativization for the inner class. Each
+translation is effective by induction on the finite proof. This
+is the syntactic reading of the consistency implications. It
+requires no assumption of a transitive ground model.
+
+\subsection{Cardinal and chain-condition details}
+
+We give the elementary bounds used in the ground universes with
+choice. An infinite cardinal $\nu$ satisfies $\nu^2=\nu$ by
+induction, ordering pairs by their maximum and then lexicographically.
+Each proper initial segment so obtained has size less than $\nu$
+by the induction hypothesis, with the finite case immediate.
+Thus a successor cardinal is regular, since a union of at most
+$\nu$ ordinals below $\nu^+$ has size at most $\nu$. Under CH,
+$\mu^{\aleph_0}=\mu$ by coding sequences of subsets of $\omega$
+on $\omega\times\omega$. In ccc forcing each ordinal-valued term
+has only countably many possible values, by taking a deciding
+antichain. This preserves $\omega_1$ since the possible ranges
+of a countable sequence of countable ordinals are bounded.
+The analogous antichain bound for $\lambda$-cc is $\mu$.
+
+For finite sets indexed by $\omega_1$ the $\Delta$-system assertion
+follows by thinning to a common size and inducting on that size.
+If some element occurs uncountably often, remove it on that family
+and apply induction. Otherwise choose pairwise disjoint sets,
+avoiding countably many indices at each step.
+
+For the countable version let $(a_\xi:\xi<\lambda)$ be countable
+sets, coding their union in $\lambda$. We give the club argument.
+A club is a subset unbounded in $\lambda$ and closed under suprema
+of nonempty increasing sequences with supremum below $\lambda$. Fewer than
+$\lambda$ clubs have club intersection. For unboundedness, start
+above a given bound and repeatedly take a common upper bound of
+one larger point from each club, then take the supremum of the
+$\omega$ steps. For a sequence $(C_\xi:\xi<\lambda)$ of clubs,
+the set of $\delta$ belonging to every $C_\xi$ for $\xi<\delta$
+is club by the same construction, at each step using all indices
+up to the current point. Closedness follows by passing to tails.
+The ordinals of cofinality $\mu$ meet every club, by taking the
+supremum of a strictly increasing sequence of $\mu$ club points.
+On any set meeting every club a function $f(\delta)<\delta$ is
+constant on a subset still meeting every club. Otherwise choose
+a club $C_\xi$ missing the fiber of $\xi$ and use the preceding
+diagonal club to contradict its defining condition at $f(\delta)$.
+
+For $\delta$ of cofinality $\mu$ the set $a_\delta\cap\delta$
+is bounded below $\delta$. Make such a bound constant on a set
+meeting every club. There are at most $\mu^{\aleph_0}=\mu$ possible
+intersections with this bound, so on $\lambda$ many indices the
+entire intersection $a_\delta\cap\delta$ is a fixed set. Recursively
+choose $\lambda$ indices there with each above all entries of all
+earlier chosen sets. They give the required $\Delta$-system.
+
+\begin{thebibliography}{9}
+\bibitem{HH}
+J.~D. Halpern and P.~E. Howard,
+\href{https://doi.org/10.2307/1997641}{\emph{The law of infinite
+cardinal addition is weaker than the axiom of choice}},
+Transactions of the American Mathematical Society
+\textbf{220} (1976), 195--204.
+\bibitem{K}
+A.~Karagila,
+\href{https://doi.org/10.1017/jsl.2018.73}{\emph{Iterating symmetric
+extensions}}, Journal of Symbolic Logic \textbf{84} (2019),
+123--159.
+\end{thebibliography}
+\end{document}
