@@ -1,0 +1,3768 @@
+% Compile this file twice with pdfLaTeX.  No external bibliography is needed.
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\hypersetup{
+  pdftitle={Forceable V = HOD and the order of grounds},
+  pdfsubject={Set theory},
+  pdfkeywords={forcing, inner models, ordinal definability, set-theoretic geology}
+}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\stem}{stem}
+\DeclareMathOperator{\tc}{tc}
+\DeclareMathOperator{\RO}{RO}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sprep}{\mathbb S}
+\newcommand{\Ptail}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\cyl}{\mathbin{\vert}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\evle}{\leq^*}
+\newcommand{\dmd}{\diamondsuit}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\bits}[1]{{}^{#1}2}
+
+\title[Forceable \(V=\HOD\) and the order of grounds]
+      {Forceable \(V=\HOD\) and the order of grounds}
+
+\date{Preliminary draft, December 2026}
+\subjclass[2020]{03E40, 03E45, 03E35}
+\keywords{Set-theoretic geology, iterated HOD, class forcing, minimal degrees}
+
+\begin{document}
+
+\begin{abstract}
+Hamkins and Yao asked whether \(V=\HOD\) can hold in a set-forcing
+extension and fail in every ground. We present a proposed proof
+of the consistency of this assertion relative to \(\ZFC\).
+In the model we construct, \(V=\HOD_x\) for a real \(x\), and
+the grounds are precisely the iterates of HOD, taken with
+intersections at limits. Ordered by reverse inclusion, they have
+order type \(\Ord\). The main step is to arrange that each limit
+intersection is a ground and that every tail of the sequence
+of generic paths below the limit determines the path at the limit.
+All the grounds satisfy \(\GCH\). A forcing of size \(\aleph_1\)
+makes \(V=\HOD\) while preserving cardinals, cofinalities and
+\(\GCH\) and adding no reals.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{intro}
+
+Suppose that \(V=\HOD\) holds in a set-forcing extension of the
+universe. Must it hold in some ground? This question, posed by Hamkins
+and Yao \cite[Question~20]{HY}, concerns the distinction between two
+assertions about a ground \(W\),
+\[
+                 W=\HOD^V \qquad\text{and}\qquad W=\HOD^W.
+\]
+Under the hypothesis of the question there is always a ground
+satisfying the first assertion. Indeed, by \cite[Theorem~7]{HY},
+the following are equivalent over \(\ZFC\).
+\begin{enumerate}
+\item Some set forcing forces \(V=\HOD\).
+\item \(\HOD\) is a ground of \(V\).
+\item \(V=\HOD_b\) for some set \(b\).
+\end{enumerate}
+Here \(\HOD_b\) denotes the class of sets hereditarily definable
+from ordinals and the parameter \(b\). A ground is an inner model
+\(W\) of \(\ZFC\) such that \(V=W[G]\) for some \(W\)-generic filter
+\(G\) on a forcing notion in \(W\). We include \(V\) itself among
+its grounds.
+
+The problem is that passage to a ground changes the interpretation
+of ordinal definability. If \(W=\HOD^V\), then \(\HOD^W\) may be
+strictly smaller than \(W\). In this case \(\HOD^W\) is again a
+ground, by the invariance of (i) under passage to grounds
+\cite[Theorem~7]{HY}. If the process ever reaches a ground which
+is a fixed point, the question has an affirmative answer in that
+universe. We shall construct a model in which this process passes
+through all the grounds without reaching a fixed point.
+
+\begin{mainthm}\label{thmA}
+Relative to the consistency of \(\ZFC\), it is consistent that
+\(V=\HOD_x\) for a real \(x\) and that the grounds of \(V\) admit
+a uniform enumeration \(\langle X_i\mid i\in\Ord\rangle\) satisfying
+\[
+  X_0=V,\qquad
+  \HOD^{X_i}\subseteq X_{i+1}\subsetneq X_i,\qquad
+  X_b=\bigcap_{i<b}X_i\quad\text{at nonzero limits }b.
+\]
+Every \(X_i\) satisfies \(\GCH\).
+\end{mainthm}
+
+In particular \(V=\HOD\) is forceable, whereas every ground
+\(W\) satisfies \(W\ne\HOD^W\). This gives the consistency
+asked for in \cite[Question~20]{HY}. Since the implication in
+the opening question holds in \(L\), it follows that the
+implication is independent of \(\ZFC\), assuming consistency.
+
+\begin{mainthm}\label{thmB}
+In Theorem~\ref{thmA} one may arrange that
+\(\HOD^{X_i}=X_{i+1}\) for all \(i\).
+\end{mainthm}
+
+Thus one obtains a uniform presentation of the iterated HODs
+of all ordinal lengths in the sense of \cite[\S13]{HY}. At
+every stage the iterate is a ground, and every ground occurs
+exactly once. The additional argument for Theorem~\ref{thmB}
+concerns only the forcing at a single regular cardinal. We give
+it in Appendix~\ref{exact}.
+
+\subsection{Relation to earlier work}
+
+A bedrock is a ground having no proper ground. If \(V=\HOD\)
+is forceable and there is a bedrock, then the bedrock satisfies
+\(V=\HOD\) by \cite[Theorem~14]{HY}. The question therefore
+arises only in the absence of a bedrock.
+
+Fuchs, Hamkins and Reitz \cite[Theorems~27 and~28]{FHR}
+constructed a model with a strictly descending sequence of
+grounds of length \(\Ord\) coinitial in the grounds, and a model
+of the form \(L[r]\), with \(r\) a real, having no bedrock.
+Their latter construction uses Jensen coding. Zadro\.zny's
+analysis of Jensen's model \cite{Z} shows that
+\(\HOD^{\omega+1}=\HOD^\omega\) there. The difficulty with this
+example already appears at the first infinite iterate.
+
+In a different construction Zadro\.zny \cite{ZI} obtained
+strictly descending iterations of HOD of class length.
+Reitz and Williams \cite{RW} investigated the possible lengths
+of the iterations of HOD and of the mantle. The additional
+requirement here is that the universe be a \emph{set}-forcing
+extension of each iterate. Moreover, to answer the question one
+must account for grounds which might lie outside a given
+descending sequence. We begin with the observation which will
+exclude such grounds.
+
+\subsection{A criterion for enumerating the grounds}
+
+All inner models considered below have the same ordinals. In
+arguments involving a family of classes we require Separation
+and Collection for formulas with its membership relation.
+
+\begin{lemma}\label{reduction}
+Let \(\langle X_i\mid i\in\Ord\rangle\) be a continuous
+decreasing sequence of grounds of \(V\) with \(X_0=V\) and
+\(\HOD^{X_i}\subseteq X_{i+1}\subsetneq X_i\) for every \(i\).
+Suppose \(K=\bigcap_i X_i\) is a model of \(\ZFC\) satisfying
+the following conditions.
+\begin{enumerate}
+\item \(K\subseteq\HOD^W\) for every ground \(W\) of \(V\).
+\item \(K\) is not a ground of \(V\).
+\item For each \(i\) there is a set of ordinals \(x_i\in X_i\),
+with \(x_0\) a real, such that for every \(z\in X_i\) and
+every set of ordinals \(Y\in X_i\setminus X_{i+1}\) there are
+sets of ordinals \(a,b\in K\) with
+\begin{equation}\label{degree}
+                 z\in L[a,x_i],\qquad x_i\in L[b,Y].
+\end{equation}
+\end{enumerate}
+Then the \(X_i\) are all the grounds of \(V\), and \(V=\HOD_{x_0}\).
+\end{lemma}
+
+\begin{proof}
+Let \(W\) be a ground. By (i) and (ii), \(K\subsetneq W\).
+There is a least \(\alpha\) with \(W\nsubseteq X_\alpha\).
+By continuity \(\alpha=i+1\) for some \(i\). Thus
+\(W\subseteq X_i\), and by Choice in \(W\) there is a set of
+ordinals \(Y\in W\setminus X_{i+1}\). Indeed, a well-founded
+relation on an ordinal coding any witness in \(W\) will do.
+Now \eqref{degree} gives \(x_i\in W\), and a second application
+gives \(X_i\subseteq W\).
+
+Finally, taking \(W=V\) in (i), every parameter \(a\) needed in
+\eqref{degree} at \(i=0\) is ordinal definable in \(V\). Hence
+every set, and in particular each of its hereditary members, is
+definable from ordinals and \(x_0\).
+\end{proof}
+
+\subsection{The construction}
+
+We work in \(L\). If there is an inaccessible cardinal, let
+\(\Lambda\) be the first one. Otherwise put \(\Lambda=\Ord\).
+In the former case we use two set forcings and take the rank
+initial segment of height \(\Lambda\) in the resulting model.
+In the latter case both forcings are class forcings. The second
+case suffices for the relative consistency result. The first
+gives a proof avoiding all questions of class forcing.
+
+Let \(\langle\kappa_i\mid i<\Lambda\rangle\) enumerate the infinite
+regular cardinals of \(L\) below \(\Lambda\) in increasing order.
+We refer to a nonzero limit index as a \emph{cut}. Thus
+\(\kappa_0=\omega\), \(\kappa_{i+1}=\kappa_i^+\), and at a cut \(b\)
+\[
+                \theta_b=\sup_{i<b}\kappa_i,\qquad
+                \kappa_b=\theta_b^+.
+\]
+Each \(\theta_b\) is singular since \(\GCH\) holds in \(L\) and
+there are no uncountable regular limit cardinals below \(\Lambda\).
+In particular \(|i|<\kappa_i\) for every \(i\).
+
+The first forcing \(\Sprep\) gives a model \(K=L[G]\).
+Write \(\Sprep_i\) for the preparation through \(i\),
+\(G_i\) for the corresponding projection of \(G\), and
+\(K_i=L[G_i]\). At each cut \(b\) we code \(G_b\) into the
+stationarity of a constructible family of subsets of
+\(\kappa_{b+2}\). The codes at sufficiently large cardinals
+will be the same in every fixed ground and in the final extension.
+This accounts for hypothesis (i) of Lemma~\ref{reduction}.
+
+Over \(K\) we force with \(\Ptail^0\). Its conditions are
+sequences of perfect trees with bounded support, subject to
+restrictions described below. Restriction to \([n,\Lambda)\)
+is a projection onto a forcing \(\Ptail^n\). Denote the projected
+generics by \(F_n\) and set \(U_n=K[F_n]\). The associated
+paths \(x_n\in\bits{\kappa_n}\) will witness \eqref{degree}.
+In the class case \(X_n=U_n\), and in the set case
+\(X_n=V_\Lambda^{U_n}\).
+
+There are two different coding problems. At a successor we want
+\(U_i\) to be a minimal extension of \(U_{i+1}\) by a subset
+\(x_i\) of \(\kappa_i\) which codes the subset \(x_{i+1}\) of
+\(\kappa_i^+\). We also want \(\HOD^{U_i}\subseteq U_{i+1}\).
+In Section~\ref{local} we obtain both properties by a variant of
+Jensen's perfect-tree construction \cite{J}. The forcing
+\(\Q_i(x_{i+1})\) is determined by the path at the next
+coordinate. Membership of an individual tree in this forcing
+is witnessed by a bounded part of that path.
+
+At a cut \(b\) we must recover \(x_b\) from any final segment
+of the sequence of lower paths, and at the same time prove
+\[
+                         U_b=\bigcap_{i<b}U_i .
+\]
+To see the connection, consider \(b=\omega\). A bounded initial
+segment of \(x_\omega\) prescribes a sequence of trees \(D\) at
+the finite coordinates. The condition imposed on the lower
+paths is \(x_i\in[D_i]\) for all sufficiently large \(i\).
+Prescriptions with incompatible stems at infinitely many
+coordinates can therefore be distinguished from any tail of
+the lower paths. On the other hand, given two conditions in
+the quotient over \(U_\omega\), a sufficiently late prescription
+along \(x_\omega\) refines both conditions at all sufficiently
+large coordinates. Consequently, if \(\pi_j\) denotes projection
+in the Boolean completion to the tail starting at \(j\), then
+\[
+                           \bigvee_{j<\omega}\pi_j(p)=1
+\]
+for every condition \(p\). This is the essential calculation
+in the proof of the intersection theorem.
+
+For larger \(b\), making a prescription at \(b\) may require
+simultaneously extending the prescriptions at unboundedly many
+earlier cuts. We arrange their coherence by forcing the
+prescriptions themselves in the preparation. The point of
+Sections~\ref{frames}--\ref{joint} is that a descending sequence
+of pairs of conditions in the two forcings can be constructed
+with exact agreement at selected stages even though an arbitrary
+extension need preserve the earlier prescriptions only on
+a final interval. Section~\ref{classcase} gives the additional
+argument for class forcing. The factorizations and the verification
+of Lemma~\ref{reduction} occupy Sections~\ref{tower} and~\ref{end}.
+
+We order forcings with stronger conditions smaller. Write
+\(\bits{\xi}\) for the set of binary strings of length \(\xi\)
+and \(\bits{<\xi}=\bigcup_{\eta<\xi}\bits{\eta}\). We identify
+a set of ordinals below \(\xi\) with its characteristic function
+on \(\xi\). For a sequence \(p\) of trees, \(p_i\) is the tree
+at \(i\) and \(p\res a\) denotes the restriction to indices
+strictly below \(a\). A tree is always represented by its nodes.
+Its set of paths is computed in the model under consideration.
+
+\section{A local forcing for a regular cardinal}\label{local}
+
+We need a variant of the perfect-tree construction of minimal degrees.
+Both the symmetry and the size of the parameter in the decoding
+statement matter. The forcing will be used over a model that already
+contains the set being coded.
+
+\begin{lemma}[Local forcing]\label{locallemma}
+Work in \(B\models\ZFC\). Let \(\kappa\) be infinite regular,
+\(\rho=\kappa^+\), \(\kappa^{<\kappa}=\kappa\) and
+\(2^\kappa=\rho\). Fix a \(\dmd(E^\rho_\kappa)\) sequence \(D\),
+where \(E^\rho_\kappa=\{\alpha<\rho:\cf(\alpha)=\kappa\}\).
+There is in \(B\) a table of hereditary size \(\leq\rho\) for all
+binary histories of length \(<\rho\).
+
+Let \(M\supseteq B\) be an outer model of \(\ZFC\) with the same
+ordinal sequences of length \(\leq\kappa\). For \(H\in\bits{\rho}\)
+in \(M\) the table along \(H\) gives a forcing \(\Q(H)\) in \(M\).
+\begin{enumerate}
+\item Its conditions are perfect trees ordered by inclusion. Each is
+certified by a bounded prefix of \(H\). Basic restrictions use the
+same certificate. A nonempty descending sequence of length
+\(<\kappa\) has its literal intersection in the order, certified by
+the union of the supplied prefixes.
+\item It has size at most \(\rho\). Any two conditions have refinements
+with isomorphic dense cone orders. A generic filter adds a new
+\(x\in\bits{\kappa}\) with all proper initial segments in \(B\).
+From \(x\) and the table one recovers \(H\), and the filter is given
+by path membership.
+\item If \(D\) still guesses in \(M\), the order is \(\rho\)-cc.
+For every set of ordinals \(Y\) new over \(M\) in the extension,
+\(x\in L[a,Y]\) for a set of ordinals \(a\in B\). The decoding data
+have size at most \(\kappa\), allowing arbitrary ordinal entries.
+\end{enumerate}
+\end{lemma}
+
+We prove the lemma in this section. The construction, including all
+tests involving paths of trees during the recursion, takes place in
+\(B\). We specify separately how its conclusions transfer to \(M\).
+
+\subsection{Trees and partial maps}
+
+Use nonempty subtrees of \(\bits{<\kappa}\), closed under initial
+segments and under increasing unions of length \(<\kappa\). Each node
+must extend to a splitting node, and the union of a nonempty increasing
+chain of \(<\kappa\) splitting nodes must split. A node splits if both
+immediate successors occur. The first split is the stem. Write
+\([T]\) for the full paths and \(T\cyl s\) for the restriction to
+nodes comparable with \(s\in T\). Such basic restrictions are trees
+of the same kind. At \(\kappa=\omega\) this is the usual notion of a
+perfect binary tree.
+
+A nonempty decreasing sequence of fewer than \(\kappa\) trees has an
+intersection of the same kind. Every common node has a common immediate
+successor by finite branching, and closure gives a common path through
+it. For \(\kappa>\omega\) the splitting heights along this path in any
+one tree form a club. Indeed, an eventual absence of splits on the
+path would prevent a late node from extending to any split. Intersect
+the clubs to obtain further common splits. Closure of the common
+splits is inherited. At \(\omega\) use the last tree.
+
+Use the topology on \(\bits{\kappa}\) generated by initial segments.
+Intersections of fewer than \(\kappa\) open sets are open. The splitting
+nodes of each tree, in their tree order, form a copy of
+\(\bits{<\kappa}\) by recording the choices at earlier splits. At a
+nonzero limit the union is itself the next split. Matching the choices
+defines a canonical homeomorphism between the path spaces of any two
+trees. It sends basic pieces to basic pieces in both directions, using
+the next split when a restricting node does not split.
+
+The image of a subtree of the stated kind, contained in the domain, is
+again of this kind. Its splits are exactly the images of its splits
+under the correspondence on ambient splitting nodes. This follows by
+considering the first divergence of two paths. Limits of splits are
+therefore splits. The downward closure of the image paths is closed
+at intermediate limits too. Either splits on the route are cofinal
+there, or above some node the route is unique up to the limit and
+any path through that node suffices. The path set of this tree is
+exactly the image by closedness in the ambient path space. These
+observations apply successively to finite compositions, on subtrees
+contained in their domains. The partial maps so obtained have closed
+domains and ranges. We write \(g[T]\) for the tree of the image of
+\([T]\).
+
+\subsection{Ranks of the table}
+
+Start with the full tree and its basic restrictions at rank zero.
+For a history \(u\) of length \(\alpha<\rho\), inherit the families
+from its proper initial segments. If \(\alpha\) is a nonzero limit
+of cofinality \(<\kappa\), first insert a preliminary rank at \(u\).
+Then construct two fresh ranks, one for each child
+\(u\cat\seq{j}\), \(j<2\). Only one of these two ranks appears on
+any one history. Use separate ranks for the preliminary and fresh
+operations, in order of construction. At each rank include all basic
+restrictions. Also include all intersections of nonempty collections
+of fewer than \(\kappa\) trees of this rank when the intersection is
+a tree of the specified kind. One application suffices by regularity
+and distribution of a common basic restriction over intersection.
+Each rank on a history has size at most \(\kappa\).
+
+Maintain the following assertions on a history.
+\begin{enumerate}
+\item\label{clopen} A later tree contains no earlier condition.
+For two conditions their path-space intersection is relatively
+clopen in the later tree, and in both at equal ranks.
+\item\label{maps} Certain canonical maps between chosen trees called
+\emph{seeds}, with their inverses, are generators. For a finite
+composition \(g\), a condition \(T\) with \([T]\subseteq\dom g\),
+and \(z\in[T]\), some basic restriction about \(z\) has image a
+condition of the same rank as \(T\).
+\item\label{marks} At each fresh rank a family of trees is marked.
+Every condition available just before that rank contains a seed of
+that family. Each strictly later condition is locally covered by the
+family, meaning that at each of its paths some basic piece is included
+in a marked tree.
+\end{enumerate}
+At a fresh rank we will also have local covering of that rank itself.
+
+At the preliminary rank adjoin intersections of descending sequences
+of length \(<\kappa\) cofinal in the preceding ranks, with basic
+restrictions. A sufficiently late term proves noncontainment of old
+conditions, the clopen comparison with any older tree, and local
+covering by any earlier family. To compare two such intersections,
+compare the first with each term defining the second, and use the
+\(<\kappa\)-intersection property of the topology. Interchange them
+for the other direction.
+
+For \textup{(\ref{maps})} first take one generator. Near a path of the
+intersection in its domain, every sufficiently late term can be
+restricted inside the domain by \textup{(\ref{clopen})}, since the
+domain tree is older. Restrict further to obtain a condition as image
+by induction. A single sufficiently long cylinder about the given
+path works for all these terms. The images of the restricted terms
+are still conditions of their respective ranks, by the basic-piece
+property of the map. Their intersection is the image of the restricted
+intersection by injectivity on paths and the tree intersection
+calculation. This gives a condition at the preliminary rank.
+Compositions follow by successive local restrictions and pullback of
+the smaller pieces.
+
+The additional intersection closure at any one rank preserves these
+assertions. A qualifying intersection is relatively clopen in each
+input tree by \textup{(\ref{clopen})}. Near every path it thus
+coincides with a basic piece of an input. To use a generator on that
+intersection take this piece inside the intersection first, then
+localize as in \textup{(\ref{maps})}. For the clopen comparison with
+another intersection one can again use the \(<\kappa\)-intersection
+property on each piece.
+
+In particular the order \(P\) just before a fresh rank is
+\(<\kappa\)-closed. Along a descending sequence ranks are
+nondecreasing by \textup{(\ref{clopen})}. If they are eventually
+constant use the same-rank closure. Otherwise the relevant stages
+have a limit of cofinality \(<\kappa\), where the preliminary
+operation gave precisely the required intersection. This argument
+applies also to the final order. A certificate for a tree is the
+history through a rank where it occurs. A preliminary rank needs only
+the history up to its limit. Hence the union of the certificates
+suffices for the intersection. Occurrence already at a shorter prefix
+also allows the longer prefix as certificate.
+
+\subsection{Constructing the two fresh families}
+
+For each child and each \(T\in P\) build a seed \(U_T\subseteq T\),
+keeping the two children distinct in the indexing. Write \(\Gamma\)
+for the finite compositions of the earlier generators and their
+inverses, including the identity. On each side mark the trees
+\[
+       g[U_T\cyl s],\qquad g\in\Gamma,\quad
+       [U_T\cyl s]\subseteq\dom g ,
+\]
+and their basic restrictions. These are the fresh trees before the
+same-rank closure. Add to the generators the canonical maps between
+all pairs of seeds on that side. These new maps first occur in
+\(\Gamma\) at a later stage.
+
+At stages of cofinality \(\kappa\), a tagged guess by \(D\) may
+supply one of the following tasks. Skip any failed test.
+\begin{enumerate}
+\item A given predense family in \(P\) is to remain predense. Require
+local refinement of it on each new marked tree.
+\item A condition \(P_0\in P\) and pairs of subsets
+\((A_{\xi,0},A_{\xi,1})\) of \(P\), for \(\xi<\alpha\), are given.
+Test that each union is predense, and that below every \(T\le P_0\)
+there is some \(\xi\) with extensions refining respective members of
+the two opposite families at \(\xi\). For each seed starting below
+\(P_0\) record, at each split, such an index and opposite answers on
+its two sides. Require each side of the seed there to be inside a
+member of the indicated family.
+\end{enumerate}
+
+Build all seeds together in \(\kappa\) passes. On each seed keep one
+current old condition, called a leaf, for every route through the
+choices made so far. Start at the prescribed \(T\). At a pass choose
+a split on each leaf, and continue with both sides of that split.
+At a nonzero limit pass \(j<\kappa\) first intersect the earlier leaves
+on the route. The union of the designated splits is a split of this
+intersection, since in each earlier leaf all sufficiently late splits
+are splits. Use exactly this union as the new split. On either kind
+of pass take the two corresponding basic pieces before any further
+refinement. For the decision task, inside the first piece find an
+index with opposite possible answers. In the second piece refine to
+an answer at that index by predensity, then take the opposite answer
+in the first piece. Thus the decision task also works at a prescribed
+limit split. Store the index and which side gives which answer.
+
+The final seed is the downward closure of its designated splits.
+Every route continues through \(\kappa\) choices. Divergence occurs
+at the first different choice, so there are no other splits. The
+limit prescription gives closure of splits, and closure at other
+limits follows as for the image trees above. The corresponding side
+of the seed stays inside each old deciding tree chosen on the route.
+
+We give the remaining refinements on the leaves in detail. There
+are only \(\kappa\) requirements, scheduling those involving distinct
+paths cofinally often. One may do one requirement per pass after the
+split and its decisions. There can be \(\kappa\) leaves on a pass.
+Each individual leaf will need only finitely many refinements on
+that pass.
+
+\smallskip
+\noindent\emph{Local refinements of images.}
+When a requirement concerns a map \(g\) on a seed, first shrink each
+relevant leaf to lie wholly in its domain or outside it. For a closed
+set, if the leaf is not contained in it there is a basic piece
+outside. In the domain, take a basic piece mapping to an old
+condition by \textup{(\ref{maps})}. We can now refine the image to
+an old subcondition and pull a further basic piece back to an old
+subcondition by \textup{(\ref{maps})} for \(g^{-1}\).
+
+In this way decide locally membership in each old tree for each
+image, one old tree and map at a time. For each old condition choose
+one of its paths and require each image to avoid that path. A leaf
+can do this by injectivity and perfectness. Require also local
+refinement into every earlier marked family, and into the guessed
+predense family when requested. Earlier marked families are predense
+in \(P\) by \textup{(\ref{marks})} and local covering at their own
+rank. After these requirements, comparison with older trees is
+clopen in each new image, and no image can contain any old condition.
+
+\smallskip
+\noindent\emph{Separation of images.}
+For each pair of maps with specified input seeds, separate images
+from distinct input paths, counting different seeds or children as
+distinct inputs even when their paths agree. For the same input on
+one seed decide locally the closed coincidence set of the two maps.
+
+At the beginning of each pass the union of a seed's leaf path spaces
+is closed and each leaf is relatively clopen in that union. Replacing
+each clopen piece by finitely many closed subpieces preserves this
+assertion, as the pieces have disjoint basic neighborhoods relative
+to the union. At a limit the new union before splitting equals the
+intersection of the earlier unions, since each path in it determines
+a route. Each route is relatively clopen by the \(<\kappa\)-intersection
+property. After resolving domains the same assertions hold for the
+front of image leaves under either map, by homeomorphism on a closed
+domain with closed range.
+
+For the first image front, shrink each input leaf so that its image
+avoids the entire opposite front or meets at most one opposite
+leaf. If there is no piece outside the opposite union, the image is
+contained in that closed union, and one can restrict into a relatively
+clopen opposite leaf. Now do this in the other direction. Earlier
+restrictions remain effective, including when the maps act on the
+same seed, because all sets only shrink. The remaining intersections
+are between mutually matched image leaves. An input leaf is in at
+most two pairs, counting its appearances on either side.
+
+For pairs of distinct input leaves, choose a point in each input leaf
+successively, avoiding equalities of the indicated images with
+previously chosen neighbors. Each neighbor excludes at most one point.
+Shrink around the chosen points to enforce all these inequalities
+by disjoint output cylinders. This requires only finitely many
+restrictions at each leaf. On identical input leaves decide the
+closed coincidence sets locally, narrowing once more if needed.
+All these restrictions can be made by old basic pieces. Repetition
+of the pair requirement after any two different routes have diverged
+ensures separation of their images.
+
+Consequently images can meet only from the same input on a single
+seed, where the two maps agree on a relative neighborhood. Their
+intersection is relatively clopen in each image. In particular
+marked trees on opposite children have disjoint path sets in \(B\).
+
+\smallskip
+\noindent\emph{Verification of the generators.}
+An old generator on a piece of a new image composes with its
+representing old map on the corresponding seed piece, giving a new
+marked image. A new generator acting on a condition contained in its
+source seed acts locally on a basic piece of that seed, by equal-rank
+clopenness. No older condition is contained in that seed. This proves
+\textup{(\ref{maps})} first for generators, then for compositions
+by localization, and finally for the same-rank closure as above.
+The other assertions follow from the refinements and the identity
+images of the seeds. This completes the recursion. There are
+\(\rho\) bounded histories, by \(2^\kappa=\rho\). All choices can
+be made from fixed well-orders in \(B\). The ranks, the generators
+as pairs of trees, and the records have the asserted size.
+
+\subsection{Using the table in an outer model}
+
+Every bounded history and every sequence of \(<\kappa\) table entries
+belongs to \(B\), by coding the entries by ordinals. Thus the
+intersection argument gives \textup{(i)} of the lemma. For a
+generator \(g\), conditions in its domain whose images are conditions
+form a dense order below the source seed by \textup{(\ref{maps})}.
+They map isomorphically to the corresponding dense order for
+\(g^{-1}\). Indeed take in \(B\) the graph on all pairs of table trees
+related by \(g\), and in \(M\) restrict it to pairs in the
+order along \(H\). Density on each side is witnessed already
+on a bounded history in \(B\), and inclusion of trees is
+absolute. Any two conditions
+have seed refinements at a common later rank. The resulting cone
+equivalence implies that no two conditions can force opposite
+sentences with only ground parameters. In particular in the extension
+all ordinal-definable sets of ordinals belong to \(M\), and so
+\(\HOD^{M[J]}\subseteq M\) for a generic \(J\).
+
+Stems grow densely by basic restriction. Their union \(x\) is new
+since any old path can be avoided by a basic piece. Its proper
+initial segments belong to \(B\). For any tree \(T\in M\) on this
+alphabet, even one outside the order,
+\begin{equation}\label{pathtest}
+   x\in[T]\quad\Longleftrightarrow\quad
+          (\exists S\in J)\ S\subseteq T .
+\end{equation}
+Indeed, conditions contained in \(T\) or with stem outside \(T\)
+are dense, by restricting at a node outside \(T\) when possible.
+This recovers \(J\). At each stage \(x\) lies in a marked tree on
+the actual side by predensity. If it also lay in a marked tree on
+the other side, \eqref{pathtest} and directedness would give a
+condition contained in both. This condition itself has a full path
+in \(B\), contrary to separation there. Thus recursion on the
+histories recovers \(H\). This argument avoids any assumption that
+disjointness of arbitrary old closed path spaces is upward absolute.
+
+For \textup{(iii)}, code along the actual \(H\) by stage, rank type
+and index \(<\kappa\), including a separate initial list. Use fixed
+tuple codes on \(\rho\) and their club of closure points. At a
+correct guess of cofinality \(\kappa\) there is no preliminary rank
+at that stage. The order of earlier codes is exactly \(P\) in the
+construction. The guessed tests on this order, with the bounded
+guess, are absolute between \(B\) and \(M\).
+
+For a maximal antichain, use the club of stages closed under a choice
+of witnesses to predensity and guess its initial segment there.
+The guessed part remains predense in the full order. Earlier
+conditions contain seeds, and conditions of that or any later rank
+have pieces inside marked trees where the requirement was met.
+The antichain therefore has size at most \(\kappa\).
+
+For a name forced new below \(P_0\) for a subset of \(\rho\), let
+\(A_{\xi,j}\) consist of conditions deciding value \(j\) at \(\xi\).
+Below every stronger condition some index admits opposite decisions,
+since otherwise the whole subset would be old. Take a club closed
+under witnesses to both tests of the decision task, and guess the
+array there. Such guesses occur unboundedly often. Seeds carrying
+correct records are dense below \(P_0\), by starting under any
+given stronger condition at a later correct guess. For such a seed
+in the filter, each recorded answer selects the correct side at
+its split by \eqref{pathtest} applied to the old deciding tree.
+Following the splits recovers \(x\) using the record and the given
+subset only up to the guessed stage.
+
+Finally let \(Y\subseteq\eta\) be new, with \(\eta\) arbitrary.
+The Boolean completion has size at most \(\rho\) in \(M\), by the
+chain condition and \(\rho^\kappa=\rho\). In \(M\) list
+\(\seq{i_\xi:\xi<\rho}\) representing all distinct Boolean values
+of membership in the name for \(Y\), with repetitions if necessary.
+The set \(\{\xi:i_\xi\in Y\}\) is new, since the map assigning each
+original index a representative is in \(M\). Apply the preceding
+argument below a condition in the generic forcing newness. The list
+up to the guessed stage is an ordinal sequence in \(B\). It and
+the seed record give the asserted parameter, using an ordinal code
+for the data. This proves Lemma~\ref{locallemma}.\qed
+
+\section{Rectangles, levels and exact descent}\label{frames}
+
+Here we give the operations on interpreted objects. The next two
+sections explain how to perform them on names. At coordinate \(i\)
+use the table of Section~\ref{local} with \(\kappa=\kappa_i\).
+Include in each table a fixed well-order of \(\bits{<\kappa_i}\).
+Whenever a choice of a node is left open, take the least eligible
+one in this well-order. The choice is thus independent of the
+upper endpoint of the rectangle in which the tree occurs.
+For the moment assume all the bounded histories and short tree
+sequences used below are available for these tables.
+
+\subsection{The data at a cut}
+
+\begin{definition}\label{rectangle}
+A \emph{rectangle} on an interval is a list of trees, one from the
+table at each coordinate. Where both \(i,i+1\) are present,
+\(\stem(p_{i+1})\) must extend some certificate for \(p_i\).
+The full tree and its basic restrictions need the empty certificate.
+At a right endpoint where there is a next tree outside the interval,
+we specify the corresponding boundary test separately. Rectangles
+are compared as lists of trees. When a certificate is needed choose
+the shortest witnessing prefix of the next stem. This convention
+commutes with restriction to an internal cut and with lengthening
+the next stem for a fixed tree.
+
+Write \(p\le q\) for coordinatewise tree inclusion and \(p\evle q\)
+for inclusion on a final interval below the common upper endpoint,
+ignoring any unmatched bounded initial parts. A string \(s\)
+\emph{decided} by a tree is an initial segment of its stem.
+\end{definition}
+
+\begin{definition}\label{history}
+At a cut \(\beta\) we keep a history of levels of strictly increasing
+heights \(h<\kappa_\beta\). A level consists of a map
+\[
+          s\longmapsto r_h^\beta(s)
+          \quad(s\in\bits h)
+\]
+to rectangles on \([0,\beta)\), called labels, and possibly a
+designated nonzero string \(e\) of length \(h\). We call equality
+with a designated string a hit. For a string at a later height we
+apply each earlier test to its restriction. Histories obey four rules.
+
+\begin{enumerate}
+\item For \(h<h'\) in the history,
+\(r^\beta_{h'}(s)\evle r^\beta_h(s\res h)\).
+\item The label depends on the input only through the list of tests
+up to and including that level. The tests are whether the input
+is all zero and, if there is a designation, whether it is a hit.
+\item At a designation \(e\), if a different nonzero input has the
+same preceding test outcomes as \(e\), its label and the label at
+\(e\) have incompatible stems at unboundedly many coordinates below
+\(\beta\).
+\item Every label \(D\) has a \emph{public witness} at each cut
+\(i<\beta\). Some level at \(i\) of height \(t\) is decided by
+\(\stem(D_i)\), in the sense that the stem has length at least
+\(t\), and
+\begin{equation}\label{public}
+       r^i_t(\stem(D_i)\res t)\evle D\res i .
+\end{equation}
+The witnessing level must be present in the lower generic history.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\label{frame}
+In a preparation condition each history has a last level. A
+\emph{frame} \(A\) is the list of these levels, with heights
+\(h^A_\beta\) and labels \(A^\beta(s)\). We require exact alignment
+at the last levels. For \(D=A^\beta(s)\) and each cut \(i<\beta\),
+\begin{equation}\label{align}
+  |\stem(D_i)|\ge h_i^A,\qquad
+  D\res i=A^i(\stem(D_i)\res h_i^A).
+\end{equation}
+The all-zero input has as label the \emph{anchor}, consisting of
+full trees restricted at internal cuts \(i\) to \(0^{h_i^A}\) and
+unrestricted elsewhere. This convention also specifies an anchor
+on an arbitrary initial interval. When a level ceases to be last
+its witnesses from \eqref{align} suffice for \eqref{public}.
+We do not require \eqref{align} against changing lower levels for
+an old label.
+
+All histories start at height zero with the full rectangle,
+followed by a level at height one. Neither has a designation.
+When initializing a history we may take the anchor at \(0\)
+and any aligned rectangle at \(1\), including the anchor.
+The zero test distinguishes the two inputs.
+\end{definition}
+
+Only the terminal levels of a condition are required to satisfy
+\eqref{align} with one another and to have the indicated anchors.
+For an older level the four rules of Definition~\ref{history}
+apply. In Section~\ref{terms} we specify the lower generic histories
+used to interpret rule~\textup{(iv)}. In particular a witnessing
+level need not remain terminal.
+
+\subsection{Restoration after an arbitrary extension}\label{puresection}
+
+Suppose \(B\) end-extends the histories of a frame \(A\), possibly
+with extra coordinates. Thus at a common cut \(\beta\) the labels
+on a continuing input satisfy
+\begin{equation}\label{event}
+  P=B^\beta(s\res h_\beta^B)\evle
+  D=A^\beta(s\res h_\beta^A).
+\end{equation}
+For a start \(n\) equal to zero or a successor, say a later frame
+\(C\) \emph{restores} \(A\) from \(n\) if at every common cut
+\(\beta>n\), on every input,
+\begin{equation}\label{restore}
+   C^\beta(s)\res[n,\beta)
+       \le A^\beta(s\res h_\beta^A)\res[n,\beta).
+\end{equation}
+The pure operation appends levels without designations. It will be
+used to obtain lower bounds after prescribed and unprescribed moves.
+
+\begin{lemma}[Pure restoration]\label{pure}
+At all common cuts above \(n\) prescribe new heights strictly above
+those of \(B\), however high below the respective \(\kappa_\beta\).
+There are pure new last levels obeying \eqref{align},
+end-extending \(B\)'s histories there and satisfying \eqref{restore}.
+For the lower part there are two options.
+\begin{enumerate}
+\item Use any specified coherent last levels below \(n\), provided
+the earlier public witnesses remain available in the lower histories.
+\item Use precisely \(A\)'s last levels below \(n\). One can then
+also leave the part below \(n\) of \emph{each} higher label equal
+to that part of the corresponding \(A\)-label.
+\end{enumerate}
+For the second option the intervening lower entries may be supplied
+by generic filters containing them. No new comparison of their
+heights with the retained heights is required.
+\end{lemma}
+
+\begin{proof}
+Work upwards through the cuts. Use the new anchor for the zero
+input. For a nonzero input use \(P,D\) from \eqref{event} and set
+\begin{equation}\label{cutoff}
+ c=\min\{j\ge n:\ j<\beta\text{ and }P_\ell\subseteq D_\ell
+                         \text{ for }j\le\ell<\beta\}.
+\end{equation}
+Either \(c=n\) or \(c\) is a successor. Indeed, if \(c>n\) is
+a cut then \(P_c\subseteq D_c\) makes the inputs decided at \(c\)
+comparable. By \eqref{align} for the two frames and \eqref{event}
+at \(c\), \(P\res c\evle D\res c\), contradicting the minimum.
+At every cut \(i>c\) below \(\beta\), the two labels read along
+\(P_i\) are \(P\res i,D\res i\), and their cutoff is still \(c\).
+When \(c>n\) the failure at \(c-1\) persists.
+
+Keep \(P\) on its final interval, with the following rule at cuts.
+A cut \(i\) on that interval is a forced zero if every node of
+\(P_i\) at the new height is zero. There is at most one. Below
+such a cut \(i\), \(P\res i\) is the \(B\)-anchor. Every earlier
+cut tree there is full above its old zero string, hence has
+nonzero continuations at the raised height. At a forced zero
+restrict \(P_i\) through the new zero string and take the new
+anchor below \(i\). Since \(P_i\subseteq D_i\), \(D\res i\) is
+the \(A\)-anchor. The required descent follows, and in option
+\textup{(ii)} the part below \(n\) is unchanged.
+
+If there is no forced zero, keep the interval starting at \(c\).
+When \(c>n\) take the finite final string of \(D\) below \(c\)
+back to the last cut \(j\ge n\) there, if any. At \(j\) restrict
+\(D_j\) to its least node at the new height and use the already
+constructed \(C^j\)-label for that node below \(j\).
+This restores the desired part of
+\(D\res j\) by induction and \eqref{align} in \(A\). If there is
+no such cut, take \(D\) down to \(n\). At a remaining free prefix
+below \(n\) use the specified lower anchor in option \textup{(i)}
+and \(D\res n\) in option \textup{(ii)}. The adjacent certificate
+at \(c-1\), when taken from \(D\), is respected by \(P_c\subseteq D_c\).
+The same check applies at \(n-1\) when \(c=n>0\). An anchor tree
+there requires no certificate.
+
+At every retained ordinary cut \(i\) restrict \(P_i\) to its least
+nonzero node at the new height. Keep retained noncut trees unchanged. For a
+retained ordinary cut the construction on restriction to it has
+the same cutoff, the same forced zero if one was used, and the
+same deterministic choices. Thus its earlier part is exactly its
+new label. At a forced zero or in a recursively completed part
+this already holds. This proves \eqref{align}. A final interval
+was taken from \(P\) by restrictions, so temporal eventual descent
+holds. The only extra test was the zero test. The anchor case
+satisfies all comparisons by inspection.
+\end{proof}
+
+If previously unregulated cuts above a bound \(a\) must also be
+raised, use \(B\) in both roles there with lower start \(a+1\)
+and the newly built levels through \(a\). Thus the retained suffix
+starts at \(a+1\), and a free prefix through \(a\) uses its new
+anchor. No comparison with a missing \(A\)-level is made.
+
+\subsection{Limits of selected frames}
+
+\begin{lemma}[Intersections]\label{intersect}
+Consider a sequence of selected frames of nonzero limit length
+\(\xi<\kappa_n\), with increasing intervals of control and histories
+end-extending at every common controlled cut. Suppose that at each
+such cut above \(n\) the selected heights increase strictly and
+each later selected frame restores every earlier one from \(n\).
+Then one can append a common last level at each such cut, restoring
+every earlier selected frame from \(n\). A simultaneous descending
+list of rectangles aligned with those frames on \([n,\beta)\)
+also has an aligned intersection there.
+\end{lemma}
+
+\begin{proof}
+At cut \(\beta\) start the list at its first controlled occurrence.
+Use the union of the histories and the new height
+\(h_\beta^*=\sup_jh_\beta^j<\kappa_\beta\). For \(n\le i<\beta\)
+put
+\begin{equation}\label{intersection}
+   A_*^\beta(s)_i=\bigcap_j
+       A_j^\beta(s\res h_\beta^j)_i .
+\end{equation}
+Take the same current anchor below \(n\) whenever this part is
+free. The terms of \eqref{intersection} are decreasing. Their
+certificates lie on one history since the next stems extend every
+previous stem. The intersection clause of Lemma~\ref{locallemma}
+applies. Dropping an initial part of the sequence gives the same
+literal trees and hence the same canonical certificates.
+
+For a cut \(i\) inside the interval, the new tree at \(i\) decides
+a string \(u\) of length \(h_i^*\). At each common selected stage the
+earlier part of the \(\beta\)-label was the \(i\)-label on the
+corresponding restriction of \(u\). Restricting \eqref{intersection}
+to \([n,i)\) gives precisely the intersection at this lower input,
+since extra initial terms there can be dropped. The common anchor
+completes the equality below \(n\). This is \eqref{align}, and the
+same calculation proves the assertion for simultaneous rectangles.
+The new zero label is the anchor, by intersection of the earlier
+zero restrictions. No new designations are used. All old tests are
+retained. For any intervening level, take a later selected stage and
+use its eventual descent from that level, then \eqref{intersection}.
+\end{proof}
+
+The proof works also with varying observation times at different
+cuts, provided that every fixed cut eventually stays under control.
+It uses exact descent on the common interval, even though the
+underlying order on histories only requires eventual descent.
+
+\section{The preparation}\label{preparation}
+
+Work in \(L\). The bound on indices is \(\Lambda\), its first
+inaccessible in the set version and \(\Ord\) in the version where
+there is no inaccessible. All definitions through any index below
+\(\Lambda\) use set forcing. The order \(\Sprep_i\) has conditions
+on \([0,i]\). Write \(p_{\le j}\) for restriction through \(j\).
+We arrange literal projections to every \(\Sprep_j\), \(j<i\).
+At a cut there is no assumption of a projection onto a forcing
+of all coherent threads of shorter restrictions. Write
+\(G_i\) for a projected generic and \(K_i=L[G_i]\).
+
+The next proposition is the main assertion of this section.
+We calculate the size and sequence bounds in the ground \(L\).
+
+\begin{prop}\label{boundedprep}
+There is a uniformly definable system
+\(\seq{\Sprep_\delta:\delta<\Lambda}\) with the successor entries
+and the cut interpretations specified below. It satisfies the
+following assertions for every \(\delta<\Lambda\).
+\begin{enumerate}
+\item \(\Sprep_\delta\) and its order have hereditary size at most
+\(\kappa_\delta\). All the bounded projections lift a prescribed
+stronger prefix exactly.
+\item For each \(k<\delta\), \(K_\delta\) and \(K_k\) have the same
+ordinal sequences of length \(<\kappa_{k+1}\).
+\item Cardinals, cofinalities and \(\GCH\) are preserved. The
+projected generics below each cut pass the interpretation tests
+given below.
+\end{enumerate}
+\end{prop}
+
+\noindent
+We prove Proposition~\ref{boundedprep} by induction on \(\delta\).
+The definitions and the proof are simultaneous. Distinct names
+may give equivalent conditions, so we allow preorders.
+
+\subsection{The successor entries and the stationary codes}
+
+The coordinate at zero is trivial. At \(i+1\) use an ordinary
+two-step iteration over \(\Sprep_i\). Put
+\(\eta=\kappa_i,\ \lambda=\kappa_{i+1}\). Add a
+\(\dmd(E^\lambda_\eta)\) sequence by end extension of initial
+segments of length \(<\lambda\), with arbitrary guesses at the
+relevant ordinals. This order has size \(\lambda\) and is
+\(<\lambda\)-closed.
+
+Here are two related facts we use. To verify the forcing of
+diamond, given names for a subset of \(\lambda\) and a club, run
+a descending sequence of length \(\lambda\), taking lower bounds
+at proper limits. Decide one bit at a time, extend the lengths
+past the current index, and force points of the club increasingly
+high. At a closure point \(\alpha\in E^\lambda_\eta\) of the
+lengths and the chosen points, the union before \(\alpha\) has
+length \(\alpha\). The still free guess can be set equal to exactly
+the decided subset of \(\alpha\), and \(\alpha\) is forced into
+the club. More generally \(<\lambda\)-closed forcing preserves
+stationary subsets of \(\lambda\) and preserves a fixed diamond
+on a stationary set. For stationarity take such a closure point
+in that set. For diamond take one where the old sequence guesses
+the set of bit decisions from the run. A lower bound at that
+point suffices in both cases.
+
+When \(i+1=b+2\) for a cut \(b\), precede diamond by the following
+club forcing. In \(L\) fix an enumeration of \(\Sprep_b\) of length
+\(\kappa_b\), with repetitions allowed. By stationary splitting
+fix disjoint stationary subsets of \(E^\lambda_\eta\) in pairs
+indexed by \(\kappa_b\), and a further disjoint stationary subset.
+Take all choices constructibly, for example by the \(L\) order.
+They remain stationary in \(K_i\) by the size of \(\Sprep_i\).
+Let \(S\) be the union of the member of each pair indexed by the
+corresponding bit of \(G_b\) in that enumeration. Force with closed
+bounded subsets of \(\lambda\setminus S\) by end extension. The
+union is a club. This forcing has size \(\lambda\), since
+\(\lambda^\eta=\lambda\), and is \(<\eta\)-closed by appending
+the supremum at short limits.
+
+We check \(<\lambda\)-distributivity and preservation of each
+unselected piece \(T\). Given at most \(\eta\) dense open sets,
+a starting condition and a club name, take an elementary submodel
+\(N\) of a sufficiently large \(H_\chi\), of size \(\eta\),
+containing the data and \(\eta+1\) pointwise, closed under
+sequences shorter than \(\eta\), with \(N\cap\lambda=\delta\in T\).
+For this, form a continuous elementary chain of length \(\lambda\)
+with increasing intersection heights, making successors closed
+under short sequences by \(\eta^{<\eta}=\eta\). At an intersection
+height in \(T\) the limit index has cofinality \(\eta\), so the
+union there has the required closure. Descend for \(\eta\) steps
+with individual conditions in \(N\), meeting the dense sets,
+raising maxima cofinally in \(\delta\), and forcing club points
+cofinal in \(\delta\). At proper limits use the closure in \(N\).
+Finally append \(\delta\) to the union, legal because
+\(\delta\notin S\). This forces \(\delta\) into the named club.
+The reserved piece suffices for distributivity.
+
+The diamond order after this forcing has the same individual
+conditions as before, by distributivity. Hence the combined order
+has a presentation of size \(\lambda\), by pairs with the second
+entry decided, and is \(<\eta\)-closed and \(<\lambda\)-distributive.
+All these successor forcings preserve cardinals, cofinalities and
+\(\GCH\) by distributivity below \(\lambda\) and size at \(\lambda\)
+and above. A successor entry in \(\Sprep_{i+1}\) is a nice
+\(\Sprep_i\)-name for an index in a fixed name for an enumeration
+of the indicated forcing. Use a default off the relevant cone.
+Such a name is given by an antichain of size at most \(\kappa_i\)
+with ordinal values below \(\lambda\). There are at most
+\(\lambda^{\kappa_i}=\lambda\) possibilities in \(L\), with
+individual hereditary size at most \(\kappa_i\). Comparisons are
+forced by the stronger prefix. In \(K_{i+1}\) fix the entire
+table of Section~\ref{local} for coordinate \(i\), including the
+node order of Section~\ref{frames}, by a fixed name using this diamond.
+Later bounded stages preserve the table's
+guessing sequence by agreement on subsets of \(\lambda\).
+
+\subsection{Interpretation at a cut}\label{terms}
+
+At a cut \(\gamma\) let \(\theta=\theta_\gamma\) and
+\(\rho=\kappa_\gamma\). All smaller bounded forcings have already
+been defined. We want entries with small codes that can refer to
+the actual systems of lower trees. For this purpose test tuples
+in set forcing extensions of \(L\). Code tuples of generic filters
+by sets of ordinals using fixed constructible enumerations.
+
+\begin{definition}
+A tuple \(g=\seq{G_j:j<\gamma}\) is \emph{admissible} if the
+filters are individually \(\Sprep_j\)-generic over \(L\), are
+coherent under projection, and satisfy the following conditions.
+Write \(N_\gamma=L[g]\), and similarly for restrictions at cuts.
+\begin{enumerate}
+\item Every proper cut restriction is admissible. In \(N_\gamma\)
+the cardinals and cofinalities through \(\rho\) agree with \(L\)
+and \(\GCH\) holds below \(\rho\).
+\item For each \(j<\gamma\), \(N_\gamma\) and \(K_j\) agree on
+ordinal sequences of length \(\le\kappa_j\).
+\item At every proper cut \(j\), \(N_j\) and \(K_j\) agree on
+ordinal sequences of length \(<\kappa_j\).
+\end{enumerate}
+\end{definition}
+
+These tests on a set of indices can equivalently be imposed at all
+the indicated restrictions at once. In \(N_\gamma\) the entire
+table at \(j<\gamma\) is available from \(K_{j+1}\). All the
+bounded histories and short sequences of trees used in the
+intersection calculation are available there, by coding them by
+ordinal sequences. At an internal cut \(j\), any input of length
+\(<\kappa_j\) used in \(N_\gamma\) already occurs in \(N_j\),
+by the two agreement clauses. In particular when a deterministic
+choice of a node in a lower tree is required we can use a fixed
+enumeration from the table's model, the same one at all higher
+cuts.
+
+\subsubsection{Terms at a cut}
+We describe the names used at \(\gamma\). These must have small
+codes in \(L\), although a single level in \(N_\gamma\) may
+have size \(\rho\). We use \emph{terms at \(\gamma\)}, by which
+we mean well-founded expression trees in \(L\) of hereditary
+size at most \(\theta\), including all their constants. A node
+carries a first-order formula, a tuple of constructible parameters
+and an indexing of its immediate subterms.
+
+For an admissible \(g\), interpret the formulas over
+\(H_{\rho^+}^{N_\gamma}\). Besides the parameters of the node
+and the indexed values of its immediate subterms, each formula
+has as parameters \(g\), the lower tree tables and the set
+\[
+  \{(j,t,t[g\res j]): j<\gamma\text{ is a cut and }
+                       t\text{ is a term at }j\}.
+\]
+The value is the unique object defined by the formula, or
+\(\varnothing\) in the absence of a unique such object.
+We write \(t[g]\) for the value at the root. In the displayed
+set each value \(t[g\res j]\) is computed over
+\(H_{\kappa_j^+}^{N_j}\). The recursion on lower cuts and,
+at each cut, on subterms is a set recursion in \(N_\gamma\),
+using satisfaction for set structures. The lower values are
+absolute to passage to longer tuples with the same restriction,
+since the corresponding relative constructible models are
+unchanged. In particular a formula at \(\gamma\) requires no
+satisfaction predicate for its own structure.
+
+There are at most \(2^\theta=\rho\) terms in \(L\), by coding
+transitive closures. The common lower data have hereditary size
+at most \(\sum_{j<\gamma}\kappa_{j+1}=\theta\), since at an earlier
+cut \(j\) there are at most \(\kappa_j\) terms and each value
+has hereditary size at most \(\kappa_j\). At \(\gamma\) a level
+has at most \(\rho\) inputs. Thus a history of length \(<\rho\)
+has hereditary size at most \(\rho\) and can be a value of a term.
+
+We shall repeatedly use the following closure property of this
+syntax. A family in \(L\) of at most \(\theta\) terms at \(\gamma\),
+indexed by a set of hereditary size at most \(\theta\), can be
+made the immediate subterms of one term at \(\gamma\). In
+particular, if \(k<\gamma\), an \(\Sprep_k\)-antichain may select
+one of at most \(\kappa_k\) terms by means of \(G_k\). A value
+at a smaller cut \(j\) may be used simply by supplying the code
+of the corresponding term at \(j\). The value of a term depends
+only on the term and the tuple, independently of the condition
+in which it occurs.
+
+\subsubsection{Legality and comparison}
+A proposed condition \(p\) through \(\gamma\) must have all its
+proper bounded restrictions in their indicated orders. Its entry
+at \(\gamma\) is a term. On every admissible tuple with
+\(p_{\le j}\in G_j\) for all \(j<\gamma\), it must give a history
+of length \(<\rho\) as in Section~\ref{frames}, with a last positive
+height, aligned with the last levels of the terms of
+\(p_{\le j}\) at the earlier cuts. Public witnesses for earlier
+levels may come from \emph{any} entries in the filters \(G_j\).
+More precisely, at a cut \(j\) take the union of the histories
+computed from \(q_j\) for \(q\in G_j\) on \(g\res j\). Directedness,
+admissibility and the lower comparison rule make these histories
+end-compatible. Thus a witness can persist when its level is
+absent from a particular shorter lower entry.
+
+For \(q\le p\) require all the earlier comparisons, and on every
+such tuple through \(q\)'s restrictions require end extension of
+\(p_\gamma[g]\) by \(q_\gamma[g]\). This is transitive since
+the preceding comparisons imply membership of \(p\)'s restrictions.
+These are ground definitions by the ordinary set forcing theorem,
+quantifying over set orders, conditions and names for a tuple.
+The tests refer only to the lower forcings and fixed interpretation
+rules. At this point the tests specify where to check legality.
+Their applicability to the actual projected generics will follow
+from the quotient argument.
+
+The possible earlier functions number at most
+\[
+       \prod_{j<\gamma}\kappa_j\le\theta^{|\gamma|}
+                   \le 2^\theta=\rho .
+\]
+Each individual function through the cut has hereditary size at
+most \(\theta\). With the code bound and the successor calculation
+this proves the required size estimates. All choices can be made
+by the constructible well-order in the recursion defining the
+bounded orders and their names.
+
+\subsection{Lifts and comparisons in a quotient}\label{lifts}
+
+Every prefix prolongs to a larger support, using top successor
+entries and initial anchors. Given \(p\in\Sprep_\delta\) and
+\(r\le p_{\le k}\), keep \(r\) and the higher successor names of
+\(p\). At each higher cut, recursively use pure restoration with
+\(A=B=p\), starting at \(k+1\), option \textup{(i)}. Inductively, every tuple through the
+new restrictions also contains the corresponding old restrictions. All data used
+by the operation are the old term as a subterm and the values of the
+lower terms. The resulting condition is below \(p\) with prefix
+exactly \(r\). This proves the projection claim. When \(k\)
+itself is a successor, one can use start \(k\) for restoration
+of the \emph{trees}, although the preparation prefix is specified
+through \(k\). There is no cut at \(k\).
+
+Work now in \(K_k\). Write \(\Sprep_\delta/G_k\) for the
+conditions whose prefix through \(k\) belongs to \(G_k\), with
+the ground order. For calculations also use \(q\preceq_k p\)
+if there is \(r\in G_k\) below both prefixes such that the
+following implications hold in the ground.
+\begin{enumerate}
+\item At a successor \(i>k\), whenever the preceding generic
+contains \(q_{\le i-1}\) and its projection contains \(r\), it
+contains \(p_{\le i-1}\) and evaluates \(q_i\) below \(p_i\).
+\item At a cut \(i>k\), every admissible tuple through the earlier
+\(q\)-restrictions with \(r\in G_k\) contains all preceding
+\(p\)-restrictions and gives an end extension at \(i\).
+\end{enumerate}
+With varying supports require the support of \(q\) to reach that
+of \(p\) and make these tests up to the latter bound. For selected
+pairs we specify an interval of common cuts on which the second
+test also requires strict increase of heights and restoration
+as in \eqref{restore}. These comparisons, too, are required on
+every admissible tuple in the test.
+
+These comparisons compose by taking a common strengthening of two
+witnesses in \(G_k\). If \(q\preceq_k p\), any \(t\le q\) in the
+quotient can be refined by strengthening its prefix in \(G_k\)
+below \(r\) and lifting. The lift is below \(p\) in the ground
+order by induction on the higher entries. Thus the comparison
+implies the separative inequality. We shall use its bounded
+membership consequence as well. For any \(i\) on the common
+support above \(k\), an \(\Sprep_i\)-generic containing
+\(q_{\le i}\) and projecting to a filter containing \(r\) contains
+\(p_{\le i}\). Indeed the same lift argument gives a common
+refinement densely under those two requirements. This uses the
+ground tests on all admissible tuples, without assuming in advance
+that the actual generic tuple is admissible.
+
+Following a selected condition \(A\) and any intervening
+\(B\preceq_k A\), use a comparison witness as lower prefix.
+Keep the higher successor names of \(B\) and use pure restoration
+from \(A\) after \(B\) at the cuts. The two frames are available
+on every tuple in the construction by the membership implications.
+This gives a condition below \(B\), with exact restoration from
+\(A\) on the required interval. Raise all active heights strictly.
+On new coordinates use the last paragraph of
+Section~\ref{puresection}.
+
+\begin{lemma}[Mixed lower bounds]\label{mixed}
+Work in \(K_k\). Let \(\xi<\kappa_{k+1}\) be a nonzero limit,
+and let \(\seq{q_j:j<\xi}\) be a \(\preceq_k\)-decreasing
+sequence in the quotient. Put \(n=k+1\). We may also take \(n=k\)
+if \(k\) is a successor and \(\xi<\kappa_k\).
+Suppose that the successor forcings above \(k\) admit lower
+bounds for descending sequences of length at most \(\xi\).
+
+For each \(j<\xi\) let \(I_j\) be an initial segment of the cuts
+above \(k\) in the support of \(q_j\). Assume that
+\(I_j\subseteq I_\ell\) for \(j<\ell<\xi\), and that
+\(\bigcup_{j<\xi}I_j\) consists of all cuts above \(k\) in the
+union of the supports. Require the comparison
+\(q_\ell\preceq_k q_j\) to witness strict increase of heights
+and restoration from \(n\) at every \(i\in I_j\).
+Then there is a single \(s\) such that, for every \(j<\xi\),
+\(s\preceq_k q_j\) with the same additional requirements on \(I_j\).
+\end{lemma}
+
+\begin{proof}
+Fix in \(L\) an \(\Sprep_k\)-name for
+\(\seq{(q_j,I_j):j<\xi}\). Choose \(r\in G_k\) deciding the
+supremum of the supports and forcing the hypotheses, including
+the existence in the lower generic of a witness to each of the
+indicated comparisons. We need not find a common lower bound
+for the \(q_{j,\le k}\) in \(G_k\).
+
+For each cut \(i>k\) and \(j<\xi\) choose a maximal antichain
+below \(r\) deciding the pair
+\[
+                  (q_{j,\le i}, I_j\cap(i+1)),
+\]
+with a separate value if \(q_j\) does not reach \(i\).
+Each antichain has size at most \(\kappa_k\), and each value
+has hereditary size at most \(\theta_i\). Since
+\(|\xi|\le\kappa_k<\theta_i\), all these names for a fixed
+\(i\) can occur in a single term at \(i\).
+
+Build \(s\) in \(L\) with \(s_{\le k}=r\). At a successor
+\(i>k\) take the ordinary name over the preceding forcing for a
+lower bound of the entries of the chosen list from their first
+appearance. At \(i\) a cut, use the union of the chosen histories,
+starting at the first controlled occurrence, and append the
+intersection level of Lemma~\ref{intersect}. Earlier periods
+are already included in the histories. For the prefix strictly
+below \(n\) use the current anchor. If the supremum of supports
+is a new cut, start it with height zero and an initial height-one
+level, using the anchor at both inputs. The same argument allows
+an alternative aligned label at \(1\) there, provided it is given
+by a permitted term, with the anchor as default on failed tests.
+
+We verify the construction and the earlier memberships together.
+At \(i>k\), assume that the preceding projected generics through
+the new restrictions contain all the corresponding earlier
+restrictions of the list selected by their \(G_k\). At the
+beginning this follows from what \(r\) forces. In any test at
+\(i\), the lower generic contains witnesses to all the pairwise
+comparisons, separately for each pair. Hence the successor entries
+form the required descending list, or at a cut we have the
+end-extending histories with the required exact comparisons.
+All former terminal levels have their public witnesses in the
+earlier generics by the induction assertion. Thus the construction
+at \(i\) is legal on every tested tuple.
+
+To pass from \(i\) to \(i+1\), fix \(j\). Densely below \(r\)
+one can decide both \(q_{j,\le i}\) and \(I_j\cap(i+1)\)
+and, when \(q_j\) reaches \(i\), strengthen below
+\(q_{j,\le k}\). Indeed \(r\) forces membership of this last
+condition in the lower generic. Any such decision witnesses the
+comparison through \(i\), including its additional requirements
+at the designated indices. The bounded membership consequence
+proved above gives the induction assertion through \(i\).
+
+Finally, for each \(j<\xi\) there is \(r_j\in G_k\) below \(r\)
+deciding the entire pair \((q_j,I_j)\) and lying below
+\(q_{j,\le k}\). On every tuple in the comparison with witness
+\(r_j\), the \(j\)-th pair is therefore the same pair. Thus
+\(r_j\) witnesses \(s\preceq_k q_j\) with strict increase and
+restoration at every cut in \(I_j\).
+\end{proof}
+
+In particular the limit construction works for lists in \(K_k\)
+which are not in \(L\). When a further fixed comparison frame will
+be needed, include the assertions of comparison to it in the
+choice of \(r\). That frame's histories are then available on
+all the relevant tuples, even if the intervening list restores
+only its own consecutive selected stages.
+
+\subsection{Sequence agreement and actual interpretations}\label{agreement}
+
+For a successor last index the induction assertions follow from
+the two-step construction. At a cut \(\delta\), fix \(k<\delta\).
+If \(k+1\) does not begin with club shooting, every successor entry
+above \(k\) has the required closure for sequences of length
+\(<\kappa_{k+1}\). At later shooting positions the predecessor
+cardinal is already at least \(\kappa_{k+1}\). To decide a name
+for an ordinal sequence of such a length in the quotient, decide
+one entry by a genuine extension, then make a pure restoration
+from the last selected condition. Use Lemma~\ref{mixed} at
+limits, including the end if needed. The final condition is
+separatively below every decision. If \(k+1\) starts with shooting,
+first factor through \(\Sprep_{k+1}\). This step is
+\(<\kappa_{k+1}\)-distributive and the remaining quotient is
+covered by the preceding argument starting at \(k+1\). Thus
+\begin{equation}\label{agree}
+ K_\delta\text{ and }K_k\text{ have the same ordinal sequences
+ of length }\le\kappa_k .
+\end{equation}
+Only the earlier bounded stages' preservation assertions entered
+the successor closure calculations.
+
+Put \(\theta=\theta_\delta,\ \rho=\kappa_\delta\) and
+\(\mu=\cf\theta=\cf\delta\). The smaller regular cardinals and
+their subsets are settled by bounded stages via \eqref{agree}.
+In particular \(\theta\) remains a cardinal, and any shortening
+of its cofinality would occur at a bounded stage. Size preserves
+cardinals and cofinalities at least \(\rho^+\). Fix in \(L\)
+indices \(j_\nu<\delta\), \(\nu<\mu\), with their cardinals
+cofinal in \(\theta\). For any \(f:\theta\longrightarrow\rho\)
+in \(K_\delta\), \(f\res\kappa_{j_\nu}\) belongs to \(K_{j_\nu}\)
+and is bounded in \(\rho\) there by the size of the forcing.
+The list of bounds belongs by \eqref{agree} to one \(K_k\),
+\(k<\delta\), with \(\kappa_k\ge\mu\). Hence it too is bounded
+in \(\rho\). This preserves regularity of \(\rho\), and the same
+conclusion for cofinalities equal to \(\rho\) follows by a ground
+cofinal map.
+
+In fact every ordinal sequence \(f\) of length \(\le\theta\) in
+\(K_\delta\) belongs to \(N_\delta=L[\seq{G_j:j<\delta}]\).
+Pad it to length \(\theta\). In place of the preceding bounds
+take indices in fixed constructible lists of names for the bounded
+segments, with a sufficient ordinal bound on their values. In
+\(K_\delta\) one can take the least suitable index for each
+segment. The short list of indices is in \(K_k\). In \(N_\delta\)
+use it and the respective \(G_{j_\nu}\) to evaluate the names
+and recover \(f\). For a subset of \(\theta\) the lists of nice
+names for the segments have sizes at most
+\(2^{\kappa_{j_\nu}}<\theta\) in \(L\). There are at most
+\((2^\theta)^L=\rho\) possible \(\Sprep_k\)-names needed for
+the short list of indices, using antichains of size at most
+\(\kappa_k\). This gives \(2^\theta=\rho\). At and above
+\(\rho\), counting names using \(|\Sprep_\delta|\le\rho\)
+preserves \(\GCH\).
+
+Now \(K_j\subseteq N_\delta\subseteq K_\delta\) for all
+\(j<\delta\). Sequence agreement, the preceding recovery and
+the induction at proper cuts give every admissibility requirement
+for the actual tuple, including the arithmetic in \(N_\delta\).
+This finishes the bounded induction. In particular all histories
+satisfy the four rules of Definition~\ref{history} on the
+projected generics. They have
+cofinally many heights in the union of the generic histories,
+by pure height raising. This holds on every bounded binary input,
+since each such input at \(\delta\) already belongs to \(N_\delta\).
+This proves Proposition~\ref{boundedprep}. \qed
+
+\begin{corollary}\label{smallvalues}
+At a cut \(i\), every \(z\in H_{\kappa_i}^{K_i}\) is the value
+on the actual lower tuple of some term in \(L\) of hereditary
+size \(\le\theta_i\).
+\end{corollary}
+
+\begin{proof}
+Code \(z\) by a pointed well-founded relation on a subset of
+\(\theta_i\), and this in turn by a subset of \(\theta_i\).
+Use the above small name for its list of indices. All lists of
+possible bounded binary names for these segments together have
+hereditary size at most \(\theta_i\) in \(L\). Include them and
+the name for the indices as constants in the term. Evaluation,
+union and collapse are performed inside the allowed set structure,
+with defaults on failure.
+\end{proof}
+
+\section{The full preparation and simultaneous decisions}\label{small}
+
+Let \(\Sprep\) consist of pairs \((i,p)\) for \(i<\Lambda\),
+\(p\in\Sprep_i\), ordered by increasing the support and extending
+on the old support. We suppress \(i\) when the domain is clear.
+All bounded projections have the lifting property on conditions
+reaching the projection index. Let \(G\) be generic and \(K=L[G]\).
+
+\subsection{Passage to the union}\label{passage}
+
+In the inaccessible version \(\Sprep\) is a set forcing. The
+distributivity proof of \eqref{agree} applies in \(\Sprep/G_k\)
+with growing supports. Use Lemma~\ref{mixed} at limits and
+an initial anchor if the supremum of the supports is a new cut.
+The supports remain bounded in \(\Lambda\), which is regular in
+\(K_k\) by size. Thus every ordinal sequence of length
+\(\le\kappa_k\) in \(K\) belongs to \(K_k\). In particular
+\(\Lambda\) remains regular and strong limit. We need \(\GCH\)
+in \(K\) only below \(\Lambda\).
+
+In the class version, a class is given by a fixed first-order
+definition with set parameters. We allow the generic predicates
+in the language of an extension. All statements about definable
+classes are schemes, uniform in the set parameters. We explain
+the finite-fragment interpretation in Section~\ref{strength}.
+
+A forcing is \emph{pretame} if,
+for any set-indexed uniform family of dense classes below \(p\),
+one can find \(p'\le p\) and a set of conditions from each class,
+the resulting sets forming a set-indexed list, each predense
+below \(p'\). We will use the usual deduction of Separation and Collection
+from pretameness and the forcing theorem \cite{HKS}. The
+distinction between forcing relations for fixed formulas and a
+uniform forcing theorem for all class forcings matters in weak
+class theories \cite{GHHSW}. For each forcing here we give the
+atomic relation directly. For the preparation it is computed
+using the bounded projections, and for the second forcing it
+follows from Lemma~\ref{localatomic}.
+
+Here is a direct verification for \(\Sprep\). Given dense classes
+\(D_j\), \(j<\mu\), below \(p\) in \(L\), take \(k\) at least
+the support of \(p\), with \(\kappa_k\ge\mu\) and no shooting
+at \(k+1\). Work in a bounded generic \(K_k\) with the prescribed
+prefix. The \(D_j\)'s on conditions reaching \(k\) can be used
+in the quotient below \(p\), by taking extensions of their
+members if necessary. Indeed given \(q\) there, for each
+strengthening of its prefix through \(k\) lift through \(q\)
+and meet \(D_j\). The resulting prefixes are dense below the
+original prefix, so such a move is available with prefix in
+the actual \(G_k\).
+
+Argue as in the proof of \eqref{agree}, meeting each
+\(D_j\) by a genuine extension \(q_j\) between selected stages.
+This is a set-length recursion, using the definable well-order of
+\(L[G_k]\) from its set parameter to choose witnesses.
+At limits use Lemma~\ref{mixed}. At the end there is an
+\(s\) with \(s\preceq_k q_j\) for all \(j\). Take
+\(r\in G_k\) forcing the assertions about this list and deciding
+the final ground condition \(s\), strengthened below \(s_{\le k}\)
+and to witness the comparison to the initial condition through
+\(k\). Lift this prefix through \(s\) to obtain \(t\le p\).
+For each \(j\) take in \(L\) a maximal antichain below \(r\)
+deciding \(q_j\). Its set of values in \(D_j\) is predense
+below \(t\). For any extension of \(t\), refine its prefix below
+one such decision, then to a witness of the comparison of \(s\)
+to that choice. This is possible since \(r\) forces existence
+of the witness in the lower filter. Lift the prefix through the
+given extension to obtain compatibility, by Section~\ref{lifts}.
+This proves pretameness.
+
+For the forcing relation, every set name, including all its subnames, uses conditions on
+a bounded segment. For a common bound \(d\), recursively replace
+an occurrence of \(q\) with support through \(a\le d\) by
+all conditions in \(\{r\in\Sprep_d:r_{\le a}\le q\}\), pairing
+each with the translated subname. The inequality allows a
+stronger prefix. Directedness and meeting conditions reaching
+\(d\) show that the original membership test for \(q\) in the
+generic is equivalent to some member of this set being in the
+bounded generic. Thus translation preserves values. For an atomic assertion
+between set names and a condition \(p\) choose \(d\) also above
+the support of \(p\). Test the assertion for the translated
+names at every condition in \(\Sprep_d\) extending \(p\).
+The result is independent of \(d\), since higher projections
+lift all strengthenings and the name translations compose.
+It satisfies the atomic forcing clauses by the same lifting
+property. For class predicates and the remaining formulas use
+the clauses of Section~\ref{formal} below. These give the forcing
+theorem for each fixed formula. Pretameness now gives the set
+axioms other than Power Set, by the argument of Section~\ref{formal},
+which is independent of the particular forcing.
+
+In the class version \(K=\bigcup_{i\in\Ord} K_i\) by the name
+translation. For any set
+in a bounded stage choose \(k\) at least that stage so large
+that an enumeration of the set has length at most \(\kappa_k\).
+By \eqref{agree} any subset in any later stage belongs to
+\(K_k\). This gives Power Set, and hence \(\ZFC\), as well as
+\(\GCH\) in \(K\). In either version we have
+\begin{equation}\label{fullagree}
+    ({}^{\kappa_i}\Ord)^K=({}^{\kappa_i}\Ord)^{K_i}
+                    \qquad(i<\Lambda).
+\end{equation}
+For the class version the full class of projections of \(G\)
+is definable in \(K\). Each \(G_b\) at a cut \(b\) is given
+by the specified constructible stationary tests at \(b+2\),
+which persist by \eqref{fullagree}. Every bounded projection
+comes from one of these. In particular \(K\) has a definable
+well-order, by valuations of constructible names at bounded
+stages. Alternatively one can use the class of the generic as
+a parameter.
+
+\subsection{The residual preparation}\label{residual}
+In either version one can first force with \(\Sprep_k\), then
+over \(K_k\) use \(\Sprep/G_k\) on conditions reaching \(k\).
+The map from the latter part of the ground order to the iteration
+sends \(q\) to \((q_{\le k},\check q)\). For density decide the
+second entry and strengthen the first below its prefix, then lift.
+The same argument reflects compatibility. For the class case all
+these maps are definable. A dense class in the residual order with
+parameters in \(K_k\) pulls back below its forcing requirement by
+the ordinary set forcing theorem for \(\Sprep_k\). Conversely a
+ground dense class is dense on the residual order by the preceding
+prefix argument. The bounded projections of this residual order
+are the corresponding set quotients. Its atomic forcing relation
+for set names can also be computed at a common bounded support,
+checking all lifts if the condition has shorter support. This
+gives the truth lemma by bounded genericity. The usual clauses
+for negation, conjunction and existential quantification then
+give the forcing relation and truth lemma for each fixed formula,
+using density of witnesses for an existential. One may include
+the projected generics as predicates, by the corresponding
+bounded membership tests or by their definitions in \(K\).
+
+\subsection{Simultaneous interpretation of names}
+
+The corollary about individual small values does not yet let a
+single condition choose terms for many names. We need this for
+names which can depend on the final preparation.
+
+\begin{lemma}[Simultaneous reading]\label{read}
+Suppose \(\ell<d<\Lambda\), \(p\in\Sprep_d\), and for the cuts
+\(i\in(\ell,d]\) we are given names forced below \(p\) to be in
+\(H_{\kappa_i}\). There is a single \(q\le p\) with
+\(q_{\le\ell}=p_{\le\ell}\) and, for each such \(i\), a term
+at \(i\) forced by \(q\) to give the indicated value. At all
+the higher cuts one can require exact descent of the last labels
+from \(p\) everywhere.
+\end{lemma}
+
+\begin{proof}
+Fix at each cut \(i\) a constructible enumeration of its terms
+of length \(\kappa_i\). By \eqref{agree} and
+Corollary~\ref{smallvalues}, in the extension there is for
+each name an ordinal \(<\kappa_i\) indexing a suitable term.
+Choose names for these ordinals.
+
+Assign each cut \(i\) an index \(k(i)\) with
+\(\ell\le k(i)<i\) so that at most \(\kappa_k\) cuts are
+assigned to \(k\). Here is a proof for all intervals \((a,b]\)
+by induction on \(b\), with permissible indices at least \(a\).
+The successor case adds no cut. At a limit \(b>a\), choose
+\(a\le k_*<b\) with \(\kappa_{k_*}\ge\cf b\). This is possible
+since \(\theta_b\) is singular of cofinality \(\cf b\).
+Take a strictly increasing continuous sequence from \(k_*\) to
+\(b\) of length \(\cf b+1\). Assign the boundary cuts after
+the first point, including \(b\), to \(k_*\). Treat
+\((a,k_*]\) by induction and each open gap by the induction
+for its upper endpoint, discarding that endpoint. Consecutive
+points have upper endpoint strictly below \(b\). The permissible
+assignment intervals are disjoint except for possible additional
+use of \(k_*\), where the sum of the two bounds is still
+\(\kappa_{k_*}\).
+
+We construct a descending sequence in \(L\), with successive
+steps indexed by \(\ell\le k<d\). At step \(k\) we fix the current
+prefix through \(k\) for the rest of the construction. Call the current
+condition \(A\). In \(K_k\) with that prefix in the generic,
+the quotient can decide the entire list of at most \(\kappa_k\)
+indices assigned to \(k\) to a list in \(K_k\), by
+\eqref{agree}. Choose under \(A_{\le k}\) a name for a ground
+condition \(B\le A\) in this quotient making the decision,
+and names for the decided ordinals. The choice of \(B\) is
+allowed to depend on \(G_k\).
+
+Mix the possible \(B\)'s above \(k\), keeping the prefix of
+\(A\) through \(k\). At successors use the corresponding
+mixed names. At a cut \(i>k\) take the chosen history of \(B\)
+and append a new level by Lemma~\ref{pure}, option
+\textup{(ii)}, with old frame \(A\) and start \(k+1\).
+All higher cuts are raised strictly. At most \(\kappa_k\)
+choices of \(B_{\le i}\) occur, so this is an allowed term.
+Exactly as in Lemma~\ref{mixed}, the earlier memberships hold
+by induction. For one fixed choice of \(B\), decide it on a
+stronger lower prefix below \(B_{\le k}\) and use the comparison
+test and lift. Such refinements are dense. In particular older
+witnesses can use the chosen \(B\)-entries in the lower filters
+even while the displayed frozen prefix is shorter.
+
+The result \(C\) extends \(A\) in the ground order and forces
+membership of the chosen \(B\) in the generic. Thus it retains
+all the decisions. Each assigned index is now read by an
+\(\Sprep_k\)-name with at most \(\kappa_k\) possible values.
+Replace those values by the corresponding terms as immediate subterms
+of a single term at the assigned cut. Its hereditary size
+is at most \(\theta_i\). Crucially, in every higher label
+the coordinates through \(k\) of \(A\) are unchanged on every
+continuing input, and the other coordinates descend.
+
+At limit stages take the stabilized entries at frozen
+indices. At a still active cut \(i\) take the union of the
+histories and the intersection level as in
+\eqref{intersection}, now on the entire interval. There are at
+most \(|i|\) preceding steps, fewer than \(\kappa_i\), and
+the list of previous terms is in \(L\). For a tree at \(a<i\)
+the sequence has stabilized from the step freezing \(a\).
+Thus only \(|a|+\aleph_0\) terms are needed for an infinite
+\(a\), and finitely many for finite \(a\). In either case the
+number is less than \(\kappa_a\). At a frozen internal cut
+its input and previous prefix are unchanged after it is frozen,
+and before that they descend. At a still active internal cut
+the two intersections commute as in Lemma~\ref{intersect}.
+This proves exact alignment in both cases. At a still active
+successor \(i\) the number of steps is at most \(|i|\) for
+infinite \(i\), smaller even than the predecessor cardinal in
+the shooting case. Take the ordinary lower bound name.
+Induction on earlier restrictions as in Section~\ref{lifts} verifies
+legality on all tuples and comparison with all earlier selected
+conditions. The same procedure gives the final condition.
+\end{proof}
+
+\begin{corollary}\label{residualread}
+In \(K_n\), for a successor \(n\), work in \(\Sprep/G_n\).
+For cuts \(i>n\) in a bounded interval, suppose we have one
+name per cut for an element of \(H_{\kappa_i}\). A tuple of
+data is allowed when the tuple itself belongs to this set.
+There is an extension reading
+all the values by terms at their own cuts. One can require
+restoration of the starting frame on \([n,i)\) at every old
+cut \(i>n\), and raise heights past bounds given by such names.
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the starting condition. Choose \(t\) at least all
+the target cuts and the support of \(A\). Code the entire list
+of values by a subset of \(\kappa_t\), using pointed relations
+and a fixed pairing. By \eqref{fullagree} such a code is in
+\(K_t\). Thus after a genuine extension \(B\le A\) one
+particular nice \(\Sprep_t\)-name in \(L\) gives a code for
+the list. This is a choice from a fixed ground set of names.
+Use the forcing theorem for the residual preparation, or simply
+the density of naming a witness to this assertion. Increase the
+support of \(B\) to \(d\ge t\) if necessary.
+
+In \(L\) decode this fixed name over \(\Sprep_d\), using default
+values for malformed codes or outputs of wrong hereditary size.
+Agreement on the required sizes and well-founded collapses makes
+these defaults immaterial under the choice made in the actual
+quotient. Apply Lemma~\ref{read} through \(d\) starting at
+\(\ell=n\), with dummy tasks elsewhere. It leaves \(B_{\le n}\)
+unchanged, so the result still belongs to the quotient. Its
+decisions persist in the full preparation by projection and the
+fixed interpretation of terms. Finally restore from \(A\)
+with start \(n\), using the terms for any requested ordinal
+bounds to raise the heights. On additional tuples use a harmless
+default for invalid bounds. This proves the corollary without
+requiring the original names to have bounded support in the
+inaccessible version.
+\end{proof}
+
+\section{The simultaneous extension lemma}\label{active}
+
+\subsection{The second forcing}
+In \(K\) define \(\Ptail^n\), for \(n<\Lambda\), to consist of
+rectangles \(p\) on \([n,\Lambda)\) with bounded support. We
+identify a rectangle with the set of its nontrivial coordinates
+and their values. We impose the adjacent certificate condition
+of Definition~\ref{rectangle}. In addition, for every cut
+\(\beta>n\) there must be a height \(h\) in the history given
+by \(G_\beta\) such that
+\begin{equation}\label{pwitness}
+ |\stem(p_\beta)|\ge h,\qquad
+ r_h^\beta(\stem(p_\beta)\res h)\evle p\res[n,\beta).
+\end{equation}
+We order these conditions by coordinatewise inclusion. The
+requirement at cuts strictly above a bound for the support
+is witnessed by \(h=0\).
+
+A basic restriction of a single tree gives a stronger condition.
+Indeed, it preserves the certificate for that tree, lengthens
+its stem, and changes only a bounded part of the restriction to
+any larger cut. In particular it is dense to make any given
+stem arbitrarily long.
+
+For \(m>n\) restriction to \([m,\Lambda)\) is a projection from
+\(\Ptail^n\) onto \(\Ptail^m\). Surjectivity follows by inserting
+full trees below \(m\). To lift a strengthening of the tail,
+leave the prefix unchanged. At a successor \(m\) the certificate
+for the preceding coordinate is preserved by stem extension.
+At a limit \(m\) the witness to \eqref{pwitness} is preserved
+for the same reason. At every larger cut the initial interval
+\([n,m)\) is bounded.
+
+\subsection{Selected conditions}
+Fix a successor \(n>0\). We work in \(K_n\) and put
+\(\mathbb R_n=\Sprep/G_n\). Throughout this section \(\Vdash_n\)
+denotes forcing with \(\mathbb R_n\). All assertions about
+\(\Ptail^n\) in the extension by \(\mathbb R_n\) concern the
+order and its conditions. We make no use here of a forcing
+relation for \(\Ptail^n\).
+
+Let \(A\in\mathbb R_n\) and let \(a>n\) be a cut in its support.
+Call \((A,a)\) \emph{selected} if \(A\) forces that the last
+level of \(A\) at \(a\) has a designated string, or if it forces
+that this is the initial level of height one. In the first case
+let \(u\) be the designated string, in the second let
+\(u=\langle1\rangle\). The associated \(\mathbb R_n\)-name
+\(\dot w(A,a)\) is given below \(A\) by
+\[
+ w(A,a)_i=
+ \begin{cases}
+     A^a(u)_i,&n\le i<a,\\
+     \bits{<\kappa_a}\cyl u,& i=a,\\
+     \bits{<\kappa_i},& i>a .
+ \end{cases}
+\]
+This is a set name since its evaluation uses only the projected
+generic through \(a\). Here and below we omit dots when describing
+values in the extension. By \eqref{align} the earlier part of \(w(A,a)\)
+at any cut \(i\in(n,a]\) is the restriction to \([n,i)\)
+of the last \(A^i\)-label on the input decided by \(w(A,a)_i\).
+Consequently \(A\Vdash_n\dot w(A,a)\in\Ptail^n\).
+
+\begin{lemma}[Simultaneous extension]\label{activate}
+Suppose \((A,a)\) is selected, \(B\le A\) in \(\mathbb R_n\),
+and
+\[
+             B\Vdash_n\dot p\in\Ptail^n,\quad
+                         \dot p\le\dot w(A,a).
+\]
+There is a selected \((C,b)\) with \(C\le B\) and \(b>a\)
+arbitrarily large below \(\Lambda\), satisfying the following.
+\begin{enumerate}
+\item At every cut \(i\in(n,a]\), \(C\) strictly raises the
+height and restores \(A\) from \(n\) in the sense of
+\eqref{restore}, on every admissible tuple through the
+corresponding restrictions of \(C\).
+\item \(C\Vdash_n\dot w(C,b)\le\dot p\).
+\item \(C\) forces that for every cut \(i\in(n,b]\) the last
+\(C^i\)-level has a designation extended by
+\(\stem(w(C,b)_i)\).
+\end{enumerate}
+If \(A\) is omitted, it suffices to assume
+\(B\Vdash_n\dot p\in\Ptail^n\), and the conclusion holds
+without (i).
+In either case the heights in (iii) may be required to exceed
+prescribed bounds \(<\kappa_i\) on any bounded set of cuts
+above \(n\).
+\end{lemma}
+
+\begin{proof}
+There are two distinct requirements in the conclusion. We
+must arrange descent along one prescribed rectangle, but the
+restoration in (i) must hold on \emph{every} input. We first
+construct the labels on the prescribed rectangle. We then
+extend the definition to all inputs and verify that the resulting
+terms constitute a condition of the preparation.
+
+\smallskip
+\noindent\emph{Reduction to finitely many intervals.}
+By strengthening \(B\) we may bound the support of \(\dot p\)
+and choose a name for a sequence of witnessing heights in
+\eqref{pwitness} at the cuts through that bound. In the class case
+this uses the forcing theorem for the residual preparation with
+a single set-valued existential quantifier. By
+Corollary~\ref{residualread} we may give these heights by terms
+at the respective cuts and raise the current heights past them.
+Any longer history in the same generic contains the witnessing
+level, by end extension. Although the stem of \(p_i\) need not
+decide the longer height, every path through \(p_i\) extends
+the witnessing string.
+
+Take a cut \(b\) strictly above all supports used so far,
+the bound for the support of \(p\), the previous \(a\) if
+present, and the indices of any prescribed height bounds.
+Extend the preparation through \(b\), raising heights further
+if required, and denote the resulting condition by \(B_0\).
+In particular \(p_b\) is the full tree. At every cut newly
+considered above the bound for the support of \(p\), height
+zero witnesses \eqref{pwitness}.
+
+Starting with \(d=b\), choose a nonzero path \(y_d\in[p_d]\).
+Writing \(h_i^0=h_i^{B_0}\), let
+\[
+             E_d^0=B_0^d(y_d\res h_d^0).
+\]
+By the choice of the heights and eventual descent from the
+witnessing level there is a successor \(m\in[n,d)\) such that
+\begin{equation}\label{graft}
+                    E_d^0\res[m,d)\le p\res[m,d).
+\end{equation}
+Use this interval and, if there is a cut in \([n,m)\), repeat
+the construction at the largest such cut \(d'\). There are
+only finitely many steps, since the right endpoints decrease
+strictly. Let \(\mathcal I\) be the finite set of pairs
+\((m,d)\) obtained in this way. The intervals \((m,d]\)
+partition the cuts in \((n,b]\). Write
+\[
+        J=[n,b]\setminus\bigcup_{(m,d)\in\mathcal I}[m,d).
+\]
+The set \(J\) consists of the right endpoints and the finite
+strings of successor indices between the intervals, possibly
+including one initial such string. It is finite.
+
+All these choices are made by names below a strengthening of
+\(B_0\). Strengthen further to decide the finite list of
+ordinal endpoints, and retain the same names for the \(y_d\).
+For each \(j\in J\setminus\{b\}\) we shall use \(p_j\) at the
+least cut \(i>j\). Its hereditary size is at most
+\(\kappa_j<\kappa_i\), as is that of a certificate. Thus it can
+be included in the first application of
+Corollary~\ref{residualread} below.
+
+\smallskip
+\noindent\emph{An auxiliary sequence.}
+Recursively construct \(\langle B_j\mid j<\omega\rangle\) so
+that \(B_{j+1}\le B_j\), with strict increase of heights and
+restoration from \(n\) at every cut above \(n\) in the support
+of \(B_j\). This includes cuts above \(b\) if the support grows.
+At the first step we also extend the condition deciding the
+endpoints. For each \((m,d)\in\mathcal I\) write
+\[
+ h_i^j=h_i^{B_j},\qquad
+ E_d^j=B_j^d(y_d\res h_d^j),\qquad
+ T_i^j=(E_d^j)_i\quad (m<i<d,\ i\text{ a cut}).
+\]
+The restoration requirement makes the \(E_d^j\) decrease on
+\([n,d)\), so \eqref{graft} continues to hold with \(j\) in
+place of \(0\).
+
+At step \(j\), for each interior cut \(i\in(m,d)\) consider
+the three objects
+\[
+ s_i^j=\stem(T_i^j)\res h_i^j,\qquad
+ \ell_i^j=|\stem(T_i^j)|,\qquad
+ \epsilon_i^j=
+ \begin{cases}
+  1,&T_i^j=\bits{<\kappa_i}\cyl 0^{h_i^j},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+At an endpoint \(d\) take instead \(s_d^j=y_d\res h_d^j\),
+a splitting height of \(p_d\) along \(y_d\) strictly above
+\(h_d^j\), and an index where \(y_d\) is nonzero. Each tuple
+at \(i\) belongs to \(H_{\kappa_i}\). By
+Corollary~\ref{residualread} we can give all these tuples
+simultaneously by terms at their respective cuts and raise
+the heights above the indicated ordinal bounds. Applying
+Lemma~\ref{pure} with \(B_j\) as the frame to be restored
+gives \(B_{j+1}\). In particular \(h_i^{j+1}>\ell_i^j\)
+at each interior cut. We have used only a bounded part of a
+tree and a truth value at its own index, even when the tree
+itself has hereditary size \(\kappa_i\).
+
+Apply Lemma~\ref{mixed} with \(k=n\), starting the tree
+comparisons at \(n\), and taking \(I_j\) to consist of all
+cuts above \(n\) in the support of \(B_j\). This is possible
+since \(\kappa_n>\omega\). Let \(B_\infty\) be the resulting
+condition, including the intersection levels of that lemma.
+In choosing the lower prefix we include names for the terms
+obtained above and require that the first condition be the
+fixed \(B_0\). The prefix can be chosen below \(B_{0,\le n}\).
+For this first comparison the prefix itself is then a witness.
+Consequently \(B_\infty\le B_0\) in the original order, while
+\(B_\infty\preceq_n B_j\) for every \(j\). The separative
+inequalities suffice to retain all the decisions in the
+\(\mathbb R_n\)-extension.
+
+\smallskip
+\noindent\emph{The distinguished labels.}
+Below \(B_\infty\) put
+\[
+       \lambda_i=\sup_{j<\omega}h_i^j,\qquad
+       s_i=\bigcup_{j<\omega}s_i^j .
+\]
+At an interior cut put \(T_i=\bigcap_{j<\omega}T_i^j\), and
+at an endpoint put \(T_d=p_d\). We claim that \(s_i\) is a
+splitting node of \(T_i\) of length \(\lambda_i\).
+For an interior cut, the stems of the \(T_i^j\) have strictly
+increasing lengths cofinal in \(\lambda_i\), since
+\(h_i^j\le\ell_i^j<h_i^{j+1}\). Each later stem splits in
+every earlier tree. Closure of the splitting nodes in each
+tree proves the claim. At an endpoint the chosen splitting
+heights are cofinal in \(\lambda_d\) along \(y_d\), and
+\(s_d=y_d\res\lambda_d\) is nonzero. Moreover, at every
+interior cut in \((m,d]\), \eqref{align} and
+\eqref{intersection} give
+\begin{equation}\label{localinput}
+   B_\infty^i(s_i)=B_\infty^d(s_d)\res i,\qquad
+   T_i=(B_\infty^d(s_d))_i .
+\end{equation}
+Both sides of the first equality have the same anchor below
+\(n\).
+
+Define strings \(e_i\) of lengths \(h'_i\) at the cuts by
+\begin{equation}\label{design}
+ e_i=
+ \begin{cases}
+ s_i\cat\seq{0},&s_i\ne0^{\lambda_i},\\
+ s_i\cat\seq{1,0},&s_i=0^{\lambda_i}\ \text{and}\
+                         (\forall j<\omega)\ \epsilon_i^j=1,\\
+ s_i\cat\seq{1},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Only the first clause applies at an endpoint. In the second
+clause \(T_i\) is full above \(s_i\), and in the other two
+clauses the splitting property suffices to give \(e_i\in T_i\).
+
+The third clause can apply at most once in any one interval
+\((m,d]\). In fact, if \(i<l<d\) are interior cuts and
+\(s_l=0^{\lambda_l}\), then for every \(j\) the restriction
+of \(E_d^j\) to \(l\) is the zero label of \(B_j^l\). By the
+anchor convention \(\epsilon_i^j=1\) for all \(j\).
+Consequently, except at most once in each interval, \(T_i\)
+has a node at height \(h'_i\) different from both the zero
+string and \(e_i\). In the first clause use \(s_i\cat\seq{1}\)
+and in the second use \(s_i\cat\seq{1,1}\).
+
+For a tree \(T\) and \(l<2\) write
+\(T^{(l)}=T\cyl(\stem(T)\cat\seq{l})\).
+Define \(R\) on \([n,b]\) by
+\[
+ R_i=
+ \begin{cases}
+    T_i\cyl e_i,&i\text{ a cut},\\
+    ((B_\infty^d(s_d))_i)^{(0)},&
+                  i\in[m,d),\ i\text{ a successor},\\
+    p_i,&i\in J,\ i\text{ a successor}.
+ \end{cases}
+\]
+Above \(b\) use full trees and below \(n\) use the new lower
+anchor. By \eqref{graft} and the decrease of the endpoint
+labels, \(R_i\subseteq p_i\) for \(i\ge n\). All adjacent
+certificates within the intervals are preserved by restriction.
+At \(m\) this follows for the preceding tree from
+\(R_m\subseteq p_m\), and at a cut there is no immediate
+predecessor. In particular \(R_b=\bits{<\kappa_b}\cyl e_b\).
+
+We intend the new label at \(e_i\) to be \(R\res i\).
+These labels are aligned with one another. By
+\eqref{localinput}, each is eventually below the preceding
+\(B_\infty^i\)-label on \(s_i\). For \(i\le a\) we also have
+\(R_i\subseteq p_i\subseteq w(A,a)_i\). This last tree
+determines the old input at \(i\), and its earlier rectangle
+on \([n,i)\) is the \(A^i\)-label on that input. Thus
+\(R\res i\) restores the required \(A^i\)-label from \(n\).
+
+\smallskip
+\noindent\emph{Definition on arbitrary admissible tuples.}
+The calculation so far concerns names below \(B_\infty\).
+To define a condition of the preparation we must give a term
+at each cut \(i\), and prove that its value is legal on
+\emph{every} admissible tuple through the new lower restrictions.
+In particular we may not assume at this point that all the
+equalities just proved for the names hold on such tuples.
+
+First observe that the proposed pair \((e_i,R\res i)\) can
+be given by a term at \(i\), using the values of the new
+terms at smaller cuts. The countable sequence of terms chosen
+at \(i\) belongs to \(K_n\). As in Lemma~\ref{mixed}, choose
+\(\Sprep_n\)-antichain names for the individual codes, with
+at most \(\kappa_n\) possible values each. These can all be
+incorporated as subterms at \(i\), with total hereditary size
+at most \(\theta_i\). They supply \(s_i\) and the sequence of
+truth values in \eqref{design}. If \(i\in(m,d]\), the label
+\(B_\infty^i(s_i)\) supplies the whole interval \([m,i)\)
+by \eqref{localinput}. On this interval we use the earlier
+designations at the cuts and the restrictions with \(l=0\)
+elsewhere. For an earlier interval use the new label at its
+right endpoint together with the retained trees at the indices
+of \(J\). Each such tree \(p_j\) was read at the least cut
+above \(j\). If that cut is strictly below \(i\), inclusion of
+the code of the corresponding lower term suffices to retrieve
+its value.
+
+Only the earlier endpoints, the left endpoint of the present
+interval and the truth value of \(i=d\) need be supplied at
+\(i\). Similarly, for \(i\le a\) we supply the restriction of
+\(A\) through \(i\) and the information that restoration is
+required. The ordinal \(a\) itself is needed only at \(i>a\).
+In particular neither the name for \(y_d\) nor an ordinal
+above the size bound for the term at \(i\) occurs in that term.
+
+We now define a strengthening through \(b\), keeping the
+prefix through \(n\) and the successor entries of \(B_\infty\).
+Proceed by induction on the cuts \(i\in(n,b]\), appending one
+level to the \(B_\infty^i\)-history. On a given admissible tuple
+write \(\lambda_i\) for its preceding terminal height. Declare
+the proposed \(e_i\) to be designated, with its proposed label,
+if the following conditions hold.
+\begin{enumerate}
+\item The proposal is defined, \(e_i\) is nonzero and
+\(\lambda_i<h'_i=|e_i|<\kappa_i\). Every earlier cut in
+\((n,i)\) has received a designation at its new level.
+The proposed label is a certified rectangle, is aligned
+with the new earlier levels, and its stems extend all those
+designations. It is eventually below
+\(B_\infty^i(e_i\res\lambda_i)\) and, if \(i\le a\),
+restores the corresponding \(A^i\)-label from \(n\).
+\item Among the new designations at cuts in \((m,i]\) there
+is at most one of the form \(0^{\lambda_j}\cat\seq{1}\).
+\item Put \(P=B_\infty^i(e_i\res\lambda_i)\). For all but
+at most one cut \(j\in(m,i)\) the tree \(P_j\) has a node at
+height \(h'_j\) distinct from \(0^{h'_j}\) and \(e_j\).
+At all sufficiently late successor coordinates \(j<i\)
+the proposed stem is incompatible with \(\stem(P_j^{(1)})\).
+\end{enumerate}
+If a condition fails, take the new height \(\lambda_i+1\)
+and make no designation at this cut. In either case use the
+new anchor for the zero input. These conditions are first-order
+over the set structure used to interpret the term at \(i\).
+The old levels needed for comparison are available by the
+membership induction of Section~\ref{lifts}.
+
+\smallskip
+\noindent\emph{The remaining labels.}
+Fix a cut \(\beta\in(n,b]\) and an input \(s\) at its new
+height which is neither zero nor designated. Put
+\(P=B_\infty^\beta(s\res\lambda_\beta)\).
+If \(\beta\le a\), put \(D=A^\beta(s\res h_\beta^A)\) and
+take the least \(c\) of \eqref{cutoff}. If \(\beta>a\),
+take \(c=a+1\). When no \(A\) was given, take \(c=n\).
+In the last two cases there is no comparison with \(D\).
+
+For each cut \(i\in[c,\beta)\) let \(Z_i\) consist of
+\(0^{h'_i}\) and, when present, the new designation \(e_i\).
+Consider
+\[
+      J^*=\{i\in[c,\beta):i\text{ is a cut and }
+                        P_i\cap\bits{h'_i}\subseteq Z_i\}.
+\]
+We claim that \(J^*\) is finite. In fact each interval
+\((m,d]\) contains at most two of its members. Suppose
+\(j\in J^*\cap(m,d]\). If \(e_j\) is available in \(P_j\),
+then by alignment
+\[
+                 P\res j=B_\infty^j(e_j\res\lambda_j).
+\]
+Condition (iii) at \(j\) permits at most one earlier member of
+\(J^*\) in the interval. Otherwise the zero string is available
+at \(j\), so \(P\res j\) is the preceding anchor.
+At every earlier cut \(i\) in the interval, \(P_i\) is then
+full above \(0^{\lambda_i}\). Its nodes at the new height
+can be covered by \(Z_i\) only if \(h'_i=\lambda_i+1\)
+and \(e_i=0^{\lambda_i}\cat\seq{1}\). Two such designations
+would violate (ii) at the later one. Thus in either case
+\(j\) has at most one predecessor in \(J^*\) in this interval.
+There are only finitely many intervals.
+
+If \(J^*\ne\varnothing\), let \(j=\max J^*\). Restrict
+\(P_j\) to the least node in \(P_j\cap\bits{h'_j}\) and use
+the new label at that node below \(j\). When \(\beta\le a\)
+we have \(P_j\subseteq D_j\). By alignment in \(A\) the
+comparison label at \(j\) is \(D\res j\). Hence the part
+just chosen restores \(D\) on \([n,j)\), by the anchor
+convention or by (i). Retain the interval \((j,\beta)\).
+
+If \(J^*=\varnothing\), retain \([c,\beta)\). In the case
+\(\beta\le a\) complete the prefix below \(c\) by
+Lemma~\ref{pure}(i). In detail, use \(D\) down to the last
+cut \(j\in[n,c)\), if any, restrict \(D_j\) at its least
+node of the new height, and put the new label at that node
+below \(j\). If there is no such cut, use \(D\) down to
+\(n\) and the current anchor below \(n\). In the cases without
+a comparison with \(D\), use the current anchor below \(c\).
+
+On the retained interval, replace \(P_i\) at each cut by its
+restriction to the least node of length \(h'_i\) outside
+\(Z_i\), using the well-order fixed in Section~\ref{frames}.
+At every retained successor \(i\), use \(P_i^{(1)}\).
+All the boundary certificates hold as in Lemma~\ref{pure}.
+
+We verify \eqref{align}. At a retained cut \(i\) the chosen
+input is neither zero nor designated. In the case with \(D\),
+the two old labels truncate to \(P\res i,D\res i\), and
+their least cutoff is still \(c\), by Lemma~\ref{pure}.
+In the other cases every retained cut uses the same fixed
+cutoff. If \(J^*\) is nonempty, its maximum lies below \(i\)
+and is unchanged on truncation. All choices of nodes in the
+common part, including the choice below \(c\) in the case
+\(J^*=\varnothing\), agree since they use the same trees,
+heights and well-orders. Thus the prefix computed at \(i\)
+is exactly the restriction of the new label at \(\beta\).
+In the part filled by a lower label, alignment holds by
+induction. Eventual descent from \(P\) follows from the
+retained interval, and restoration from \(D\), when required,
+holds on all of \([n,\beta)\).
+
+The rule uses only the previous test outcomes and the two
+current tests. If \(s\) has the same preceding outcomes as a
+designated input, both have the same preceding label \(P\).
+At all sufficiently late successor indices the label at \(s\)
+uses \(P_i^{(1)}\), whose stem is incompatible with the one
+at the designated input by (iii). Since successor indices are
+unbounded below \(\beta\), the separation requirement holds.
+This completes the definition on every admissible tuple.
+
+\smallskip
+\noindent\emph{Verification in the generic extension.}
+The result through \(b\) is a strengthening of the restriction
+of \(B_\infty\). Lift it through any remaining support of
+\(B_\infty\), obtaining \(C\le B_\infty\). For a residual
+generic containing \(C\), the comparisons
+\(B_\infty\preceq_n B_j\) imply that the generic contains all
+the earlier decisions. The terms therefore give the intended
+values. Induct on the cuts \(i\in(n,b]\). Given the earlier
+designations, \eqref{localinput} and the values at the retained
+indices give precisely \(R\res i\). The comparison with \(p\)
+proves (i) of the designation rule. The calculation following
+\eqref{design} proves (ii) and the first part of (iii).
+For the rest of (iii) use the incompatible restrictions with
+\(l=0,1\) at all sufficiently late successor indices.
+Thus \(e_i\) is designated. In particular \((C,b)\) is
+selected and \(C\) forces \(w(C,b)\) to be the restriction
+of \(R\) to \([n,\Lambda)\), which is below \(p\).
+\end{proof}
+
+\section{Distributivity of the tails}\label{joint}
+
+Fix a successor \(n>0\) and work in \(K_n\). Consider pairs
+\((q,\dot w)\) such that \(q\in\mathbb R_n\) and
+\(q\Vdash_n\dot w\in\Ptail^n\). An extension of this pair
+is a pair \((q',\dot w')\) such that
+\[
+            q'\le q,\qquad q'\Vdash_n\dot w'\le\dot w .
+\]
+We shall also use the weaker comparison in which \(q'\preceq_n q\)
+replaces \(q'\le q\). This implies the separative inequality
+in the first coordinate, so the forced comparisons in the
+second coordinate compose. A selected pair is a pair
+\((A,\dot w(A,a))\) as in Section~\ref{active}. We include
+\(a\) and the choice between the two cases in the definition
+of selection as part of its data.
+
+\begin{lemma}[Joint lower bounds]\label{jointbound}
+Starting with any pair, one can construct selected pairs
+\((A_j,\dot w_j)\) for \(j<\kappa_n\) as follows.
+The initial selected pair extends the given pair. For each
+\(j\), after any prescribed extension of
+\((A_j,\dot w_j)\), the next selected pair extends that
+extension. At each nonzero limit \(\xi<\kappa_n\) the selected
+pair may be chosen to satisfy, for all \(j<\xi\),
+\[
+         A_\xi\preceq_n A_j,\qquad
+         A_\xi\Vdash_n\dot w_\xi\le\dot w_j .
+\]
+In particular, one can take a lower bound in this sense after
+any number of steps \(<\kappa_n\). No lower bound at
+\(\kappa_n\) is asserted.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{activate} at the initial stage and at successors.
+Let \(b_j\) be the selected cut at stage \(j\), so that
+\(\dot w_j=\dot w(A_j,b_j)\), and let \(d_j\) be the last
+index of the support of \(A_j\). Take \(b_{j+1}\) above \(d_j\)
+and above the support of the intervening preparation condition.
+Define \(I_j\) to consist of the cuts in \((n,b_j]\).
+We maintain the comparisons of Lemma~\ref{mixed} with strict
+increase of heights and restoration from \(n\) on \(I_j\)
+in every comparison with \(A_j\). At successors this follows
+from Lemma~\ref{activate}(i) and transitivity.
+
+Suppose \(\xi<\kappa_n\) is a nonzero limit. Let
+\(b_*=\sup_{j<\xi}b_j\). In the set case \(b_*<\Lambda\)
+by regularity of \(\Lambda\) in \(K_n\). In the class case
+the sequence up to \(\xi\) is a set. We have
+\begin{equation}\label{topbounds}
+ b_j\le d_j<b_{j+1}<b_* \quad (j<\xi),\qquad
+ b_*=\sup_{j<\xi} b_j=\sup_{j<\xi}d_j.
+\end{equation}
+In particular \(b_*\) is a new cut. No earlier condition has
+an entry there, even outside its interval of restoration.
+
+Each cut above \(n\) in the union of the supports belongs to
+all sufficiently late \(I_j\). The successor forcings above
+\(n\) are closed for this length, even if the first step
+includes club shooting. Apply Lemma~\ref{mixed} with \(k=n\)
+and tree comparisons starting at \(n\). In the choice of
+\(r\in G_n\) in that lemma include names for the selected cuts,
+the support bounds and the cases defining \(\dot w_j\).
+Take \(r\) deciding \(b_*\) and forcing \eqref{topbounds}
+and the hypotheses of the lemma. When deciding an individual
+\(A_j\) to witness a comparison, decide also \(b_j\) and its
+case. At each cut \(i\in(n,b_*)\), start the intersection at
+the first \(j\) with \(i\in I_j\). Any earlier appearances
+of \(i\) in the supports are accounted for by end extension
+of the histories.
+
+It remains to choose the initial label at \(b_*\) on input
+\(\langle1\rangle\). We want this label, on \([n,b_*)\),
+to be the rectangle \(D\) given by
+\[
+                  D_i=\bigcap_{\substack{j<\xi\\ i\le b_j}}
+                                  (w_j)_i .
+\]
+We first describe its term. At \(b_*\) use antichain names
+over \(\Sprep_n\) for the triples consisting of \(b_j\),
+the restriction of \(A_j\) through \(b_j\) and its case.
+There are at most \(\kappa_n\) possible values per triple.
+Each restriction has hereditary size at most \(\theta_{b_*}\)
+and \(|\xi|\le\kappa_n<\theta_{b_*}\). All these names
+therefore fit in one term at \(b_*\).
+
+From a triple one obtains the designated input at \(b_j\)
+or the string \(\langle1\rangle\), as appropriate. The term
+for \(A_j\) at \(b_j\) is a lower term, so its value gives
+\(w_j\) below \(b_j\). The tree at \(b_j\) is the full tree
+restricted to that input. This supplies the entire expression
+for \(D\). Complete the proposed label below \(n\) by the
+current anchor. If any value is undefined or the resulting
+label fails the rectangle or alignment requirements, use the
+anchor for the entire label. Use the full rectangle at height
+zero and the anchor at height one on the zero input.
+This defines a condition \(A_\xi\) through \(b_*\), with
+\(b_\xi=b_*\). The definition at the new cut leaves untouched
+the comparisons in Lemma~\ref{mixed}.
+
+To verify the choice on the generic tuple, observe that
+\(A_\xi\preceq_n A_j\) for every \(j<\xi\). Consequently
+\(A_\xi\) forces that all the earlier comparisons of rectangles
+hold. Each intersection defining \(D_i\) is decreasing. If
+\(i=b_j\) at some stage the certificate there is empty.
+Thereafter the certificates are compatible by descent of the
+next tree. Lemma~\ref{locallemma}(i) gives a condition with
+the union of those certificates. At every cut \(i\in(n,b_*)\),
+from the first \(j\) with \(i\in I_j\) onwards, the restriction
+of \(w_j\) to \([n,i)\) agrees with its last \(A_j^i\)-label
+there. Lemma~\ref{intersect} gives the required equality at
+the intersection. Thus \(D\) passes the tests and is the
+chosen label on \([n,b_*)\). It follows that
+\(A_\xi\Vdash_n\dot w(A_\xi,b_*)\le\dot w_j\) for every
+\(j<\xi\). Above the old supports only the new top tree at
+\(b_*\) is nontrivial.
+
+If one needs a genuine extension of one fixed initial
+preparation condition, one may include it in the requirements
+on the lower prefix as in Lemma~\ref{activate}. Alternatively,
+take a common strengthening at the end, retaining the name
+of the final rectangle. All the choices of witnesses at
+successors and proper limits use fixed formulas over \(K_n\).
+The well-order definable there from \(G_n\) therefore suffices
+for a recursion of length \(\kappa_n\).
+\end{proof}
+
+\begin{prop}\label{jointdense}
+In \(K\), for \(n>0\) a successor, the intersection of fewer
+than \(\kappa_n\) dense open subclasses of \(\Ptail^n\) is
+dense. In the class case we take uniformly definable families
+with set parameters. The following requirements are also dense.
+\begin{enumerate}
+\item At a specified cut \(i>n\) the stem at \(i\) extends
+a designation of height above any prescribed \(\alpha<\kappa_i\).
+\item At all cuts above \(n\) through any prescribed bound the
+stems are simultaneously nonzero.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Work over \(K_n\). Let \(q\in\mathbb R_n\) force that
+\(\langle\dot D_j\mid j<\xi\rangle\) is such a family of
+dense open classes, where \(\xi<\kappa_n\), and that
+\(\dot p\in\Ptail^n\). In the class case the notation refers
+to a fixed formula and names for its parameters. Apply
+Lemma~\ref{jointbound} starting with \((q,\dot p)\). At stage
+\(j<\xi\) use the forcing theorem for \(\mathbb R_n\) to
+choose an extension \((q_j,\dot v_j)\) of the current pair
+such that \(q_j\Vdash_n\dot v_j\in\dot D_j\).
+The last pair, using the limit construction if necessary,
+forces that its rectangle is below \(\dot p\) and belongs
+to every \(\dot D_j\), by openness. We may strengthen its
+first coordinate below \(q\). This proves the assertion by
+density in the residual preparation. For (i) and (ii) a single
+application of Lemma~\ref{activate} suffices.
+\end{proof}
+
+We shall use (ii) in Section~\ref{end} to recover the first
+nonzero positions of the paths at a bounded set of cuts from
+one condition of \(K\). Notice that the lower bound in
+Lemma~\ref{jointbound} involves a choice of the level at
+\(b_*\) in the preparation. Thus the lemma gives no strategy
+for obtaining lower bounds in a fixed quotient after the
+preparation generic has been chosen. We return to this
+distinction in Appendix~\ref{checks}.
+
+\section{Reducing dense classes to sets}\label{classcase}
+
+This section is needed only for \(\Lambda=\Ord\). Use the
+classes first-order definable over \(K\) with set parameters,
+including the preparation predicate if desired. The reduction to set-sized predense families
+uses the forcing theorem for the preparation alone.
+
+\subsection{A fixed set of prefixes}
+
+Fix \(n<m=k+1\) and put \(\lambda=\kappa_m\). Let \(A\) be
+the set of possible prefixes on \([n,m)\) from the prepared
+tables, satisfying all internal requirements. At \(k\) require
+a tree from the table but leave the boundary test open. There
+are at most \(\lambda\) such prefixes. Indeed, through a cut
+endpoint \(b\) the number of lists on \([0,b)\) is at most
+\(\prod_{i<b}\kappa_{i+1}\le 2^{\theta_b}=\kappa_b\).
+At a successor append one entry with at most \(\kappa_{i+1}\)
+possibilities at \(i\). Thus the part strictly below \(k\)
+has at most \(\kappa_k\) possibilities. The set \(A\) and all
+its requirements are the same in \(K_m\) and \(K\), by the
+fixed tables and \eqref{fullagree}. In particular the lower
+histories for the public tests are all available by stage \(m\).
+
+For \(y\in\bits{\lambda}\) let
+\[
+       R(y)=\{a\in A:\ a_k\in\Q_k(y)\},
+\]
+where \(\Q_k\) denotes the local order at \(k\). Use tree
+inclusion. If \(y\in K_m\) then \(R(y)\) is \(\lambda\)-cc
+in \(K_m\). For \(\lambda\) purportedly incompatible prefixes,
+thin to \(\lambda\) with identical part below \(k\). Two last
+trees have a common stronger tree in \(\Q_k(y)\) by
+Lemma~\ref{locallemma}, applied with \(B=M=K_m\) and the
+fixed diamond. Append it to that same earlier part. Its longer
+stem preserves any witness at \(k\) and any adjacent predecessor
+certificate. This proves compatibility.
+
+For \(v\in\Ptail^m\), a prefix \(a\) is \emph{attachable}
+if \(\stem(v_m)\) extends a certificate for \(a_k\). Write
+\(a*v\) for the resulting rectangle. Attachability persists
+under tail strengthening.
+
+\subsection{Stopping the choice of witnesses}
+
+\begin{lemma}\label{stop}
+Let \(p\in\Ptail^n\), and let \(D_j\), \(j<\mu<\lambda\),
+be a uniform family of dense subclasses below \(p\). Then there
+are a tail \(w\le p\res[m,\Ord)\) and a set sequence
+\(\seq{d_j:j<\mu}\), \(d_j\subseteq D_j\), such that
+\begin{enumerate}
+\item each \(d_j\) is predense below
+\(p'=(p\res[n,m))*w\),
+\item \(w\) extends the tail of every witness in every \(d_j\).
+\end{enumerate}
+The bound \(m\) has no dependence on the support of \(p\).
+\end{lemma}
+
+\begin{proof}
+Work in \(K_m\) with the residual preparation, using names for
+the parameters and the defining formula of the classes.
+Start below any residual condition forcing the assumptions.
+Refine to decide \(\bar a=p\res[n,m)\) in \(A\), and start
+a run of Lemma~\ref{jointbound} with the tail of \(p\).
+Keep, for each \(j\), the earlier witness names in \(D_j\)
+and their prefixes decided in \(A\). The current tail will
+always extend every recorded witness tail.
+
+At stage \(\alpha<\lambda\), with current pair
+\((s,\dot w)\), ask whether there exist \(j<\mu\), a further
+pair \((s',\dot v)\) and \(a\in A\) such that \(s'\) forces
+both of the following.
+\begin{enumerate}
+\item \(a\le\bar a\) and \(a\) is attachable to \(\dot v\).
+\item For each earlier prefix \(a'\) recorded for \(j\), no
+extension \(v'\le\dot v\) has an attachable \(c\le a,a'\).
+\end{enumerate}
+These statements quantify over sets of the prepared universe
+using the definition of the rectangle order. If the test
+succeeds, choose a name for \(q\in D_j\) below \(a*\dot v\)
+on a stronger preparation condition, and decide its prefix
+\(a_\alpha\in A\) and one certificate witnessing its attachment.
+Record the index, prefix and witness name.
+Use the tail of \(q\) for the next move, strengthened to
+decide a string \(u_\alpha\) of length at least \(\alpha+1\)
+in the stem at \(m\), extending this certificate. Such strings
+and certificates of length \(<\lambda\)
+belong to \(K_m\) by \eqref{fullagree}, so one can decide a
+particular one. Apply the selected response. Use the joint
+lower bound at each proper limit.
+
+Suppose the process never stops. By the set recursion in
+\(K_m\), the compatible strings give
+\[
+            y=\bigcup_{\alpha<\lambda}u_\alpha
+                      \in\bits{\lambda}\cap K_m .
+\]
+Every recorded prefix belongs to \(R(y)\), as its decided
+certificate is extended by \(y\). By regularity some \(j\)
+has \(\lambda\) records. They are pairwise incompatible in
+\(R(y)\). Otherwise a common stronger \(c\) with a certificate
+along \(y\) would already be attachable at one sufficiently
+late stage, when the decided string covers this certificate.
+That stage forces a tail below the test tail for the later
+of the two records. It therefore contradicts the second test
+there. This uses a single later stage. It requires no lower
+bound for the full run of length \(\lambda\). The result
+contradicts the chain condition just proved in \(K_m\).
+
+At the stopping stage the current tail and the recorded
+sets of witnesses force the asserted conclusions. To see
+predensity, if some preparation extension forced a rectangle
+below \(p'\) incompatible with all the witnesses for one \(j\),
+decide its index and its prefix. Its tail is below all recorded
+tails. Any further tail admitting a common attachable prefix
+with a witness would give compatibility. Thus this offending
+prefix and tail would have passed the continuation test.
+The witness names form a set in \(K_m\), and their evaluations
+form a set in \(K\). Since this construction is available
+below any initial preparation condition forcing the assumptions,
+the conclusion follows in \(K\).
+\end{proof}
+
+Taking \(m\) sufficiently large for each family proves pretameness
+of every \(\Ptail^n\).
+
+\subsection{An explicit forcing relation}\label{formal}
+
+We give a direct proof of the part of the forcing theorem needed
+here. In particular, no forcing relation for \(\Ptail^n\) entered
+the proof of Lemma~\ref{stop}. The following calculation makes
+it possible to work throughout with set recursions.
+
+\begin{lemma}\label{localatomic}
+For fixed \(n\), forcing of atomic assertions between set names
+for \(\Ptail^n\) is first-order definable, uniformly in \(n\).
+For any such assertion there are a successor \(b>n\) and a set
+\(D\) of prefixes on \([n,b)\) such that a condition \(p\)
+forces the assertion precisely when \(p\res[n,b)\in D\).
+\end{lemma}
+
+\begin{proof}
+For \(b=k+1>n\) let \(A_b\) be the set \(A\) of the first
+subsection with \(m=b\). It consists exactly of the possible
+prefixes. To realize one, take a certificate for its last tree,
+restrict the full tree at \(b\) to that certificate, and use
+tops thereafter.
+
+Consider predicates on conditions represented by pairs
+\((b,D)\) with \(D\subseteq A_b\) as in the statement. They
+include \(p\le s\) for any fixed condition \(s\), by taking
+\(b\) above its support. They are closed under complementation
+and set-indexed Boolean combinations. For a set of codes, raise
+their bounds to one common successor and take inverse images
+under restriction.
+
+The essential operation is
+\[
+              E\varphi(p)\quad\Longleftrightarrow\quad
+                         \exists q\le p\ \varphi(q).
+\]
+Suppose \(\varphi\) is represented by \((b,D)\), \(b=k+1\).
+Then \(E\varphi(p)\) is equivalent to
+\[
+     \exists a\in D\ \bigl(a\le p\res[n,b)\ \wedge\
+       \exists s\in p_b\ (s\text{ certifies }a_k)\bigr).
+\]
+Here a string certifies a tree if it extends a certificate for
+that tree. In the forward direction use \(a=q\res[n,b)\)
+and \(s=\stem(q_b)\). Conversely, attach \(a\) to the tail
+of \(p\) by restricting \(p_b\) to \(s\). This preserves the
+certificate for the tree at \(b\), and at every cut above \(b\)
+the modification is bounded. Thus the larger bound \(b+1\)
+suffices. The same argument at a limit boundary uses a node
+deciding a public witness there, although successor bounds alone
+suffice for the recursion.
+
+Use the atomic clauses
+\[
+\begin{aligned}
+ p\Vdash\sigma\subseteq\tau
+   &\ \Longleftrightarrow\
+     \forall(\pi,s)\in\sigma\ \forall q\le p,s\
+                  (q\Vdash\pi\in\tau),\\
+ p\Vdash\sigma\in\tau
+   &\ \Longleftrightarrow\
+     \forall q\le p\ \exists r\le q\
+       \exists(\pi,s)\in\tau\ (r\le s\ \wedge\
+                            r\Vdash\sigma=\pi),
+\end{aligned}
+\]
+with equality given by the two inclusions. On the right the
+unordered pair of name ranks, written in decreasing order, has
+decreased lexicographically after expanding equality. Every
+operation in these clauses has just been given on set codes.
+Run the recursion on the set of pairs of subnames of the two
+initial names, including the initial names themselves. Fixed
+choices of bounds, for instance the successor of the supremum
+when taking a common bound, give a first-order definition.
+The clauses hold for the resulting predicates by construction.
+\end{proof}
+
+\begin{prop}\label{preserve}
+For each of the preparation and the rectangle orders, forcing is
+definable for each fixed first-order formula with specified class
+predicates, and the truth lemma holds. The generic extensions
+satisfy the axioms of \(\ZFC\) except possibly Power Set,
+including Separation and Collection for formulas of the
+expanded language.
+\end{prop}
+
+\begin{proof}
+For the preparation use the atomic relation of Section~\ref{passage},
+and for the rectangle orders use Lemma~\ref{localatomic}.
+For a specified class name in the right argument of membership
+use the displayed membership clause, now quantifying over the
+defining formula of the class name. Equality on the right
+still concerns set names. The ground and generic predicates
+are examples, represented respectively by the checked sets
+at the top and by the pairs \((\check p,p)\). Use conjunction and the clauses
+\[
+\begin{aligned}
+ p\Vdash\neg\varphi
+       &\ \Longleftrightarrow\
+          \text{no } q\le p\text{ forces }\varphi,\\
+ p\Vdash\exists u\,\varphi(u)
+       &\ \Longleftrightarrow\
+         \forall q\le p\ \exists r\le q\ \exists\sigma\
+                             (r\Vdash\varphi(\sigma)),
+\end{aligned}
+\]
+where \(\sigma\) ranges over set names. This is a finite
+induction for each fixed formula.
+
+For completeness, the atomic clauses are monotone and each
+is equivalent to density of its own forcing conditions below
+the given condition. For inclusion use the density assertion
+for membership of the smaller names. For membership this is the
+density clause itself. The truth lemma follows by induction on
+the same rank pairs. A forced membership gives an actual pair
+by genericity and the induction hypothesis for equality.
+Conversely, such a pair and a condition forcing the equality
+give a common refinement in the filter forcing membership.
+Forced inclusion similarly gives inclusion of the values.
+If no member of the filter forces inclusion, a dense decision
+gives one below which no extension forces it. Densely below
+that condition there are a pair \((\pi,s)\) of the first name
+and a refinement below \(s\) with no extension forcing
+\(\pi\) into the second name. This follows from the inclusion
+clause and the density assertion for membership. Genericity
+and induction then witness failure of actual inclusion.
+This proves the equivalence for equality as well. The class
+membership clause and the finite formula induction give the
+remaining cases.
+
+We recall the preservation argument, cf.~\cite{HKS}. For
+Separation on a set name \(\sigma\), take, for each possible
+element name, the dense class deciding both its membership in
+\(\sigma\) and the defining formula. Below a common stronger
+condition, the set reductions supplied by pretameness give
+a name for the desired subset by retaining the positive
+decisions. For Collection below a condition forcing totality,
+use the dense classes forcing either nonmembership or an
+instance with a witness name. Choose one witness name for each
+positive member of each reduction. These names give a collecting
+set. Both constructions work densely. Pairing uses names at the top. For the union of the value
+of a name, first put all possible element names of its element
+names at the top. The resulting set contains the desired union,
+which exists by Separation. This avoids using the class of all
+common refinements as part of a name. Transitivity gives
+Foundation and Extensionality, and the check names include
+the ground sets. There are no new ordinals since the rank
+of a value is bounded by the rank of its name. A well-order
+of the possible element names induces a well-order of each
+evaluated set by least representatives, giving Choice. Here
+the evaluation on any one set name is available by set
+recursion with the generic predicate, using the Separation
+and Collection just established.
+\end{proof}
+
+Only these last preservation and truth arguments are needed for
+the application in Section~\ref{passage}. In particular the argument
+for the preparation precedes any use of the rectangle orders.
+In the set version all forcing relations and set axioms are
+available by the ordinary forcing theorem.
+
+\subsection{Power Set for the rectangle orders}
+
+Let \(F_n\) be generic for \(\Ptail^n\), and set \(U_n=K[F_n]\).
+Given an ordinal \(\mu\), choose one successor \(m>n\) with
+\(\mu<\kappa_m\). Use the set \(A\) of prefixes above, fixed
+for every starting condition and every name. In \(U_n\) form
+by Separation
+\[
+          J=\{a\in A:\exists v\in F_n\
+                              (v\res[n,m)\le a)\}.
+\]
+If \(Y\subseteq\mu\) in \(U_n\), apply Lemma~\ref{stop}
+to the \(\mu\) dense classes deciding the bits of a name for
+\(Y\). The reductions can be made below any condition, so
+take one with \(p'\in F_n\). For each of its witnesses \(q\),
+\[
+             q\in F_n\quad\Longleftrightarrow\quad
+                          q\res[n,m)\in J .
+\]
+For the reverse implication use a common refinement in the
+filter of \(p'\) and a member witnessing the prefix inequality.
+Its tail is below that of \(q\), by the second assertion of
+Lemma~\ref{stop}. Predensity gives a witness in the filter
+for every bit. Recording the prefixes of the positive
+witnesses in \(B\in\Pow(\mu\times A)^K\), we have
+\[
+          Y=\{j<\mu:\exists a\in J\ ((j,a)\in B)\}.
+\]
+Conversely each old \(B\) gives a subset of \(\mu\) by this
+formula. Replacement on the single old power set therefore
+supplies the full power set of \(\mu\). Well-ordering gives
+Power Set for arbitrary sets. Thus \(U_n\models\ZFC\).
+
+\subsection{Uniform interpretation of the projected models}
+
+In \(U_0\) the relation \(z\in U_i\) is definable uniformly in
+the ordinal \(i\) from the ground and generic predicates.
+Indeed membership in the projected filter is tested by padding
+a tail condition with top trees. For any old set name, intersect
+the set of conditions appearing in its transitive closure with
+that projected filter, and evaluate by set recursion. The range
+of these evaluations for the old \(\Ptail^i\)-names is precisely
+\(U_i\). This supplies the uniform class needed in
+Lemma~\ref{reduction}. The same argument interprets the
+bounded preparation extensions. In particular it gives
+Separation and Collection in the top extension for formulas
+using the projected models with variable index.
+
+\section{Factoring the extensions and computing intersections}\label{tower}
+
+Both implementations are now treated together. Let \(F_0\) be
+\(\Ptail^0\)-generic over \(K\). Write \(F_n\) for the upward
+closure of the projected filter on \(\Ptail^n\), and let
+\(U_n=K[F_n]\). Each is a generic extension by the lifting
+property. In the class version the ground projections and the
+generic predicates are classes as in Section~\ref{formal}. Given a
+tail condition, its membership in \(F_n\) is equivalent to
+membership of its padding by tops in \(F_0\). For each \(i\)
+let \(x_i\) be the union of the stems at \(i\) in \(F_i\).
+It is a path of length \(\kappa_i\), with all proper initial
+segments in \(K\), by arbitrarily long basic restrictions.
+
+\subsection{The quotients are sets}\label{quotients}
+
+For \(n<m\) work in \(U_m\). Define \(\Ptail^n_m\) to be the
+set of \(K\)-prefixes on \([n,m)\) obeying the internal
+certificate and public witness rules, with this additional
+endpoint test.
+\begin{enumerate}
+\item If \(m=k+1\), the last tree is certified by a prefix
+of \(x_m\).
+\item If \(m\) is a cut, some \(r^m_h(x_m\res h)\) eventually
+extends the prefix below \(m\).
+\end{enumerate}
+The order is coordinatewise inclusion. All the alphabet and
+level data used in the test are sets in \(K\). There are at
+most \(\kappa_m\) prefixes by the count
+\(\prod_{i<b}\kappa_{i+1}\le 2^{\theta_b}=\kappa_b\) at a cut
+\(b\), and by appending a tree with at most \(\kappa_{i+1}\)
+choices at a successor \(i+1\). The endpoint test says precisely
+that the prefix can be attached to some member of \(F_m\).
+In the cut case first choose the witnessing height and then
+use a sufficiently long stem in the filter.
+
+\begin{lemma}\label{setquotients}
+The upward closure \(H^n_m\) of the prefixes of \(F_n\) in
+\(\Ptail^n_m\) is generic over \(U_m\), and
+\(U_n=U_m[H^n_m]\). In particular
+\(\Ptail^i_{i+1}=\Q_i(x_{i+1})\).
+\end{lemma}
+
+\begin{proof}
+Let a name for a dense subset of the prefix order be given
+with \(t\in F_m\) forcing density. Below a rectangle projecting
+below \(t\), its projection forces that the current prefix
+passes the endpoint test. Strengthen the projection to force
+a specific old prefix below this one into the named dense set.
+This is a selection from a ground set. Strengthen further to
+choose the certifying length or witnessing height, then by
+basic restriction to decide the required part of \(x_m\).
+The prefix is now attachable. Indeed with the length fixed
+the test uses only the decided string and ground data.
+Grafting gives the required dense subclass below the projection
+requirement, definable from the name and \(t\). Hence the
+prefix filter meets the dense set.
+
+For \(p\in\Ptail^n\),
+\begin{equation}\label{member}
+       p\in F_n\quad\Longleftrightarrow\quad
+       p\res[m,\Lambda)\in F_m\ \text{ and }\
+       p\res[n,m)\in H^n_m .
+\end{equation}
+For the reverse implication take a common refinement in
+\(F_n\) of two members witnessing the separate inequalities.
+Clearly \(U_m\subseteq U_n\) by projection and \(H^n_m\in U_n\)
+by Separation. For the reverse containment, for any single
+ground set name collect the set of tail conditions occurring
+in it and its subnames. Its intersection with \(F_m\) is a
+set in \(U_m\). This and \(H^n_m\) suffice by \eqref{member}
+to evaluate the name by set recursion. This proves the
+extension assertion even for class-sized tails.
+\end{proof}
+
+For \(n<i<m\) the corresponding projection from \(\Ptail^n_m\)
+to \(\Ptail^i_m\) is again literal restriction. Lift any tail
+strengthening by keeping the earlier part. The endpoint condition
+at \(m\) survives changes on a bounded initial interval, and
+the boundary at \(i\) uses stem extension. Its projected filter
+is \(H^i_m\). Factoring further over it gives the same earlier
+filter \(H^n_i\), either by \eqref{member} or the attachment
+test with the decided part of \(x_i\).
+
+\subsection{Short sequences, chain conditions and stationarity}
+
+\begin{prop}\label{preservetower}
+For each \(n\), \(U_n\) agrees with \(K\) on ordinal sequences
+of length \(<\kappa_n\). At a successor \(m>n\), the quotient
+\(\Ptail^n_m\) is \(\kappa_m\)-cc in \(U_m\). Each
+\(\kappa_i\) remains regular in \(U_0\), and the stationarity
+tests of the preparation have the same outcomes in \(K\) and \(U_0\).
+\end{prop}
+
+\begin{proof}
+For successor \(n>0\), Proposition~\ref{jointdense} gives
+\begin{equation}\label{short}
+       ({}^{<\kappa_n}\Ord)^{U_n}
+                    =({}^{<\kappa_n}\Ord)^K .
+\end{equation}
+Apply the dense open intersection assertion to the requirements
+deciding each term of a name for a short ordinal sequence.
+For a cut \(n\) first use the assertion at \(n+1\).
+All sequences of length \(\le\kappa_n\) over the old alphabet
+in \(U_{n+1}\) belong to \(K\). In particular the closure
+clause of Lemma~\ref{locallemma} applies to the one-step
+quotient \(\Q_n(x_{n+1})\) over \(U_{n+1}\), without using
+any chain condition at that step. This proves \eqref{short}
+at \(n\) too. At zero the assertion is immediate.
+
+For each \(i\), take \(B=K_{i+1}\), \(M=U_{i+1}\) in
+Lemma~\ref{locallemma}. They agree on ordinal sequences of
+length \(\le\kappa_i\) by \eqref{fullagree} and \eqref{short}.
+The fixed diamond at \(\kappa_{i+1}\) in \(B\) remains a
+diamond in \(U_{i+2}\) since these models agree on subsets
+of \(\kappa_{i+1}\). The step down to \(U_{i+1}\) is
+\(<\kappa_{i+1}\)-closed by the same closure argument.
+Thus the diamond is still available by Section~\ref{preparation}.
+The local lemma applies in full. In particular
+\begin{equation}\label{localhod}
+    \HOD^{U_i}\subseteq U_{i+1},\qquad
+    x_i\in U_i\setminus U_{i+1}.
+\end{equation}
+
+If \(m=k+1>n\), the forcing \(\Ptail^n_m\) is
+\(\kappa_m\)-cc in \(U_m\). Indeed the part below \(k\)
+has at most \(\kappa_k\) possibilities from the old alphabet.
+Thin a purported antichain of size \(\kappa_m\) to the same
+earlier part, then use the chain condition for
+\(\Q_k(x_m)\). Appending a common stronger last tree preserves
+the requirements at \(k\) and below. The cardinal \(\kappa_m\)
+is regular in \(U_m\) by \eqref{short}. This also proves
+that it remains regular in \(U_0\).
+
+For a coding cardinal \(\lambda=\kappa_{b+2}\), \(U_{b+3}\)
+has the same subsets of \(\lambda\) as \(K\). The next step
+to \(U_{b+2}\) is \(<\lambda\)-closed, and from there down to
+\(U_0\) the entire forcing is \(\lambda\)-cc. Hence all
+the old stationarity tests at this cardinal have precisely the
+values they had in \(K\).
+
+\smallskip
+\noindent\emph{Regularity at a cut.}
+For a cut \(m\) put \(\theta=\theta_m,\ \rho=\kappa_m\).
+Take \(n'<m\) with \(\cf m<\kappa_{n'}\), and choose in
+\(K\) a cofinal sequence of \(j<m\) above \(n'\) of length
+\(\cf m\). Suppose \(f:\theta\to\rho\) in \(U_{n'}\).
+For each such \(j\) use the \(\kappa_{j+1}\)-cc quotient
+over \(U_{j+1}\) to cover the values of
+\(f\res\kappa_j\) by a list of fewer than \(\kappa_{j+1}\)
+ordinals below \(\rho\) in \(U_{j+1}\), taking the possible
+values on deciding antichains. This list belongs to \(K\)
+by \eqref{short}, so the segment is bounded in \(\rho\).
+The list of the suprema of the actual segments in \(U_{n'}\)
+belongs to \(K\) by \eqref{short} at \(n'\). Hence \(f\)
+is bounded. The earlier regular cardinals remain cardinals
+by induction, so \(\theta\) remains a cardinal. The quotient
+from \(U_{n'}\) to \(U_0\) has size at most \(\kappa_{n'}\)
+and preserves regularity of \(\rho\). This proves preservation
+of all the indicated regular cardinals, and hence of the
+intervening limit cardinals as well.
+\end{proof}
+
+\subsection{Bounded names and cardinal arithmetic}
+
+If \(m>n\) is a successor and \(\mu<\kappa_m\), every
+subset of \(\mu\) in \(U_n\) has a decision record in \(K\)
+over the quotient \(\Ptail^n_m\). Indeed take, in \(U_m\),
+antichains deciding each membership question for a name.
+Together they use fewer than \(\kappa_m\) entries by regularity
+and the chain condition. List the positive decisions as pairs
+of indices and old rectangles. Via an old enumeration of the
+prefix alphabet this list is coded by an ordinal sequence of
+length \(<\kappa_m\), hence is in \(K\) by \eqref{short}.
+One only needs the actual conditions in the record. The
+full quotient order may itself depend on \(x_m\).
+
+\begin{prop}\label{towergch}
+All the \(U_i\) satisfy \(\GCH\) below \(\Lambda\).
+In the set version \(\Lambda\) remains inaccessible.
+\end{prop}
+
+\begin{proof}
+The cardinals below \(\Lambda\) are the same in \(K\) and
+\(U_0\), so it suffices to prove the upper bounds in \(U_0\).
+At a regular \(\tau=\kappa_j\) take \(m=j+1\). For any
+\(n\le j\) the preceding argument represents every subset
+of \(\tau\) in \(U_n\) by an old record of length at most
+\(\tau\) on an alphabet of size at most \(\tau^+\).
+In \(K\) there are at most
+\((\tau^+)^\tau=\tau^+\) such records. Each determines
+at most one subset for the actual prefix filter. Taking
+\(n=0\) proves the assertion at \(\tau\).
+
+At a singular \(\theta=\theta_b\), work first in \(U_n\)
+for \(n<b\) with \(\mu=\cf^K b<\kappa_n\). In \(K\) fix
+a cofinal list \(j_\nu\) in \([n,b)\), \(\nu<\mu\), and
+enumerate the record sets for the preceding calculation at
+\(\kappa_{j_\nu}\), each in length \(\kappa_{j_\nu+1}\).
+For \(Y\subseteq\theta\) in \(U_n\), choose for each \(\nu\)
+the first record giving \(Y\cap\kappa_{j_\nu}\). These
+choices form a set in \(U_n\). Indeed, for every recorded
+prefix one may test whether it is extended by the corresponding
+restriction of a member of \(H^n_b\). This agrees with the
+test by \(H^n_{j_\nu+1}\) for every valid record, and gives
+a uniform evaluation even on the remaining records.
+
+By \eqref{short} the list of indices belongs to \(K\).
+The number of possible lists there is at most
+\(\theta^\mu\le 2^\theta=\theta^+\), and each determines
+at most one \(Y\). Finally the forcing from \(U_n\) to \(U_0\)
+has size at most \(\kappa_n<\theta\). Its nice names for subsets
+of \(\theta\) number at most \(\theta^+\) in \(U_n\), as required.
+
+In the set version, given \(\mu<\Lambda\) choose a successor
+\(m\) with \(\mu<\kappa_m<\Lambda\). For any function from
+\(\mu\) to \(\Lambda\) in \(U_0\), the antichain argument
+gives a covering list of \(<\kappa_m\) possible values in
+\(U_m\), hence in \(K\). It is bounded in \(\Lambda\). This
+proves regularity, and the power set bounds give the strong
+limit property.
+\end{proof}
+
+In the set version take
+\[
+          K^*=V_\Lambda^K,\qquad X_i=V_\Lambda^{U_i}.
+\]
+In the class case put \(K^*=K\), \(X_i=U_i\). In both cases
+each \(X_i\) is a model of \(\ZFC\). In the set version the
+bounded quotients have rank below \(\Lambda\) and realize
+the corresponding extensions of the rank segments. For example,
+the names for sets of any given rank below \(\Lambda\) can
+be taken from the bounded rank hierarchy of names over the
+quotient, by induction on rank, using all pairs of conditions
+and possible earlier names forced to belong. These hierarchies
+have rank below \(\Lambda\). Likewise the isomorphisms on
+dense cones of the local forcing belong to the rank segment.
+Applying the cone argument \emph{inside} that segment gives
+in both versions
+\begin{equation}\label{internal}
+  X_n=X_m[H^n_m]\quad(n<m),\qquad
+  \HOD^{X_i}\subseteq X_{i+1}\subsetneq X_i .
+\end{equation}
+
+\subsection{Exact intersections at the cuts}
+
+\begin{lemma}\label{continuous}
+For every cut \(m\), \(U_m=\bigcap_{i<m}U_i\).
+Consequently \(X_m=\bigcap_{i<m}X_i\).
+\end{lemma}
+
+\begin{proof}
+Choose \(n<m\) with \(\mu=\cf^K m<\kappa_n\) and fix in \(K\)
+a cofinal increasing sequence of length \(\mu\) in \([n,m)\).
+In \(U_m\) use \(\mathcal B=\RO(\Ptail^n_m)\). For
+\(n\le i<m\) identify the complete subalgebra for the tail
+\(\Ptail^i_m\) with \(\mathcal B_i\). The least element of
+\(\mathcal B_i\) above a condition \(p\), denoted
+\(\pi_i(p)\), is represented by its literal tail. Indeed
+every strengthening of this tail lifts through \(p\). The
+subalgebras decrease with \(i\), so the projections increase.
+
+We claim \(\bigvee_{n\le i<m}\pi_i(p)=1\) for every \(p\).
+Given another \(q\), take a level of the history at \(m\)
+along \(x_m\) beyond the two endpoint witnesses. Its label
+\(D\) eventually extends both \(p\) and \(q\). It belongs to
+\(K\), since the relevant bounded part of \(x_m\) does.
+Take a sufficiently late successor \(c<m\) and use
+\[
+          (q\res[n,c))\ \cup\ (D\res[c,m)).
+\]
+This is a condition below \(q\). The predecessor certificate
+at \(c-1\) is valid by inclusion at \(c\), and any internal
+cut above \(c\) uses the public witness of the label, since
+the earlier change is bounded there. The endpoint is witnessed
+by \(D\) itself. This condition is below \(\pi_c(p)\), proving
+the claim by density. Any nonzero element of
+\(\bigcap_{n\le i<m}\mathcal B_i\) has some \(p\) below it,
+so bounds all the projections and is \(1\).
+
+We explain the passage from this algebra calculation to
+intersection of models. Let \(Y\subseteq\eta\) belong to all
+the \(U_i\) for \(i<m\). At each \(i=i_\nu\) of the cofinal
+sequence choose a Boolean name for \(Y\) from the tail
+subalgebra, represented by a function
+\(f_\nu:\eta\to\mathcal B_{i_\nu}\) in \(U_m\).
+The whole list can be chosen in \(U_n\). Use the least
+successful functions in a well-order in \(U_m\) of the set
+of all such candidates, testing values by the actual Boolean
+generic on \(\mathcal B\). The sequence of their ordinal
+indices has length \(\mu<\kappa_n\), hence belongs to \(K\)
+by \eqref{short}. Thus the list of functions is in \(U_m\).
+
+For each \(\zeta<\eta\) take in \(U_m\)
+\[
+       b_\zeta=\bigwedge_{\sigma<\mu}
+                     \bigvee_{\sigma\le\nu<\mu} f_\nu(\zeta).
+\]
+This is in every tail algebra, since any initial segment of
+the decreasing outer family can be discarded. Its value in
+the generic is the membership bit of \(\zeta\) in \(Y\),
+as the generic respects joins and meets of ground families.
+Since \(b_\zeta\) is zero or one, \(Y\in U_m\). For arbitrary
+sets use rank induction. If all the elements are in \(U_m\),
+code the subset of the appropriate \(U_m\)-rank by an old
+well-order and apply the ordinal-set result. This proves the
+lemma.
+\end{proof}
+
+The intersection of \emph{all} the \(X_i\) is \(K^*\). Indeed
+for a common subset of an ordinal \(\eta\) take \(i\) with
+\(\eta<\kappa_i\) and use \eqref{short}. The same rank
+induction suffices for arbitrary sets.
+
+\section{Recovery and the classification of grounds}\label{end}
+
+\subsection{Passage through a limit}
+
+Fix \(n<m\), with \(m\) a cut. If \(D=r_h^m(x_m\res h)\),
+then the actual paths \(x_j\) belong to \([D_j]\) for all
+sufficiently large \(j<m\). Indeed, in \(\Ptail^n_m\) it
+is dense to be below \(D\) on a final interval. Given \(q\),
+take a later label along \(x_m\) extending both \(D\) and
+the witness for \(q\) eventually, and graft at a sufficiently
+late successor as in Lemma~\ref{continuous}. Any rectangle
+in the prefix filter contains the corresponding paths, by
+directedness and arbitrarily long stems.
+
+By Proposition~\ref{jointdense}, for every bound on the cuts
+there is one rectangle in \(F_1\) with nonzero stems at all
+cuts through that bound. It belongs to \(K\). Thus the list
+of first nonzero positions of the actual cut paths through
+that bound is one set in \(K^*\). The same proposition gives
+cofinally many designated hits on each \(x_m\), using each
+ordinal below \(\kappa_m\) as a height requirement.
+
+Suppose now that the \(x_j\), \(n\le j<m\), are available
+together with the old level data and the first nonzero
+position at \(m\). Reconstruct the tests along \(x_m\) by
+recursion in increasing order of heights. The zero tests
+are known from the first nonzero position. At a designation
+\(e\) of height \(h\), rule out a hit if the input is zero
+or the preceding tests differ from those on \(e\). In the
+remaining case a hit is equivalent to
+\begin{equation}\label{recovercut}
+       (\exists c\in[n,m))(\forall j\in[c,m))\
+                    x_j\in[r_h^m(e)_j].
+\end{equation}
+In the hit case this is the preceding eventual
+membership assertion. In the miss case the actual label has
+incompatible stems with \(r_h^m(e)\) unboundedly often by
+the separation rule of Section~\ref{frames}. The two eventual
+memberships are incompatible. The designated hits are
+cofinal in height, so their union is \(x_m\).
+
+At a successor \(j+1\) use the marked-tree tests of
+Lemma~\ref{locallemma} to obtain \(x_{j+1}\) from \(x_j\)
+and its old table. Hence for every bounded interval starting
+at \(n\) all paths on it can be recovered by set recursion
+from \(x_n\) and one set of old parameters. In using
+\eqref{recovercut} only the part at or above \(n\) is needed.
+All the tests are on sets, with membership in a tree's path
+space given by membership of its initial segments. No proper
+class predicate occurs in this recovery.
+
+\begin{lemma}\label{filterpaths}
+For \(p\in\Ptail^n_m\), \(p\in H^n_m\) if and only if
+\(x_j\in[p_j]\) for every \(n\le j<m\).
+\end{lemma}
+
+\begin{proof}
+Only the converse requires proof. Induct on \(m\) for all
+smaller starts simultaneously. At \(m=k+1\) the last tree
+is in the single-coordinate filter by \eqref{pathtest}.
+When \(n<k\) the earlier part passes the endpoint test at
+\(k\) since \(x_k\) extends its decided stem. Use the induction
+hypothesis there. Two filter members witnessing the last
+coordinate and earlier part have a common refinement, giving
+membership of \(p\).
+
+At a cut \(m\), take the label witnessing the endpoint for
+\(p\). The same density argument used before
+\eqref{recovercut} gives a rectangle in \(H^n_m\) eventually
+below \(p\). Hence for some successor \(n<c<m\) the tail
+\(p\res[c,m)\) belongs to \(H^c_m\). The earlier part
+passes the boundary test at \(c\) and belongs to \(H^n_c\)
+by induction. Take a common refinement in \(F_n\) of members
+witnessing the two inequalities, as in \eqref{member}.
+\end{proof}
+
+\begin{prop}\label{recover}
+For each \(n\), every \(z\in X_n\) belongs to \(L[a,x_n]\)
+for some set of ordinals \(a\in K^*\). If \(Y\in X_n\setminus
+X_{n+1}\) is a set of ordinals then \(x_n\in L[b,Y]\) for
+some set of ordinals \(b\in K^*\). Constructibility here is
+computed up to the common height of the \(X_i\).
+\end{prop}
+
+\begin{proof}
+First let \(z\subseteq\mu\). Choose a successor \(m>n\)
+with \(\mu<\kappa_m\). Use the old decision record in
+Section~\ref{tower}. Its positive witnesses are known to pass
+the endpoint test, so their membership in \(H^n_m\) is
+decided by the paths alone by Lemma~\ref{filterpaths}.
+The preceding recursion recovers these paths from \(x_n\)
+and the indicated bounded arrays in \(K^*\). Code the arrays
+and decision record together by one ordinal set there. The
+operations can all be performed in the relative constructible
+model containing the code and \(x_n\). For arbitrary \(z\)
+apply this to an ordinal code of a pointed well-founded
+relation with collapse \(z\).
+
+For the other direction apply Lemma~\ref{locallemma} to
+the last local step from \(U_{n+1}\) to \(U_n\). In the
+inaccessible version \(Y\) is a subset of some ordinal
+\(<\Lambda\). Its needed membership representatives are
+below that ordinal. The seed, the decision record and that
+bounded list of representatives in \(K_{n+1}\) therefore
+have a code in \(K^*\). The decoding is again a set
+recursion inside the rank segment. In the class version
+there is no extra rank restriction.
+\end{proof}
+
+\subsection{Recognizing the base in every ground}
+
+\begin{prop}\label{mantle}
+Every ground \(W\) of \(V=X_0\) satisfies \(K^*\subseteq\HOD^W\).
+The intersection of all grounds is \(K^*\), and \(K^*\)
+is not a ground.
+\end{prop}
+
+\begin{proof}
+Let \(V=W[J]\) be any presentation by set forcing. For every sufficiently high cut \(b\) the regular
+cardinal \(\lambda=\kappa_{b+2}\) exceeds the size in \(W\)
+of the forcing in this presentation. It is regular in \(W\),
+since it is regular in \(V\). The constructible stationary
+tests at this cardinal have the same outcomes in \(W\) and
+\(V\). A witnessing club in \(W\) remains club, and the
+forcing is \(\lambda\)-cc in \(W\), preserving stationarity.
+By Section~\ref{tower} these are precisely the outcomes in \(K\).
+Reading which member of each pair is nonstationary therefore
+reconstructs \(G_b\) in \(W\) from ordinals alone.
+
+Here it suffices to use the individual constructible indices
+of the enumerations, the orders and the stationary families.
+In the set version they belong to \(H_\Lambda^L=L_\Lambda\)
+by their sizes and condensation in \(L\). The constructible
+universe of \(W\) up to this height is the same one. Thus
+the possibly unbounded tests defining the preparation in
+the ambient \(L\) need not be recomputed inside \(W\).
+
+Every earlier \(G_i\) projects from such a \(G_b\).
+For any set of ordinals in \(K^*\) take a sufficiently high
+bounded stage containing it by \eqref{fullagree}. It can be
+evaluated from a constructible nice name at that stage, again
+of hereditary size below \(\Lambda\) in the set version.
+This makes the set of ordinals ordinal definable in \(W\).
+Coding by pointed relations gives the same conclusion hereditarily
+for arbitrary sets. It persists in any set-forcing extension
+\(W[J']\) of \(W\), since sufficiently high tests agree in
+both \(V\) and \(W[J']\) with those in \(W\). Thus
+\begin{equation}\label{basehod}
+            K^*\subseteq\HOD^W\cap\HOD^{W[J']} .
+\end{equation}
+This conclusion includes the trivial ground. Since each \(X_i\)
+is a ground and their intersection is \(K^*\), the mantle,
+that is, the intersection of all grounds, is exactly \(K^*\).
+
+Finally \(K^*\) cannot be a set ground of \(V\). For
+arbitrarily high regular \(\kappa_i\), the path \(x_i\)
+is new over \(K^*\) but all its proper initial segments
+belong to \(K^*\). A forcing of size less than \(\kappa_i\)
+cannot do this. For each initial segment choose in the
+actual generic a condition forcing its equality to the
+corresponding old string. One condition occurs cofinally
+often by regularity. In the ground, the union of the strings
+decided by that condition for the fixed name is the entire
+path, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem A}\label{mainproof}
+
+Apply Lemma~\ref{reduction} with \(K^*\) in place of \(K\),
+using \eqref{internal}, Lemma~\ref{continuous},
+Proposition~\ref{recover} and \eqref{basehod}. The grounds
+are exactly the \(X_i\), each has a strictly smaller internal
+HOD, and \(V=\HOD_{x_0}\) for a real \(x_0\).
+Each \(X_i\) satisfies \(\GCH\) by Proposition~\ref{towergch}.
+
+To define the sequence in the pure language of set theory,
+we distinguish its members by a cardinal computed inside each
+ground. For a ground \(W\) put
+\[
+     \tau(W)=\min\{|\tc(\{b\})|^W:b\in W,\ W=\HOD_b^W\}
+\]
+whenever the minimum exists.
+
+\begin{corollary}\label{threshold}
+For every \(i\), \(\tau(X_i)=\kappa_i\). No forcing in \(X_i\)
+of size \(<\kappa_i\) can make \(x_i\) ordinal definable.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{recover} and \eqref{basehod}, the path
+\(x_i\) witnesses \(X_i=\HOD_{x_i}^{X_i}\), giving
+\(\tau(X_i)\le\kappa_i\). On the other hand,
+every member of \(H_{\kappa_i}^{X_i}\) admits a code by an
+ordinal sequence of length \(<\kappa_i\). By \eqref{short},
+using bounded ordinal entries in the rank-segment case,
+\[
+            H_{\kappa_i}^{X_i}\subseteq K^*
+                         \subseteq\HOD^{X_i}.
+\]
+Such a parameter would give \(X_i=\HOD^{X_i}\), a contradiction.
+
+For the forcing assertion, present a forcing of the proposed
+size on an ordinal \(<\kappa_i\). Its order relation belongs
+to \(H_{\kappa_i}^{X_i}\) and hence is ordinal definable in
+\(X_i\). If a condition forced a particular definition of
+\(x_i\) from fixed ordinals, the set of \(\xi<\kappa_i\)
+for which that condition forces membership in the defined
+set would be \(x_i\). This would make \(x_i\) ordinal definable
+in \(X_i\), contrary to \eqref{internal}. The truth lemma
+supplies such a condition for any proposed definition in an
+extension.
+\end{proof}
+
+Let \(r\mapsto W_r\) be the uniform enumeration of grounds
+\cite[Theorem~12]{FHR}. By the classification and the corollary,
+\[
+      z\in X_i\quad\Longleftrightarrow\quad
+      \exists r\,\bigl(z\in W_r\ \land\ \tau(W_r)=\kappa_i\bigr).
+\]
+The test on \(\tau\) relativizes one fixed formula to \(W_r\).
+The ordinal \(\kappa_i\) is the \(i\)-th infinite regular cardinal
+of \(L\), starting at \(\omega\), and remains so in \(V\) by
+Proposition~\ref{preservetower}. Thus the displayed definition
+is uniform and uses no additional predicate.
+
+Theorem~7 of \cite{HY} gives set-forceability of \(V=\HOD\)
+already from \(V=\HOD_{x_0}\). Appendix~\ref{direct} gives an
+explicit forcing for this step.
+
+\subsection{Relative consistency}\label{strength}
+
+If an inaccessible is available in \(L\), both forcing notions
+in the construction are sets in the ambient constructible
+universe. The proof above gives the full conclusion in the
+rank segment at the first inaccessible. We explain why the
+class construction requires no increase in consistency
+strength. We use finite fragments so that all evaluations of
+names can be taken to be ordinary well-founded set recursions.
+
+Work over \(\ZFC+V=L\) with no inaccessible. This theory is
+equiconsistent with \(\ZFC\), by passing to \(L\) and, if
+necessary, taking its initial segment at the first inaccessible.
+Fix a finite fragment of the desired theory, including the
+first-order assertions of Theorem~\ref{thmA} expressed with the
+uniform ground definition above. We claim that a sufficiently
+large finite fragment of the ground theory suffices for
+the construction of a model of this target fragment.
+
+Here are the details of the fragment argument. For a transitive
+set \(M\) and an order \(P\) given by a class definition over
+\(M\), take an ambient generic for the \emph{set} \(P^M\).
+Use as extension of \(M\) precisely the values of the set
+names in \(M\). Such a generic meets every dense subclass
+defined over \(M\) with parameters, since each of them is
+a dense set in the ambient universe. The forcing clauses,
+truth lemma and preservation proof of Section~\ref{formal} have
+the following finite use property.
+\begin{enumerate}
+\item The recursion defining the atomic relation uses a fixed
+set-theoretic proof, independent of the ranks of names.
+For the preparation the calculation takes place at the
+bounded projections. For the rectangles the codes of
+Lemma~\ref{localatomic} give a single recursion on a set
+of subnames.
+\item For any fixed formula the proof of the forcing theorem
+uses only its subformulas and fixed auxiliary formulas.
+For each instance of Separation or Collection the reduction
+uses one uniform family of dense classes, with the element
+names as set indices. The corresponding proofs of pretameness
+in Section~\ref{passage} and Lemma~\ref{stop} use a fixed
+definition for that family, with arbitrary set parameters.
+The same holds for the distributivity proof in Section~\ref{joint}.
+No step calls for satisfaction over a proper class with a
+variable formula.
+\item The projected models are used uniformly in their indices.
+Each \(U_i\) is obtained directly from \(K\) by a projection
+of the same generic. Thus the preservation argument needs
+one list of instances with \(i\) as a set parameter. It
+does not iterate a preservation theorem through an unbounded
+sequence of theories. The satisfaction relations in the
+terms of Section~\ref{terms} and in the definition of HOD
+concern set structures.
+\end{enumerate}
+
+For clarity, write \(\gamma(r,z)\) for the formula defining
+\(z\in W_r\). There are two applications of ground definability.
+In the top model one uses the ground presentation of each
+\(W_r\) and the finitely many required axioms relativized
+to \(\gamma\). In each source model one uses the set forcing
+assertion, uniform in the forcing \(P\),
+\[
+      1_P\Vdash_P\exists r\,\forall z\
+                  \bigl(\gamma(r,z)\longleftrightarrow
+                        z\in\check V\bigr).
+\]
+Here \(\check V\) denotes the predicate for the checked ground
+sets. Its membership clause uses forced equality to checked set
+names on a dense set of extensions. The displayed assertion is
+therefore first-order over the source. This is how the ground
+theorem yields parameters for the projected extensions without
+a truth predicate for the grounds.
+
+Consequently, working backwards from the target fragment,
+the arguments of Section~\ref{tower} and Section~\ref{end} require only
+finitely many formulas and axiom instances in the projected
+extensions. The preceding observations reduce these to finitely
+many in the prepared universe and in the bounded preparation
+extensions. The preparation and the ordinary set forcing
+theorem reduce those in turn to finitely many first-order
+requirements on the constructible ground. In making this reduction
+the bounded results of Section~\ref{preparation} are proved by one
+induction in the ground with the ordinary set forcing theorem.
+In particular, no separate list of requirements is needed at each
+proper cut. All inductions on
+indices, names and ranks use set parameters and fixed formulas.
+This is a schematic argument in the expanded first-order
+languages with the indicated predicates. It does not reflect
+a two-sorted theory with quantification over classes.
+
+By L\'evy reflection choose \(M=V_\delta^L\) satisfying these
+ground requirements. In an ambient set-forcing extension
+take \(G\) generic for \(\Sprep^M\), form \(K\) from the
+\(M\)-names, and then take \(F_0\) generic for
+\((\Ptail^0)^K\), again a set in the ambient extension.
+The needed interpretations over \(K_k\) agree with \(K\)
+because all preparation names are bounded and the bounded
+quotients factor by the literal projections. The constructible
+universe in each extension is \(M\), by induction on the
+constructible levels. In particular, residual forcing over
+\(K_k\) uses the order and legality tests of its \(L=M\). Projecting the
+second generic gives the \(U_i\) as above. The proof applies
+to the transitive sets so obtained, all of ordinal height
+\(\delta\). In particular it proves the target fragment in
+\(U_0\). No regularity of \(\delta\) in the ambient universe
+is used. All sequences for which supports have to be bounded
+are sets in the relevant ground or bounded extension.
+
+Thus for each finite target fragment the ground theory proves
+that some set forcing yields a model of it. A formal
+contradiction in the target theory would already use a finite
+fragment and would give a contradiction in the ground theory.
+This proves the relative consistency assertion of Theorem~\ref{thmA}.
+\qed
+
+\subsection{Generic HOD and the sequence of grounds}
+
+For a set of ordinals \(a\), let \(\operatorname{gHOD}_a\)
+consist of those \(x\) for which every set forcing forces
+\(\check x\in\HOD_{\check a}\). For \(a=\varnothing\)
+this is the generic HOD of \cite{FHR}. The following is the
+parameter version of \cite[Theorem~16]{HY}.
+
+\begin{prop}\label{gparam}
+If \(V=\HOD\) is set-forceable and \(a\) is a set of ordinals, then
+\begin{equation}
+       \operatorname{gHOD}_a
+          =\bigcap\{W:W\text{ is a ground of }V,\ a\in W\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use the collapse argument of \cite[Lemma~62]{FHR}. For any ground
+\(W\) containing \(a\), let \(P\in W\) present \(V\) over \(W\),
+and choose in \(W\) an uncountable regular \(\lambda>|P|\).
+Force over \(V\) with \(\operatorname{Coll}(\omega,\lambda)\).
+The resulting universe is a homogeneous collapse extension
+of \(W\). Hence all sets in its \(\HOD_a\) belong to \(W\),
+by the cone argument of Section~\ref{local} with \(a\) as an old
+parameter.
+
+Indeed, in the two-step completion take a name enumerating
+the generic's trace on a dense set of size \(\lambda\).
+Starting at the top, refine each node at depth \(k\) by a
+maximal antichain of size \(\lambda\) deciding term \(k\).
+Each cone admits such further splitting since it collapses
+the regular \(\lambda\). The tree is dense, as each element
+of the dense set can be forced into the enumeration. This
+gives a dense copy of the collapse.
+
+Conversely let \(V[J]\) be any set-forcing extension.
+Make a further collapse as above, this time absorbing the
+forcing from \(V\) to \(V[J]\), and call the result \(N\).
+Then \(\HOD_a^N\subseteq V\) and
+\(\HOD_a^N\subseteq\HOD_a^{V[J]}\). For the latter inclusion
+the collapse over \(V[J]\) is homogeneous and ordinal definable,
+so its forcing relation translates definitions with parameter \(a\)
+to definitions with the same parameter. One may first translate
+subsets of ordinals and then use ordinal codes for hereditary
+members in the canonical well-order relative to \(a\).
+
+By \cite[Theorem~7]{HY}, \(\HOD^N\) is a ground of \(N\).
+Since \(a\) is a set of ordinals, \(\HOD_a^N\) is a model
+of \(\ZFC\) containing \(a\). Apply the intermediate model
+theorem \cite[Fact~11]{FHR} to
+\[
+        \HOD^N\ \subseteq\ \HOD_a^N\ \subseteq\ V\ \subseteq\ N .
+\]
+First \(\HOD_a^N\) is a ground of \(N\), then \(V\) is a
+set-forcing extension of \(\HOD_a^N\).
+Thus the intersection on the right is contained in
+\(\HOD_a^{V[J]}\) for every \(J\).
+\end{proof}
+
+\begin{corollary}\label{ghod}
+In the constructed model,
+\[
+     \operatorname{gHOD}_a=
+       \begin{cases}
+           K^*,& a\in K^*,\\
+           X_i,& a\in X_i\setminus X_{i+1}.
+       \end{cases}
+\]
+As \(a\) ranges over sets of ordinals outside the mantle,
+the classes \(\operatorname{gHOD}_a\) are exactly the grounds.
+\end{corollary}
+
+\begin{proof}
+Continuity gives the two alternatives. In the first, every
+ground contains \(a\). In the second the grounds containing
+\(a\) are exactly \(X_j\) for \(j\le i\). Apply
+Proposition~\ref{gparam}. Taking \(a=x_i\) realizes \(X_i\).
+\end{proof}
+
+\appendix
+\section{Proof of Theorem B}\label{exact}
+
+We strengthen the local forcing of Section~\ref{local} by adding
+one more requirement to the diamond construction. We show
+that the resulting sequence of grounds satisfies
+\begin{equation}\label{equal}
+               \HOD^{X_i}=X_{i+1}\qquad(i\in\Ord).
+\end{equation}
+The point is to ensure that two different inputs to the local
+forcing cannot give generic paths over the same upper model in
+one of the resulting extensions.
+
+\subsection{A separation requirement for two histories}
+
+Use the setting of Lemma~\ref{locallemma}, including preservation
+of the fixed diamond. For any new subset \(Y\) of \(\kappa\)
+in a \(\Q(H)\)-extension of \(M\), apply the decision task to
+its name padded by zeros up to \(\rho\). Make the name a subset
+of \(\kappa\) everywhere, changing it off the relevant cone
+if needed. At a correct guess above \(\kappa\), every splitting
+index in the record on the chosen seed is \(<\kappa\), since
+opposite decisions are impossible elsewhere. The record gives
+a total continuous map
+\[
+                d:\bits{\kappa}\longrightarrow\bits{\kappa},
+                         \qquad d(Y)=x .
+\]
+Follow the splits on the seed using the indicated bits of the
+argument, taking unions at limits. Fix \(z\in\bits{\kappa}\)
+and \(\alpha<\kappa\). The first \(\alpha\) choices suffice
+to determine \(d(z)\res\alpha\), since the splitting heights
+increase strictly. The indices queried along this route are
+bounded by some \(\delta<\kappa\), by regularity. Thus
+\[
+     w\res\delta=z\res\delta\quad\Longrightarrow\quad
+     d(w)\res\alpha=d(z)\res\alpha.
+\]
+Here \(\delta\) may depend on \(z\). The code for \(d\)
+consists of an old seed and a list of indices and side assignments,
+of hereditary size at most \(\kappa\) in \(B\). In particular
+the calculation on a bounded input determining an output
+prefix is preserved under further extension.
+
+Reserve one more diamond tag in Section~\ref{local}. At a stage
+\(\beta\) of cofinality \(\kappa\) it specifies two distinct
+histories \(u,v\) of length \(\beta\) and the indices of two
+earlier records on these respective histories, with all
+splitting indices below \(\kappa\). Skip failed tests. Write
+\(d,e\) for their algorithms. In \(B\) use the closed sets
+\[
+  D=\{z:d(e(z))=z\},\qquad E=\{w:e(d(w))=w\}.
+\]
+The map \(f=e\res D:D\to E\) is a homeomorphism with inverse
+\(d\res E\). This fact holds for any two records passing the
+tests, independently of the correctness of a name guess.
+
+Build the two sibling families at \(u\) simultaneously with
+the two at \(v\). For every marked tree \(A\) from either
+child of \(u\) and every marked tree \(C\) from either child
+of \(v\) require in \(B\)
+\begin{equation}\label{separate}
+                    f\bigl([A]\cap D\bigr)\cap[C]
+                         =\varnothing .
+\end{equation}
+Here \(f\) on a set denotes its pointwise image. For an old
+map \(g\) on the first history use the auxiliary map
+\(f\circ g\) on the part of its domain with \(g(z)\in D\).
+Its domain is closed. Its range is the image under \(f\)
+of \(D\cap\operatorname{ran}(g)\), closed in \(E\), hence
+closed. Resolve its domain on input leaves as in the fresh
+fusion and compare its image front with that of an old map
+on the second history. Both fronts have closed unions with
+relatively clopen pieces. Narrow the first front to meet
+at most one opposite piece per leaf, or miss the opposite
+union. Do the same in the reverse direction. The remaining
+matched pairs can be separated by choosing unequal image
+points and shrinking into disjoint cylinders. The input seeds
+on the two histories are separately indexed. These operations
+use only basic restrictions on the inputs. There is no
+requirement that \(f\) act on forcing conditions. Repeating
+the comparisons cofinally often gives \eqref{separate}.
+
+There is only one pair of histories coordinated at this stage.
+The number of additional tasks is at most \(\kappa\), and
+all the original comparisons and refinements remain in force.
+No generator is added between different histories. Thus all
+assertions of the local lemma, including the bounded-history
+closure assertion, still hold. The other diamond tags continue
+to guess each of their payloads stationarily often, by tagging
+the subset of \(\rho\) to be guessed.
+
+\subsection{Uniqueness and definability}
+
+Let \(N=M[G]\) with \(G\) generic for \(\Q(H)\) over \(M\).
+Suppose for some different \(J\in\bits{\rho}\cap M\) there is
+in \(N\) a \(\Q(J)\)-generic filter over \(M\) with path \(y\).
+Then \(y\notin M\), so the first forcing gives a record \(d\)
+with \(d(y)=x\). This places \(x\) in \(M[y]\). Apply the
+same argument to the second forcing and the new subset \(x\)
+of \(\kappa\) in its extension. This gives a record \(e\)
+with \(e(x)=y\).
+
+The pair of histories \(H,J\), the new tag and the ordinal
+indices of the records can be coded in \(M\). Take a correct
+guess above both record stages and the first disagreement.
+At that stage choose a marked \(A\in G\) on the first history
+and a marked \(C\) in the second generic on the second history.
+By the forcing theorem over \(M\), take \(p\in G\) below \(A\)
+forcing
+\[
+         d(e(\dot x))=\dot x,\qquad e(\dot x)\in[C].
+\]
+For any \(z\in[p]\) in \(B\), these assertions must hold with
+\(z\) in place of \(\dot x\). A failure would be witnessed by
+a bounded discrepancy. The record algorithms use only a bounded
+part of \(z\) for this discrepancy, and the corresponding basic
+restriction of \(p\) would force failure. Such an old \(z\)
+exists by perfectness. This contradicts \eqref{separate}.
+The proof uses old disjointness only on an old path.
+
+Use these modified tables throughout the preparation. They have
+the same sizes and use the same fixed diamonds. Nothing in the
+proof through Section~\ref{end} depended on the absence of these
+extra basic refinements. In \(X_i\) the model \(M=X_{i+1}\)
+is definable as its largest proper ground. Indeed a ground
+of \(X_i\) is a ground of \(V\) by composition, and the
+classification and \eqref{internal} apply. Use the uniform
+ground definition from \cite{FHR}, for example by taking
+the union of all proper grounds there.
+
+The fixed table at \(i\) belongs to \(K^*\subseteq\HOD^{X_i}\).
+Using it, ask for \(J\in\bits{\kappa_{i+1}}\cap M\) such
+that a \(\Q_i(J)\)-generic filter over \(M\) exists in \(X_i\).
+This is first-order since genericity tests only dense sets
+of a set forcing in the definable model \(M\). The actual
+\(x_{i+1}\) passes, and uniqueness was just proved. In the
+inaccessible version all the local data and all subsets
+of the indicated set forcing in the upper model have rank
+below \(\Lambda\), so the same test works there. Thus
+\(x_{i+1}\) is ordinal definable in \(X_i\). Now
+Proposition~\ref{recover} gives
+\(X_{i+1}\subseteq\HOD^{X_i}\) by transitivity of \(X_{i+1}\)
+and ordinal definability of the old parameters. Equation
+\eqref{internal} gives the other inclusion.
+
+At a limit stage use Lemma~\ref{continuous}. The uniform
+definition of the family from Section~\ref{mainproof} therefore
+defines the full sequence of iterated HODs. Its intersection
+is \(K^*\), and no set stage reaches \(K^*\). This proves
+Theorem~\ref{thmB}. \qed
+
+\section{The least size of a forcing that makes \texorpdfstring{\(V=\HOD\)}{V = HOD}}\label{direct}
+
+The construction permits a more precise calculation than the
+general forceability theorem of \cite{HY}. We give it for the
+whole sequence of grounds. The argument applies with either
+choice of local tables.
+
+\begin{prop}\label{explicithod}
+In \(X_i\), the least size of a forcing which can make \(x_i\)
+ordinal definable and the least size of a forcing which can
+force \(V=\HOD\) are both
+\[
+                     \max(\aleph_1,\kappa_i).
+\]
+At \(i=0\) a forcing of this size can preserve all cardinals
+and cofinalities, preserve \(\GCH\) and add no reals.
+\end{prop}
+
+\begin{proof}
+For \(i>0\) the lower bound follows from
+Corollary~\ref{threshold}. For \(i=0\) any countable forcing
+gives either a trivial extension or a Cohen extension. Indeed,
+below the complement of the join of the atoms in its completion
+there is, if this complement is nonzero, a countable dense
+atomless Boolean subalgebra. Its completion is the Cohen algebra.
+Cohen forcing is homogeneous and ordinal definable, so an old
+set of ordinals which becomes ordinal definable was already
+ordinal definable, by the forcing relation. This rules out \(x_0\).
+
+For the upper bound let \(X_i[J]\) be any set-forcing
+extension of \(X_i\). By \eqref{basehod},
+\(K^*\subseteq\HOD^{X_i[J]}\). Once \(x_i\) is ordinal
+definable in this extension, every set of \(X_i\) is therefore
+ordinal definable there by Proposition~\ref{recover}.
+
+\smallskip
+\noindent\emph{The stationary sets.}
+Work in \(X_i\), put \(\kappa=\max(\aleph_1,\kappa_i)\) and
+extend the characteristic function of \(x_i\) by zeros to
+\(a\in\bits{\kappa}\) if necessary. Since \(\kappa\) is regular
+and uncountable, Proposition~\ref{towergch} gives
+\(\kappa^\omega=\kappa\).
+
+In \(K^*\) choose pairwise disjoint stationary sets
+\[
+         S^\ell_{\xi,j}\subseteq E^\kappa_\omega
+         \qquad(\xi<\kappa,\ \ell,j<2),
+\]
+deleting the bounded part through \(\xi\) from each. They are
+still stationary in \(X_i\). For \(i>0\), \(X_{i+1}\) agrees
+with \(K^*\) on subsets of \(\kappa\), and the local step to
+\(X_i\) is \(<\kappa\)-closed. For \(i=0\), apply this argument
+at \(X_1\), then use the ccc step to \(X_0\).
+
+\smallskip
+\noindent\emph{A club coding its own membership.}
+Conditions are countable closed bounded subsets \(c\) of
+\(\kappa\), including the empty set, ordered by end extension.
+Impose the two requirements
+\[
+\begin{aligned}
+   \delta\in c\cap S^0_{\xi,j}
+          &\quad\Longrightarrow\quad j\ne a(\xi),\\
+   \delta\in c\cap S^1_{\xi,j}
+          &\quad\Longrightarrow\quad j\ne\mathbf 1_{\xi\in c}.
+\end{aligned}
+\]
+The second requirement is stable under end extension since
+\(\xi<\delta\). One can always append a larger successor
+ordinal. Hence the forcing has size \(\kappa\), and the
+generic union \(C\) is a club in the ordinal \(\kappa\).
+Each of its initial segments through a maximum of a condition
+in the generic equals that condition. Put
+\(a_0=a\) and \(a_1=\mathbf 1_C\). We claim
+\begin{equation}\label{clubtest}
+        S^\ell_{\xi,j}\text{ is nonstationary in }\kappa
+                    \quad\Longleftrightarrow\quad
+                              j=a_\ell(\xi).
+\end{equation}
+Here nonstationarity means that some club of the ordinal
+\(\kappa\) misses the set. We do not assume that \(\kappa\)
+remains a cardinal. The reverse implication follows from \(C\).
+
+For the forward implication let \(p\) force \(j\ne a_\ell(\xi)\)
+and let \(\dot D\) be a name for a club. Extend \(p\) to have
+maximum above \(\xi\), so membership of \(\xi\) in \(C\) is
+settled by the condition. Take a countable elementary submodel
+\(N\) of a sufficiently large \(H_\chi\) containing all the
+data, with \(\delta=\sup(N\cap\kappa)\in S^\ell_{\xi,j}\).
+For existence, take a point of this stationary set closed under
+the Skolem functions on ordinal arguments below \(\kappa\),
+allowing the fixed parameters. The Skolem hull of a countable
+cofinal subset of this point with the parameters has the
+required supremum.
+
+Choose a descending sequence of conditions in \(N\) below
+the strengthened \(p\) with maxima tending to \(\delta\)
+and forcing points of \(\dot D\) cofinal in \(\delta\).
+An enumeration of \(N\cap\kappa\) supplies the successive lower
+bounds for these heights. The union of the conditions with
+\(\delta\) appended is a condition. The only new test is at
+\(\delta\), which belongs to just the specified piece, and
+the corresponding bit has been settled in the permitted
+direction. This condition forces \(\delta\in\dot D\), proving
+\eqref{clubtest}. With a fixed piece \(S^0_{\xi,1-a(\xi)}\)
+the same construction meets any countable sequence of dense
+open sets. Thus the forcing adds no countable sequences of
+ordinals. At \(\kappa=\aleph_1\) this and its size give
+preservation of all cardinals and cofinalities. At this size
+the forcing also preserves \(\GCH\). It preserves \(\mathsf{CH}\)
+since there are no new reals, and for each cardinal
+\(\tau\ge\aleph_1\) there are at most \(2^\tau=\tau^+\)
+nice names for subsets of \(\tau\) in the ground.
+
+By \eqref{basehod} the old list of stationary sets is ordinal
+definable in the extension. Equation~\eqref{clubtest} therefore
+defines both \(x_i\) and \(C\) from ordinals. Every old set,
+including the forcing order, is now ordinal definable.
+The generic filter consists exactly of the conditions which
+are initial segments of \(C\), as follows by taking filter
+members with arbitrarily large maxima. It too is ordinal
+definable. Evaluating old names gives \(X_i[J]=\HOD^{X_i[J]}\).
+\end{proof}
+
+For \(\kappa>\aleph_1\) the club in this proof has countable
+proper initial segments and is unbounded in \(\kappa\), so
+the construction changes its cofinality. The minimum in
+Proposition~\ref{explicithod} is over all set forcings.
+
+\section{Restrictions on forcing at a limit}\label{checks}
+
+We record two consequences of the construction. The first concerns
+the possible positions of successive designations along a path.
+The second explains the use of the preparation in
+Lemma~\ref{jointbound}.
+
+\begin{prop}\label{boundsnext}
+Let \(i\) be a cut and put \(\kappa=\kappa_i\). Work in \(U_{i+1}\).
+The local forcing \(\Q_i(x_{i+1})\) forces that the heights of
+the hits on \(x_i\) are unbounded in \(\kappa\).
+There is nevertheless a dense set of trees \(T\) with the
+following property. For every bounded initial list of hits
+realized on a path of \(T\), there is an ordinal \(<\kappa\)
+bounding the next hit on all paths of \(T\) with that initial list.
+\end{prop}
+
+\begin{proof}
+For each \(\xi<\kappa\) the requirement that a stem decide
+a hit at \(i\) above \(\xi\) is dense.
+First drop the irrelevant earlier
+coordinates in Proposition~\ref{jointdense} by lifting
+through the projection to \(\Ptail^i\). Then for a local
+tree attach it to a tail whose stem at \(i+1\) certifies
+it. Densely below that tail one can use the rectangle
+requirement and project back down to the tail, with a
+stronger local tree deciding such a hit. Genericity of
+\(F_{i+1}\) supplies one of these tails in the filter.
+
+For the second assertion, for \(\xi<\kappa\) use the two families of conditions
+whose stems decide bit \(\xi\) of the path to be \(0\) or
+\(1\), respectively, and also decide a hit above
+\(\xi+1\). Their union is dense. Under each tree opposite
+answers are available at the first split, by extending
+both basic sides to the hit requirement. Use these pairs
+in the decision task of Section~\ref{local}, with pairs consisting
+of the full order and the empty set at later indices.
+At a correct guess on the usual club the task applies.
+
+At a designated split \(t\) of a resulting seed, the
+decision index \(\xi\) chosen inside its first child is
+strictly above the length of \(t\), since that child
+already decides all bits up to and including that length.
+Thus each child region is in a tree whose stem has a hit
+strictly above \(t\). Such seeds are dense, by correct
+guesses arbitrarily late. Given a realizable bounded list
+of previous hits, their designated strings have a union
+which is a node of the seed, using the empty string for an
+empty list. Go to its first extending split. The two
+assigned hits above that split bound the next hit along
+any path with that list of previous hits.
+\end{proof}
+
+\begin{prop}\label{noclosure}
+Let \(m\) be a cut of countable cofinality and \(0<n<m\).
+In \(U_m\) put \(\mathcal B=\RO(\Ptail^n_m)\).
+On no nonzero cone of \(\mathcal B\) is there a strategy
+responding to arbitrary descending moves by refinements and
+guaranteeing a positive lower bound after \(\omega\) rounds.
+\end{prop}
+
+\begin{proof}
+In \(U_m\) choose
+the decreasing sequence of complete tail algebras
+\(\mathcal A_j\), \(j<\omega\), along a cofinal sequence
+in \([n,m)\). They are atomless by basic splitting and
+have trivial intersection by Lemma~\ref{continuous}.
+
+Suppose there were such a strategy on some cone.
+Play twice against it. At move \(j\) take the
+least upper projections of the two current positive elements
+to \(\mathcal A_j\). Choose disjoint positive elements below
+these projections respectively, possible even when the
+projections coincide. Calling the first one \(a_j\), one
+can refine the first play below \(a_j\) and the second below
+\(\neg a_j\). A positive bound for each play would put one
+below the Boolean limsup of the \(a_j\)'s and the other
+below its complement. This limsup belongs to every tail
+algebra, an impossibility.
+\end{proof}
+
+The selected runs of Section~\ref{joint} can prescribe a new
+preparation level at a limit. Distinct such prescriptions
+can be incompatible, and there is no requirement that a
+previously fixed preparation generic accept them both.
+Thus the use of joint runs in the short-sequence proof is
+essential to this argument.
+
+\begin{thebibliography}{9}
+
+\bibitem{FHR}
+Gunter Fuchs, Joel David Hamkins, and Jonas Reitz,
+\href{https://doi.org/10.1016/j.apal.2014.11.004}{\emph{Set-theoretic geology}},
+Ann. Pure Appl. Logic \textbf{166} (2015), 464--501.
+
+\bibitem{GHHSW}
+Victoria Gitman, Joel David Hamkins, Peter Holy, Philipp Schlicht,
+and Kameryn J. Williams,
+\href{https://doi.org/10.1017/jsl.2019.89}{\emph{The exact strength
+of the class forcing theorem}},
+J. Symbolic Logic \textbf{85} (2020), 869--905.
+
+\bibitem{HY}
+Joel David Hamkins and Bokai Yao,
+\emph{The contingent HOD dichotomy},
+preprint, 2026, \href{https://arxiv.org/abs/2611.19573}{arXiv:2611.19573}.
+
+\bibitem{HKS}
+Peter Holy, Regula Krapf, and Philipp Schlicht,
+\href{https://doi.org/10.1016/j.apal.2018.04.002}{\emph{Characterizations
+of pretameness and the \(\Ord\)-cc}},
+Ann. Pure Appl. Logic \textbf{169} (2018), 775--802.
+
+\bibitem{J}
+Ronald Jensen,
+\href{https://doi.org/10.1016/S0049-237X(08)71934-7}{\emph{Definable sets
+of minimal degree}},
+Mathematical Logic and Foundations of Set Theory (Proc. Internat.
+Colloq., Jerusalem, 1968), Stud. Logic Found. Math., vol.~59,
+North-Holland, Amsterdam, 1970, pp.~122--128.
+
+\bibitem{RW}
+Jonas Reitz and Kameryn J. Williams,
+\href{https://doi.org/10.1002/malq.201800071}{\emph{Inner mantles and iterated HOD}},
+Math. Logic Quart. \textbf{65} (2019), 498--510.
+
+\bibitem{ZI}
+W{\l}odzimierz Zadro\.zny,
+\href{https://doi.org/10.1016/0168-0072(83)90008-8}{\emph{Iterating ordinal definability}},
+Ann. Pure Appl. Logic \textbf{24} (1983), 263--310.
+
+\bibitem{Z}
+W{\l}odzimierz Zadro\.zny,
+\href{https://doi.org/10.2307/2274192}{\emph{Ordinal definability in Jensen's model}},
+J. Symbolic Logic \textbf{49} (1984), 608--620.
+
+\end{thebibliography}
+\end{document}
