@@ -1,0 +1,1339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.07in,textheight=8.95in,centering]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Zorn's lemma and the Partition Principle without choice for pairs},
+  pdfsubject={Set theory without Power Set}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZFm}{\mathsf{ZF}^{-}}
+\newcommand{\Zorn}{\mathsf{Zorn}}
+\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\ACtwo}{\mathsf{AC}_{2}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\B}{\mathbb B}
+\newcommand{\C}{\mathbb P}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\val}[1]{\lVert #1\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\pwr}{\mathcal P}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\mat}{\mathsf M}
+\DeclareMathOperator{\tc}{tc}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\Hom}{Hom}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\title[Zorn's lemma and the Partition Principle]{Zorn's lemma and the Partition Principle\\ without choice for pairs}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 03E25, 03E35. Secondary 03E30, 03E70.}
+\keywords{Partition Principle, choice for pairs, Zorn's lemma, Collection, symmetric models}
+\begin{document}
+
+\begin{abstract}
+We construct in \(\ZFC\) a countable transitive model of set theory
+without Power Set in which Zorn's lemma and the Partition Principle
+hold and a family of pairs has no choice function. The model satisfies
+full Separation and Collection. We use a pair of vector spaces over
+the two-element field. On one side a vector can be made into a new
+basis element. On the other side Boolean polynomials distinguish
+finite sums of these elements. Finite changes of coordinates in the
+pair give uniform collections of witnesses. Least finite-dimensional
+presentations of quotient elements give the reverse injections required
+by the Partition Principle.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The usual proof of choice from Zorn's lemma orders all partial choice
+functions by extension. Even for a family of pairs, forming the
+underlying set of that order uses Power Set. A different way of
+approaching the same family is to apply the Partition Principle to
+the projection of its disjoint union onto its index set. The resulting
+injection can place an index in a fiber other than its own. We show
+that even in the presence of Zorn's lemma this freedom matters.
+
+We write \(\ZFm\) for Zermelo--Fraenkel set theory with Power Set
+omitted, including Separation and Collection for all formulas with
+parameters. Thus Replacement holds as well. We use the following
+statements.
+\begin{itemize}
+\item \(\Zorn\). Every nonempty partially ordered set in which
+every chain has an upper bound has a maximal element.
+\item \(\PP\). For all sets \(X,Y\), if there is a surjection from
+\(X\) onto \(Y\), there is an injection from \(Y\) into \(X\).
+\item \(\ACtwo\). Every set of two-element sets has a choice function.
+\end{itemize}
+
+\begin{theorem}\label{th:main}
+In \(\ZFC\) there exists a countable transitive set satisfying
+\[
+          \ZFm+\Zorn+\PP+\neg\ACtwo.
+\]
+Consequently, assuming the consistency of \(\ZFC\),
+\[
+          \ZFm+\Zorn+\PP\ \nvdash\ \ACtwo .
+\]
+\end{theorem}
+
+The argument uses a set model inside a symmetric extension.
+The model consists of pure sets. We use two sets of labels, a set
+\(A\) of Cohen reals and a set \(B\) of subsets of \(A\).
+The failure of choice is witnessed by \([B]^2\). The distinction
+between the two sets of labels is important. Finite sets of elements
+of \(A\) can be put in lexicographic order. We will code finite sets
+of elements of \(B\) back into \(B\) while retaining symmetries that
+exchange two elements of \(B\).
+
+Here is the algebra behind this distinction. Write \(U\) for the
+space indexing \(B\) and \(L\) for the space indexing \(A\).
+A bilinear pairing determines membership. For each of many indices
+\(j\) we have operations satisfying
+\[
+              \pair{c_j(u)}{d_j(\phi)}
+                       =\phi\bigl(\pair{u}{\,\cdot\,}\bigr).
+\]
+The \(c_j(u)\) are independent basis vectors as \(u\) varies.
+A sum of such vectors records an unordered finite set. The polynomial
+\(\phi\) in the formula is a Boolean function of finitely many linear
+tests. This supply of functions keeps the pairing nondegenerate.
+If only linear tests were used, a relation among the inputs could
+make a nonzero sum of code vectors invisible.
+
+We use the same finite-dimensional extension argument three times. First, the changes of coordinates needed to move a tuple
+have finite descriptions. This gives Collection in a transitive set
+whose members are covered hereditarily by \(A\times B\). Second, an
+uncountable increasing sequence would allow a comparison to be
+repeated cyclically on three tuples. This gives Zorn's lemma. Third,
+two presentations of the same quotient element can be reduced to a
+presentation on the intersection of their coordinate spaces. For
+a surjection \(X\to Y\) we arrange that the least spaces of an image
+are contained in those of every preimage. We can then code \(Y\)
+using just the kinds of labels for which we can exhibit enough
+distinct elements of \(X\).
+
+We work in a choice ground and use forcing notation. The forcing
+and symmetric model facts used in the proof are established in
+Appendix~\ref{sec:forcing}. Section~\ref{sec:extract} passes from
+the forced set model to an actual transitive set in the ground.
+
+\section{A paired algebra}\label{sec:algebra}
+
+All vector spaces are over \(\F\). For a space \(E\), let
+\(\F[E]\) denote the vector space with basis the underlying set
+of \(E\), including its zero vector. Write \(E\dual=\Hom(E,\F)\).
+Let \(\Pol(E)\) consist of all functions \(E\dual\to\F\)
+depending on the values of the argument at finitely many vectors
+of \(E\). Thus \(\Pol(E)\) is the algebra of Boolean polynomials
+in the functions
+\(\epsilon_x(\xi)=\xi(x)\), with equality as functions.
+Indeed, an indicator of any finite string of test results is a
+product of factors \(\epsilon_x\) and \(1+\epsilon_x\). We use
+the underlying vector space of this algebra.
+
+A linear map \(a:E\to F\) induces a linear map
+\[
+       a_*\phi\in\Pol(F),\qquad
+       (a_*\phi)(\xi)=\phi(\xi\circ a).
+\]
+It takes \(\epsilon_x\) to \(\epsilon_{a x}\).
+For an inclusion this is an inclusion, since linear functionals
+extend by completing a basis. In the ground, such completions
+can be made by going through a well-order and adjoining each
+vector outside the span so far. We use the identifications
+\begin{equation}\label{eq:intersection}
+\begin{split}
+  \F[E_0]\cap\F[E_1]&=\F[E_0\cap E_1],\\
+  \Pol(E_0)\cap\Pol(E_1)&=\Pol(E_0\cap E_1)
+\end{split}
+\end{equation}
+inside the corresponding spaces on a common ambient space.
+The first follows from the basis. For the second, any two linear
+functionals on the respective subspaces agreeing on the intersection
+extend simultaneously. Hence a function in both algebras depends
+only on the intersection. To see that finitely many tests there
+suffice, retract \(E_0\) linearly onto \(E_0\cap E_1\) and apply
+the retraction to the finite list of tests on \(E_0\).
+
+\subsection{Construction}
+Put \(\lambda=\omega_1\) in the ground. Start with spaces with
+bases \((e_i)_{i<\lambda}\) and \((f_i)_{i<\lambda}\). Construct
+\(U,L\) by the free recursions
+\begin{equation}\label{eq:recursion}
+\begin{split}
+ U&=\bigoplus_{i<\lambda}\F e_i\ \oplus\
+             \bigoplus_{j<\lambda} C_j,\qquad
+             C_j=\bigoplus_{u\in U}\F c_j(u),\\
+ L&=\bigoplus_{i<\lambda}\F f_i\ \oplus\
+             \bigoplus_{j<\lambda} D_j,\qquad
+             D_j=d_j[\Pol(L)].
+\end{split}
+\end{equation}
+Here \(c_j\) indexes the basis of a copy of \(\F[U]\), while
+\(d_j\) identifies \(\Pol(L)\) linearly with \(D_j\).
+In particular \(c_j(0)\ne0\). More explicitly, at
+stage \(n+1\) use the stages \(U_n,L_n\) on the right of
+\eqref{eq:recursion}, starting with the initial spaces at stage
+zero. Old basis vectors and old polynomials retain their meanings
+under the inclusions. Take the unions over \(n<\omega\).
+Every vector and every polynomial uses only finitely much earlier
+data. This proves the displayed decompositions and shows that both
+spaces have cardinality \(\lambda\).
+
+Pair \(e_i\) with \(f_k\) by the Kronecker delta. The initial
+summands are orthogonal to the opposite new summands. Set
+\begin{equation}\label{eq:pair}
+ \pair{c_j(u)}{d_k(\phi)}
+   =\begin{cases}
+     \phi(\xi_u)&j=k,\\
+     0&j\ne k,
+    \end{cases}
+ \qquad \xi_u(\ell)=\pair{u}{\ell}.
+\end{equation}
+Extend bilinearly. In the formula for stages \(n+1\) the functional
+need only be evaluated on \(L_n\) using the previous pairing. This
+also proves compatibility from stage to stage.
+
+\begin{lemma}\label{le:pair}
+The pairing is nondegenerate on both sides, as is its restriction
+to each matched pair of summands in \eqref{eq:recursion}.
+\end{lemma}
+\begin{proof}
+Suppose the preceding pairing is nondegenerate. For any finite
+list of distinct inputs the functionals \(\xi_u\) are distinct.
+Finitely many tests distinguish them, so some polynomial takes
+value one at any designated input and zero at all the others.
+This detects every nonempty sum of distinct basis vectors.
+Conversely, on any finite-dimensional lower subspace every linear
+functional is the restriction of some \(\xi_u\). Otherwise the
+image in its dual would have a nonzero annihilator. Apply this to
+the tests of a nonzero polynomial. The initial pairing starts the
+induction, and a nonzero vector retains a witness in the union.
+\end{proof}
+
+\subsection{Keeping some operations fixed}
+
+Fix countable \(D\subseteq I\subseteq\lambda\), allowing finite or
+empty sets. Retain just the operations of indices in \(D\).
+The spaces of inputs for the resulting free construction are
+\[
+ P_D=\bigoplus_{i<\lambda}\F e_i\ \oplus\
+            \bigoplus_{j\in\lambda\setminus D}C_j,\qquad
+ Q_D=\bigoplus_{i<\lambda}\F f_i\ \oplus\
+            \bigoplus_{j\in\lambda\setminus D}D_j .
+\]
+These spaces form a nondegenerate pair. Starting with \(P_D,Q_D\)
+and using only the \(D\)-operations gives the full spaces with
+exactly the same free recursions. Indeed, the direct sums still
+separate the inputs from all retained summands, the two constructions in
+\eqref{eq:intersection} preserve inclusions, and induction on
+the original stages proves exhaustion. For example, an input
+\(c_k(c_j(u))\) with \(k\notin D\) is treated as a single input
+even if \(j\in D\). No relation with the retained operation
+has been imposed on that basis element.
+
+In particular every pair of linear automorphisms of \(P_D,Q_D\)
+preserving their pairing extends uniquely to an automorphism
+\(g=(g_U,g_L)\) of the full pairing satisfying
+\begin{equation}\label{eq:lift}
+  g_U c_j(u)=c_j(g_U u),\qquad
+  g_L d_j(\phi)=d_j((g_L)_*\phi)\qquad (j\in D).
+\end{equation}
+Use the recursions for the maps and their inverses.
+Equation~\eqref{eq:pair} proves preservation of the pairing.
+Conversely, an automorphism satisfying \eqref{eq:lift} preserves
+the two input spaces. Each is the annihilator of the sum of the
+retained opposite summands.
+
+Let \(U_I,L_I\) be the countable spaces constructed using just
+the initial indices and operation indices in \(I\).
+There are adjoint projections \(\pi_U,\pi_L\) onto them.
+Retain initial vectors in \(I\), kill the other initial vectors,
+kill summands with \(j\notin I\), and put
+\[
+ \pi_U c_j(u)=c_j(\pi_U u),\qquad
+ \pi_L d_j(\phi)=d_j((\pi_L)_*\phi)\qquad (j\in I).
+\]
+These rules fix the indicated subspaces pointwise. Induction in
+\eqref{eq:pair} gives
+\(\pair{\pi_U u}{\ell}=\pair{u}{\pi_L\ell}\).
+In particular the projections restrict to adjoint projections on
+\(P_D,Q_D\). Define
+\begin{equation}\label{eq:coordinates}
+       V=P_D\cap L_I^\perp,\qquad W=Q_D\cap U_I^\perp .
+\end{equation}
+They are the respective kernels on the input spaces. The input
+pair splits orthogonally into its parts in \(U_I,L_I\) and the
+pair \(V,W\). Thus \(V,W\) are nondegenerately paired and both
+are infinite-dimensional, as witnessed by the initial indices
+outside \(I\).
+
+For subspaces \(E\le V\), \(F\le W\), write \(U(E)\), \(L(F)\)
+for the spaces generated by \(U_I+E\), \(L_I+F\), respectively,
+under the retained operations and vector sums. On the lower side
+we allow \(d_j\) applied to any Boolean polynomial in finitely many
+available tests. Equivalently, start the restricted recursions with
+\((P_D\cap U_I)\oplus E\), \((Q_D\cap L_I)\oplus F\). The two
+descriptions agree since the restricted recursions on the first
+summands alone yield \(U_I,L_I\).
+
+\begin{lemma}\label{le:closures}
+Every finite list in \(U,L\) is contained in \(U(E),L(F)\)
+for finite-dimensional \(E,F\). Moreover
+\[
+   U(E_0)\cap U(E_1)=U(E_0\cap E_1),\qquad
+   L(F_0)\cap L(F_1)=L(F_0\cap F_1).
+\]
+\end{lemma}
+\begin{proof}
+A finite number of expressions use finitely many input vectors.
+For intersections, start with the split input spaces and induct
+on the restricted stages using the direct sums and
+\eqref{eq:intersection}. An element common to the two unions
+occurs at a single sufficiently large finite stage in both.
+\end{proof}
+
+\section{Changes of coordinates}\label{sec:changes}
+
+Call a pair of finite-dimensional subspaces \emph{perfect} if their restricted
+pairing is nondegenerate on both sides. We will use the following
+elementary facts, including for restrictions of the pairing that
+are themselves degenerate.
+
+\begin{lemma}\label{le:move}
+In the infinite-dimensional nondegenerate pair \(V,W\) the
+following assertions hold.
+\begin{enumerate}
+\item Finite independent lists can be adjoined on both sides with arbitrary
+prescribed pairings with given finite independent lists on the
+opposite sides and with each other. Each new list can be made
+independent over any specified finite-dimensional space on its side.
+\item An isomorphism of two pairs of finite-dimensional subspaces
+preserving the pairing extends to a paired automorphism which is
+the identity on the orthogonal complement of a finite perfect pair.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion, evaluation against a finite independent
+list is onto the corresponding coordinate space, by nondegeneracy.
+Each fiber is a coset of a subspace of finite codimension. Choose
+the new vectors on one side successively, then do the same on the
+other side including the new tests.
+
+For the second assertion, include all source and target vectors
+in a finite perfect pair \(P,Q\). To do so, first enlarge the
+upper span until the lower span restricts injectively to it,
+then complete the restricted lower basis to a basis of the dual
+by the same evaluation argument. Identify \(Q=P\dual\).
+Let \(a:E\to E'\), \(b:F\to F'\) be the two given maps.
+For a basis \(w_1,\ldots,w_m\) of \(F\), consider the two
+surjections from \(P\) onto \(\F^m\) given by evaluation against
+\((w_i)\) and \((b w_i)\). The second composed with \(a\) on
+\(E\) equals the first there. Extend \(a\) on the intersection
+with the first kernel to an isomorphism of kernels. Retain
+the specified images of lifts in \(E\) of a basis of its image,
+then choose corresponding lifts of a complementary basis of
+\(\F^m\). This gives an automorphism of \(P\) whose inverse
+transpose extends \(b\). A finite perfect pair splits off by
+orthogonal projection, so we may use the identity elsewhere.
+\end{proof}
+
+\subsection{The group and its supports}
+For any countable \(D\), take a finite perfect pair in \(P_D,Q_D\),
+act on it by an invertible matrix and its inverse transpose in
+dual bases, and act as the identity on its orthogonal complement.
+Extend by \eqref{eq:lift}. Let \(\Gm\) be the group generated by
+all these maps for all \(D\). Define
+\[
+ H(D,I)=\{g\in\Gm:g\text{ satisfies \eqref{eq:lift} for }D
+                 \text{ and fixes }U_I,L_I\text{ pointwise}\}.
+\]
+This subgroup preserves \(V,W\) by \eqref{eq:coordinates}.
+All moves in Lemma~\ref{le:move} lift to elements of \(H(D,I)\).
+Indeed the finite perfect pairs used there are orthogonal to the
+opposite parts of \(U_I,L_I\). Hence the moves on the input pair
+fix \(P_D\cap U_I,Q_D\cap L_I\), and their lifts fix everything
+generated from these parts by the retained operations.
+
+The subgroups form a base for a normal filter of subgroups. Indeed,
+enlarging both index sets shrinks the subgroup. Each generator of
+\(\Gm\) commutes with some \(H(D,I)\). Use its own \(D\) and take
+\(I\) large enough to contain the indices of expressions for its
+two finite bases. A member of \(H(D,I)\) then commutes with the
+generator on the input pair, and the lifts commute by uniqueness.
+A finite product has the same property after taking unions of the
+supports. Thus for \(g\in\Gm\) and a basic subgroup \(H\), the
+conjugate \(gHg^{-1}\) contains the intersection of \(H\) with
+a basic subgroup centralizing \(g\). The filter is also closed
+under countable intersections.
+
+We record two consequences separately. For a fixed \((D,I)\),
+a \emph{frame} is a pair of finite ordered independent lists,
+\(\mathbf v\) in \(V\) and \(\mathbf w\) in \(W\).
+Either list may be empty. Its matrix has entries
+\(\pair{v_i}{w_j}\), with the two dimensions included as data.
+\begin{corollary}\label{co:frames}
+Frames of one matrix form a single \(H(D,I)\)-orbit.
+There are only countably many orbits on finite tuples of elements
+of \(U,L\). For each orbit, every member can be reached from
+a representative by one lifted finite perfect pair move in \(V,W\).
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{le:move} for the first statement. Express the tuple
+using a frame, the countably many constants in \(U_I,L_I\) and
+the countable list of retained operations. The expressions and
+matrix suffice. If a tuple is carried to another by a member of
+\(H(D,I)\), apply the first statement to its frame and the image
+frame to obtain the single move.
+\end{proof}
+
+For later use, describe a move by a parameter \(s\) consisting of
+bases of a finite perfect pair in \(V,W\) dual to one another,
+and an invertible matrix of their common size. The empty pair
+allows the identity. Write \(g_s\) for the lift, with \(D\) fixed. For \(h\in H(D,I)\), let \(hs\) replace
+both bases by their images. Orthogonal projection and uniqueness
+of lifts give
+\begin{equation}\label{eq:conjugacy}
+                         g_{hs}=h g_s h^{-1}.
+\end{equation}
+In particular the descriptions needed to move a tuple use just
+finite tuples of vectors and a natural number.
+
+\section{The symmetric universe and the transitive set}\label{sec:model}
+
+Use the forcing \(\C\) of finite partial maps
+\(L\times\omega\to 2\), ordered by extension, with stronger conditions
+smaller. The group acts on the first coordinate by \(g_L\).
+Let \(G\) be generic, \(M\) the full extension, and \(N\) the
+symmetric universe for the filter just defined. A name is supported
+by \((D,I)\) if it is fixed by \(H(D,I)\). Hereditarily symmetric
+names are the supported names all of whose constituent names,
+recursively, are supported. We use \(M\models\ZFC\) and
+\(N\models\ZF\), with \(N\) transitive in \(M\).
+Appendix~\ref{sec:forcing} gives the name arguments and the precise
+meaning of this notation.
+
+We recall the finite set argument used twice below. In any
+\(\omega_1\)-indexed family of finite sets one can retain uncountably
+many with all pairwise intersections the same. Thin first to a fixed
+size. If some element occurs uncountably often, remove it on those
+indices and induct on size. Otherwise a disjoint subfamily is
+obtained by recursion, since countably many previous elements exclude
+only countably many indices. Applied to the domains of conditions,
+followed by agreement on the common part, this proves the countable
+chain condition. Thus the ground \(\lambda\) remains \(\omega_1\)
+in \(M\). Indeed the possible terms of any name for a countable
+sequence of ground ordinals lie in a countable ground set, by
+maximal antichains deciding the entries.
+
+\begin{lemma}\label{le:sequence}
+Every countable sequence in \(M\) of elements of \(N\) belongs
+to \(N\).
+\end{lemma}
+\begin{proof}
+For a name for each entry take a maximal antichain on the Boolean
+part where it equals some hereditarily symmetric name, with one such
+name chosen on each piece. Mix these names, using the empty set
+on the remainder. This is a set construction in the ground.
+For each possible Boolean equality value it suffices to consider
+witnesses of least possible name rank. The antichains are countable.
+Each condition can be fixed by putting the indices of its finitely
+many lower vectors into \(I\). Thus the chosen names and conditions
+for the entire sequence have one countable support. The sequence
+of mixtures is hereditarily symmetric and gives the required values.
+\end{proof}
+
+\subsection{Labels}
+In the extension put
+\[
+  a_\ell(n)=(\bigcup G)(\ell,n),\qquad
+  b_u=\{a_\ell:\pair{u}{\ell}=1\},\qquad
+  A=\{a_\ell:\ell\in L\},\quad B=\{b_u:u\in U\}.
+\]
+We identify binary sequences with subsets of \(\omega\). Distinct
+columns differ by density, and nondegeneracy then distinguishes
+the \(b_u\)'s. Explicitly, the name for \(a_\ell\) has the entry
+\(\check n\) with coefficient the basic clopen set specifying a
+one at \((\ell,n)\). That for \(b_u\) has the indicated lower names with
+coefficient one. They transform by the respective actions on
+\(\ell\) and \(u\). Each label name is supported by taking \(I\)
+to include the indices in an expression for its vector. Thus
+the two sets of labels have invariant hereditarily symmetric names. Put
+\[
+                              T=A\times B.
+\]
+We use a hat to replace vectors or tuples of vectors by their
+labels. The indexing bijections with the ground spaces are used
+externally.
+
+Here is our convention for defining sets in \(N\) by indices. A
+ground relation on tuples of vectors invariant under \(H(D,I)\)
+gives a relation on the corresponding labels in \(N\). Simply take
+all the indicated tuples of label names with coefficient one.
+More generally suppose a ground family of hereditarily symmetric
+names \(\sigma_s\), indexed by such tuples and possibly by integers,
+satisfies \(h\sigma_s=\sigma_{hs}\) for \(h\) in a basic subgroup
+preserving the index set. Then the graph on the labelled indices
+with these values has a hereditarily symmetric name by the same
+construction. This uses the action on names. We never apply a
+permutation to the membership structure of a fixed transitive
+extension.
+
+Thus vector sums, the pairing, the \(c_j\)'s and all the polynomial
+operations on labels are available individually in \(N\). Any
+countable list of them is available together. For a given support
+so are the labelled copies of \(V,W\), the frame domains and
+their matrices, and all term evaluations with constants in
+\(U_I,L_I\).
+
+\begin{lemma}\label{le:codes}
+In \(N\), finite lists from each label set, with an additional
+integer, inject into that same set. Finite subsets of \(B\) inject
+into \(B\). A pair of finite lists, one of each kind, with an integer
+injects into \(T\).
+\end{lemma}
+\begin{proof}
+Use distinct operation indices for the integer, length and positions.
+More explicitly, for each integer and length reserve its own
+finite list of fresh indices \(j_0,\ldots,j_n\). Code the upper list
+by
+\[
+                   c_{j_0}(0)+\sum_{i=1}^n c_{j_i}(u_i)
+\]
+and the lower list by
+\[
+                 d_{j_0}(1)+\sum_{i=1}^n d_{j_i}(\epsilon_{\ell_i}).
+\]
+The first summand records the list format even for zero entries.
+All slots are recovered by directness and injectivity of the tests
+\(\ell\mapsto\epsilon_\ell\). For a finite subset of upper labels use
+\(\sum_{u\in S}c_j(u)\) at one fixed index. The basis recovers \(S\),
+including when \(S\) is empty. Pairing the list codes gives the
+last assertion.
+\end{proof}
+
+\subsection{Hereditary covers}
+Write \(x^+=\tc(\{x\})\), including \(x\). In \(N\) call a set
+\emph{covered} if it is the image of a subset of \(T\). For a
+nonempty set this is equivalent to being a surjective image of
+\(T\), by filling unused inputs with a single value. Lemma~\ref{le:codes}
+permits finite products of covers, finitely many tags, and countably
+many tags when the covers are supplied as a sequence. In particular
+a covered domain indexing a family with a specified cover for each
+member gives a cover of the union, by using two inputs.
+Define in \(N\)
+\[
+                         K=\{x:x^+\text{ is covered}\}.
+\]
+
+\begin{lemma}\label{le:K}
+\(K\) is a transitive set containing \(A,B,T,\omega\).
+It satisfies Extensionality, Empty Set, Pairing, Union, Infinity,
+Foundation and full Separation. Every \(N\)-subset of a member of \(K\)
+belongs to \(K\). Every countable sequence in \(M\) of members
+of \(K\) belongs to \(K\).
+\end{lemma}
+\begin{proof}
+For sethood, work in \(N\) with all triples \((J,R,r)\) where
+\(J\subseteq T\), \(R\subseteq J\times J\) is well founded on \(J\)
+and \(r\in J\). They form a set by Power Set in \(N\).
+Recursively assign
+to a node \(s\) the set of values assigned to its predecessors.
+This recursion follows by uniting the compatible solutions on
+predecessor cones, with agreement and existence by well-founded
+induction. The range is transitive and covered. Conversely, given
+a surjection \(e:T\to x^+\), put \(s\mathrel{R}t\) if
+\(e(s)\in e(t)\). The relation is well founded by Foundation
+applied to images of nonempty subsets. The assignment is \(e\),
+so a marked preimage of \(x\) yields \(x\). Thus the marked values
+form exactly \(K\), even though different nodes can have the same
+value.
+
+Transitivity follows by restricting covers. The elements below
+the two label sets lie among the labels and the natural numbers.
+Pairing and Union preserve hereditary covers by combining the
+given covers and adding the new roots. Finite products do as well,
+by covering the ordered pairs and their constituent singletons
+and doubletons. These observations give the stated memberships
+and the elementary set axioms, with Foundation and Extensionality
+inherited by transitivity. For \(z\subseteq x\in K\) in \(N\),
+we have \(z^+\subseteq\{z\}\cup x^+\). This proves the subset
+assertion and gives full Separation by evaluating formulas over
+the set \(K\) in \(N\).
+
+For the last assertion form in \(N\) the set
+\begin{equation}\label{eq:register}
+ \mathcal D=\{(x,e)\in K\times\pwr^N(T\times K):
+                               e\text{ maps }T\text{ onto }x^+\}.
+\end{equation}
+Here \(x^+\subseteq K\) by transitivity. Given a countable
+sequence of members of \(K\) in \(M\), use Choice in \(M\)
+to select a cover for each term from this one set \(\mathcal D\).
+This step makes no definability assumption about the class \(N\)
+inside \(M\). Lemma~\ref{le:sequence} puts both sequences in \(N\).
+The sequence of covers, the countable index set and the ordered-pair
+coding give a hereditary cover of the graph itself.
+For a nonempty countable ordinal domain, an enumeration of the
+ordinal in \(M\) belongs to \(N\) by the same sequence lemma,
+since the ordinal and its elements are ground ordinals. Read
+the sequence along this enumeration and then recover its graph
+on the ordinal. The ordinal is transitive and countable in \(N\),
+so the same cover argument applies. The empty sequence is in \(K\).
+\end{proof}
+
+In particular, graphs in \(N\) between members of \(K\) are in
+\(K\). Power Set fails at \(T\). All individual \(N\)-subsets of
+\(T\) are in \(K\), while a cover of \(\pwr^N(T)\) would yield an
+onto map \(e:T\to\pwr^N(T)\) and the missing diagonal set
+\(\{t\in T:t\notin e(t)\}\).
+
+\section{Collection}\label{sec:collection}
+
+The distinction between a collection of covered sets and a collection
+of covers is essential here. We will transport the covers themselves.
+
+\begin{proposition}\label{pr:collection}
+Suppose \(a\in K\) and \(R\in N\) is a subset of \(a\times K\)
+with domain \(a\). There is \(b\in K\) consisting of \(R\)-witnesses
+and meeting every section \(R_x\), \(x\in a\).
+\end{proposition}
+\begin{proof}
+The case of empty \(a\) is immediate. Pull back \(R\) by a cover
+\(T\to a\). It suffices to work with a relation on \(T\times K\).
+Take hereditarily symmetric names for this relation and the
+set \(\mathcal D\) in \eqref{eq:register}. Choose \(p\in G\)
+forcing that for every input some pair \((y,e)\in\mathcal D\)
+provides a witness \(y\) and a surjection \(e:T\to y^+\).
+Use a common support \((D,I)\) for the names and \(p\), with
+the columns of \(p\) in \(L_I\).
+
+Choose in the ground a countable list of representatives \(t_r\)
+of the orbits on \(L\times U\) from Corollary~\ref{co:frames}.
+For each \(r\) there are hereditarily symmetric names \(\sigma_r\),
+\(\tau_r\) such that \(p\) forces them to be a witness and a cover
+at the labelled input \(\widehat t_r\). Indeed the two names
+can locally be chosen hereditarily symmetric since the pair
+lies in the transitive symmetric universe. Take a maximal
+antichain below \(p\) providing such names for both, mix along
+it and use empty defaults. As in Lemma~\ref{le:sequence}, countability of
+the antichain gives a common support. Enlarge the support once to
+fix all these names, keeping the original \(D,I,V,W\) as parameters
+of the construction.
+
+Use every move \(g_s\) of \eqref{eq:conjugacy} for the original
+support. Below \(p\) the names
+\[
+                   g_s\sigma_r,\qquad g_s\tau_r
+\]
+are a witness and a cover at the label of \(g_s t_r\), since \(g_s\)
+fixes \(p\) and the relation name. For \(h\) in the enlarged
+stabilizer we have
+\[
+       h(g_s\sigma_r)=g_{hs}\sigma_r,\qquad
+       h(g_s\tau_r)=g_{hs}\tau_r .
+\]
+The parameter domain of \((r,s)\) is invariant under this stabilizer.
+The convention of Section~\ref{sec:model} therefore gives a single
+family in \(N\) of witnesses \emph{and} covers, indexed by the
+labelled parameters. All inputs have been reached. The parameter
+domain injects into \(T\) by Lemma~\ref{le:codes}. The set of the
+witnesses belongs to \(K\), since its rooted transitive closure is
+covered using the indexed covers and one additional root.
+\end{proof}
+
+For a formula with parameters in \(K\), form its relation on
+\(a\times K\) by satisfaction over \(K\) in \(N\). The proposition
+gives Collection in \(K\). In particular the argument applies to
+every formula code, using the satisfaction relation of a set
+structure. We have now proved \(K\models\ZFm\).
+
+\section{Maximal elements and pairs}\label{sec:zorn}
+
+A condition uses the lower vectors indexing its columns.
+Transport of a condition means transport of those vectors, keeping
+the bit numbers and values unchanged.
+
+\begin{lemma}\label{le:chain}
+If \(R\in N\) is an irreflexive transitive relation on \(T\), then
+even in \(M\) there is no sequence \((z_\alpha)_{\alpha<\omega_1}\)
+in \(T\) with \(z_\alpha R z_\beta\) for every \(\alpha<\beta\).
+\end{lemma}
+\begin{proof}
+Suppose \(p\) forces such a sequence. Fix \((D,I)\) supporting
+the name of \(R\) and the condition \(p\), with its columns in
+\(L_I\). We need no support for the sequence name. For each
+\(\alpha<\lambda\), take \(q_\alpha\le p\) deciding \(z_\alpha\)
+as the label of \(t_\alpha\in L\times U\). Express \(t_\alpha\)
+and the columns of \(q_\alpha\) over finite-dimensional subspaces
+\(E_\alpha\le V\), \(F_\alpha\le W\).
+
+The spaces are finite sets. Apply the finite set argument on the
+two tagged sides to get fixed pairwise intersections \(E_*,F_*\)
+on uncountably many indices. Choose bases starting with common
+bases of these intersections. Thin again so that the dimensions
+and the pairing matrix of each single frame are constant. We
+may also assume that the expressions for \(t_\alpha\) and for
+the conditions in those frames are constant, including the bit
+numbers and values. There are only countably many possibilities. For any two retained
+indices the conditions are compatible. Their column sets intersect
+only in \(L(F_*)\) by Lemma~\ref{le:closures}, and a move
+identifying the two individual frames fixes this space pointwise
+and carries one condition to the other.
+
+Fix two such indices \(\alpha<\beta\). The union of their conditions
+forces \(\widehat t_\alpha R\widehat t_\beta\). We build three
+frames numbered modulo three, sharing the root bases. Take three
+independent copies of the remaining basis vectors over each root,
+independent on each side. Specify all pairings so that for every
+\(i\) the ordered pair of frames \(i,i+1\) has precisely the
+matrix of the ordered pair \(\alpha,\beta\), using the root just
+once. This prescription is consistent. The entries involving a
+root agree by the common single-frame data. For each unordered
+pair of distinct copies, exactly one cyclic edge specifies both
+cross matrices. Lemma~\ref{le:move} realizes the prescription over
+the roots. It also identifies the original ordered pair with each
+cyclic edge by an element of \(H(D,I)\).
+
+Read the common expressions on these three frames. The resulting
+conditions agree on all overlaps by the same intersection argument.
+Their union forces the three cyclic comparisons, since the
+relation name is fixed under the identifications. This contradicts
+transitivity and irreflexivity.
+\end{proof}
+
+\begin{proposition}\label{pr:zorn}
+\(K\models\Zorn\).
+\end{proposition}
+\begin{proof}
+Suppose a nonempty partially ordered set in \(K\) satisfies the
+chain hypothesis there and has no maximal element. Work in \(M\).
+Given a strictly increasing sequence of countable ordinal length,
+its range belongs to \(K\) by Lemma~\ref{le:K}. For a nonempty
+sequence take an upper bound and then an element strictly above
+it. Start with any element. Choice in \(M\) permits this recursion
+through \(\omega_1\). Pull back the strict order to \(T\) by a
+cover in \(N\), and in \(M\) lift the sequence along the cover.
+This contradicts Lemma~\ref{le:chain}.
+\end{proof}
+
+\begin{proposition}\label{pr:pairs}
+The set \([B]^2\) belongs to \(K\) and has no choice function
+even in \(N\).
+\end{proposition}
+\begin{proof}
+The map on ordered pairs of distinct upper labels covers
+\([B]^2\) by Lemma~\ref{le:codes}. All further members of its
+transitive closure are covered since they are in \(B^+\). Suppose \(p\) forces
+that a supported name chooses from these pairs. Take a support
+\((D,I)\) for the name and \(p\), with the columns of \(p\) in
+\(L_I\). Choose independent \(x,y\in V\) and strengthen to
+\(q\le p\) deciding the choice from \(\{b_x,b_y\}\).
+Take finite-dimensional \(F\le W\) with the columns of \(q\)
+in \(L(F)\). Move a basis of \(F\) to a list independent over
+\(F\), prescribing its pairings with \(y,x\), in that order, to
+be the original pairings with \(x,y\). Lemma~\ref{le:move} gives
+a lift \(g\in H(D,I)\) exchanging \(x,y\) and making this move.
+The common columns of \(q\) and \(gq\) lie in \(L(0)=L_I\) and
+are fixed. The two compatible conditions force opposite choices
+from the same pair.
+\end{proof}
+
+\section{Presentations of quotient elements}\label{sec:quotients}
+
+Consider the quotient of ordered pairs of distinct upper labels
+by reversal. An injection back into the domain is easy. Use
+\(c_j(x)+c_j(y)\) as the first upper vector and zero as the
+second. The sum is nonzero and recovers the unordered pair
+without distinguishing its members. For an arbitrary quotient,
+even the number of necessary inputs is less apparent. We first
+identify which coordinate spaces are needed.
+
+Fix a support \((D,I)\) throughout this section. We will reason below a condition \(p\)
+with all columns in \(L_I\). When a statement or a table is called
+invariant below \(p\), it suffices that the names in question agree
+with their translates as forced below \(p\).
+
+\begin{lemma}[Local decision]\label{le:local}
+Let \(E\le V,F\le W\) be finite-dimensional. Suppose a statement
+below \(p\) is invariant under the elements of \(H(D,I)\) fixing
+\(E,F\) pointwise. If \(q\le p\) decides the statement, then
+\(q\res(L(F)\times\omega)\) gives the same decision.
+\end{lemma}
+\begin{proof}
+Otherwise some extension \(r\) of the restriction makes the opposite
+decision. Enclose the columns of \(q,r\) in \(L(F_q),L(F_r)\) for
+finite-dimensional \(F_q,F_r\) containing \(F\). Fix \(E,F\) and
+move a complementary basis of \(F_q\) over \(F\) to a list independent
+over \(F_r\), keeping its pairings with \(E\). The lift \(g\) of
+Lemma~\ref{le:move} satisfies \(gF_q\cap F_r=F\), so the common
+columns of \(gq,r\) lie in \(L(F)\) by Lemma~\ref{le:closures}.
+The move fixes these columns pointwise. Thus \(gq\) is compatible
+with \(r\) and forces the original decision by invariance, a
+contradiction.
+\end{proof}
+
+\subsection{Tables on frames}
+
+We describe the countable families of partial functions that will
+be used. A table takes labelled frames of one specified matrix as
+inputs and has at most one value at each input. We write the frame
+vectors in place of their labels. We consider families given by a ground list of names indexed
+by integers. Each table has a hereditarily symmetric graph name
+whose translate by every \(h\in H(D,I)\) is forced equal to it
+below \(p\). Thus a statement about values on specified frames
+transports to the same statement on the image frames, with any
+further parameters translated as well. For instance, given an invariant name for
+\(f:T\to X\), take all the tables
+\begin{equation}\label{eq:initial}
+ (\mathbf v,\mathbf w)\longmapsto
+ f\bigl(a_{\ell(\mathbf w)}, b_{u(\mathbf v)}\bigr)
+\end{equation}
+for lower and upper expressions over \(L_I,U_I\) using the
+retained operations, and all frame matrices. These tables reach
+every element of \(X\) when \(f\) is onto.
+
+Use the following operation to close any such family of tables.
+A projection of a frame consists of two lists of linear combinations,
+one on each side, with full row rank on each list. Either output
+list may be empty. Its matrix is determined by the input matrix.
+A finite test specifies bits of the Cohen reals at finitely many
+lower expressions in the original lower list, with constants in
+\(L_I\). For a table \(\tau\), a projection \(\rho\) and a test \(d\),
+form the partial table on projected frames \(c\) given by the
+unique element of the set
+\begin{equation}\label{eq:projection}
+ \{\,\tau(a): \rho(a)=c,\ a\text{ passes }d,\
+                        \tau(a)\text{ is defined}\,\}
+\end{equation}
+when this set is a singleton. Otherwise the new table is undefined
+at \(c\). Here \(a\) runs over the original frame domain.
+
+The data for an operation have only countably many possibilities.
+Take all finite iterations, retaining the old tables, in a fixed
+ground enumeration. All these tables and their enumeration belong
+to \(N\). Indeed the frame domains and expressions exist on labels,
+and \eqref{eq:projection} is a set definition from the preceding
+table. Take the graph name by Separation from the product of
+the new domain with the old range. The formula for the test
+refers to bits of the indicated labels. Translating an input
+frame and the lower expressions on it translates the Boolean
+value of passing the test. The singleton requirement in
+\eqref{eq:projection} quantifies over the invariant frame domain
+and commutes with translation as well. Integer indices are fixed
+throughout. Induction gives invariance below \(p\) for the whole
+enumeration, including when we start by composing a preceding
+family with a function supported by \((D,I)\). Individual
+hereditarily symmetric names for the countably many graphs also
+have a common support by countable closure. This last observation
+alone would not ensure invariance under the original \(H(D,I)\).
+
+A \emph{presentation} of \(z\) consists of a table and a frame
+where the table takes value \(z\). Its spaces are the spans
+\(E,F\) of the two lists. Throughout, least or smaller spaces
+refer to inclusion on each side.
+
+\subsection{Intersection of presentations}
+
+We use a simple density observation. If \((d_k)_{k<\omega}\)
+is a ground sequence of extensions of a finite condition \(d\)
+and the bit domains outside \(d\) are pairwise disjoint, some
+\(d_k\) belongs to \(G\) whenever \(d\in G\). Any extension of \(d\) is compatible
+with one of the conditions, so the extensions of members of the
+sequence are dense below \(d\). We will use the observation with parameters selected in the
+extension. Each parameter list used to construct a sequence
+consists of finite tuples of ground vectors, finite conditions
+and integer indices. It is itself in the ground. For every such
+list we may fix a sequence in the ground whenever the stated
+finite-dimensional construction is possible.
+
+\begin{lemma}[Intersection]\label{le:intersection}
+In a family closed under \eqref{eq:projection}, if \(z\) has
+presentations with spaces \(E_a,F_a\) and \(E_b,F_b\), it has one
+with spaces
+\[
+                   E_0=E_a\cap E_b,\qquad F_0=F_a\cap F_b .
+\]
+\end{lemma}
+\begin{proof}
+Write the presentations as \(\tau(a)=\sigma(b)=z\). Choose bases
+of \(E_0,F_0\), together forming a frame \(c\), and linear
+projections of the two frames onto these bases. In particular
+\(\rho(a)=c\) for the first projection. Take \(q\in G\), \(q\le p\),
+forcing that the two values are defined and equal. We do not put
+\(z\) into this statement as a parameter. By Lemma~\ref{le:local}
+we may suppose all its columns are in \(L(F_a+F_b)\).
+Restrict \(q\) to \(L(F_a)\) to get \(q_a\), and express this
+restriction as a finite test on \(a\). We claim that projecting
+\(\tau\) by \(\rho\) with this test gives \(z\) at \(c\).
+
+Call another frame \(a'\) a candidate if it has the matrix of
+\(a\), projects to \(c\), passes this test and gives a defined
+value of \(\tau\). The test means that the transported copy of
+\(q_a\) is in \(G\). Its transport is unambiguous, since any
+two moves agreeing on the frame agree on \(L(F_a)\).
+The original \(a\) is a candidate.
+
+First let \(a_1,a_2\) be candidates whose respective spans meet
+exactly in \(E_0,F_0\). We can adjoin a frame \(b'\) so that
+both pairs \((a_i,b')\) are copies of \((a,b)\) over \(c\).
+Indeed choose complements of the common spaces in the spans of
+\(b\). On each side make the new complements independent over
+the sum of the two candidate spaces. Prescribe their pairings
+with the two candidates as in the original pair, as well as
+their mutual matrix. The prescriptions are linear and agree on
+the common spaces. For example, a pairing with a new upper
+vector is specified on \(F_{a_1}\) and \(F_{a_2}\) by the two
+identifications from \(a\). On their intersection \(F_0\)
+these identifications both fix the given basis. Thus the two
+prescriptions combine to a linear functional on the sum.
+Lemma~\ref{le:move} realizes all the prescribed values.
+For each \(i\) the linear identifications of the two frames extend
+to a move \(g_i\in H(D,I)\). In particular \(g_1 b=g_2 b=b'\).
+
+The two copies \(g_i q\) are compatible. Writing \(F_{a_i}\)
+and \(F_{b'}\) for the respective lower spans, we have
+\[
+     (F_{a_1}+F_{b'})\cap(F_{a_2}+F_{b'})=F_{b'} .
+\]
+By Lemma~\ref{le:closures}, all common columns are in \(L(F_{b'})\),
+where the two transports from \(L(F_b)\) agree. Moreover
+\[
+       (F_{a_i}+F_{b'})\cap (F_{a_1}+F_{a_2})=F_{a_i}.
+\]
+Consequently the restriction of the union to the lower closure
+of the sum of the candidate spaces is exactly the union of the
+two transported \(q_a\)'s, already in \(G\).
+
+Repeat the construction in the ground countably often, taking
+the new complements independent over the candidates and all
+preceding complements on their respective sides. The additional
+columns of the unions are disjoint from trial to trial by
+Lemma~\ref{le:closures}. By the density observation, some union
+belongs to \(G\). Its two conditions give
+\[
+                   \tau(a_1)=\sigma(b')=\tau(a_2).
+\]
+
+Finally, given any two candidates, adjoin a copy \(a_3\) of \(a\)
+over \(c\) whose complements are independent over the sum of their
+spaces. To ensure it is a candidate, the transported \(q_a\)
+suffices, since \(q\) forces definedness of \(\tau(a)\) and
+Lemma~\ref{le:local} localizes this assertion to \(q_a\).
+The part on \(L(F_0)\) is fixed and belongs to \(G\).
+Countably many fresh trials as above therefore give such an \(a_3\)
+in the sense that its transported condition lies in \(G\).
+Comparison with \(a_3\) gives equality for the two candidates.
+This includes zero-dimensional complements, in which case the
+corresponding fixed part requires no new bits. The claimed
+singleton in \eqref{eq:projection} follows.
+\end{proof}
+
+\begin{corollary}\label{co:least}
+Each represented element \(z\) has a least pair of spaces
+\(E_z,F_z\), attained by a presentation. The assignment on labels
+is definable from the enumerated tables and the vector operations
+and is invariant below \(p\).
+\end{corollary}
+\begin{proof}
+Minimize the sum of the dimensions. Intersecting with any other
+presentation cannot lower that sum, so both minimized spaces are
+contained in the other two. The definition quantifies over the
+enumeration and labelled frames only.
+\end{proof}
+
+\section{The Partition Principle}\label{sec:pp}
+
+Fix an enumerated closed family as in Section~\ref{sec:quotients},
+and let \(Z\) be its set of represented elements. There are four
+parts of \(Z\), determined by which of \(E_z,F_z\) are nonzero.
+For \(n,m\ge 0\), use the space of codes
+\[
+    S_{n,m}=B^{\min(n,1)}\times A^{\min(m,1)}.
+\]
+We suppress singleton factors and identify \(B\times A\) with
+\(T\) by reversal. In the next two lemmas the operations are on
+labels in \(N\).
+
+\begin{lemma}[Coding]\label{le:upper}
+The part on which both spaces vanish injects into \(\omega\).
+The parts with just the upper, just the lower, or both spaces
+nonzero inject into \(B\), \(A\), or \(T\), respectively.
+\end{lemma}
+\begin{proof}
+For \(z\), take the least index of a table presenting \(z\) on
+bases of its least spaces. With two empty bases this index suffices.
+In general record the index and the entire nonempty finite set
+of pairs of ordered bases at which this table takes the value \(z\)
+on these spaces. This recovers \(z\) by evaluating the table.
+
+To code this information, order the occurring lower bases
+lexicographically as tuples of binary sequences. For each one,
+the associated upper bases form a finite set of ordered lists.
+If the upper dimension is positive, code each list in \(B\) and
+then the finite set in \(B\) by Lemma~\ref{le:codes}. Retain the
+resulting upper codes in the order of the lower bases. If the
+lower dimension is zero there is just one empty lower basis.
+If the upper dimension is zero the list of lower bases alone
+suffices together with the index. Package the finite lists on
+each side using the same lemma, recording the table index and
+list lengths in an available factor. No ordering of a finite
+set of upper labels is required.
+\end{proof}
+
+\begin{lemma}[Realizing codes]\label{le:lower}
+If some \(z\) has least spaces of dimensions \(n,m\), then
+\(S_{n,m}\) injects into the part of \(Z\) of these very dimensions.
+\end{lemma}
+\begin{proof}
+Take a table \(\tau\) and frame \(a=(\mathbf v,\mathbf w)\)
+presenting \(z\) on its least spaces. Put
+\(\mat_{ir}=\pair{v_i}{w_r}\). Choose \(q\in G\), \(q\le p\),
+forcing that the table is defined there and that the spans of
+the frame are exactly the least spaces of the resulting value.
+Again the statement does not name \(z\). By Lemma~\ref{le:local}
+we may take the columns of \(q\) in \(L(F_z)\). Regard \(q\)
+as a finite test on \(\mathbf w\).
+
+Take pairwise distinct indices outside \(I\),
+\[
+        \alpha_i,\ \beta_i\quad(1\le i\le n),\qquad
+        \gamma_{r,k}\quad(1\le r\le m,\ k<\omega).
+\]
+For \(u\in U,\ \ell\in L\) and \(k<\omega\), form
+\begin{equation}\label{eq:copies}
+\begin{split}
+  v_i(u)&=e_{\alpha_i}+c_{\beta_i}(u),\\
+  w_r(\ell,k)&=\sum_{i=1}^n \mat_{ir} f_{\alpha_i}
+                     +d_{\gamma_{r,k}}(1+\epsilon_\ell).
+\end{split}
+\end{equation}
+Omit a parameter whose corresponding dimension is zero.
+The two lists are in \(V,W\), since the outer indices are outside
+\(I\). They are independent on their respective sides, and their
+matrix is exactly \(\mat\). In particular \(1+\epsilon_\ell\)
+is nonzero even at \(\ell=0\), since its value at the zero
+functional is one.
+
+For each fixed \(\ell\), the lower spans for different \(k\)
+intersect in zero by their distinct \(\gamma\)-summands.
+Hence the transported tests have disjoint columns outside \(L_I\)
+and agree on the fixed part in \(G\). They depend only on the
+lower list. Take the least successful \(k\), which exists by the
+density observation. With no lower list the test is already
+satisfied. With these choices, independently of \(u\), evaluate
+\(\tau\) at the frame in \eqref{eq:copies}. By
+Corollary~\ref{co:frames} and the decision made by \(q\), the
+value exists and its least spaces are precisely the new spans.
+For clarity, the condition used at this frame is the translate
+of \(q\) by any move taking the original frame to it. All such
+moves give the same condition, since all columns of \(q\) are
+expressions in the original lower list.
+
+Distinct \(u\)'s give distinct upper spans when \(n>0\), by
+projection onto a \(\beta_i\)-summand. Different \(\ell\)'s give
+different lower spans when \(m>0\), even if their chosen \(k\)'s
+differ. For equal \(k\) this follows by projection onto a
+\(\gamma_{r,k}\)-summand, since the tests \(\epsilon_\ell\)
+are distinct and two distinct nonzero vectors over \(\F\)
+span different lines. For unequal \(k\) the summands
+themselves differ. Thus the assignment is injective. The formulas,
+the countable list of operations, the finite test and the least
+integer search all define a function in \(N\).
+\end{proof}
+
+\begin{theorem}\label{th:pp}
+\(K\models\PP\).
+\end{theorem}
+\begin{proof}
+Let \(g:X\to Y\) in \(K\) be onto, with \(X\) nonempty, and
+choose in \(N\) an onto map \(f:T\to X\). Take names and a common
+support \((D,I)\) for these data and a condition \(p\in G\)
+forcing their stated properties, including the columns of \(p\)
+in \(L_I\). For \(X\) close the tables \eqref{eq:initial} under
+projection. For \(Y\) start with \(g\circ\tau\) for \emph{every}
+table in this closed family for \(X\), then close under projection.
+For each \(x\in X\), presenting \(x\) on its least spaces gives a
+presentation of \(g(x)\) on those same spaces. Therefore
+\begin{equation}\label{eq:monotone}
+                   E_{g(x)}\le E_x,\qquad F_{g(x)}\le F_x .
+\end{equation}
+
+If some \(x\) has both spaces nonzero, Lemma~\ref{le:lower} gives
+an injection \(T\to X\). By Lemmas~\ref{le:upper} and
+\ref{le:codes}, \(Y\) injects into \(T\), using tags for its
+four parts. Otherwise \eqref{eq:monotone} precludes a mixed part
+of \(Y\). Each nonempty upper-only or lower-only part of \(Y\)
+has a corresponding nonempty part of \(X\). For each such kind,
+the coding lemma for \(Y\) and the realization lemma for \(X\)
+give an injection into that part of \(X\). The two ranges are
+disjoint. If either kind occurs, the countable part of \(Y\) can
+be included in one of the same codes by using a separate tag in
+that factor, by Lemma~\ref{le:codes}.
+
+If only the countable part of \(Y\) occurs, choose preimages along
+an enumeration in \(M\). The resulting choice is in \(N\) by
+Lemma~\ref{le:sequence}. In all cases the injection is in \(N\)
+and thus belongs to \(K\) by Lemma~\ref{le:K}. The case of empty
+\(X\) is immediate.
+\end{proof}
+
+\section{Obtaining a transitive model in the ground}\label{sec:extract}
+
+The preceding construction gives, with Boolean value one, a
+transitive set \(K\) satisfying the asserted theory. Indeed the
+subset and witness assertions of Lemma~\ref{le:K} and
+Proposition~\ref{pr:collection} apply to relations formed by
+satisfaction over \(K\) in \(N\). That satisfaction relation is
+absolute between \(N\) and \(M\), by recursion on formulas with
+quantifiers ranging over the same set. Thus both schemes are
+covered uniformly. The other axioms and the failure of choice
+for pairs follow from Sections~\ref{sec:model}--\ref{sec:pp}.
+
+Here are details of the passage to a countable transitive set.
+They also explain why the ground in the construction need not be
+a transitive set model of \(\ZFC\).
+
+\begin{lemma}\label{le:extract}
+Suppose a condition forces a name \(C\) to be a nonempty
+transitive set satisfying a given set of sentences in the
+language of membership, including Extensionality. Then there is
+a countable transitive set satisfying those sentences in the
+ground.
+\end{lemma}
+\begin{proof}
+Work entirely in the ground. Descend through countably many
+conditions, building a list of names forced to be elements of
+\(C\). For each new entry decide its set-theoretic rank as a
+ground ordinal. This is possible since the rank of a value is
+bounded by the rank of its name. We may thus refine into the
+set of possible ordinal decisions. Start with one element.
+Schedule all formulas
+with all finite lists of indices, repeating each request
+infinitely often. At a request whose parameters are present,
+decide the formula in \(C\) at the indicated names. For a positive
+existential decision, strengthen further to add a witnessing name
+to the list. A witness can be taken from the domain of \(C\) after
+strengthening, by the Boolean rule for bounded quantification.
+Allow repeated entries, adding a duplicate at each stage if
+necessary to make the list infinite. All requests concern a set
+of names, conditions and formula codes. In particular we use
+the Boolean value of the single formula asserting satisfaction
+of a coded formula in a set with given parameters. The recursion
+uses only ordinary choice in the ground.
+
+On the indices take the equality and membership decisions along
+this descending sequence. They respect equality and all finite
+logical implications, since any finite collection of decisions
+is forced by one condition. In particular the ordinal labels
+respect equality. On the quotient by equality, induction
+on formulas gives precisely the decided truth values. The witness
+requests give the existential step in one direction, and each
+entry was forced to belong to \(C\), giving the other. Thus the
+quotient satisfies the sentences. Its membership relation is
+well founded, since the decided ordinals strictly decrease on
+passing to a member, and is extensional. Recursively send each
+node to the set of images of its predecessors. Induction on
+the larger of two ordinal labels, using extensionality, shows
+that equal images come only from equal nodes. The range is the
+desired countable transitive set. The argument uses no lower
+bound for the descending sequence of conditions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{le:extract} to a name for \(K\). The construction
+is in \(\ZFC\). Any derivation of \(\ACtwo\) from the indicated
+axioms would hold in the resulting structure, by induction on
+its proof lines. This gives the claimed nonderivability.
+\end{proof}
+
+\appendix
+\section{Forcing and symmetry conventions}\label{sec:forcing}
+
+We give the underlying forcing arguments to specify the logical
+strength of the construction. All Boolean computations here are
+in the ground \(\ZFC\). References to a generic filter in the
+text can equivalently be read below an arbitrary condition. In
+particular the argument in Section~\ref{sec:extract} requires no
+filter generic over the entire ground.
+
+\subsection{Boolean interpretation}
+
+On \(2^{L\times\omega}\) with the product topology write \([p]\)
+for the basic clopen set specified by \(p\in\C\).
+Use the complete Boolean algebra \(\B\) of regular open sets
+\(O=\operatorname{int}\overline O\).
+The order is inclusion, finite meets are intersections,
+complement is the interior of the set complement and the join
+of a family is the interior of the closure of its union.
+Indeed regularizing an open set this way gives the least regular
+open set containing it, and finite intersections of regular open
+sets are regular open. An open set and its regularization meet
+exactly the same nonempty open sets. Intersecting both with a
+fixed open set preserves this property, which gives distributivity
+of a finite meet over arbitrary joins. The complement rules
+follow since the boundary of an open set has empty interior.
+Every nonzero value contains a basic condition.
+
+A name \(s\) is a set of pairs \((t,b)\) of earlier names and
+Boolean values, built by ordinal recursion. We allow repeated
+first coordinates. Define
+\begin{align*}
+ \val{s\in t}&=\bigvee_{(u,b)\in t} b\wedge\val{s=u},\\
+ \val{s\subseteq t}&=\bigwedge_{(u,b)\in s}
+                              (\neg b\vee\val{u\in t}),\\
+ \val{s=t}&=\val{s\subseteq t}\wedge\val{t\subseteq s}.
+\end{align*}
+The recursion decreases the pair of ranks ordered with the
+larger first, using the second line as an abbreviation in the
+third. Ground sets have names \(\check x\) with entries
+\((\check y,1)\) for \(y\in x\). Use Boolean connectives and
+interpret an existential quantifier by the join over all names.
+For a fixed formula this is a definable join over a subset of
+\(\B\). We may also quantify over a specified definable class
+of names, in particular the hereditarily symmetric ones. In a
+mixed formula the assertion that \(s\) belongs to \(N\) has value
+\(\bigvee_{t\in\HS}\val{s=t}\). Each such join can be taken over
+a set of witnesses by bounding the least ranks needed for each
+attained value. These observations give definability for each
+formula by induction on its construction.
+
+For clarity, reflexivity follows by rank induction, and symmetry
+is built into equality. The transitivity inequality
+\[
+               \val{s=t}\wedge\val{t=u}\ \le\ \val{s=u}
+\]
+follows by induction on the sorted triple of ranks. An entry of
+\(s\), on its coefficient intersected with the left side, is
+equal locally to an entry of \(t\), in turn equal locally to one
+of \(u\). Apply induction to those three entries and take the
+join, then reverse the roles of \(s,u\). Here and below a local
+assertion means that the Boolean part in question is covered by
+values on which the assertion holds. The membership rule and
+transitivity now give substitution in both arguments of membership,
+and induction gives substitution in all formulas. In particular
+\begin{equation}\label{eq:bounded}
+       \val{\exists x\in t\ \varphi(x)}
+          =\bigvee_{(u,b)\in t} b\wedge\val{\varphi(u)} .
+\end{equation}
+This holds also in the restricted interpretation for \(t\in\HS\),
+since its entries are in that class. Consequently \(N\) is
+transitive in \(M\) and bounded formulas agree. The ordinary
+logical rules are sound for these values. For example universal
+instantiation uses the meet over all instances and existential
+elimination uses distribution of a meet over the witness join.
+
+Write \(p\Vdash\varphi\) when \([p]\le\val{\varphi}\).
+Decisions are dense by taking either a nonzero meet with the
+value or one with its complement. Below a forced existential,
+conditions forcing an instance are dense, by the join rule.
+A name can be mixed over an antichain by meeting the coefficients
+of each chosen name with its corresponding piece and taking the
+union. It equals the chosen name on each piece by the atomic
+rules. One can use maximal antichains of basic conditions, chosen
+by going through a ground well-order. In the symmetric case we
+use this for individual names when the antichain and all its
+witnesses have a common support.
+
+The generic notation \(p\in G\) denotes the value \([p]\).
+Compatible finite conditions have union corresponding to their
+meet. A ground dense family below \(p\) has join covering \([p]\).
+Conversely every assertion true in the generic interpretation is
+locally forced by a basic condition in this sense, since its value
+is the join of the basic conditions below it. This justifies the
+uses of decisions and of ground sequences of dense trials in the
+proof. In particular a member of a ground set, or a finite tuple
+of such members, can always be decided by strengthening.
+
+\subsection{The two universes}
+
+Permutations of column indices act by homeomorphisms of the
+product space, hence by complete Boolean automorphisms. Act
+recursively on both entries of every pair in a name. The class
+\(\HS\) is invariant because the filter is normal. Rank induction
+on names followed by formula induction gives
+\[
+       h\val{\varphi(s_1,\ldots,s_k)}
+         =\val{\varphi(hs_1,\ldots,hs_k)}
+\]
+for the full, restricted and mixed interpretations. Ground check
+names are fixed. Finite intersections of stabilizers suffice
+for finite tuples of supported names. In the main construction
+the basic conditions are supported, and the countable chain
+condition together with closure of the filter under countable
+intersections gives the support required for countable mixing.
+
+We verify the set axioms in both interpretations. In the following
+arguments use either all names or just \(\HS\) throughout.
+Extensionality follows from the subset rule. Empty Set and Pairing
+use the empty name and names with the desired entries of coefficient
+one. For Union flatten two successive levels of entries, meeting
+their coefficients. These operations commute with the group.
+The check name for \(\omega\) gives Infinity, and is the least
+inductive set by induction on the ground integers and
+\eqref{eq:bounded}. For Foundation, below any nonzero part on
+which a set \(s\) is nonempty choose a name \(t\) of least rank
+having nonzero membership value in \(s\) on that part. Restrict
+to this membership value there. A member of \(t\) also belonging
+to \(s\) on a nonzero subpart would yield an entry of \(t\) of
+smaller rank with the original property. This proves the required
+minimality on a dense collection of parts.
+
+For Separation replace each coefficient \(b\) of an entry \(u\)
+of \(s\) by \(b\wedge\val{\varphi(u)}\). A common support of the
+parameters and \(s\) supports the result. The same argument
+allows a full-universe definition on the entries of a symmetric
+name if all parameters have symmetric names. For Power Set take
+all names obtained by such coefficient reductions on \(s\),
+allowing all smaller coefficients and retaining just supported
+names in the symmetric interpretation. These form a set. The
+name collecting them with coefficient one is fixed by the
+stabilizer of \(s\). They give subsets, and for any proposed
+subset \(t\) the reduction by membership in \(t\) represents it
+wherever \(t\subseteq s\).
+
+For Collection suppose a condition forces
+\(\forall x\in s\ \exists y\ \varphi(x,y)\).
+For each entry of \(s\), below this condition and its coefficient,
+choose a maximal antichain of basic conditions giving witnesses
+from the relevant class. The ranks of the chosen witnesses have
+a common ordinal bound by the set-sized witness observation
+above and Collection in the ground. Choose an ordinal strictly
+larger than all these ranks. The name collecting all names
+of the relevant class of rank below this ordinal with coefficient
+one is invariant. By \eqref{eq:bounded} it collects
+enough witnesses. Separation removes extraneous elements if
+desired. This proves Collection, hence also Replacement by
+Separation, for both interpretations.
+
+In the full interpretation a ground well-order of the entries
+of a name gives a well-order of its values by first occurrence.
+More explicitly, list the entries by a ground ordinal and use
+their coefficients for the graph from the corresponding subset
+of that ordinal to the values of the entries. This gives a
+surjection and each fiber has a least index. Check ordinals
+are ordinals by the bounded membership rules and Foundation.
+This proves Choice in \(M\). Finally the ordinary rank recursion
+in either interpretation bounds the rank of the value of each
+name by its ground name rank, by induction using
+\eqref{eq:bounded}. In particular ordinals below that bound
+are locally ground ordinals. This supplies the rank decisions
+in Section~\ref{sec:extract}.
+
+All calculations with a variable formula code in the proof
+concern satisfaction over a \emph{set}. Its truth relation is
+defined by the finite recursion on subformulas, using assignment
+tuples from that set. This requires no truth predicate for a
+universe of names. In particular the statement that the
+transitive set constructed in Section~\ref{sec:model} satisfies
+the given theory is a single set-theoretic assertion, to which
+the Boolean interpretation applies.
+
+\end{document}
