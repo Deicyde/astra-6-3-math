@@ -79,7 +79,7 @@ contractions that may depend on the summation variables.
 
 \subsection{The rational large sieve}
 
-\noindent\textbf{Hybrid sieve hypothesis.}
+\noindent\textbf{Hybrid sieve estimate.}
 For every $A\ge1$ and $\varepsilon>0$ there is a constant
 $C(A,\varepsilon)$ such that for all $x\ge2$, all positive
 integers $k_0\le x^A$, all real $1\le V,T,L\le x^A$ and
@@ -101,49 +101,15 @@ dyadic range costs a constant depending on that enlargement.
 \end{aligned}
 \end{equation}
 \begin{lemma}\label{hybrid:reduction}
-Young's Theorem~1.1 implies the hybrid sieve hypothesis
-\eqref{hybrid:young}.
+The estimate \eqref{hybrid:young} holds in the stated range.
 \end{lemma}
 \begin{proof}
-Use \cite[pp.~40--41, (1.3), Theorem~1.1 and (1.6)]{Young}.
-The definition preceding (1.3) on p.~40 gives
-$\lambda_{\psi,s}(u,v)=\psi(u)\overline{\psi(v)}(u/v)^{is}$.
-In particular the second character value is conjugated.
-The diagonal identity on p.~41 after (1.5) checks this convention
-before the coprimality restriction on the pair is imposed. Indeed,
-for the character modulo $5$ with $\psi(2)=i$, the product of two
-unconjugated values at $(2,2)$ would be $-1$ instead of $1$.
-Conjugating the first value instead of the second gives the same
-summed estimate by the simultaneous bijection
-$(\xi,\theta)\mapsto(\overline{\xi},\overline{\theta})$,
-which preserves primitivity of $\xi$ and leaves the real frequency fixed.
-
-Partition products into $N/2<uv\le N$ with $N=L/2^j\ge1$,
-$j\ge0$. Cauchy's inequality across these blocks costs at most
-$1+\lfloor\log_2 L\rfloor$. Cover the modulus range by a bounded
-number of intervals $Q/2<r\le Q$ with $1\le Q\ll V$. Enlarge
-the outer sum by positivity, keeping $(r,k_0)=1$. This covers
-bounded ranges too, with $Q=1$ available for $r=1$.
-
-On one block set $s=t+3T$ and give the coprime pair $(u,v)$
-coefficient $b_{u/v}(u/v)^{-3iT}$, zero off the block.
-Each rational has exactly one such pair. Squared coefficient norm
-is unchanged. Young sums over primitive $\xi$ modulo $r$ and
-all $\theta$ modulo $k_0$ together. The character $\xi\theta$
-vanishes at nonunits in either argument of the kernel. The relevant time
-interval is the one integrated in (1.3). For a parameter $U$ it is
-$[U/2,U]$ inside the ambient range $|s|\le U$.
-Taking $U=4T$ gives exactly $2T\le s\le4T$. By homogeneity of
-the norm and division by $T$, the contribution before the Cauchy
-factor is at most
-\[
- C_\delta(4Qk_0TN)^\delta(4Q^2 k_0+N/T)
-    \sum_{N/2<uv\le N}|b_{u/v}|^2 .
-\]
-The constant depends only on $\delta$. Sum the disjoint coefficient
-norms and use $N\le L$. Since all scales are polynomially bounded
-in $x$, choosing $\delta$ sufficiently small absorbs both losses
-in $x^\varepsilon$. This proves \eqref{hybrid:young}.
+In Theorem~\ref{rat:result} take $(Q,k,T,N)=(V,k_0,T,L)$
+and $\alpha_{u,v}=b_{u/v}$ on reduced pairs. The second
+character value is conjugated, including for $\theta$,
+and the kernel vanishes when either entry is a nonunit.
+Each reduced rational appears once. Divide by $T$ and use
+$2Vk_0TL\le 2x^{4A}$ as in \S\ref{rat:r9}.
 \end{proof}
 
 \subsection{Expansion of the trace}

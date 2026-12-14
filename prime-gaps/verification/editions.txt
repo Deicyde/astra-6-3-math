@@ -1,4 +1,8 @@
-Bibliography and editions checked for the proposed conditional result
+Bibliography and editions checked for the proposed bound of 158
+
+The locators, summaries and applications for this edition are in
+published-results.txt and SOURCES.md. The S01 entry
+records the comparison only. Appendix D gives the proof used in §7.
 
 The hashes below identify editions when available. Source PDFs are not distributed.
 
@@ -39,7 +43,7 @@ S06    J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions o
 https://doi.org/10.1215/ijm/1255631807
 Original file SHA-256 8e37b06f82e09421bceb2502578c47b61469141f0287e6acedb70e01765ab556
 
-S07    H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I, Cambridge. §§9.1–2, Theorems 9.7 and 9.18. Printed pp. 282, 286–288 and 307. DOI 10.1017/CBO9780511618314.011.
+S07    H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I, Cambridge. §§9.2 and 9.4, Theorems 9.7 and 9.18. Printed pp. 282, 286–288 and 307. DOI 10.1017/CBO9780511618314.011.
 https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf
 Original file SHA-256 cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8
 
@@ -134,10 +138,9 @@ local acyclicity and the objects of Construction 2.6. Page 18 gives
 Proposition 2.26. With Remark 2.17 this describes base
 change and the criterion using universal local acyclicity. See also
 Proposition 2.11(b) on p. 14 for the projection map. Deligne 1.1.2(c)
-supplies finiteness and derived reduction. The Stacks statements
-used in the coefficient argument are 095T and 0GKC. The Stacks
-sketch on 03TV, the proof of 03UG and the product formula on 0F14
-are not needed by local:four.
+supplies finiteness and derived reduction. The earlier edition cited Stacks 095T
+and 0GKC. These and 03TV, 03UG and 0F14 are historical comparisons.
+For the present argument see S04K, S04P, S04d and local:four.
 
 Both version lines give ed88ff78. The corresponding full revision is
 https://github.com/stacks/stacks-project/commit/ed88ff783bcb4dd9a28518a33b028841094009cf
@@ -146,6 +149,55 @@ S05    Green and Tao, p. 542, (1.1). Proposition A.1 itself is on p. 564.
 The printed formula there conjugates the character.
 The proof reference in their remark is to a separate book. Equation (1.1) is uniform in the frequency.
 
+Additional locators for the new argument
+
+S04P    SGA 4 XII, Théorème 5.1(iii) and Corollaire 5.2, pp. 87–88.
+https://doi.org/10.1007/BFb0070718
+https://www.normalesup.org/~forgogozo/SGA4/tomes/tome3.pdf#page=62
+Electronic pagination differs from print. L gives the specialization argument.
+
+S08d   Additional NIST locators for Appendix D
+https://dlmf.nist.gov/2.10
+https://dlmf.nist.gov/5.11
+https://dlmf.nist.gov/5.15
+https://dlmf.nist.gov/25.11
+
+Publication evidence for books and reference works
+
+The bibliographic references above identify final editions. Evidence for
+editorial review varies. The following links document the series, press or
+reference work. General policies cannot establish what happened to a
+particular manuscript decades earlier. No private referee reports are
+claimed. The statements and uses are given in the two published-* files.
+
+S02 and S04K, Princeton, Annals of Mathematics Studies. The press describes
+expert review of the proposal or draft and approval by its editorial board.
+https://press.princeton.edu/about/lifecycle-of-a-book
+
+S04P, Springer Lecture Notes in Mathematics 305. The series description
+in Notices of the AMS, February 1980, PDF page 92, describes refereeing for
+all volumes of the series, then already numbering more than 775.
+https://www.ams.org/journals/notices/198002/198002FullIssue.pdf#page=92
+
+S07, Cambridge. The book policy describes independent external reports
+and oversight by the Academic Publishing Committee.
+https://www.cambridge.org/core/services/publishing-ethics/core-editorial-policies-books
+
+S08a, SIAM CBMS. SIAM describes external review of proposals and a possible
+further review of the completed manuscript.
+https://epubs.siam.org/book-proposal
+
+S08c, Springer Graduate Texts in Mathematics. The publisher describes
+internal and external review at different stages. Axler separately credits
+readers and classroom testing in his acknowledgments, PDF page 15.
+https://www.springernature.com/gb/researchers/the-researchers-source/publish-with-impact-blogpost/peer-review-for-books-what-to-expect/27767784
+https://measure.axler.net/MIRA.pdf#page=15
+
+S08d and S09b, NIST DLMF. The preface describes independent review of
+the chapters by validators and lists the reviewers. The equation numbers
+are those of the electronic reference work.
+https://dlmf.nist.gov/front/preface
+
 Edition checks
 The Acta listing https://www.impan.pl/get/doi/10.4064/aa230213-1-1 identifies
 the final paper. The archived Crossref metadata for its DOI and the entries
@@ -153,12 +205,15 @@ for Deligne, Lu–Zheng, Green–Tao, Rosser–Schoenfeld and the Cambridge chap
 give no linked update affecting the statements used. The search also covered
 publisher records and title searches for corrections to the geometric and
 sieve inputs. This is a bounded search and does not exclude unindexed errata.
-The Montgomery–Vaughan errata for pp. 284, 286 were checked separately.
-The argument uses (9.3). The correction on p. 286 concerns
-the second argument in the inner product description. With conjugation in
-that slot, e(−a/q) produces the positive phase in (9.3) and (9.4).
-The primitive transform (9.6) on p. 287 remains unchanged. The conductor
-argument here factors through units only, including the mask on nonunits.
+S07. The authors' errata sheet, p. 2, records corrections
+elsewhere in the chapter. On p. 284 the discrete logarithm is taken on
+units. Our conductor reduction works on units and retains the nonunit mask.
+On p. 286 the correction concerns the second argument in the description
+of the inner product. Conjugation in that slot turns e(−a/q) into the
+positive phase of (9.3) and (9.4). Neither correction changes (9.6),
+Theorem 9.7 (§9.2, p. 287), Corollary 9.8 (p. 288) or Theorem 9.18
+(§9.4, p. 307). The later entries for pp. 310, 311 and 318 concern
+passages that the manuscript does not invoke.
 The NIST locators refer directly to its current corrected electronic formulas.
 https://dlmf.nist.gov/errata/
 https://measure.axler.net/errata1e.html

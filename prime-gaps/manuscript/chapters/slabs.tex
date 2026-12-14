@@ -251,6 +251,13 @@ three-term Legendre recurrence. At a midpoint the derivative error
 is at most $24^4\,10^{-36}$ by Markov's inequality applied twice
 \cite[Theorem~1.2]{Markov}, using $\|\mathsf P_{24}\|_\infty\le1$
 on $[-1,1]$ by \cite[18.14.1]{DLMF} with $\alpha=\beta=0$.
+For the sharper first derivative estimate, telescope
+$\mathsf P'_{j+1}-\mathsf P'_{j-1}=(2j+1)\mathsf P_j$
+over odd $j=1,3,\ldots,23$. This gives
+$\|\mathsf P'_{24}\|_\infty\le3+7+\cdots+47=300$.
+The identity follows by comparing powers of $r$ in
+$(1-r^2)\partial_x G=r(2r\partial_r G+G)$ for the Legendre
+generating function $G=(1-2xr+r^2)^{-1/2}$.
 Use $2/((1-x^2)\mathsf{P}_{24}'(x)^2)$ for the weights. Radii $10^{-18}$
 suffice for the nodes, weights and $\pi$. Enclose exponentials by
 dividing the argument by $16$, using Taylor through degree $33$

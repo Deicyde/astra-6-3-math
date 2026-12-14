@@ -9,7 +9,7 @@ from check_encoding import signed, blocks, profiles
 
 assert __debug__
 root = Path(__file__).resolve().parents[1]
-team = root / "evidence/team/H32/gap158-v1/sources/team"
+team = root / "computations/team/H32/gap158-v1/sources/team"
 alphabet = string.digits + string.ascii_uppercase + string.ascii_lowercase
 
 

@@ -6,9 +6,9 @@ Q. Lu and W. Zheng, Categorical traces and a relative Lefschetz–Verdier
 formula, Forum of Mathematics, Sigma, DOI 10.1017/fms.2022.2.
 https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C849E9CB0FBD6809F4EB0E2F5B6FF71E/S2050509422000020a.pdf/categorical_traces_and_a_relative_lefschetzverdier_formula.pdf#page=15
 
-In the published version the relevant chain is Proposition 2.11(c)
+In the published version the relevant chain is Proposition 2.11(b)–(c)
 (p. 14), Theorem 2.16 and Remark 2.17 (p. 15), Corollary 2.19 (p. 16)
-and Proposition 2.23 (p. 17). Theorem 2.16 identifies local acyclicity
+and Propositions 2.23 and 2.26 (pp. 17–18). Theorem 2.16 identifies local acyclicity
 with dualisability for bounded constructible complexes of finite Tor
 dimension on separated schemes of finite type over a Noetherian base.
 The coefficient ring is Noetherian and killed by an integer invertible
@@ -37,7 +37,7 @@ do not meet on this base. At infinity the old factor extends lisse by the
 new-centre hypothesis. Thus in each chart the singular factor is the
 pullback of a fixed constructible curve sheaf over the field. Corollary
 2.19 and Theorem 2.16 give universal local acyclicity over that field,
-which persists after product with X. At finite coefficients the lisse
+which persists after product with X by 2.26 and Remark 2.17. At finite coefficients the lisse
 free factor becomes constant on an étale neighbourhood. Tensoring there
 takes a finite direct sum. The local acyclicity tests use strict local
 schemes, so this étale-local argument also covers the lisse interior.
@@ -46,21 +46,23 @@ No assertion is made across a collision above S.
 The projection Z -> X is proper. Apply Theorem 2.16 on Z, Proposition
 2.23 and Proposition 2.11(c) on X. For the identity of X the local
 acyclicity maps are precisely the specialization isomorphisms on the
-stalk complexes. Stalk cohomology is finite by proper base change and
-finiteness on the proper geometric fibres. Thus each cohomology sheaf
-is finite locally constant by Stacks 0GKC, Lemma 59.75.6.
-https://stacks.math.columbia.edu/tag/0GKC
-https://stacks.math.columbia.edu/tag/095T
+stalk complexes. The cohomology sheaves are constructible with finite
+stalks by Weil II 1.1.2. The local section and constructible support
+argument in local:four makes them locally constant. SGA 4 XII 5.1(iii)
+and 5.2 identify stalk cohomology with the geometric fibre calculation
+using the proper compactification. See S03, S04P and S04d.
 
 Passage to characteristic zero must take account of torsion. The maps
 between the finite cohomology sheaves commute with specialization.
 At a fixed geometric base point the inverse systems of these finite
 modules are Mittag-Leffler, so the inverse-limit cohomology has no
 derived-limit correction. For the finite generation and compatibility argument see local:four.
-Proper base change reduces the calculation to the geometric curves.
-Truncating a free coefficient resolution gives the projection formula
-in each fixed degree since those curves have cohomological dimension
-at most two. The compatible perfect complexes at one point lift to
+For reduction from level m to n, apply the second part of 2.11(b) over
+X with auxiliary scheme X, identity pullback and constant module O/pi^n.
+Proposition 2.23 applies to the proper image of the dual. The extension
+by zero of the lattice reduced modulo pi^m has flat stalks. No flatness
+of O/pi^n over O/pi^m is needed. See also Weil II 1.1.2(c).
+The compatible perfect complexes at one point lift to
 a finite free complex C over O. The maps between the torsion terms
 in the reduction sequence for H^i(C) multiply by pi^(m-n) from level
 m to n. Consequently the eventual image at n is H^i(C)/pi^n, even
@@ -70,29 +72,18 @@ The duality argument excluding a nonzero map to the irreducible target
 in local.tex is over characteristic zero. The normalization is a constant
 twist after this step. It does not enter the geometric inertia argument.
 
-S04e   Compact-support product in the Euler characteristic
+S04e   Euler characteristic from traces on curves
 
-Over the algebraic closure, before deleting any x-fibres, use (y,x-y)
-as coordinates. Compactify both independent open curves by projective
-lines and extend the two lattice sheaves by zero separately. Their
-external tensor is the extension by zero on the product, as the stalks
-show. For Z/ell^n the derived Künneth identity on the two proper factors
-is Stacks 0F14, Lemma 59.97.2(2).
-https://stacks.math.columbia.edu/tag/0F14
-
-For O/pi^n use the same proper-base-change and projection-formula
-argument over that ring. Push along the first projection. The derived
-image of the second factor is the constant complex of its cohomology by
-proper base change. Pull the first factor outside by the projection
-formula, then the constant perfect complex outside global sections.
-The bounded constructible free-stalk inputs and proper cohomological
-finiteness supply perfect complexes over the coefficient ring. Pass
-through compatible derived reductions of the integral complexes and
-invert pi. Euler characteristics multiply for the tensor product of
-bounded finite dimensional E-complexes. Removing the finitely many
-exceptional fibres uses additivity and the separate stalk bounds.
-These arguments still rely on étale finiteness, the projection formula,
-the comparison with integral cohomology and the other cited theorems.
+For every r ≥ 1, sum over the field of p^r elements. In the product of
+the two trace sums let x = y + v. On X only degree one survives in the
+fibre formula. Retain the finitely many other fibres individually.
+Katz gives the geometric Frobenius trace formula on each curve over
+every such extension. The product of the sums gives pairwise products
+of eigenvalues, with the corresponding signs. Group equal nonzero bases.
+The powers r = 1 through the number of distinct bases give an invertible
+Vandermonde system. The coefficient of each base vanishes in the
+difference. Replacing each power by one now gives the Euler identity
+in local:four. This argument needs no separate product theorem.
 
 S07c   Conductor reduction with repeated prime powers
 

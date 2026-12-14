@@ -1,6 +1,8 @@
 # Claim inventory
 
-**PG158.** Theorem 1.1 of the [paper](../manuscript/prime-gaps.pdf) is the conditional implication in the [project brief](../PROJECT.md). Its proof starts at A and closes at Z. The same condition is in the title, abstract and conclusion. The reduction from the statement of Young’s theorem is Lemma 7.2, a separate implication. The [source proof](YOUNG.md) lies outside the premise used in PG158.
+**PG158.** Theorem 1.1 of the [paper](../manuscript/prime-gaps.pdf) proposes that arbitrarily far out in the sequence of primes there are consecutive gaps of at most 158. The [project brief](../SCOPE.md) states the quantifiers. The proof starts at A and closes at Z. W supplies the estimate that was a hypothesis of the first edition. The [source comparison](YOUNG.md) is separate from that argument.
+
+The review state recorded here is **Argued** for PG158, every unit below, the source applications, the repairs and their computational inputs. [Internal review](RELEASE.md) describes additional model checks of this edition and their limits.
 
 [External applications](SOURCES.md) · [Finite computations](COMPUTATIONS.md) · [Findings and scope decisions](FINDINGS.md) · [Release](RELEASE.md)
 
@@ -11,11 +13,12 @@ The last column identifies the portions to recheck when the indicated step chang
 | ID | Argument | Check | Consumers |
 |---|---|---|---|
 | A | [opening](../manuscript/opening.tex) | Admissibility, root definitions, trade functional and the two squares | R, V, M, U, G, Z |
-| D | [specification](../manuscript/specification.tex), [data](../manuscript/chapters/data.tex) | One trial, boundary convention, inputs and row domains | R, B, L, O, T, S, K, M, P, V, I, U, X, Y, G, Z, C01–C08 |
+| D | [specification](../manuscript/specification.tex), [data](../manuscript/chapters/data.tex) | One trial, boundary convention, inputs and row domains | R, B, L, O, T, S, K, M, P, V, I, U, X, Y, G, Z, C01–C12 |
 | R | [arithmetic](../manuscript/chapters/arithmetic.tex) | Exact erasure, sampling and cap, allocation, restoration, common CRT choices | B, L, O, T, S, K, M, P, V, U, X, Y, Z |
 | L | [local](../manuscript/chapters/local.tex) | Exceptional centres, sheaf induction, two periods and incidence bound | B, O, T |
 | B | [bilinear](../manuscript/chapters/bilinear.tex) | Small characters, frequency fibres, simultaneous period witnesses and tight exponents | R, S, T |
 | O | [smooth](../manuscript/chapters/smooth.tex) | Long and short free factors and positive majorants | R, S, K |
+| W | [Appendix D](../manuscript/chapters/rational-1.tex), [steps D1–D9](#the-rational-large-sieve) | Rational large sieve over the full time interval, all fixed characters and primitive varying characters | H, Z, C13 |
 | H | [hybrid](../manuscript/chapters/hybrid.tex) | Shared character and time, reduction to rational height, angular saving | T |
 | T | [ternary](../manuscript/chapters/ternary.tex) | Complementary divisor switch, exceptional conductors, restoration and last eight rows | R, S |
 | S | [signed](../manuscript/chapters/signed.tex) | Signed replacement only on the permitted disjoint shells | K, M |
@@ -28,7 +31,21 @@ The last column identifies the portions to recheck when the indicated step chang
 | X | [slabs](../manuscript/chapters/slabs.tex) | First-failure cover and tiny cuts for the same event | Y, Z |
 | Y | [virtual](../manuscript/chapters/virtual.tex) | Adjoint and exempt-site counting in the linear loss | Z |
 | G | [marked](../manuscript/chapters/marked.tex) | Signed contraction and accumulated absolute error | Z |
-| Z | [conclusion](../manuscript/conclusion.tex) | Common approximations, normalization, final positive excess and quantifiers | R01 |
+| Z | [conclusion](../manuscript/conclusion.tex) | Common approximations, normalization, final positive excess and quantifiers | R02 |
+
+## The rational large sieve
+
+1. [D1 · Norm and two implications](../manuscript/chapters/rational-1.tex)
+2. [D2 · Enlargement and character pairs](../manuscript/chapters/rational-2.tex)
+3. [D3 · Functional equation and time kernel](../manuscript/chapters/rational-3.tex)
+4. [D4 · Mellin integrals and the common residue](../manuscript/chapters/rational-4.tex)
+5. [D5 · Shifted integrals](../manuscript/chapters/rational-5.tex)
+6. [D6 · Enlargement and low conductors](../manuscript/chapters/rational-6.tex)
+7. [D7 · Divisor switch and residue comparison](../manuscript/chapters/rational-7.tex)
+8. [D8 · Switched remainder](../manuscript/chapters/rational-8.tex)
+9. [D9 · Iteration and application to §7](../manuscript/chapters/rational-9.tex)
+
+**W to H.** D2–D5 give the implication from $\mathcal A$ to $\mathcal B$. D6–D8 give the reverse step with an improved exponent, keeping the Möbius divisor in the cutoff. The common residue is compared before the remainders are estimated. Starting at exponent 2, alternate the two implications. The next exponent after $1+1/j$ is $1+1/(j+1)$. Choose one finite even index for each prescribed loss. In D9 set $(Q,k,T,N)=(V,k_0,T,L)$ and divide by $T$. This gives (7.5) for the character and coefficient ranges required in H.
 
 ## Where the implications meet
 

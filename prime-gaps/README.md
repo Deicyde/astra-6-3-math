@@ -1,23 +1,39 @@
-# Prime gaps of at most 158 under a hybrid sieve estimate
+# Prime gaps of at most 158
 
-**Proposed conditional result.** Assuming the hybrid large sieve estimate (7.5), infinitely many pairs of consecutive primes differ by at most 158.
+**Proposed unconditional proof · Internally reviewed.** We propose that infinitely many pairs of consecutive primes differ by at most 158. The gap can vary from pair to pair.
 
-[Read the paper · 132 pages](manuscript/prime-gaps.pdf) · [TeX](manuscript/main.tex) · [Proof inventory](verification/CLAIMS.md) · [Findings](verification/FINDINGS.md) · [Release record](verification/RELEASE.md)
+[Read the paper · 146 pages](manuscript/prime-gaps.pdf) · [TeX](manuscript/main.tex) · [Proof map](verification/CLAIMS.md) · [Checks and limitations](verification/RELEASE.md)
 
-The proof uses 35 shifts between 0 and 158. It gives a signed score to a prime hit and bounds the contribution from a single hit by a separate sum of squares. This makes it possible to improve the comparison on the side that averages over all integers. The final lower bound for the normalized excess is 245.614 millionths before an arbitrarily small approximation loss. A positive excess forces two primes among the shifts.
+The proof uses 35 shifts in an interval of length 158. It assigns a signed score to a prime hit. A separate sum of squares bounds the score of a single hit. That separation improves the comparison on the side averaged over all integers. The final lower bound for the normalized excess is 245.614 millionths before an arbitrarily small approximation loss. A positive excess forces two primes among the shifts.
 
-The [hybrid estimate](manuscript/chapters/hybrid.tex) enters on eight rows, S74–S81. Lemma 7.2 deduces it from the **statement** of [Young’s Theorem 1.1](https://doi.org/10.4064/aa230213-1-1). We leave questions about the proof of that theorem open. The [source check](verification/YOUNG.md) explains the distinction and records the specific passages.
+## What changed
 
-## Status and reproduction
+The [earlier edition](https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v1.0.0/prime-gaps) assumed the hybrid large sieve estimate (7.5). It enters the last eight ternary rows, S74–S81. [Appendix D](manuscript/chapters/rational-1.tex) now gives a proof following [Young’s method](https://doi.org/10.4064/aa230213-1-1). The [last step](manuscript/chapters/rational-9.tex) supplies the full estimate used in [§7](manuscript/chapters/hybrid.tex). See [the eight questions about the source argument](verification/YOUNG.md) and [the published results used](verification/SOURCES.md).
 
-**[Protocol_A tracked author verification](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md)** applies to the conditional implication. This release claims no independent acceptance, formal verification or unconditional record.
+## Other public claims
 
-### AI usage
+[Zhao Song and Song Yue](https://hexagonmath.org/2612.01611v1) report an upper bound of 168, improving their [earlier 176](https://arxiv.org/abs/2612.03693). [Xinrui Li](https://hexagonmath.org/pdf/2612.01881v1) also reports 168. Li’s [Lean statement](https://github.com/Clrs17/PrimeGaps168) takes seven analytic inputs and 60 integral inequalities as hypotheses. These comparisons supplement the bibliography of the reviewed paper. They do not enter its proof or establish priority.
 
-GPT-6.3 Astra produced the proposed argument, manuscript and computations. Codex assisted with revisions and verification. Elliot Glazer directed the project and claims no mathematical credit. GPT-6.3 Astra (same family) and Claude Fable 5.2 commented on earlier drafts. These model checks do not constitute human expert review. The result remains conditional on (7.5).
+## Review and reproduction
 
-### Verification files
+The proposed proof has received internal review by GPT-6.3 Astra and Claude Fable 5.2. One reviewer belongs to the author’s model family. The new review used mathematical restatements of the published inputs. The unchanged steps retain the limits of earlier checks. The recorded state is **Argued**. Human expert review and formal verification remain open.
 
-- [Scope, assumptions and commands](PROJECT.md)
-- [Source applications](verification/SOURCES.md) and [computations](verification/COMPUTATIONS.md)
-- [Replay output](verification/REPLAY.txt) and [file digests](SHA256SUMS)
+- [Exact claim, assumptions and commands](SCOPE.md)
+- [Findings and responses](verification/FINDINGS.md)
+- [Computations](verification/COMPUTATIONS.md), [replay output](verification/REPLAY.txt) and [file hashes](SHA256SUMS)
+
+## AI usage
+
+GPT-6.3 Astra produced the proposed argument, manuscript and computations. Codex assisted with revisions and verification, including the proof in Appendix D. Elliot Glazer directed the project and claims no mathematical credit. GPT-6.3 Astra (same family) and Claude Fable 5.2 commented on earlier drafts. These model checks do not constitute human expert review.
+
+## Contributions
+
+We welcome corrections, independent checks and improvements. Open an issue to flag a problem or a pull request to propose a change. For a correction, point to the exact passage and explain what needs to change.
+
+For a new bound, state the claim precisely and include a complete proof, instructions for reproducing any computations, and the published results you rely on. Cite earlier announcements and preprints covering the same case and describe any AI assistance. We credit those earlier results and claim no priority over them.
+
+We read submissions by hand for now. We are developing automated review by two model families. That system is inactive in this public copy. We cannot promise a turnaround time or a paid review.
+
+## Licence
+
+The paper, its TeX sources and the accompanying documentation are licensed under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0). The code and computational data are licensed under the [MIT License](LICENSE). Contributions are accepted under the same terms. References to third-party publications do not change their licences.

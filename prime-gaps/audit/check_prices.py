@@ -15,7 +15,7 @@ if not __debug__:
 
 bounds = Path(__file__).resolve().parents[1]
 chapters = bounds / "manuscript/chapters"
-evidence = bounds / "evidence"
+evidence = bounds / "computations"
 lib = bounds / "enumeration"
 for name, path in (
     ("rows.json", "gap162/source/v1/rows.json"),

@@ -28,7 +28,7 @@ g++ -std=c++17 -O3 -march=native -ffp-contract=off -fno-fast-math \
 )
 # Restore the release inputs in scratch and check the numerical manifest.
 stage=$(mktemp -d "$TMPDIR/restore158.XXXXXXXX")
-cp -r "$root/evidence/team/H32/gap158-v1/." "$stage/"
+cp -r "$root/computations/team/H32/gap158-v1/." "$stage/"
 cd "$stage"
 # The archived runner deletes its intermediates. Keep its manifest and all
 # inputs intact. Instrument disposable copies and audit the saved inputs.

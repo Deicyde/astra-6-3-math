@@ -14,7 +14,7 @@ import pymupdf
 
 assert __debug__
 base = Path(__file__).resolve().parents[1] / "."
-src = base / "evidence/team/H32/gap158-v1/sources"
+src = base / "computations/team/H32/gap158-v1/sources"
 alphabet = string.digits + string.ascii_uppercase + string.ascii_lowercase
 
 
@@ -28,7 +28,7 @@ def digits(x, width=1):
 
 
 def signed():
-    rows = json.loads((base / "evidence/gap162/source/v1/rows.json").read_text())
+    rows = json.loads((base / "computations/gap162/source/v1/rows.json").read_text())
     assert len(rows) == 5
     z = ""
     for (a, stop, r, pairs), start in zip(rows, (1,686,1607,2464,4020), strict=True):

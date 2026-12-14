@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]/'.'
-team = root/'evidence/team/H32/gap158-v1/sources/team'
+team = root/'computations/team/H32/gap158-v1/sources/team'
 h32 = team/'H32'
 lean = team/'J3/lower/lean'
 paper = root/'manuscript'
@@ -91,6 +91,19 @@ def trial(spec,slabs,virt):
             assert max(x,min(y-3*v//2,z-3*v))==max(x,min(y-F('1.5')*v,z-3*v))
 
 
+def marked_shape(s):
+    # Bind the active one-site functions in H32 to the same datum as the TeX.
+    for exact in [
+        'Y=B(286600)/1000000,cap=B(148250)/1000000;',
+        'ifstreamin("hat35.dat");i64d,c,b;assert(in>>d>>c>>b);assert(d==1000000000000000LL);',
+        'scale=B(c)/d;tilt=B(b)/d;',
+        'Vtag(Bx){Bu=(x-B(1)/100)/(x+B(1)/100);return{B(1),u,(3*u*u-1)/2,u*(5*u*u-3)/2};}',
+        'Bshape(Bx){returnscale*ex(-tilt*x/2)*(B(982)/(1+164*x/Y)+B(18)/(1+x/(10*Y)))/1000;}',
+        'Bden(Bx){returnx.v<cap.v?B(1):1-logsmall(x/cap);}',
+    ]:
+        assert s.count(exact)==1,exact
+
+
 def verify():
     p=compact(paper/'chapters/probes.tex')
     spec=compact(paper/'specification.tex')
@@ -98,6 +111,19 @@ def verify():
     virt=compact(paper/'chapters/virtual.tex')
     probes(p)
     trial(spec,slabs,virt)
+    assert r'\phi_a(u)&=\mathsf{P}_a\left(\frac{2u}{.01+u}-1\right)' in spec
+    header=compact(h32/'hat35ball.hpp')
+    marked_shape(header)
+    for old,new in [('Y=B(286600)','Y=B(286610)'),('cap=B(148250)','cap=B(148260)'),
+                    ('in>>d>>c>>b','in>>d>>b>>c'),('scale=B(c)/d','scale=B(b)/d'),
+                    ('5*u*u-3','5*u*u+3'),('164*x/Y','165*x/Y'),
+                    ('/1000;}','/1001;}'),('1-logsmall(x/cap)','1+logsmall(x/cap)')]:
+        assert header.count(old)==1,old
+        try:
+            marked_shape(header.replace(old,new))
+        except AssertionError:
+            continue
+        raise AssertionError('missed altered marked header '+old)
     for kind,old,new in [(0,'1042)','1043)'),(0,'135,148','135,180'),(0,'-22178','-22177'),
                          (0,'V=-.009998','V=-.009997'),(1,'1+164u/Y','1+165u/Y'),
                          (2,'.252920-1.5v','.252921-1.5v'),(2,'v_i=.007','v_i=.008'),
@@ -111,7 +137,7 @@ def verify():
         except AssertionError:
             continue
         raise AssertionError('missed altered trial input '+old)
-    print('Trial constants, probe coefficients and 29 cut endpoints checked, 9 mutations rejected')
+    print('Trial constants, probe coefficients and 29 cut endpoints checked including H32 scale, shape, tags and cap, 17 mutations rejected')
 
 
 if __name__=='__main__':

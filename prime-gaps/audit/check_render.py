@@ -7,7 +7,7 @@ import pymupdf as pdf
 assert __debug__
 paper = Path(__file__).resolve().parents[1] / "manuscript/prime-gaps.pdf"
 with pdf.open(paper) as a, pdf.open(sys.argv[1]) as b:
-    assert len(a) == len(b) == 132
+    assert len(a) == len(b) == 146
     assert not a.needs_pass and a.embfile_count() == 0
     links = 0
     for p, q in zip(a, b, strict=True):
@@ -20,8 +20,8 @@ with pdf.open(paper) as a, pdf.open(sys.argv[1]) as b:
                 links += 1
         rendered = [t.get_pixmap(dpi=144, alpha=False, annots=False).samples for t in (p, q)]
         assert rendered[0] == rendered[1], ("page pixels", p.number+1)
-    assert links == 672
-    print("All 132 pages match at 144 dpi in RGB, 672 internal link destinations valid")
+    assert links == 774
+    print("All 146 pages match at 144 dpi in RGB, 774 internal link destinations valid")
 
 total = changes = 0
 for p in (3, 5, 7, 11, 13):

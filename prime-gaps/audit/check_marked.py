@@ -110,7 +110,7 @@ def recurrence(local,freq,caps):
             for s,b in enumerate(P[j]):
                 vec[r+s]+=F(a*b*fac(r)*fac(s),fac(r+s+1))
         return [sum(x*y for x,y in zip(w,vec)) for w in W]
-    archive=(root/'evidence/team/H32/gap158-v1/sources/team/H32/mark35tri.dat').read_text().splitlines()
+    archive=(root/'computations/team/H32/gap158-v1/sources/team/H32/mark35tri.dat').read_text().splitlines()
     assert len(archive)==144
     T=[]
     for n,line in enumerate(archive):

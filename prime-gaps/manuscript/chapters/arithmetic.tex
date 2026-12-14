@@ -139,8 +139,11 @@ weak convergence to the uniform measure. Undoing both changes
 on bounded $t$-intervals gives the assertion. Indeed normalized
 tilted masses converge on intervals by \cite[Theorem~2.1]{Bill},
 since the limiting endpoints have mass zero, and the inverse
-weight is bounded and continuous there. The convergence of
-cumulative masses is uniform on compact intervals by monotonicity
+weight is bounded and continuous there. Indeed, for the weighted
+integral approximate the inverse weight uniformly by interval
+step functions. The total tilted masses converge to one, so
+normalizing and multiplying back costs no further limit.
+The convergence of cumulative masses is uniform on compact intervals by monotonicity
 and continuity of the limit.
 
 For any fixed positive lower cutoff on fragments, mark an ordered
@@ -546,7 +549,14 @@ We use $D\ge D_0=.296501$ and $E_r\ge .103431$.
 These bounds follow by putting $\gamma=a$,
 $t=T+.000002$ for the first and $t=T$ for the second. In
 millionths the first test is $a+2000000-4T-25\ge296501$,
-which one checks down the table in \S\ref{spec:rows}.
+using \S\ref{spec:rows}. Indeed, with the integer $A=4T-1700000-a_0$
+of the bilinear calculation below, this lower endpoint is $299975-A$
+on $\mathrm P$ and $\mathrm S$. On $\mathrm P$ we have $A=3433$.
+On $\mathrm S$ the maximum $3474$ holds precisely on rows $1$--$17$:
+the floor of $(8599275-16T)/47$ decreases weakly, is at least
+$3474$ on row $17$ and is $3461$ on row $18$. For the first three
+$\mathrm C$ rows use $299977-A$, since $a=a_0+2$. The last two
+give $300095$ directly. The least $E_r$ occurs on $\mathrm P$.
 In particular $E_r>.100$ and $E_r>2(.347500-D)$.
 
 For an ordinary reserve of mass $b_*\le D$ put it all in $d$.

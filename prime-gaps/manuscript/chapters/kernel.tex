@@ -149,8 +149,11 @@ negative of each coordinate. All monomial integrals vanish by
 the transform identity at positive integer arguments. Polynomial
 density on the cube \cite[Lemma~2.1]{CDR} applies since the
 coordinate polynomials separate points and constants are included.
-This gives zero against every continuous function,
-hence the measure is zero. The map is injective with continuous
+This gives zero against every continuous function. For a closed
+set $E$ use $\max(0,1-n\,\mathrm{dist}(x,E))$ and pass to the
+limit by domination with respect to total variation. Thus the
+measure is zero on closed sets, hence on Borel sets by the
+monotone class theorem. The map is injective with continuous
 inverse on its image and the tilt is positive. This proves the
 formulas almost everywhere in the tops. Both sides paired with a continuous
 compactly supported root test are continuous for positive tops.
@@ -375,6 +378,22 @@ series represents the test even at the atoms.  In particular an
 error bounded by \(e\) in every Fourier integral of a measure
 costs at most \(e\) times the right hand side in this pairing.
 
+Here and in the later alias sums one can justify the circle
+identities as follows. The kernels
+\(N^{-1}|\sum_{j=0}^{N-1}e(jt/P)|^2\) have integral one for
+\(dt/P\), are nonnegative and are \(O(1/N)\) off any fixed
+neighbourhood of zero by the geometric sum. Convolving with them
+therefore approximates continuous periodic functions uniformly by
+trigonometric polynomials. It also gives uniqueness, since every
+such convolution of a function with zero coefficients is zero.
+This identifies any absolutely convergent series with the
+continuous function having its coefficients. The bounded profiles
+with finitely many jumps are approximated in \(L^2\) by continuous
+functions by interpolating on arbitrarily short intervals.
+Orthogonal projection onto the modes \(|k|\le n\) thus converges
+in \(L^2\), giving Parseval with the indicated normalization and
+also continuity of translation.
+
 \subsection{Computing the dual tests}\label{kernel:dual}
 For \(0\le n\le191\), \(0\le c\le221\) we need one value and
 twelve integrals of each test entry,
@@ -459,7 +478,8 @@ of degree at most \(21+11\).  Monomial integration suffices, or
 one can use Gauss--Legendre rules of orders \(16,20\) in \(w,u\)
 respectively.
 
-For instance enclose the center exponentials by Taylor series,
+One sufficient procedure is to enclose the center exponentials by
+Taylor series,
 reducing the imaginary argument modulo \(2\pi\) first.  In
 rational arithmetic one may use
 \(\pi=16\arctan(1/5)-4\arctan(1/239)\) with the alternating
@@ -474,3 +494,15 @@ largest absolute coefficient sum in the three final combinations
 is four.  Thus even allowing \(10^{-8}\) further absolute error
 per real and imaginary component in their formation, the total
 is at most \(2(4\cdot8\cdot10^{-9}+10^{-8})<10^{-7}\).
+
+The numerical check used here tests the final entries directly.
+The raw arithmetic enclosures from the correlation calculation
+are enlarged by \(7\cdot10^{-9}\) in each coordinate for movement
+and truncation. Form the three combinations above in interval
+arithmetic. For each of the \(192\cdot222\cdot13\cdot16\cdot3\)
+complex outputs, subtract the actual stored binary64 coordinates
+from the corresponding enclosures and require the sum of the
+two upper bounds on absolute deviations to be below \(10^{-7}\).
+Also require the enclosed magnitude to be below \(10^6\).
+This test includes conversion of the centers and does not use a
+separate \(10^{-9}\) tolerance on raw arithmetic errors.

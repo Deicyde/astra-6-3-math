@@ -53,7 +53,7 @@ assert fails==list(range(74,82))
 print('direct failures',fails,'last hybrid margins',hyb[-1])
 Y = F('.2866')
 X = Y*3189/3477
-p=root / ('evidence/team/H32/gap158-v1/sources/team/J3/lower/lean/hat35prices.dat')
+p=root / ('computations/team/H32/gap158-v1/sources/team/J3/lower/lean/hat35prices.dat')
 pq=[(F(int(a),10**15),F(int(b),10**13)) for a,b in (x.split() for x in p.read_text(encoding="utf8").splitlines())]
 assert len(pq) == 3477
 dp=max((F('.694')*(35*X-33*max(F('.2133'),j*Y/3477))+35*(X-j*Y/3477)*(1/c-1),j+1) for j,(c,q) in enumerate(pq[:3189]))

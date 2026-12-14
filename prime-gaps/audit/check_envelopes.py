@@ -8,7 +8,7 @@ import runpy
 import os
 import re
 
-team = Path(__file__).resolve().parents[1] / "evidence/team"
+team = Path(__file__).resolve().parents[1] / "computations/team"
 
 
 @contextmanager

@@ -4,9 +4,9 @@ import hashlib
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'verification/INPUTS.sha256'
-frozen = 'evidence/team/H32/gap158-v1/'
+frozen = 'computations/team/H32/gap158-v1/'
 names = ['enumeration/specification.py',
-         'evidence/gap162/source/v1/rows.json',
+         'computations/gap162/source/v1/rows.json',
          'manuscript/manifest.sha256',
          frozen+'manifest.sha256']
 names += [frozen+'sources/'+name for name in (

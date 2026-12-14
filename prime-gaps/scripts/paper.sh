@@ -18,11 +18,15 @@ with pymupdf.open("manuscript/prime-gaps.pdf") as a,pymupdf.open(sys.argv[1]) as
         assert ''.join(p.get_text().split())==''.join(q.get_text().split()),p.number
     print("All pages match on extracting text",len(a))
 PY
-(cd evidence/gap158/manuscript && python3 -B reprice.py ../../../manuscript/prime-gaps.pdf && python3 -B reprice.py "$TMPDIR/rebuild/main.pdf")
+(cd computations/gap158/manuscript && python3 -B reprice.py ../../../manuscript/prime-gaps.pdf && python3 -B reprice.py "$TMPDIR/rebuild/main.pdf")
 python3 -B audit/check_render.py "$TMPDIR/rebuild/main.pdf"
 python3 -B audit/check_records.py
 for check in check_math check_prices test_reprice; do python3 -B "audit/$check.py"; done
-(cd evidence/team/H42/review158v1 && python3 -B direct.py && python3 -B guards.py && python3 -B transform.py)
+(cd computations/team/H42/review158v1 && python3 -B direct.py && python3 -B guards.py && python3 -B transform.py)
 python3 -B audit/check_envelopes.py
 python3 -B audit/check_trial.py
 python3 -B audit/check_encoding.py
+python3 -I -B audit/check_rational.py
+python3 -I -B audit/localcheck.py
+python3 -I -B audit/rows158.py
+python3 -I -B audit/prices158.py manuscript/chapters/data.tex C1 C2 C3 C4 C5

@@ -89,6 +89,55 @@ for L,B,P,C,limit in [('1.8','.71','.33','7',24),('1','.15','.0225','0',5)]:
     assert F('10.44')*(F('.037')*B+P/4)<limit
 print('ellipse shape and row majorants verified under the stated domains')
 
+# Close the domain check in marked:ellipse. All real tests below are
+# affine on the open cell. Units in the loop are millionths, doubled for
+# row endpoints. r=0 denotes a fixed start, otherwise u=(r-q)/2.
+assert [1000*x for x in (2*(T-rho),2*rho)]==[290,F('296.5')]
+assert F('.001')*(8+F(1,8)-2)/4<F('.001532')
+assert F('.001')*(8-F(1,8))/4<F('.001969')
+ext=F('.00501')*(S+1/S-2)/4
+assert rho-ext>lo and (T+ext)**2+F('.00576')**2<hi**2
+assert F('.001532')<min(F('.01'),Y/164,10*Y)
+count=short=0
+for cell in range(296):
+    starts=set()
+    for x in a[1:]:
+        if cell<x: starts.update((0,x))
+        for y in a[1:]:
+            d,total=abs(x-y),x+y
+            if cell<total:
+                starts.update((0,total))
+                if cell<d: starts.add(d)
+                if total-cell>290: assert x==y==148 and cell<6
+    assert starts
+    for r in sorted(starts):
+        assert r==0 or r>=cell+1
+        # The cap switch is at a cell edge. Half-slopes of the mean
+        # follow from those at u and T, by affine interpolation.
+        second=(r-cell<=290)
+        if not second: assert r==296 and cell<6
+        short+=int(not second)
+        count+=1
+        for qreal in (cell*1000-1532,(cell+1)*1000+1532):
+            u=(r*1000-qreal) if r else 0
+            im=1969 if r else 0
+            assert u*u+im*im<(2*149000)**2
+            assert u>=-1532 and u+2*qreal>=-3064
+            if r:  # negative line at the sum of the tops
+                assert u+2*qreal>=-1532 and u+qreal>0
+            end=u+2*148250 if second else 2*293250
+            assert end>=2*148250-1532 and end+2*qreal>=2*148250-3064
+            if not second:
+                assert u>2*144000 and (end-u)**2+im**2<(2*150000)**2
+            else:
+                assert min(end,end+2*qreal)>2*146000
+                assert (2*293250-end)**2+im**2<(2*150000)**2
+                # Endpoint bounds for w on the logarithm segment.
+                w=2*293250-u
+                assert w>2*144000 and w*w+im*im<(2*301000)**2 and im<2*6000
+assert short==6
+print('296 displacement cells,',count,'distinct cell/start cases,',short,'short, ellipse domain inequalities verified')
+
 # Series remainder and arithmetic checks.
 def atan(x):
     s=sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(23))

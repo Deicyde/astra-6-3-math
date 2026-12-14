@@ -3,6 +3,10 @@ from fractions import Fraction as F
 from math import ceil,floor
 from check import txt,blocks,src,mixture,radii,re,levels,fields,E,Rp,Rq
 from check import schedule,first,last
+assert __debug__ and len(blocks)==282
+assert all(end>previous and q>last_q and len(w)==82 and min(w)>=0 and min(w[-2:])>0
+           for (end,q,w),(previous,last_q,_) in zip(blocks,[(3190,0,[])]+blocks[:-1],strict=True))
+assert blocks[-1][0]==3477
 a=[int(n) for l in txt.splitlines() if re.match(r'^\d+[−-]\d+ 4\d{5} ',l) for n in l.split()[1:]]
 assert len(a)==81,(len(a),a[:2])
 assert a[0]==400074 and a[-1]==428231

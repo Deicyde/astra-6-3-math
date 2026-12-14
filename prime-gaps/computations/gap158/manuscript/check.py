@@ -183,3 +183,42 @@ print('sha256',hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest())
 print('short pages',[(i+1,len(p.get_text())) for i,p in enumerate(pdf) if len(p.get_text())<820])
 print('page bounds',[(p.number+1,tuple(round(x) for x in b[:4])) for p in pdf for b in p.get_text('blocks') if b[0]<65 or b[2]>530 or b[3]>805][:20])
 
+# The decoder cannot infer these integer conventions from agreement on
+# one data stream. Check their printed definitions and the script heights.
+import unicodedata
+plain=unicodedata.normalize("NFKC",''.join(s for s,_ in pages))
+for rule in (
+ 'alphabet0–9,A–Z,a–z,inthatorder,withvalues0through61',
+ 'replacingtheaccumulatorby62timesitselfplusd',
+ 'modulo65521asafive-digitdecimalinteger,left-paddedwithzeros',
+ 'Thelengthofafieldis104exceptonthelastline',
+ 'Ifthenextdigitiszero,consumeonlythisdigitandusevaluezero.Otherwisereadsixdigits',
+ 'Atrankonereadtwodigitsforthesinglebin.Athigherrankdreaddindividualdigitsandadd20toeach',
+ 'Ineithercasereadsixmoredigitsfortheintegershare',
+ 'TakeninedigitsfortheintegerQ', 'Read82sharesinorder',
+ 'If1≤e≤9,reademoredigitsandappendtheirvalueasoneshare',
+ 'Ife=0,readtwomoredigitsforanintegerrandappendradditionalcopiesoftheprecedingshare',
+ 'Repetitionnevercrossesarecordboundary'):
+ assert plain.count(rule)==1,rule
+
+def script_positions(token,base,upper=(),lower=(),count=1):
+ hits=[y[m.start():m.end()] for s,y in pages for m in re.finditer(re.escape(token),s)]
+ assert len(hits)==count,token
+ for y in hits:
+  assert all(1<y[base]-y[i]<7 for i in upper),token
+  assert all(1<y[i]-y[base]<8 for i in lower),token
+script_positions('k=d252+',3,[4,5])
+script_positions('d·252',2,[3,4],count=2)
+script_positions('128d−i',2,[3,4,5],count=2)
+script_positions("K0(q)'38'18",4,lower=[6,7,9,10])
+script_positions('∅)⌉18',2,lower=[3,4])
+script_positions('RowLists1018times',9,[10,11])
+script_positions('d6=10−18⌈1018',4,[5,6,7,11,12])
+script_positions('i1018di',2,[3,4],count=2)
+script_positions('E20',0,[1],[2],3)
+for index in 'qp':
+ script_positions('⌈109D'+index+'⌉',2,[3],lower=[5])
+script_positions('3300·54',5,[6])
+script_positions('d4i−d4i−1',0,[1,5],[2,6,7,8])
+script_positions('Ji=d2iL(di)',3,[4],[5])
+print('Printed alphabet, widths, repetitions, key powers, ceilings and price scales checked')

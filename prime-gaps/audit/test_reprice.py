@@ -37,11 +37,17 @@ with TemporaryDirectory() as directory:
                  team / "J3/lower/bare35seed.json",
                  team.parent / "gap162/source/v1/mix.json"):
         (tmp / path).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(root / "evidence" / path, tmp / path)
+        shutil.copyfile(root / "computations" / path, tmp / path)
     run()
     # Alter the printed input alone. Rebuild in isolation and require rejection
     # at the intended comparison. A failed build cannot satisfy this test.
     cases = [
+        ("chapters/data.tex", b"field is $104$", b"field is $103$", "plain.count(rule)"),
+        ("chapters/data.tex", rb"Use $d\cdot2^{52}$", rb"Use $d\cdot252$", "y[base]-y[i]"),
+        ("chapters/prices.tex", rb"10^9D_q\rceil", rb"109D_q\rceil", "y[base]-y[i]"),
+        ("chapters/prices.tex", b"E_0^2/N_i", b"E_0^3/N_i", "len(hits)==count"),
+        ("chapters/costs.tex", rb"\right\rceil_{38}", rb"\right\rceil_{37}", "len(hits)==count"),
+        ("chapters/costs.tex", rb"3300\cdot5^4", rb"3300\cdot54", "y[base]-y[i]"),
         ("chapters/data.tex", b"Z001 6CiJ", b"Z001 7CiJ", "and val(m)%65521"),
         ("chapters/data.tex", b"W001 000000Q0u", b"W001 000000Q0v", "and val(m)%65521"),
         ("chapters/data.tex", b"F001  65064868207467", b"F001  65064868207468", "assert int(num)==j"),
@@ -117,7 +123,7 @@ with TemporaryDirectory() as directory:
     signed[0][3][0][1] += 1
     (tmp / rows).write_text(json.dumps(signed), encoding="ascii")
     run("assert C==json.loads")
-    shutil.copyfile(root / "evidence" / rows, tmp / rows)
+    shutil.copyfile(root / "computations" / rows, tmp / rows)
     entries = (tmp / prices).read_text(encoding="ascii").splitlines()
     p, q = entries[2587].split()
     entries[2587] = f"{int(p)+1} {q}"

@@ -136,9 +136,23 @@ at $u_0$, we have
 $\Re w>.144$, $|w|<.301$, $|\Im w|<.006$ and
 $|\log(w/\rho)|<.8$. The three replacements for $1,w,w^2$
 in \S\ref{kernel} are bounded respectively by $1.8,.71,.33$,
-and $|1/w|<7$. Thus $24$ bounds the sum of absolute density
-contributions, using the rows also before the logarithm branch.
-On the initial pieces with $|w|\le.15$ a bound of $5$ suffices.
+and $|1/w|<7$. Indeed $|w-\rho|<.153$ and the logarithm has
+real and imaginary parts bounded by $.75$ and $.006/.144$ in
+modulus. The same three replacement bounds apply on the first
+branch to $1,w,w^2$ themselves, with no $c'/w$ term. Thus $24$
+bounds the sum of absolute density contributions, weights included:
+for a single probe, a pair and the rows at an atom, respectively,
+upper bounds are
+\[
+\begin{gathered}
+ 3.23\cdot1.5\cdot1.8,\qquad
+ 10.44\bigl(.149(1+1/8)1.8+.71+.0015\cdot7\bigr),\\
+ 10.44\bigl(.037\cdot.71+.33/4\bigr).
+\end{gathered}
+\]
+Here the absolute linear coefficients in a density pair sum to
+at most one. For the first segments in the \emph{displacement}
+continuation below, $|w|\le.15$ and a bound of $5$ suffices.
 Indeed for a pair the two cases cost at most
 \[
  .148+2(.375)(.15)+.148/8,\qquad
@@ -155,8 +169,10 @@ and the branch cuts give the indicated bounds on $w$ when
 the logarithm is used. At either label $|g|<190$, $|\phi_i|<9$
 by the formula in \S\ref{intro:trial}, using
 $.011505/.008495$ for the modulus of the Legendre argument.
-The exponential has modulus below $1100$. Hence $M=10^{11}$
-suffices. The total $t$ integration error for a fixed displacement,
+The exponential has modulus at most
+$\exp(34\cdot.001505+2\pi\cdot191\cdot.00576)<1100$.
+Hence $24\cdot190^2\cdot9^2\cdot1100<10^{11}$ gives the required
+$M$, without another factor for the pair weights. The total $t$ integration error for a fixed displacement,
 including the same calculation at an atom, is bounded by
 \[
           .294\cdot4\cdot10^{11}\,4.8^{-40}/(1-1/4.8)<10^{-16}.
@@ -175,14 +191,37 @@ $0\le v\le1$, where $l=\rho$ or $T-u_0$. The endpoints give
  |l|\le.15,\qquad \Re t\ge\rho v-.000766,\qquad
                   \Re(t+q)\ge\rho v-.001532.
 \]
-The slope of $t+q/2$ in $q$ is between $0$ and $1/2$, so
-$|e^{-z(t+q/2)}|<3.5$. With
+Indeed each start is zero or $(r-q)/2$ with $r=a,d,s$.
+The tests $q<r$ and $q>r-.290$ cannot change inside an open
+cell. Continue the chosen formulas up to and beyond its ends.
+For $l=\rho$ the start has real part at least $-.000766$, and
+the start plus $q$ at least $-.001532$. The shorter real segment
+occurs only for $u_0>.145$, hence $a=b=.148$ and $q<.006$.
+Then $\Re u_0>.144$ on the ellipse and $|T-u_0|<.15$;
+interpolate between the two endpoints to obtain the same bounds.
+The slope of $t+q/2$ in $q$ is $0$ or $1/2$ for $l=\rho$ and
+$v/2$ for $l=T-u_0$. On a second segment use the same affine
+interpolation from $u_0+\rho$ to $T$. The slope is again between
+$0$ and $1/2$. Thus the modulus of the exponential is at most
+$\exp(34\cdot.000766+\pi\cdot191\cdot.001969)<3.5$. With
 $W(s)=24(.982/(1+164s/Y)+.018)$, direct denominator comparison
 gives
 \[
  |g(t)|\le1.85W(\rho v),\qquad |g(t+q)|\le8.5W(\rho v).
 \]
-The two angular factors are bounded by $6,9$ respectively.
+For clarity, if $\Re z'\ge s'-\delta$ with $s'\ge0$ and
+$\delta=.000766$ or $.001532$, then
+\[
+ |g(z')|/W(s')\le \frac{\exp(6.5\delta)}{1-164\delta/Y},
+ \qquad
+ \left|\frac{z'-.01}{z'+.01}\right|
+       \le\frac{.01+\delta}{.01-\delta}.
+\]
+The first estimate bounds each rational summand separately.
+For the second, a nonnegative real part gives at most one,
+and otherwise the maximum at fixed real part occurs on the real
+axis. The two angular factors are thus bounded by $6,9$ respectively
+using $(5r^3+3r)/2$ at the indicated ratios $r$.
 Since $\int_0^\rho W(s)^2ds<2.2$ by squaring the two summands
 separately and doubling, their combined shape and exponential
 integral is below
@@ -193,9 +232,14 @@ $.146$, so $|g|<1$, $|\phi_i|\le4$, the length is below $.15$
 and the bound including the coefficients is $210$. At a negative
 line both real parts are at least $-.000766$ and the mean is
 real. Use $|g|<45$, $|\phi_i|\le6$ and total line weight below
-$.016$, for a cost below $1200$. All these continuations integrate
-holomorphic functions on fixed parameter intervals. We may take
-$M=50000$ for the exact integral on the displacement ellipse.
+$.016$, for a cost below $1200$. Throughout, the poles at
+$-Y/164,-10Y,-.01$ lie strictly to the left of both arguments.
+On a second segment $w$ interpolates between $\rho$ and $T-u_0$,
+so the same right half-plane logarithm and bounds apply.
+The integrands are holomorphic on a neighbourhood of the closed
+ellipse with the bounds uniform on fixed parameter intervals.
+Integration therefore preserves holomorphy. We may take
+$M=50000$, since $5\cdot6800+210+1200<50000$.
 
 The resulting integrated error for both signs is at most
 \[

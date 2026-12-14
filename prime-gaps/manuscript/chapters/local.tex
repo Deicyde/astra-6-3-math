@@ -112,8 +112,14 @@ For the first term of \eqref{local:exact} put
  (1/(\nu(h-\nu b)),-C)&\nu\ne0,\ h\ne\nu b .
  \end{cases}
 \]
-Its argument is $a/(X(b)-X(b'))$. In the second case the change of
-coordinates maps the complement of the pole bijectively to
+Keep $d=b'-b$ as in \eqref{local:exact}. The difference $X(b)-X(b')$
+is $-d$ in the first case and $-d/((h-\nu b)(h-\nu b'))$ in the
+second, away from the pole. Thus in both cases $a/(X(b)-X(b'))$
+is exactly $C(h-\nu b)(h-\nu b')/d$. In the adjoint both the
+interchange of indices and conjugation reverse the sign of the
+argument, since $(u,v)\mapsto(-u,-v)$ gives
+$\overline{K_3(t)}=K_3(-t)$.
+In the second case the change of coordinates maps the complement of the pole bijectively to
 $\mathbb F_p^\times$. One can compress to these coordinates and
 restore the missing off-diagonal entries at the pole, all equal to
 one, at cost $O(\sqrt p)$ by their squared sum. The full convolution
@@ -494,10 +500,19 @@ of dimension zero. The $A_n$ are the reductions of the extension
 by zero of a torsion-free lattice sheaf. By 1.1.2(b),(c) the $K_n$
 are bounded constructible complexes of finite Tor dimension and
 represent the direct image with proper supports of that lattice.
-In particular their cohomology stalks are finite. By the
-specialization criterion
-(\href{https://stacks.math.columbia.edu/tag/0GKC}{Stacks, Tag 0GKC})
-their cohomology sheaves are locally constant.
+In particular their cohomology stalks are finite. They are locally constant by
+the specialization criterion (compare
+\href{https://stacks.math.columbia.edu/tag/0GKC}{Stacks, Tag 0GKC}).
+Indeed at a geometric point lift the finitely many stalk elements
+to sections on a common \'etale neighbourhood, shrinking to impose
+the finitely many module relations. This maps the constant module
+to the cohomology sheaf isomorphically at the point. It does so at
+all geometric generizations by specialization. On an affine
+neighbourhood the kernel and cokernel have constructible supports.
+If either closure contained the point, the corresponding support
+would contain a generization, since a dense constructible subset
+of an irreducible component contains a dense open there. Shrinking
+again gives the asserted local isomorphism.
 
 For clarity, the reduction isomorphism for $m\ge n$ is
 \[
@@ -518,7 +533,9 @@ equality on the right. No finite projective dimension of
 $\Lambda_n$ over $\Lambda_m$ is assumed.
 
 At a geometric point of $X$,
-\href{https://stacks.math.columbia.edu/tag/095T}{proper base change}
+proper base change \cite[XII, Theorem~5.1(iii) and
+Corollary~5.2]{SGA4} for the torsion sheaf $A_n$
+(compare \href{https://stacks.math.columbia.edu/tag/095T}{Stacks, Tag 095T})
 identifies the stalks of $K_n$ with the compactly supported
 cohomology complexes of the punctured geometric fibre.
 The identification is natural in $n$ and equivariant for the

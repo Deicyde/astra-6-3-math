@@ -9,7 +9,7 @@ from check_grid import I, D, grid, pi, rotation, exp, log, self_test
 import sys
 
 assert __debug__
-root=Path(__file__).resolve().parent.parent/'evidence/team/H32/gap158-v1/sources/team/H32'
+root=Path(__file__).resolve().parent.parent/'computations/team/H32/gap158-v1/sources/team/H32'
 Q=1<<130
 pairs=[(a,b) for a in range(4) for b in range(a+1)]
 
