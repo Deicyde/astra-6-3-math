@@ -1,8 +1,8 @@
 # An open manifold with exactly $\aleph_1$ smooth structures up to diffeomorphism
 
-[**Read the paper**](manuscript/smoothings-and-vaught.pdf) · [TeX source](manuscript/smoothings-and-vaught.tex) · [Verification record](verification/RELEASE.md)
+[**Read the paper (PDF)**](manuscript/smoothings-and-vaught.pdf) · [TeX source](manuscript/smoothings-and-vaught.tex) · [Verification record](verification/RELEASE.md)
 
-**v1.0.0 · 14 December 2026 · AI-generated research manuscript**
+**v1.1.0 · 14 December 2026 · AI-generated research preprint**
 
 Can a connected manifold have strictly more than countably many and strictly fewer than continuum many smooth structures, counted up to arbitrary diffeomorphism? This paper proposes a **yes** answer to [MathOverflow 474243](https://mathoverflow.net/questions/474243/must-the-number-of-smooth-structures-be-countable-or-continuum) whenever the continuum hypothesis fails.
 
@@ -17,6 +17,12 @@ Take a countable structure with a distinguished linearly ordered part $I$. Theor
 The infinitary counterexample to Vaught's conjecture by Ackerman, Freer and Knight supplies a thin model class with $\aleph_1$ types. Appendix A adapts the path method of [Conant, Freitag, Harrison-Trainor and Terry](https://hexagonmath.org/2612.01919v1) to obtain one countable structure with exactly that many cut orbits. The proof of this step is included. The resolution of first-order Vaught is not a further assumption.
 
 Appendix B gives Borel reductions in both directions between cut equivalence and diffeomorphism on the atlas codes. In the example, diffeomorphism is analytic and fails to be coanalytic even on a compact Cantor family meeting every class. This conclusion holds even under CH.
+
+## Reading and compiling the paper
+
+The [source](manuscript/smoothings-and-vaught.tex) is a single `amsart` file. From the `manuscript` directory run `pdflatex smoothings-and-vaught.tex` until the cross-references stabilize. The bibliography, running heads and page numbers are included. No separate bibliography program or postprocessing is needed.
+
+The introduction states both main theorems. Sections 1–6 give the construction and classification. Section 7 gives the spectrum. The appendices treat the branch orbits, Borel reductions and effective presentation, respectively. The [first version](https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.0.0/smoothings-and-vaught) remains available.
 
 ## Evidence
 

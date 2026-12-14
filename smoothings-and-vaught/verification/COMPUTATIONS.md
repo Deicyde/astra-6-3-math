@@ -1,8 +1,10 @@
-# SV computation record for v1.0.0
+# SV computation record for v1.1.0
 
 Use the directory containing [PROJECT.md](../PROJECT.md) as the working directory. The [SHA-256 list](../SHA256SUMS) binds all inputs and logs shipped here. The [proof lock](../formal/proof-lock.json) pins the upstream proof and dependency trees. The complete list of mathematical uses is in [CLAIMS](CLAIMS.md). The one essential machine-checked argument is the proof of the logic input in E1. The other checks concern the distribution or illustrate an algorithm proved in the paper.
 
 ## E1. Proof of V and the named instance
+
+The execution reported in E1 is the [v1.0.0 proof check](https://github.com/elliotglazer/astra-6-3-math/blob/60bae1401a5cc04a1ee7f4004576f6ada9fefbd8/smoothings-and-vaught/verification/COMPUTATIONS.md#e1-proof-of-v-and-the-named-instance). The Lean file, lock, cache list, replay script and recorded results are byte-identical in this release. The new manuscript uses the same statements. We rechecked that use without rerunning the upstream Lean build for the typesetting revision.
 
 **Specification.** Check the closed theorem [Smoothings.inputs](../formal/Spectrum.lean#L77-L81) against the registered solution. Its conjuncts give V, the countability, model spectrum, finite-model exclusion and thinness for the actual stage-omega sentence, and the equivalence with its model conditions. See the [interpretation of the types](../formal/README.md) for C01 and C37. The proof is a deduction with an inspectable term. No numerical search result or output log stands as a mathematical axiom.
 
@@ -36,16 +38,17 @@ The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. These are
 
 ## E2. Rebuild and compare the paper
 
-[rebuild.py](../scripts/rebuild.py) compiles the released source in a temporary directory, checks for missing characters, undefined references and overfull boxes, verifies page size and internal destinations, adds only running heads and metadata and compares the output to the archived PDF. It checks the link inventory and exact SHA-256 equality of corresponding page rasters rendered by the same Poppler binary. It does not promise equal PDF bytes across builds. Both PDF and TeX are bound in the manifest.
+The paper is a standalone LaTeX source using `amsart`. All the references are in the file. For an ordinary build, use pdfLaTeX on `manuscript/smoothings-and-vaught.tex` in the manuscript directory until the cross-references stabilize. There are no separate figures, bibliography databases, local style files or further PDF processing steps.
 
-Use Tectonic 0.17.0+20260731, reportlab 4.4.9, pypdf 6.21.4 and Poppler pdftoppm 26.11.0. The reference run used LaTeX2e 2021-11-15 patch 1, article 2021/10/04 v1.4n, hyperref 2022-02-21 v7.00n and geometry 2020/01/02 v5.9. Install the two Python packages in a suitable environment. Use either the default resources or cached resources with the corresponding MiKTeX font tree.
+To reproduce the release comparison use [rebuild.py](../scripts/rebuild.py), CPython 3.12.14, pypdf 6.21.4 and Poppler pdftoppm 26.11.0. The reference build used pdfTeX 1.40.27 (MiKTeX 25.3), LaTeX2e 2024-11-01 patch 2, amsart 2020/05/29 v2.20.6, geometry v5.9, fontenc v2.0v, Latin Modern v1.6.1, microtype v3.2a and hyperref v7.01l. The same font and package versions matter for pixel equality. The `--miktex` flag disables automatic package installation and can be omitted with TeX Live.
 
 ```sh
-python scripts/rebuild.py
-python scripts/rebuild.py --cached --font-root /path/to/MiKTeX/fonts
+python scripts/rebuild.py --miktex
 ```
 
-The author used the second invocation. The result was 23 pages, 79 named destinations, 93 internal links and 15 distinct external URLs. All 23 rasters matched at 1260 pixels on the long side. Use `--links` for the URL list. F10 and F13 record the font diagnostics and visual review. Different fonts or bundles can affect page breaks and bitmaps. The editable TeX requires no project macro files.
+The script copies just the TeX file to a temporary directory, runs three pdfLaTeX passes with shell escape disabled and checks the final log. It verifies letter paper size, font embedding, internal destinations and document outline, and checks the link targets against the archived PDF. It then renders both PDFs at 1260 pixels on the long side with the same Poppler binary and compares SHA-256 digests of the corresponding PPM rasters. Use `--links` to list the distinct external URLs. Link checking here concerns the embedded addresses and internal targets. It does not establish availability of external sites.
+
+The comparison matched all 25 pages, 26 outline entries, 115 named destinations, 126 internal links, 15 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
 
 ## E3. Optional exact distance calculation
 

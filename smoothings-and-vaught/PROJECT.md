@@ -1,6 +1,6 @@
 # Project SV · Smoothings and Vaught's conjecture
 
-**Target and trust boundary for v1.0.0.** The evidence follows [Protocol_A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md). The motivating question is [MathOverflow 474243](https://mathoverflow.net/questions/474243). This brief fixes scope. The arguments are in the [manuscript](manuscript/smoothings-and-vaught.tex) and its [linked records](verification/CLAIMS.md).
+**Target and trust boundary for v1.1.0.** The evidence follows [Protocol_A, edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md). The motivating question is [MathOverflow 474243](https://mathoverflow.net/questions/474243). This brief fixes scope. The arguments are in the [manuscript](manuscript/smoothings-and-vaught.tex) and its [linked records](verification/CLAIMS.md).
 
 ## Targets
 
@@ -20,4 +20,4 @@ SV5 uses the specific registered sentence at stage $\omega$ and the equivalence 
 
 ## Artifacts and scope of release
 
-The release is confined to the `smoothings-and-vaught/` directory of [elliotglazer/astra-6-3-math](https://github.com/elliotglazer/astra-6-3-math) and the project-specific tag named in the [release record](verification/RELEASE.md). The complete manuscript appears as [TeX](manuscript/smoothings-and-vaught.tex) and [PDF](manuscript/smoothings-and-vaught.pdf). Source applications, findings and executable checks are linked from the [inventory](verification/CLAIMS.md). The pinned upstream proof is fetched separately. No private material, binary toolchain, author correspondence, copyrighted source scans or third-party credentials belong to the release. The verification scope is author-only.
+The release is confined to the `smoothings-and-vaught/` directory of [elliotglazer/astra-6-3-math](https://github.com/elliotglazer/astra-6-3-math) and the project-specific tag named in the [release record](verification/RELEASE.md). The complete article is a standalone AMS preprint, available as [TeX](manuscript/smoothings-and-vaught.tex) and [PDF](manuscript/smoothings-and-vaught.pdf). Source applications, findings and executable checks are linked from the [inventory](verification/CLAIMS.md). The pinned upstream proof is fetched separately. No private material, binary toolchain, author correspondence, copyrighted source scans or third-party credentials belong to the release. The verification scope is author-only.
