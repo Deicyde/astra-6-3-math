@@ -1,0 +1,70 @@
+{
+  "lean": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+  "lean_file_count": 915,
+  "lean_files_digest": "84f4cf9b0043a58c35432b9e628e601f238514e90c75e264331c715f23ba4c14",
+  "packages": {
+    "Cli": {
+      "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+      "tree": "3bfc713c6a842adeb182d7d0c9fefca38b303592",
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    "LeanArchitect": {
+      "commit": "f45833e26c68aa947044145184f8881a75392e30",
+      "tree": "ee95f4ed6413c3253abf166d5482e3c94706cd95",
+      "url": "https://github.com/hanwenzhu/LeanArchitect"
+    },
+    "LeanSearchClient": {
+      "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+      "tree": "e829e5a6aa01cb6984d2f660919c8e2b37e66a71",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    "Qq": {
+      "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+      "tree": "69290bb5cdad497ab0d8cf9befff4b1d9c7f0008",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    "aesop": {
+      "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+      "tree": "3bd41da27f47f97efc428d9e2a296d5efb4446f3",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    "batteries": {
+      "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+      "tree": "20b073ed1426a0ef0f1fda8fce8cd839bf0adbe7",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    "importGraph": {
+      "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+      "tree": "4ca185d7cc5bc4dedb5d3b2c7362e8e35c18b256",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    "mathlib": {
+      "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+      "tree": "a8a82c9ca4acb88ef8c9ec3b0c23b1b143601b9a",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    "plausible": {
+      "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+      "tree": "c2a010650e60499f6fddc22f747d08e112d32563",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    "proofwidgets": {
+      "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+      "tree": "67e1fe0fd8416d7f4adbd198affbc2c9b8d64d14",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    }
+  },
+  "revision": "032ccb7a25b0ff6227128aa0aeba549c5901ea9a",
+  "sha256": {
+    "Palomar/Solution.lean": "9dfac1c530710fcea139c2d682260d1d3ba61d0ac3c7f92619acf6a6b1db9523",
+    "PalomarProof/Infinitary/Semantics.lean": "d6cf7002beb8b03e0c27925916345ad44f525491a4d0d06bd58215327d0adf5d",
+    "PalomarProof/Infinitary/Syntax.lean": "6135a19f05f26d13609d074aaa52adb9ba39b39539068914bf986422d92873c0",
+    "Tests/SolutionAxioms.lean": "e5c4a5a58f3a52c77562a85cf06fb1e6565b97ae0a9899a8c7f6cc269ea409e5",
+    "lake-manifest.json": "8d9b0324089e6e3759cc0576a5424ede3598cad09654dec77abbeb6e1a691be2",
+    "lakefile.toml": "29923fce90521d4ec08ce3110973bc26caa850504ed896e8bf6650f3dc26f4a5",
+    "lean-toolchain": "bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "tree": "fe94670e2e1c403c5de5063a3c91b7a870d35ead",
+  "upstream": "https://github.com/cameronfreer/vaught-conjecture-palomar.git"
+}

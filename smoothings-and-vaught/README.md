@@ -1,0 +1,35 @@
+# An open manifold with exactly $\aleph_1$ smooth structures up to diffeomorphism
+
+[**Read the paper**](manuscript/smoothings-and-vaught.pdf) · [TeX source](manuscript/smoothings-and-vaught.tex) · [Verification record](verification/RELEASE.md)
+
+**v1.0.0 · 14 December 2026 · AI-generated research manuscript**
+
+Can a connected manifold have strictly more than countably many and strictly fewer than continuum many smooth structures, counted up to arbitrary diffeomorphism? This paper proposes a **yes** answer to [MathOverflow 474243](https://mathoverflow.net/questions/474243/must-the-number-of-smooth-structures-be-countable-or-continuum) whenever the continuum hypothesis fails.
+
+For every integer $n\ge44$ we construct a single simply connected open subset of $\mathbb R^n$ with exactly $\aleph_1$ classes. The count includes every smoothing of the underlying topological space. The possible counts on simply connected open subsets in each of these dimensions are exactly the positive integers, $\aleph_0$, $\aleph_1$ and $2^{\aleph_0}$, with the last two coinciding under CH.
+
+**How explicit is the example?** We can take $M=N\times\mathbb R^{n-21}$ with $N$ the open star of a locally finite rational polyhedron in $\mathbb R^{21}$. It has one end and $H_7(M;\mathbb Z)\cong\bigoplus_{\mathbb N}\mathbb Z/7$. Proposition 11 in Appendix C gives a uniform algorithm. It computes the squared distance from a rational point to the complement exactly. Thus one can decide which open or closed rational balls lie in $M$, even at tangency. The construction is large. The [small Python example](scripts/balls.py) implements only the final distance calculation given the finite list of local zero faces.
+
+## How the proof works
+
+Take a countable structure with a distinguished linearly ordered part $I$. Theorem 2 realizes the orbits of **all final segments** of $I$ under its automorphisms as the entire diffeomorphism quotient of a manifold. The second Pontryagin class of a smoothing is a functional on the seventh homology with values in $\mathbb F_7$. The associated cut lists exactly the subspaces in a nested family on which this functional is nonzero. A cut need not have a first point.
+
+The infinitary counterexample to Vaught's conjecture by Ackerman, Freer and Knight supplies a thin model class with $\aleph_1$ types. Appendix A adapts the path method of [Conant, Freitag, Harrison-Trainor and Terry](https://hexagonmath.org/2612.01919v1) to obtain one countable structure with exactly that many cut orbits. The proof of this step is included. The resolution of first-order Vaught is not a further assumption.
+
+Appendix B gives Borel reductions in both directions between cut equivalence and diffeomorphism on the atlas codes. In the example, diffeomorphism is analytic and fails to be coanalytic even on a compact Cantor family meeting every class. This conclusion holds even under CH.
+
+## Evidence
+
+**Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md). The transfer is an informal proof by ChatGPT. The [formal supplement](formal/README.md) incorporates and checks the authors’ Lean proof of the infinitary input V, including the particular sentence and model conditions used in Appendix C. The paper gives the ZFC implication from V for Theorem 1. The effective version uses the specified sentence. No independent review of this paper or formalization of the manifold theorem is claimed.
+
+| Record | Contents |
+| --- | --- |
+| [Project](PROJECT.md) | Quantifiers, scope and foundations |
+| [Claims](verification/CLAIMS.md) | 43 checks and proof dependencies |
+| [Details](verification/DETAILS.md) | Supplementary proofs, including the infinite and noncompact steps |
+| [Sources](verification/SOURCES.md) | Published statements, editions, corrections and application checks |
+| [Findings](verification/FINDINGS.md) | Earlier versions, objections and resolutions |
+| [Computations](verification/COMPUTATIONS.md) | Locked proof, controls, tools and reproduction |
+| [Release](verification/RELEASE.md) | Review scope, tag, labor and [hashes](SHA256SUMS) |
+
+From this directory run `python scripts/verify.py --negative-test` for integrity and damage detection. The [computation instructions](verification/COMPUTATIONS.md) give the separate Lean replay and PDF rebuild commands. These checks have distinct scopes.

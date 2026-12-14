@@ -1,0 +1,23 @@
+source lock OK, 915 tracked Lean files
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+export Nat.add_comm 5 theorems, axioms [] sha256 a789800e59a69a494e1387f04c9e94e34035ecbb4d453c80bb9b7091de9f8818
+leanchecker accepted add.ndjson
+nanoda_bin accepted add.ndjson
+leanchecker rejected altered proof
+nanoda_bin rejected altered proof
+⚠ [2815/2832] Replayed VaughtConjecture.TypeTower.FiniteMasterScheduler
+warning: VaughtConjecture/TypeTower/FiniteMasterScheduler.lean:11:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Basic
+Build completed successfully (2832 jobs).
+Independent-statement solution and both bridges use standard axioms only.
+altered count rejected by type
+'PalomarChallenge.independent_challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smoothings.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+SV: both axiom closures checked.
+
+export Smoothings.inputs 21324 theorems, axioms ['Classical.choice', 'Quot.sound', 'propext'] sha256 65048c5c9396b30419fa4088b11a557f6f207847797bd2fcf11a55a4d3da1bd7
+leanchecker accepted spectrum.ndjson
+nanoda_bin accepted spectrum.ndjson
+source lock OK, 915 tracked Lean files
+SV input V and named instance passed
