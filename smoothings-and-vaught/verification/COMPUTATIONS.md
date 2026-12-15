@@ -1,14 +1,14 @@
-# SV computation record for v1.1.0
+# SV computation record for v1.2.0
 
 Use the directory containing [PROJECT.md](../PROJECT.md) as the working directory. The [SHA-256 list](../SHA256SUMS) binds all inputs and logs shipped here. The [proof lock](../formal/proof-lock.json) pins the upstream proof and dependency trees. The complete list of mathematical uses is in [CLAIMS](CLAIMS.md). The one essential machine-checked argument is the proof of the logic input in E1. The other checks concern the distribution or illustrate an algorithm proved in the paper.
 
 ## E1. Proof of V and the named instance
 
-The execution reported in E1 is the [v1.0.0 proof check](https://github.com/elliotglazer/astra-6-3-math/blob/60bae1401a5cc04a1ee7f4004576f6ada9fefbd8/smoothings-and-vaught/verification/COMPUTATIONS.md#e1-proof-of-v-and-the-named-instance). The Lean file, lock, cache list, replay script and recorded results are byte-identical in this release. The new manuscript uses the same statements. We rechecked that use without rerunning the upstream Lean build for the typesetting revision.
+The author reran E1 on 15 December 2026 using the pinned checkout and its existing build products. The source of the interface, lock, list of cache roots and replay driver are unchanged from [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/COMPUTATIONS.md). The theorem export has the same SHA-256. This version also includes a new check of the ten definition files used for the informal interpretation, linked in the [formal record](../formal/README.md#definition-checks-for-v120).
 
 **Specification.** Check the closed theorem [Smoothings.inputs](../formal/Spectrum.lean#L77-L81) against the registered solution. Its conjuncts give V, the countability, model spectrum, finite-model exclusion and thinness for the actual stage-omega sentence, and the equivalence with its model conditions. See the [interpretation of the types](../formal/README.md) for C01 and C37. The proof is a deduction with an inspectable term. No numerical search result or output log stands as a mathematical axiom.
 
-**Tools used.** CPython 3.12.14, Git 2.50.1.windows.1, [Lean v4.35.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.35.0-rc3), Windows x86-64, compiler revision `470d5ce1400764999581fd26d5d72b00d990b0f4`, Lake 5.0.0-src+470d5ce. The downloaded Windows compiler archive had SHA-256 `60dc217df401fda0878efd0d5fdead952e4c7459ecab6d02f8348d7bfa12cf97`. Use the matching release executables for leanexport, leanchecker and nanoda_bin. The upstream toolchain pin is in the lock. Use an isolated environment with Git, the correct Lake and the compiler on PATH, no user Lean search paths, and disk space for the checkout, cache, build and temporary term export. Building the upstream package runs its pinned code. Inspect it before use.
+**Tools used.** CPython 3.12.14, Git 2.50.1.windows.1, [Lean v4.35.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.35.0-rc3), Windows x86-64, compiler revision `470d5ce1400764999581fd26d5d72b00d990b0f4`, Lake 5.0.0-src+470d5ce. The original Windows compiler archive had SHA-256 `60dc217df401fda0878efd0d5fdead952e4c7459ecab6d02f8348d7bfa12cf97`. Use the matching release executables for leanexport, leanchecker and nanoda_bin. The upstream toolchain pin is in the lock. Use an isolated environment with Git, the correct Lake and the compiler on PATH, no user Lean search paths, and disk space for the checkout, cache, build and temporary term export. Building the upstream package runs its pinned code. Inspect it before use.
 
 **Reproduction.** The driver [replay.py](../scripts/replay.py) uses only Python's standard library. For a new location outside the release, choose a path that does not already exist. The optional cache argument obtains the official Mathlib build cache for the [94 roots](../formal/cache-roots.txt). A short checkout path is useful on Windows.
 
@@ -22,7 +22,7 @@ For an existing clean, pinned proof checkout with the ten specified packages in 
 python scripts/replay.py ../sv-proof
 ```
 
-The author ran the second form on a freshly populated checkout after separate pinned Git fetches, an official Mathlib cache download of 1,892 files, and a first full `lake build Palomar.Solution Cli`. The same checkout was used to replay the expanded final statement. The fetch wrapper is provided for convenience. There was no second from-scratch download through that wrapper. The build used `LEAN_NUM_THREADS=5` and `LAKE_NO_CACHE=1` with a dedicated Mathlib cache directory. The explicit cache request and Lake's automatic cache behavior are separate. Without `--cache`, prerequisites not already available need to be built. No changes to the upstream proof sources were made.
+The author ran the second form with the pinned Windows installation, a dedicated temporary folder, LEAN_PATH empty, LAKE_NO_CACHE=1, GIT_ALLOW_PROTOCOL=file, GIT_OPTIONAL_LOCKS=0 and GIT_TERMINAL_PROMPT=0. The proof checkout and its ten locked package directories were the explicit safe directories for the Git process. The executable search path contained the pinned Lean bin directory, Windows System32 and Git. The Python interpreter was invoked by absolute path with -IB -X utf8. The Mathlib cache and earlier Lake products were already present. This is an incremental build with fresh statement elaboration, export and term checking. Neither a new download nor a full rebuild from an empty cache was performed in this run. The fetch option is provided to populate a new checkout. The recorded driver output has LF line endings.
 
 **Checks and output.** [lean-result.txt](lean-result.txt) records the final driver output, including the exact hashes of the term exports. The procedure has five stages.
 
@@ -43,12 +43,12 @@ The paper is a standalone LaTeX source using `amsart`. All the references are in
 To reproduce the release comparison use [rebuild.py](../scripts/rebuild.py), CPython 3.12.14, pypdf 6.21.4 and Poppler pdftoppm 26.11.0. The reference build used pdfTeX 1.40.27 (MiKTeX 25.3), LaTeX2e 2024-11-01 patch 2, amsart 2020/05/29 v2.20.6, geometry v5.9, fontenc v2.0v, Latin Modern v1.6.1, microtype v3.2a and hyperref v7.01l. The same font and package versions matter for pixel equality. The `--miktex` flag disables automatic package installation and can be omitted with TeX Live.
 
 ```sh
-python scripts/rebuild.py --miktex
+python scripts/rebuild.py --miktex --links
 ```
 
 The script copies just the TeX file to a temporary directory, runs three pdfLaTeX passes with shell escape disabled and checks the final log. It verifies letter paper size, font embedding, internal destinations and document outline, and checks the link targets against the archived PDF. It then renders both PDFs at 1260 pixels on the long side with the same Poppler binary and compares SHA-256 digests of the corresponding PPM rasters. Use `--links` to list the distinct external URLs. Link checking here concerns the embedded addresses and internal targets. It does not establish availability of external sites.
 
-The comparison matched all 25 pages, 26 outline entries, 115 named destinations, 126 internal links, 15 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
+The comparison matched all 36 pages, 33 outline entries, 133 named destinations, 138 internal links, 15 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
 
 ## E3. Optional exact distance calculation
 
@@ -59,7 +59,7 @@ python scripts/balls.py --self-test
 echo '{"center":["2/3","1/7"],"radius":"1/7","zero_faces":[[[0,0],[1,0]]]}' | python scripts/balls.py
 ```
 
-The example is a two-dimensional unit segment demonstrating tangency. The squared distance is `1/49`, the nearest point is `["2/3","0"]`, and the open and closed containment flags are true and false. Eight cases passed, including a proper subface, a vertex, a center in a face, a 21-coordinate example and equality at the radius. Six invalid inputs were rejected. These are tests of the arithmetic implementation. The general conclusion C42 follows from the projection argument.
+The example is a two-dimensional unit segment demonstrating tangency. The squared distance is `1/49`, the nearest point is `["2/3","0"]`, and the open and closed containment flags are true and false. Nine cases passed, including a proper subface, a vertex, a center in a face, 11- and 21-coordinate examples and equality at the radius. Six invalid inputs were rejected. These are tests of the arithmetic implementation. The general conclusion C42 follows from the projection argument.
 
 ## E4. Release integrity
 
@@ -67,4 +67,18 @@ The example is a two-dimensional unit segment demonstrating tangency. The square
 python scripts/verify.py --negative-test
 ```
 
-[verify.py](../scripts/verify.py) checks the 19 payload digests, exact released file list, relative Markdown file targets, claim and source numbering, manuscript bindings, and TeX labels and citations. It then damages a temporary copy of the Lean statement and requires rejection for a hash mismatch. A checksum is meaningful against a trusted copy of the manifest, such as the one in the specified Git tree. This check does not execute the formal proof. See [RELEASE](RELEASE.md) for the final run.
+[verify.py](../scripts/verify.py) checks the 20 payload digests, exact released file list, relative Markdown file targets, claim, source and finding numbering, manuscript bindings, and TeX labels and citations. It then damages a temporary copy of the Lean statement and requires rejection for a hash mismatch. A checksum is meaningful against a trusted copy of the manifest, such as the one in the specified Git tree. This check does not execute the formal proof. See [RELEASE](RELEASE.md) for the final run.
+
+## E5. Finite flag and integral lattice checks
+
+Run [flags.py](../scripts/flags.py) with CPython 3.12.14. It has no package dependencies.
+
+```sh
+python scripts/flags.py
+```
+
+* Take three columns at levels $(0,0,1)$. Enumerate all $7^3=343$ functionals, including zero. The script constructs the normalizing matrix and a proposed inverse, checks preservation of the flag by both, multiplies in both orders and compares the resulting functional with the cut indicator. All passed.
+* Take all $2\times 2$ arrays with entries from 0 to 6 and nonzero determinant modulo 7. For each of the 2,016 matrices $R$ choose either coordinate line as the source and either as the target. For a line $i$ put $D_i=1$ on that line and $7$ on its complement. Compute the actual image set modulo seven. Compare it with the divisibility tests for $D_j^{-1}R D_i$ and $D_i^{-1}\operatorname{adj}(R)D_j$ over the integers. On every match verify both matrix products equal $\det(R)$ times the identity. The inverse has the adjugate numerator divided by the determinant. Only for unit determinant does this calculation alone give the integral inverse.
+* Of 8,064 tests there were 1,008 matches, including 28 in which the chosen representative was unimodular. For all 7,056 mismatches the required divisibilities failed. These give negative controls for the flag condition.
+
+These are regression tests for the formulas in Lemma 5 and Proposition 9. The infinite-dimensional argument, the integral boundary lift and the manifold construction are proved separately. The tests do not certify the general statements.

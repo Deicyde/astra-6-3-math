@@ -17,7 +17,7 @@ REQUIRED = {
     "formal/README.md", "formal/Spectrum.lean", "formal/cache-roots.txt",
     "formal/proof-lock.json", "manuscript/smoothings-and-vaught.pdf",
     "manuscript/smoothings-and-vaught.tex", "scripts/rebuild.py",
-    "scripts/replay.py", "scripts/verify.py", "scripts/balls.py",
+    "scripts/replay.py", "scripts/verify.py", "scripts/balls.py", "scripts/flags.py",
     "verification/CLAIMS.md", "verification/COMPUTATIONS.md",
     "verification/DETAILS.md", "verification/FINDINGS.md",
     "verification/RELEASE.md", "verification/SOURCES.md",
@@ -65,7 +65,8 @@ def verify(root):
                     path = (p.parent / unquote(parsed.path)).resolve()
                     require(path.is_relative_to(root) and path.is_file(),
                             f"local link in {name} to {link}")
-    for file, prefix, count in [("CLAIMS", "C", 43), ("SOURCES", "S", 16)]:
+    for file, prefix, count in [("CLAIMS", "C", 49), ("SOURCES", "S", 20),
+                                ("FINDINGS", "F", 26)]:
         data = (root / "verification" / (file + ".md")).read_text(encoding="utf-8")
         entries = re.findall(r"^(?:## |\*\*)" + prefix + r"(\d\d)\.", data, re.M)
         require(entries == [f"{i:02}" for i in range(1, count+1)], file + " IDs")
@@ -81,7 +82,7 @@ def verify(root):
              for k in match.split(",")}
     bib = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", tex))
     require(cites == bib, "citation keys " + repr(cites ^ bib))
-    print(f"{len(expected)} payload hashes, local file links, 43 claims, 16 sources, "
+    print(f"{len(expected)} payload hashes, local file links, 49 claims, 20 sources, 26 findings, "
           f"{len(labels)} TeX labels, {len(bib)} citations OK")
 
 

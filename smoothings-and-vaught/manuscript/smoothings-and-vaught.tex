@@ -22,8 +22,13 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{cor}[thm]{Corollary}
+\newtheorem{applem}{Lemma}[section]
 \newtheorem*{afk}{Theorem \textup{(V)}}
 \newtheorem*{spectrum}{Corollary}
+\newtheorem*{cutglue}{Gluing lemma}
+\theoremstyle{remark}
+\newtheorem*{modelremark}{Remark}
+\theoremstyle{plain}
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -36,7 +41,6 @@
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\Ext}{Ext}
 \DeclareMathOperator{\Hom}{Hom}
-\newcommand{\ko}{\widetilde{KO}^{\,0}}
 \newcommand{\U}{\mathcal U}
 \newcommand{\St}{\mathcal S}
 \newcommand{\dc}{\mathord{\downarrow}}
@@ -45,7 +49,7 @@
 \title[The number of smooth structures on an open manifold]
   {\large\boldmath An open manifold with exactly $\aleph_1$\\
    smooth structures up to diffeomorphism}
-\date{December 14, 2026}
+\date{December 15, 2026}
 \subjclass[2020]{Primary 57R55. Secondary 03C75, 57R10, 57R20}
 \keywords{Smooth structures, open manifolds, Pontryagin classes,
   Vaught's conjecture, analytic equivalence relations}
@@ -56,7 +60,7 @@ manifold theorem is proved informally.}
 \begin{document}
 
 \begin{abstract}
-For each $n\ge 44$ we construct a simply connected open subset of
+For each integer $n\ge 11$ we construct a simply connected open subset of
 $\R^n$ with exactly $\aleph_1$ smooth structures up to diffeomorphism.
 Thus, if the continuum hypothesis fails, the number of smooth structures
 on a connected manifold can lie strictly between $\aleph_0$ and
@@ -82,7 +86,8 @@ structures on $M$ up to diffeomorphism. Two structures represent the same
 element of $\St(M)$ if some homeomorphism of $M$ is a diffeomorphism
 between them. We impose no condition on its homotopy class, its behavior
 at infinity, or its action on an orientation. All manifolds in this paper
-are Hausdorff and second countable, without boundary.
+are Hausdorff and second countable, of a fixed finite dimension common
+to all components. We count smoothings on manifolds without boundary.
 
 Must $\St(M)$ be countable or have the cardinality of the continuum
 when $M$ is connected? This question was asked in \cite{MO}. There is only
@@ -92,7 +97,7 @@ of classes by $\aleph_1$ whenever it is less than $2^{\aleph_0}$
 (Proposition~\ref{analytic}). The bound is attained.
 
 \begin{thm}\label{main}
-For each $n\ge 44$ there is a simply connected open set
+For each $n\ge 11$ there is a simply connected open set
 $M\subset\R^n$ with
 \[
                          \abs{\St(M)}=\aleph_1 .
@@ -117,51 +122,49 @@ Let $\U(I)$ consist of all final segments of $I$, including $\varnothing$
 and $I$. We allow the distinguished sort to be empty.
 
 \begin{thm}[Realization of cuts]\label{real}
-For each such $A$ and each integer $n\ge44$ there exist a simply
+For each such $A$ and each integer $n\ge 11$ there exist a simply
 connected open subset $M\subset\R^n$ and a bijection
 \[
                        \St(M)\ \longleftrightarrow\ \U(I)/G .
 \]
 \end{thm}
 
-The bijection has a characteristic-class description. The manifold
-comes with an identification
+The bijection has a characteristic-class description. Write
+$J_0=I\times\N$, let $\ell:J_0\to I$ be projection, and put
 \[
- H_7(M;\Z)=V=\bigoplus_{i\in I}\F e_i,\qquad
- V_t=\bigoplus_{i\le t}\F e_i\quad(t\in I).
+ V=\bigoplus_{b\in J_0}\F e_b,\qquad
+ V_t=\bigoplus_{\ell(b)\le t}\F e_b\quad(t\in I).
 \]
-Since $H_8(M;\Z)=0$, the universal coefficient theorem identifies
-$H^8(M;\Z)$ with the full linear dual $V^*$. For a smoothing $\sigma$
-write $\lambda_\sigma\in V^*$ for the functional corresponding to
-$p_2(TM_\sigma)$. The invariant of $\sigma$ is the orbit of
+The manifold comes with an identification $H_7(M;\Z)=V$ and has
+$H_8(M;\Z)=0$. Thus $H^8(M;\Z)$ is naturally the full linear dual
+$V^*$, with the normalization in Section~\ref{sec:last}. Write
+$\lambda_\sigma\in V^*$ for the functional corresponding to the
+second Pontryagin class of a smoothing $\sigma$. Its invariant is the
+orbit of the final segment
 \[
            U_{\lambda_\sigma}
            =\{t\in I:\lambda_\sigma|_{V_t}\ne0\}.
 \]
-Every final segment occurs. Homotopy self-equivalences of $M$
-permute the subgroups $V_t$ through $G$. Those preserving every
-$V_t$ identify exactly the functionals inducing the same final segment.
-The geometric step is to show that equality of orbits suffices for
-diffeomorphism.
+Every final segment occurs, including those with no least element.
+The multiplicity of the generators over each point lets us treat finite
+and infinite orders alike.
 
 \subsection*{Outline of the proof}
-Milnor \cite[\S9]{Mil} used a Moore space of order seven to exhibit
-a smooth manifold whose second Pontryagin class changes under a
-homeomorphism. We use one copy of this space for each $i\in I$.
-The resulting freedom to prescribe a characteristic class yields all
-of $V^*$. We attach further cells so that the homology diagonal recovers
-both the subgroups $V_t$ and the relations of $A$. This controls the
-action of every homotopy equivalence. In the other direction, suitable
-maps of the Moore spaces realize all changes of basis preserving the
-subgroups, and $\Aut(A)$ acts by permuting the summands.
+Milnor \cite[\S9]{Mil} exhibited a second Pontryagin class of order
+seven invisible to the underlying topological bundle. We arrange for
+the Moore spaces in his calculation to appear as quotients of a
+product with $S^5$. Before taking the product the relevant torsion is
+in degree two. This permits us to encode a countable structure and
+its order by attaching cells of dimension only four.
 
-We pass from the resulting complex to an open neighborhood
-$N\subset\R^{21}$ and take $M=N\times\R^{n-21}$. The product structure
-theorem of Kirby and Siebenmann \cite{KS} reduces an arbitrary smoothing
-of $M$ to a smoothing of $N$. A calculation in real $K$-theory shows
-that on $N$ the second Pontryagin class determines the stable tangent
-bundle of a smoothing. We then use a version of Mazur's stabilization
-argument \cite{Maz} with a bound uniform over all smoothings.
+The two constructions meet along an open ten-manifold. On one side,
+sliding handles realizes changes of basis on the torsion group.
+On the other, the homology diagonal restricts those changes to exactly
+the ones allowed by the order and the structure. We prove that the
+boundary maps can be matched. The resulting homeomorphisms and
+the classification of smoothings by Kirby and Siebenmann \cite{KS}
+give the required upper bound. In particular, we use no stability
+assumption on the smoothings being counted.
 
 For the passage from Theorem~\ref{real} to Theorem~\ref{main} we need
 one countable structure with exactly $\aleph_1$ orbits on its cuts.
@@ -197,7 +200,7 @@ form a thin class with exactly $\aleph_1$ isomorphism types.
 \end{afk}
 
 For \textup{(V)} we use the proof in \cite{Proof}. The
-\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.1.0/smoothings-and-vaught/formal}{formal supplement}
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.0/smoothings-and-vaught/formal}{formal supplement}
 identifies this statement with the theorem proved there.
 The deduction of Theorem~\ref{main} and the thinness assertion of
 Appendix~\ref{sec:borel} from \textup{(V)} takes place in ZFC.
@@ -263,31 +266,75 @@ disjoint convex intervals. An infinite descent gives $D_b$ for the
 resulting branch $b$, as one sees by testing every finite sequence.
 If the descent stops at $s$, the point $s$ is on the initial side,
 and the cut takes each child cone of $s$ in its entirety or omits it.
-For fixed $s$, the resulting cut of the rational child order has
-only countably many possibilities with an endpoint, and two extreme
-possibilities. All cuts with both sides nonempty and no endpoint
-are conjugate by a color-preserving order automorphism. Apply the
-back-and-forth argument on each side separately, lift the resulting
-bijection below $s$, and act identically elsewhere and on $B$.
+Since the cone of $s$ meets both sides, at least one child cone is
+on the final side. Thus the only possible extreme cut of the child
+order puts \emph{all} children on the final side. For fixed $s$ there
+are only countably many cuts of this order with an endpoint.
+Those with both sides nonempty and no endpoint are conjugate by a
+color-preserving order automorphism. Apply the back-and-forth argument
+on each side separately, lift the resulting bijection below $s$, and
+act identically elsewhere and on $B$.
 There are only countably many possible stopping nodes.
 \end{proof}
 
+\subsection*{A shorter route for the particular example}
+There is a shortcut if one assumes the results of the recent
+preprint of Ackerman, Freer and Knight \cite{Short} on the
+first-order problem. We record it separately. None of the proofs
+below depends on this alternative. The point is that the
+\emph{unmarked} model can be fixed before choosing a branch.
+
+Take the computable unmarked structure $B$ of
+\cite[Lemma~3.3 and proof of Proposition~3.6]{Short} on the rational
+order with thresholds $t_i=i$ and no unused elements. Keep the
+similarities, tables, parent maps and transports. The node sets
+$N_i$, $i\ge1$, with an added root give the required tree. The
+extension scheme S5 gives arbitrarily many children, by requesting
+a fresh child with minimal similarities and undefined edge images.
+Thus children can be listed effectively.
+
+For a branch $b$ put $C_i^b=\{x:v_i(x,b_i)\ge t_i\}$, with
+diagonal similarity infinite. By S1 these are compatible marks,
+and S2--S5 are independent of the marks. The resulting expansion
+$B_b$ has a unique infinite marked path. Indeed if $c$ is another,
+then, for all $j\ge i$,
+\[
+                    v_i(c_i,b_i)\ge v_j(c_j,b_j)\ge t_j .
+\]
+Off-diagonal similarities are rational. Thus $c_i=b_i$, and
+$B_b\cong B_c$ holds precisely for branches in the same orbit.
+
+By \cite[Lemma~3.16]{Short} there are countable systems of every
+countable deletion height. By the construction in
+\cite[Lemma~3.9]{Short} each occurs along a branch of this same
+$B$. The height is invariant, giving the lower bound. For the
+upper bound present the expansions by graphs using
+\cite[Lemma~3.1]{Short}. Isomorphisms restrict to the centers,
+and isomorphisms there lift by uniqueness over the centers.
+The main theorem of \cite{Short} now gives the upper bound.
+The graph presentations can be chosen continuously. Each mark query
+uses one node of the branch. Dovetail finite triangle requests in
+a fixed order, using finitely many center literals at each step,
+adding a blank triangle as well at every stage. Give new tips
+successive indices in a fixed reserved part of the domain and leave
+unspecified cross-pairs blank. No earlier adjacency changes.
+A Cantor antichain of branches would therefore give a Cantor
+antichain of graphs, contrary to \cite[Lemma~3.17]{Short}.
+
+Under these hypotheses one may go directly to Lemma~\ref{cuts}
+and, for the effective version, to the dense coloring in
+Section~\ref{sec:algorithm}. Appendix~\ref{sec:app} also gives
+the transfer for an arbitrary thin infinitary sentence.
+
 \section{Linear functionals and final segments}\label{sec:lin}
 
-We return to an arbitrary structure $A$ as in Theorem~\ref{real}.
-Recall the notation
-\[
- V=\bigoplus_{i\in I}\F e_i,\qquad
- V_t=\bigoplus_{i\le t}\F e_i,\qquad
- V^*=\Hom_{\F}(V,\F)=\prod_{i\in I}\F .
-\]
-Let $D$ be the group of linear automorphisms of $V$ taking every $V_t$
-onto itself. Let $G$ act by permuting the basis. It normalizes $D$.
-We let these groups act on the right on $V^*$ by precomposition.
-For $\lambda\in V^*$ put
-\[
-         U_\lambda=\{t\in I:\lambda|_{V_t}\ne 0\}.
-\]
+Return to $A$, $I$ and $G$ as in Theorem~\ref{real}. Use $J_0$,
+$\ell$, $V$ and $V_t$ as in the introduction.
+Let $D\le\mathrm{GL}(V)$ consist of the automorphisms taking each
+$V_t$ onto itself. Let $G$ act on the first coordinate of $J_0$ and
+hence on $V$. It normalizes $D$. We act on the right on
+$V^*=\prod_{b\in J_0}\F$ by precomposition. For $U\in\U(I)$ let
+$\chi_U$ have value $\mathbf1_U(\ell(b))$ at $e_b$.
 
 \begin{lem}\label{linalg}
 The map $\lambda\mapsto U_\lambda$ induces a bijection
@@ -295,37 +342,37 @@ $V^*/\langle D,G\rangle\to\U(I)/G$.
 \end{lem}
 
 \begin{proof}
-The set $U_\lambda$ is final, unchanged by $D$, and transported by
-the inverse permutation under precomposition by an element of $G$.
-Every final segment $U$ is obtained from its indicator $\mathbf1_U$.
-Write $a_i=\lambda(e_i)$. For $i\in U_\lambda$ with $a_i=0$, choose
-one $j(i)<i$ with $a_{j(i)}\ne0$. Define
+The final segment is unchanged by $D$ and transported by the inverse
+permutation under precomposition by $G$. Also $U_{\chi_U}=U$.
+Write $a_b=\lambda(e_b)$. When $\ell(b)\in U_\lambda$ and $a_b=0$,
+choose $c=c(b)$ with $\ell(c)\le\ell(b)$ and $a_c\ne0$. Define
 \[
- L e_i=
+ L e_b=
  \begin{cases}
- a_i^{-1}e_i & a_i\ne0,\\
- e_i+a_{j(i)}^{-1}e_{j(i)} & a_i=0,\ i\in U_\lambda,\\
- e_i & i\notin U_\lambda .
+ a_b^{-1}e_b & a_b\ne0,\\
+ e_b+a_c^{-1}e_c & a_b=0,\ \ell(b)\in U_\lambda,\\
+ e_b & \ell(b)\notin U_\lambda .
  \end{cases}
 \]
-The key point is that the auxiliary vector $e_{j(i)}$ in the second
-case is itself only rescaled by $L$.
-The inverse sends $e_i$ to $a_i e_i$ in the first case, to
-$e_i-e_{j(i)}$ in the second, and to $e_i$ in the third. Both maps
-preserve every $V_t$, and $\lambda L=\mathbf1_{U_\lambda}$. This
-avoids infinite elimination even when the support has no least point.
+Every auxiliary vector in the second case is only rescaled by $L$.
+Thus the inverse sends $e_b$ to $a_b e_b$, $e_b-e_c$ and $e_b$ in
+the three cases respectively. Both maps preserve every $V_t$, and
+$\lambda L=\chi_{U_\lambda}$. No infinite elimination is needed.
 \end{proof}
 
-\section{Realizing the action on seventh homology}\label{sec:complex}
+If $I=\varnothing$, take $M=\R^n$. There is only one concordance
+class of smoothings and hence only one diffeomorphism class, by
+the classification recalled in Section~\ref{sec:last}. We suppose
+henceforth that $I\ne\varnothing$, so $J_0$ is countably infinite.
+Choose an enumeration of $J_0$. References to initial blocks concern
+this enumeration, independently of the order on $I$.
 
-We shall realize $\langle D,G\rangle$ as the image on $H_7$ of the
-group of homotopy classes of self-equivalences of a simply connected
-complex $X$ of dimension at most ten. The construction uses three
-components of the homology diagonal. The first singles out a basis
-of $H_2$ up to signs and permutation, the second recovers a graph on
-this basis, and the third associates to certain vertices of the graph
-the subspaces $V_t$ of $H_7$. In this section homology and cohomology
-have integral coefficients.
+\section{A manifold in two pieces}\label{sec:complex}
+
+We construct an open subset of $\R^{11}$. All higher dimensional
+examples will be products with Euclidean space. We first describe the
+geometry and then read the restrictions on homotopy equivalences from
+integral homology. The converse will occupy the next two sections.
 
 \subsection{Encoding the structure by a graph}
 We need a countable simple graph $\Gamma$ on a set $J$ containing
@@ -347,514 +394,849 @@ Thus every graph automorphism restricts to an automorphism of $A$.
 Conversely every automorphism of $A$ acts on the incidence graph
 and extends to $\Gamma$.
 
-\subsection{The complex}
-Let $P=S^7\cup_7 e^8$ be the Moore space obtained by attaching the
-top cell by the sixfold suspension of the degree-seven circle covering.
-Start with the based wedge
+\subsection{The piece carrying torsion}\label{cap}
+Write $P(d,q)=S^q\cup_d e^{q+1}$ for a Moore space. We need a
+five-dimensional compact domain $Q\subset\R^5$ with a particularly
+simple handle description. Start with $S^2\times D^3$, realized as a
+spherical shell in $\R^3$ times a two-disc. Attach a single
+three-handle on the inner wall, along a sphere representing seven
+times the generator in the first piece.
+
+Here is an embedded realization. In the hole take seven parallel
+three-discs $D^3\times\{p_i\}$, oriented alike. Boundary connect them
+in a chain by six thin bands, keeping their interiors on the hole side.
+Use disjoint arcs on the inner wall, meeting the boundary spheres only
+at their endpoints. For example take the $p_i$ in order along a diameter
+and use different points of $S^2$ for successive arcs. Along an arc
+there are three normal directions in the wall. An ordered two-frame
+can be turned to either prescribed endpoint frame, so the bands respect
+all seven orientations. In a wall collar this is ordinary boundary
+connected sum of neat discs. One joins by a rectangular strip with
+two transverse disc directions, rounds the junctions and takes a
+product in the inward direction near the new boundary. The result is
+a neat three-disc. Its normal bundle is trivial since the disc is
+contractible. A neat tubular neighborhood gives the product handle
+\cite[Ch.~4, Theorem~6.3]{Hir}.
+The boundary class is the sum of the seven classes, as is seen by the
+band cobordism in the wall. The outer wall is untouched. In particular
 \[
- X_0=
- \bigvee_{v\in J}\CP^2_v\ \vee\
- \bigvee_{a\in E(\Gamma)} S^4_a\ \vee\
- \bigvee_{i\in I}P_i .
+                    Q\simeq P(7,2).
 \]
-Write $S^2_v=\CP^1_v\subset\CP^2_v$. Adjoin products along their
-axes, using separate copies away from the axes. The two families are
-\begin{align*}
- &S^2_v\times S^4_a &&\text{for each edge $a$ incident with $v$},\\
- &S^2_t\times P_i   &&\text{for $t\in I$ and $i\le t$}.
-\end{align*}
-Give the resulting space $X$ the CW topology. There is a single
-zero-cell and there are no one-cells, so $X$ is simply connected.
-For each added product, the cells off the axes form a summand of
-the reduced cellular chain complex, namely the tensor product of
-the reduced cellular chains of its factors. Indeed, since neither
-factor has one-cells, no term of the cellular boundary of a cross
-cell lies in an axis. Up to signs, the only nonzero differentials
-are multiplication by seven in degrees $8\to7$ and $10\to9$.
-In particular $H_8(X)=0$.
+We use rounded corners for smooth arguments. Rounding in a collar
+does not change the homeomorphism type of a pair with markings away
+from the corner. In a transverse quadrant this amounts to moving the
+corner to a rounded arc by interpolation along parallel lines.
 
-Denote the generators of $H_2$ by $u_v$, those of $H_4$ by $c_v$
-from the projective planes and $w_a$ from the spheres, and those of
-$H_7$ by $e_i$ from the Moore spaces. Thus $H_7(X)=V$. The only remaining
-positive homology groups are $H_6$, free on the incidence pairs,
-and $H_9$, a direct sum of one copy of $\Z/7$ for each $i\le t$.
+Join copies $Q_b$ along a ray by tubes between small outer wall
+discs, one copy per $b\in J_0$, escaping to infinity. Denote the
+result by $Q_\infty$. Set
+\[
+        P=Q_\infty\times[-1,0],\qquad
+        B=\bigvee_{b\in J_0}P(7,2)_b .
+\]
+Thus $P\simeq B$. In each block a middle sphere in the shell gives
+a generator on the upper face. Mark a thin $S^2\times D^3$ about
+this sphere there. Connect the markings along the tubes to form a
+closed five-dimensional submanifold $U\subset\partial P$ with
+boundary. The connecting tubes may run in the interior of the upper
+face. In the ordinary shell coordinates take thinner shells in three
+coordinates, joined by tubes, times a small two-disc. In particular
+$\operatorname{int}U\cong D\times\R^2$ for a simply connected open
+three-manifold $D$ with the homotopy type of a wedge of two-spheres.
+The marked piece in $\partial P\times S^5$ is
+\[
+         T=U\times D^5,\qquad W=\operatorname{int}T\cong D\times\R^7 ,
+\]
+using a small coordinate disc in $S^5$. We can take $D$ to be the
+interior of a chain of spherical shells in $\R^3$ joined by tubes. Define
+\[
+          C=(\operatorname{int}P\times S^5)\ \cup\ W .
+\]
+It is a manifold with boundary $W$. Pushing in along the collar
+identifies its homotopy type with $B\times S^5$. A spine for $W$
+up to homotopy consists of the marked two-spheres connected along
+a ray. Denote this locally finite polyhedron by $K$. Collapsing the
+connecting tree gives the wedge $K_0=\bigvee_b S^2_b$. The inclusion
+in $C$ is modeled by the bottom spheres $x_b$ in $B$ at a point of
+$S^5$. These statements follow block by block, or by collapsing the
+joining tree in the CW models. The inclusion carries each integral
+basis vector of $H_2(W)$ to its reduction modulo seven.
 
-\begin{prop}\label{image}
-On $H_7(X)$ the group of homotopy self-equivalences induces precisely
+Two observations about these choices will be useful. First, in the
+boundary of a single product block $Q_b\times[-1,0]$ the upper and
+lower copies of the middle sphere are homologous. Indeed
+$H_2(\partial Q_b)\to H_2(Q_b)$ is onto by Mayer--Vietoris for
+$S^5$ split along $\partial Q_b$, since $H_2(S^5)=0$. A representing
+cycle on the boundary can be moved between faces in the side wall.
+Deleting small exit balls for the tubes leaves this equality unchanged.
+Moreover the lower sphere already has order seven in the lower face,
+away from the upper marking.
+
+Second, put the interval coordinate $s$ of $P$ last, and interpret
+one of the five coordinates of $Q_\infty$, bounded in the construction,
+as a positive radius after translation. Multiplying the sphere by this
+radius embeds $C$ in $\R^{11}$ on the side $s\le0$. We can take $W$
+in the plane $s=0$ to be
+\[
+                      W_0\times(-1,1)^2,\qquad
+             W_0=\operatorname{int}U\times(-1,1)^3\subset\R^8 ,
+\]
+in product coordinates. For example use cubical spheres with the
+mark on the interior of one face. On each sphere rescale that box
+to a fixed box in the face, extending over the rest by radial
+interpolation in the face. The radial parameter itself is unchanged.
+Only a homeomorphism is needed for putting the pieces in Euclidean
+space. The smooth arguments on $C$ will use its product model.
+
+\subsection{The piece encoding the order}\label{orderpiece}
+Use a graph $\Gamma$ as above. Start a complex $Y$ with $K_0$,
+a two-sphere $u_v$ for each vertex $v$ and a two-sphere $r_a$ for
+each edge $a$, all joined at one point. Attach four-cells as follows.
+\begin{enumerate}
+\item For every $v$, use the Hopf attachment giving $\CP^2$ on $u_v$.
+\item For $v\in a$, use $[u_v,r_a]$, the attaching map of the top
+cell in the product of the two spheres.
+\item For $t\in I$ and $b\in J_0$, use $d_{tb}[u_t,x_b]$, where
+\[
+               d_{tb}=
+               \begin{cases}1&\ell(b)\le t,\\7&\ell(b)>t.\end{cases}
+\]
+\end{enumerate}
+Here brackets are Whitehead products. Orient top cells using the
+product orientation. We need a locally finite polyhedral model of
+the pair $(Y,K_0)$, since a vertex may occur in infinitely many
+attachments.
+
+Use successive finite subwedges of the two-skeleton, starting each
+$x_b$ at its marked sphere on the ray, and take the telescope of
+these inclusions. Use a stalk to a sphere when its marked basepoint
+is off the ray. In the finite subwedges the basepoint of such a
+sphere is joined to the wedge point by that interval. For based
+attachments insert the path along this interval, equivalently
+pinching a small basepoint neighborhood to run along the stalk. At stages where the required spheres are present
+make each four-cell attachment just once, finitely many at each stage.
+The ray of basepoints together with the first copies of the $x_b$ is
+$K$. Short stalks may be inserted at the basepoints. Projection to
+the wedge and its attached cells is a homotopy equivalence of pairs.
+Indeed on every finite initial telescope one can move the attachments
+along the telescope to the last level and retract the older cylinders.
+Moving an attaching map by a homotopy just inserts a collar in the
+attached disc, with inverse given by the reversed homotopy. Maps of
+spheres and homotopies have compact image in finite subcomplexes.
+The resulting weak equivalences on both spaces are equivalences by
+the CW theorem \cite[Theorem~4.5]{Hat} and homotopy extension for
+pairs.
+
+For precision, take simplicial representatives of the attaching maps,
+with mapping cylinders and cones. A convenient cylinder for a
+simplicial map $f:L\to H$ uses the face posets of $H$ below those
+of $L$, with $\beta\le\alpha$ across the two posets exactly when
+$\beta\subseteq f(\alpha)$. Take the complex of chains. The map
+sending each upper face to its image retracts this complex to the
+lower one up to homotopy relative to the lower one. Indeed this
+order map is pointwise below the identity, giving the prism homotopy.
+On the upper end it represents $f$. Coning off that end therefore
+models the required attachment. A chain whose first upper face has
+dimension $j$ has at most $j+1$ lower faces and at most $4-j$ upper
+faces. This keeps the dimension at most four. Write $Y'$ for the
+resulting locally finite complex.
+
+Embed $Y'$ properly in the half-space $\R^8\times[1,\infty)$
+with just $K$ on the boundary, above its copy in $W_0$. Use a
+polygonal shell model for the spheres and the connecting tree.
+After subdivision $K$ is full, meaning that any simplex whose vertices
+belong to $K$ lies in $K$. Place the remaining vertices in the open
+half-space in general position, keeping the ray coordinate within a
+bounded distance of the corresponding stage on the ray. Space the
+blocks uniformly. This gives properness, as each simplex uses just
+one stage or two consecutive ones. For the relative general position
+argument, choose each new vertex off the affine spans of up to nine
+earlier vertices, including the fixed vertices in the simplices
+under consideration. Only finitely many nearby stages need be used
+for each choice. Two disjoint simplices have at most ten vertices
+altogether. In a coincidence use the last free vertex with nonzero
+coefficient. A coincidence involving only fixed vertices is excluded
+by the embedding of $K$. This also proves injectivity on individual
+simplices by cancelling common coefficients.
+
+Let $O$ be an open star of $Y'$ in this half-space, so small along
+the boundary that its trace $W_1$ lies in $W_0$. In a barycentric
+subdivision use the set where the sum of the weights of the vertices
+from $Y'$ is positive. Normalizing these weights and linearly
+interpolating gives a retraction by deformation, restricting on
+$W_1$ to the same retraction onto $K$. Put
+\[
+ Z_0=(W_0\times[0,1))\cup O,\qquad
+ Z=Z_0\times(-1,1)^2,\qquad M_{11}=C\cup_W Z .
+\]
+In the first union $O$ includes $W_1$ at height one. In the second,
+the factors are reordered so that $s$ is the height. Thus $Z_0$ is
+open relative to the closed half-space starting at zero and $M_{11}$
+is open in $\R^{11}$. The inclusion $W_1\to W_0$ is an equivalence
+since both contain $K$ by equivalences. Cutting at height one is
+gluing along a collared boundary. It follows that
+\[
+ (Z,W)\simeq(Y,K_0),\qquad
+ M_{11}\simeq X=(B\times S^5)\cup_{K_0}Y .
+\]
+Indeed the part below height one retracts to $W_0$ and its inclusion
+from $W_1$ is an equivalence. Equivalently, insert a cylinder at each
+collared seam and take the double mapping cylinder of the indicated
+maps. Homotopy equivalences of the diagrams give equivalences of
+these cylinders by inserting the comparison homotopies at the ends.
+The CW inclusions in the last diagram allow the cylinder to be
+collapsed. In particular a proper embedded model of the spine pair
+in $(Z,W)$ is $Y'$ with $K\times[0,1]$ added, at zero in the last
+two coordinates, and $K$ at height zero. Both inclusions into
+$(Z,W)$ are homotopy equivalences on the respective spaces.
+
+\subsection{What the diagonal detects}\label{diag}
+The complex $X$ is simply connected. Its nonzero reduced integral
+homology groups are
+\[
+ H_2=F\oplus V,\qquad H_4=\Z^{(\mathcal A)},\qquad
+ H_5=\Z z,\qquad H_7=V .
+\]
+Here $F$ is free on the $u_v,r_a$, $\mathcal A$ indexes the four-cells,
+and $z$ is the class of $S^5$. Indeed the three-cells have independent
+boundaries $7x_b$, the four-cells attach directly to the two-skeleton,
+and crossing the positive cells of $B$ with the five-cell gives the
+same degree-seven differentials shifted by five. The torsion subgroup
+$V\subset H_2$ is intrinsic, and we identify $F$ intrinsically with
+the quotient $H_2/V$. We use the displayed splitting for calculations.
+
+Write $\Delta_{p,q}$ for the $(p,q)$ component of the diagonal in
+homology. In total degrees four and seven the integral K\"unneth
+torsion term vanishes. Indeed two torsion factors would have to
+occur in degrees summing to three or six. The product diagonal gives
+an isomorphism
+\[
+                \Delta_{2,5}:H_7\longrightarrow V\otimes\Z z,
+                      \qquad e_b\longmapsto x_b\otimes z .
+\]
+Write $x\odot y=x\otimes y+y\otimes x$. The image $E$ of
+$\Delta_{2,2}$ is generated by
+\[
+      u_v\otimes u_v,\qquad u_v\odot r_a\ (v\in a),\qquad
+                 d_{tb}\,u_t\odot x_b .
+\]
+The first formula uses the square of the generator on $\CP^2$.
+For the last, before attaching the three-cells one can map the
+subcomplex with the multiple attachment into the ordinary product
+by the identity on the axes and degree $d_{tb}$ on the relative
+four-cell. This proves the coefficient integrally. Now include the
+subcomplex into $X$, reducing the second axis modulo seven.
+
+\begin{prop}\label{restriction}
+Every homotopy self-equivalence of $X$ acts on $H_7$ through
 $\langle D,G\rangle$.
 \end{prop}
 
 \begin{proof}
-Let $\Delta_{r,s}$ denote the $(r,s)$ component of the homology
-diagonal, with target $H_r(X)\otimes H_s(X)$. In total degrees $4,6,9$ the
-K\"unneth map \cite[Theorem 3B.6]{Hat} is a natural isomorphism,
-since the first torsion group occurs in degree seven and hence
-there are no $\operatorname{Tor}$ terms in these degrees.
-Choose $c_v$ dual to the
-square of the degree-two generator on $\CP^2$ \cite[Theorem 3.19]{Hat}.
-The diagonal on the summands and products gives
-\begin{align}
- \Delta_{2,2}(c_v)&=u_v\otimes u_v,\quad \Delta_{2,2}(w_a)=0, \label{diag4}\\
- \im\Delta_{2,4}&=\bigoplus_{(v,a):\,v\in a}\Z(u_v\otimes w_a),\label{diag6}\\
- \im\Delta_{2,7}&=\bigoplus_{t\in I}u_t\otimes V_t.\label{diag9}
-\end{align}
-For example, in \eqref{diag9} the fundamental class of $S^2_t$
-crossed with the order-seven generator of $P_i$ generates the
-corresponding summand of $H_9(X)$. Its diagonal has $(2,7)$ component
-$u_t\otimes e_i$. This follows by projecting the two copies of
-$S^2_t\times P_i$ onto the first and second factor, respectively,
-and then using naturality for the inclusion into $X$. The same
-argument gives \eqref{diag6}.
-
-A self-equivalence must act on $H_2$ by a signed permutation. Indeed,
-if $u_v$ goes to $z$, then $z\otimes z$ is in the span of the diagonal
-tensors in \eqref{diag4}. The off-diagonal coefficients force $z$ to
-have support of size one, and primitivity gives the sign. Let $\sigma$
-be the resulting permutation. Inside $\ker\Delta_{2,2}$ define
+Let $E_F$ be the image in $F\otimes F$. The primitive elements $u$
+with $u\otimes u\in E_F$ are exactly the $\pm u_v$. The coefficients
+on $r_a\otimes r_a$ force all $r_a$ coordinates to vanish and two
+distinct vertex coordinates cannot both be nonzero. In particular
+the subgroup $F_0$ spanned by the $u_v$ is recovered. For a vertex
+$v$ take in $F/F_0$ the image of
 \[
- W_v=\{w:u_v\otimes w\in\im\Delta_{2,4}\}.
+                      \{y\in F:u_v\odot y\in E_F\}.
 \]
-For $v\ne v'$ we have $W_v\cap W_{v'}\ne0$ exactly when $v$ and $v'$
-are adjacent, by \eqref{diag6}. Thus $\sigma$ is a graph automorphism.
-In particular its restriction to $I$ belongs to $G$. Applying the same
-test to \eqref{diag9} gives
+It is spanned by precisely the edges containing $v$. The groups for
+two different vertices intersect nontrivially exactly when those
+vertices are adjacent. Thus a self-equivalence induces a graph
+automorphism $\sigma$, restricting to an element of $G$ on $I$.
+
+Project the torsion subgroup of $E$ by
+$H_2\otimes H_2\to F\otimes H_2$. Its image in $F\otimes V$ is
 \[
-                    h_*(V_t)=V_{\sigma(t)}
+                          \bigoplus_{t\in I}u_t\otimes V_t .
 \]
-for the self-equivalence $h$. Composing $h_*$ with the inverse
-basis permutation on $V$ therefore gives an element of $D$.
-
-Conversely, every automorphism of $A$ lifts to a permutation of the
-graph and then to a homeomorphism of $X$ permuting the indicated
-summands and products. To realize $L\in D$, fix the projective planes,
-the four-spheres and the incidence products. On $P_i$ use a based map
-into the finite wedge of $P_j$ for $j$ in the support of $Le_i$ which
-induces the column $Le_i$ on $H_7$. Indeed $P$ has a reduced
-suspension model. A pinch map followed by folds realizes any finite
-list of coefficients modulo seven. All indices $j$ that occur satisfy
-$j\le i$. On $S^2_t\times P_i$ take the product of the
-identity with this map. Its image lies in the union of the products
-already present, since $j\le i\le t$. The definitions agree on the
-axes and give a continuous map by the weak topology.
-
-This map acts by $L$ on $H_7$ and by $\bigoplus_t L|_{V_t}$ on
-$H_9$ in the cross-product bases, and acts identically on the other
-homology groups. It is a homology equivalence, hence a homotopy
-equivalence by simple connectivity and \cite[Corollary 4.33]{Hat}.
+In fact the first two sets of displayed generators of $E$ are
+independent modulo torsion, and the last set gives precisely this
+projection. The map uses the canonical quotient in the first factor.
+The inclusion $F\otimes V\to F\otimes H_2$ is injective since $F$
+is free. This avoids any invariance assumption on the chosen splitting.
+Consequently the action on $V\subset H_2$ takes $V_t$ onto
+$V_{\sigma(t)}$. By $\Delta_{2,5}$ the action on $H_7$ differs
+from it by at most the sign of $z$. That sign preserves every $V_t$.
 \end{proof}
 
-\section{Stable bundles and the second Pontryagin class}\label{sec:ko}
+\section{Lifting changes of basis}\label{sec:lift}
 
-We next show why the group $H_7(X)$, with its specified action,
-controls the smoothings in our construction. Write $\ko(X)$ for the
-group of stable real vector bundles of virtual rank zero. Let
-$K(X)\subseteq\ko(X)$ consist of the classes for which the underlying
-topological microbundle is stably trivial \cite[pp.~60--61]{Mil}.
-A smoothing of a topologically parallelizable manifold homotopy
-equivalent to $X$ has its stable tangent class in $K(X)$.
+The difficulty in lifting an automorphism of $V$ is that infinitely
+many basis elements may acquire a component in one fixed block.
+We will do the moving near the part of the boundary omitted from
+$C$. Write $V[m]$ for the span of the first $m$ basis vectors.
+Use cuts in the middle of connecting tubes to specify initial pieces.
 
-\subsection{The characteristic class}
-We use the integral class $p_2(E)=c_4(E\otimes_{\R}\mathbb C)$
-\cite[(14.7), Lemma 15.2]{MS}. The universal coefficient theorem \cite[Theorem 3.2]{Hat} identifies
-\begin{equation}\label{uct}
- H^8(X;\Z)\ \cong\ \Ext^1_{\Z}(V,\Z)\
- \cong\ \Hom_{\Z}(V,\Q/\Z)\ \cong\ V^* .
-\end{equation}
-The first isomorphism uses $H_8(X)=0$. For the second, apply
-$\Hom_{\Z}(V,-)$ to the coefficient sequence
-$0\to\Z\to\Q\to\Q/\Z\to0$. Both $\Hom_{\Z}(V,\Q)$ and
-$\Ext^1_{\Z}(V,\Q)$ vanish, as is seen from the free presentation
-of $V$ with diagonal differential seven. The map
-$a\mapsto a/7\bmod\Z$ identifies $\F$ with the subgroup killed
-by seven in $\Q/\Z$. These identifications are natural. In particular,
-pullback corresponds to precomposition by the induced map on $H_7$.
-The right side of \eqref{uct} is a product, even when $I$ is infinite.
-
-\begin{prop}\label{kernel}
-The class $p_2$ induces a bijection $K(X)\longrightarrow H^8(X;\Z)$.
-For any $k\ge 23$, all these classes are represented by pullbacks
-of rank-$k$ vector bundles from $\bigvee_i P_i$, topologically trivial
-as Euclidean bundles with zero section.
-\end{prop}
-
-\begin{proof}
-We begin with the individual summands of $X_0$. For $P$, Milnor \cite[Lemma 9.1 and the proof of
-Corollary 9.3]{Mil}, with his $n=2$ and $q=7$, gives
-\[
- \ko(P)=\Z/7,\qquad K(P)=\ko(P),\qquad
- p_2:\ko(P)\ \xrightarrow{\ \cong\ }\ H^8(P;\Z).
-\]
-Concretely, collapse the bottom sphere to obtain $P\to S^8$.
-The stable generator on $S^8$ pulls back to a generator on $P$.
-Its second Pontryagin class is a generator times $\pm6$ before
-reduction modulo seven. This class is additive on $P$ by the sum
-formula for Chern classes of complexifications, since the lower
-positive even cohomology vanishes. Milnor's lemma gives triviality
-of the stable underlying topological microbundle.
-
-For the other summands we have $K(S^4)=K(\CP^2)=0$. Indeed, a
-stable class on either space which becomes topologically trivial
-lifts to the homotopy fiber of $BO\to B\Top$. This fiber, $\Top/O$,
-has $\pi_2=\pi_4=0$ by \cite[Essay IV, pp.~155--156]{KS}.
-A map from $\CP^2$ to the fiber can first be deformed to be constant
-on $\CP^1$, after which it factors through $\CP^2/\CP^1=S^4$.
-
-Restriction $\ko(X)\to\ko(X_0)$ is injective. In fact
-\[
- X/X_0\ \cong\
- \bigvee_{(v,a):\,v\in a} S^6\ \vee\ \bigvee_{i\le t}\Sigma^2P_i ,
-\]
-where $\Sigma$ denotes reduced suspension. By Bott periodicity
-\cite[(1.5)]{Bott} we have $\ko(S^6)=0$ and
-$\ko(S^9)=\ko(S^{10})=\Z/2$. The cofiber sequence for the
-degree-seven map of $S^9$ gives the exact sequence
-\[
- \ko(S^{10})\xrightarrow{7}\ko(S^{10})\longrightarrow
- \ko(\Sigma^2P)\longrightarrow\ko(S^9)\xrightarrow{7}\ko(S^9).
-\]
-Both end maps are isomorphisms, so the middle group vanishes.
-
-These calculations suffice for the whole wedge. Reduced real
-$K$-theory in degree zero is represented by based maps into $BO$,
-and both based maps and based homotopies on a wedge are specified
-on each summand separately. For homotopies we use that the product
-of a quotient map with the identity of a compact interval is a
-quotient map. Thus $\ko(X/X_0)=0$. A classifying map null on $X_0$
-can be deformed by homotopy extension to factor through $X/X_0$.
-This proves the asserted injectivity. In particular a class in
-$K(X)$ is determined by its restrictions to the $P_i$, and these
-are determined by $p_2$ on the respective summands.
-
-For surjectivity, there is a retraction
-\[
-                 X\longrightarrow\bigvee_{i\in I}P_i
-\]
-obtained by collapsing the projective planes, four-spheres and
-incidence products, and projecting each $S^2_t\times P_i$ onto $P_i$.
-For each of the seven possible values of $p_2$ on $P$, choose a
-rank-$k$ representative. This is in the stable range, since
-$O(k+1)/O(k)=S^k$ and $\dim P=8<k$. Also
-$B\Top(k)\to B\Top$ is $k$-connected \cite[Lemma 6.7]{Ste}, so a
-nullhomotopy after stabilization gives one before stabilization.
-Indeed the relative lifting problem over $P\times[0,1]$ with both ends
-specified has dimension at most nine. Thus the representatives are
-topologically trivial as $\R^k$-bundles with zero section
-\cite[Theorem 2]{Kis}.
-
-Embed the seven bundles in a common finite-dimensional trivial
-bundle, using local frames and a partition of unity on the compact
-base. After constant orthogonal changes of coordinates they have the
-same fiber at the basepoint. Normalize their topological
-trivializations to agree there as well. For each $i$ take the representative
-of the desired value on $P_i$. These plane fields assemble to a map
-of the wedge to a finite Grassmannian. The trivializations also
-assemble. In local frames this follows by adjunction into the
-homeomorphism group of $\R^k$, using the compact-open topology on
-maps and their inverses. The adjunction uses local compactness of
-$\R^k$. Pull the resulting bundle back to $X$ by the retraction.
-By \eqref{uct}, restriction on $H^8$ to the $P_i$ is an isomorphism
-onto the product. We have thus realized every class by a bundle
-of the asserted rank with an actual topological trivialization.
-\end{proof}
-
-\subsection{An open base in dimension twenty-one}
-To construct an open subset of $\R^{21}$ homotopy equivalent to
-$X$, we first replace $X$ by a locally finite polyhedron.
-Preserving the dimension at this step will give the bound in
-Theorem~\ref{real}.
-
-We choose a countable triangulation of $X$ of dimension at most ten
-as follows. View $\CP^2$ as the symmetric square
-of $\CP^1=S^2$ by taking the product of two linear forms up to
-scalar. Factorization gives a continuous bijection from a compact
-space to a Hausdorff space. The pairs containing a chosen point give
-a projective line. Use a triangulation of $S^2$ with that vertex and
-barycentrically subdivide the product cells equivariantly before
-taking the quotient. On a chain simplex the factor swap cannot
-identify distinct faces of the same dimensions in the chain, since
-its vertices are distinguished by the dimensions of their cells.
-The quotient thus has embedded closed simplices and can be subdivided
-once more to give a simplicial pair. For $P$ start with a disk whose
-boundary winds seven times around a triangulated circle, subdividing
-the boundary accordingly and coning from the center. Each closed
-triangle embeds after identification, so subdivide and suspend six
-times. The suspension of a disk is a disk with boundary the suspension
-of its boundary. Finally use ordered product triangulations agreeing
-on the axes.
-
-Let $(X_r)_{r\ge1}$ be an exhaustion by finite subcomplexes.
-Form the mapping telescope of the inclusions, identifying the top
-of $X_r\times[r,r+1]$ with its copy in $X_{r+1}\times\{r+1\}$.
-Retain the entire telescope on the nine-skeleta. For every
-ten-simplex $\tau$, retain its interior only at the first level
-$a$ at which it appears.
-The resulting polyhedron $Y$ is locally finite of dimension at most ten.
-Projection $Y\to X$ is a homotopy equivalence. Indeed, up to any
-integer level $b$ the full telescope retracts to its last level $X_b$.
-It also deformation retracts onto the truncated $Y$. Each prism
-$\tau\times[a,b]$, for $a<b$, retracts onto its bottom and sides
-by projection from a point above the center of the top face, fixing
-the sides throughout. Hence the truncated projection is a homotopy
-equivalence. On passing to the union we get isomorphisms on all
-homotopy groups, by compactness of the domains of maps and homotopies
-\cite[Proposition A.1]{Hat}. Now use \cite[Theorem 4.5]{Hat}.
-
-Embed $Y$ properly and piecewise linearly in $\R^{21}$. Place its
-vertices in general position with last coordinates within $1/4$ of
-their telescope heights and extend linearly on a prism triangulation.
-Any two simplices together have at most $22$ vertices. Affine
-independence for every such set gives injectivity, and the height
-condition gives properness. For a compatible ambient triangulation,
-cut each unit grid cube by finitely many hyperplanes so that each
-simplex meeting the cube intersects it in a union of cells. On each
-grid face take the common refinement from all incident cubes, then
-triangulate in order of increasing dimension by coning from interior
-points, retaining the triangulations already made on boundaries.
-Appendix~\ref{sec:effective} describes rational choices for these steps.
-
-After barycentric subdivision $Y$ is a full subcomplex. Its open
-star is an open set $N\subset\R^{21}$. To retract $N$ onto $Y$,
-renormalize the coordinates at vertices of $Y$ to have sum one,
-set the other coordinates to zero, and interpolate linearly on each
-simplex. Thus $N\simeq X$, and $N$ is parallelizable in its usual
-smooth structure.
-
-Fix these homotopy identifications. Every smoothing $\sigma$ of $N$
-has stable tangent class in $K(X)$, since the underlying topological
-tangent microbundle is trivial. Indeed a metric exponential map
-identifies the smooth tangent bundle near its zero section with a
-neighborhood of the diagonal over the first factor.
-
-\subsection{Realizing all functionals on a fixed product}
-For $k\ge23$ put
-\[
-                         M=N\times\R^k .
-\]
-For each $\lambda\in V^*$ take
-the rank-$k$ bundle of Proposition~\ref{kernel} and pull it to $N$.
-Replace the continuous vector bundle by an isomorphic smooth bundle
-$E_\lambda$ over the usual smooth $N$. A simultaneous construction
-is given in Appendix~\ref{sec:borel}. There is a zero-preserving
-fiberwise homeomorphism $H_\lambda:M\to E_\lambda$ by topological
-triviality. Pull back the smooth structure of the total space. Along
-its zero section the tangent bundle of that total space splits as
-$TN\oplus E_\lambda$. The zero section is a homotopy equivalence and
-$TN$ is trivial. Thus the marked second Pontryagin class of the
-resulting smoothing of $M$ is precisely $\lambda$.
-
-\section{Euclidean stabilization}\label{sec:stable}
-
-The stable equivalence theorem of Mazur \cite[Theorem II]{Maz}
-gives a diffeomorphism after taking products with a Euclidean space.
-Here we must choose its dimension before the smoothings are known.
-We give a version of the argument in which the bound depends only
-on the dimension of the manifolds. The homotopy equivalence below
-need not be proper.
-
-\begin{lem}\label{stable}
-Let $A_0,A_1$ be smooth second-countable $d$-manifolds without boundary.
-If a homotopy equivalence $f:A_0\to A_1$ gives a stable isomorphism
-$TA_0\simeq f^*TA_1$, then $A_0\times\R^k$ and $A_1\times\R^k$
-are diffeomorphic for every $k\ge d+2$.
+\begin{lem}\label{lift}
+Every $L\in\mathrm{GL}(V)$ is induced on $H_2(C)$ by a
+diffeomorphism of $(C,W)$ fixing $z$ in homology. The boundary
+action on $H_2(W)$ is an integral automorphism reducing to $L$.
 \end{lem}
 
 \begin{proof}
-Write $Z_i=A_i\times\R^k$. We first embed each product as an open
-subset of the other. We then show that a composite can be corrected
-to the identity near a prescribed compact set. Applying this correction
-alternately on the two products will give the diffeomorphism.
+We first construct an elementary operation. Given distinct $i,j\in
+J_0$, it sends $x_i$ to $x_i+x_j$ and fixes the other generators
+modulo seven. Suppose a compact set $A_0$ of $C$ is strictly in the
+first $m$ blocks, with $i$ later than $m$. The operation can be made
+the identity near $A_0$, even if $j$ is one of the first $m$. We
+can take a finite initial piece containing $i,j$, with the final
+exit fixed on a neighborhood. All compact constructions below are
+extended by the identity beyond such an exit.
 
-\subsubsection*{Open embeddings}
-Replace $f$ by a smooth map in its homotopy class. Choose a smooth
-proper exhaustion function $\rho$ on $A_0$ and consider the map
+\subsection*{Moving the two-handle}
+In $P$ a block has a zero-handle, a two-handle and a three-handle.
+Indeed the shell thickened by the interval is $S^2\times D^4$
+and the last handle is the given three-handle thickened by the
+interval. Absorb the zero-handles and joining tubes into the initial
+ball. Temporarily omit the two handles of indices two and three in
+block $i$, calling the remaining six-manifold $P_0$. Add back the
+two-handle, obtaining $P_1$ with
 \[
-              x\longmapsto(f(x),\rho(x),0,\ldots,0)\in Z_1.
+                   N=\partial P_1\cong\partial P_0\mathbin{\#}
+                                         (S^2\times S^3).
 \]
-Since $d+k\ge 2d+2$, general position gives a homotopic injective
-immersion $j$ by a perturbation changing the exhaustion coordinate by
-less than one. Thus $j$ is still proper and hence is an embedding.
-Its normal bundle $\nu$ satisfies
+Here and below these boundaries are taken on a finite piece with the
+exit capped by its cross-sectional ball. They are simply connected.
+For example the original handles have index at most three, so viewed
+from the boundary all relative handles have index at least three.
+This follows by interchanging the disc factors of each handle in
+reverse order. The inclusion of the boundary therefore preserves
+$\pi_1$. The only one-handles in the original presentation join
+separate components, so the original handles give trivial $\pi_1$.
+
+The attaching circle of the two-handle bounds a disc $d$ in the
+boundary of the local zero-handle. The upper sphere $x_i$ is made of
+a copy of the core on the boundary of the handle capped off by this
+disc, with a small collar adjustment at its rim. This is the usual
+two-hemisphere decomposition of $S^2\times D^4$. Use the upper
+parallel for the cap, disjoint from the later attaching sphere
+$\gamma$ of the three-handle. In $N$, $\gamma$ represents $7x_i$.
+This relation holds already in the local summand away from the exit
+and the other markings, since the projection to $S^2$ there has
+degree seven.
+
+Tube the interior of $d$ to the \emph{lower} sphere of block $j$,
+along an arc missing $\gamma$ and the other upper markings. Denote
+this new disc, unchanged near the rim, by $d'$. The path can be
+chosen in the unmarked boundary. The markings off the moving
+block are thin neighborhoods of two-dimensional complexes in a
+five-manifold. Removing their interiors leaves a connected, simply
+connected exterior. One can also see this by putting back each
+marked two-handlebody from its boundary, using only relative handles
+of index at least three. The remaining avoidance of two-spheres and
+discs by arcs is by general position.
+
+There is an ambient isotopy taking $d$ to $d'$ whose last map fixes
+a neighborhood of the attaching circle. For clarity, the circle
+is free to move during the isotopy. Give the discs matching normal
+frames near the rim. A frame extends over the tubed disc since the
+added sphere has trivial normal bundle, using product frames at the
+two feet of the tube. Equivalently the relative framing obstruction
+is the obstruction on the sphere obtained by adding the two caps,
+and the ambient boundary is stably parallelizable. Any two such
+parametrized framed discs are isotopic with free boundary in the
+allowed open region. Shrink along their parametrizations to small
+discs, straighten in charts, join their centers by a path and their
+oriented frames by a path, and expand. This argument works with
+slightly extended discs and tubular coordinates, so at the end
+one may prescribe the common germ at the rim. Extend the isotopy
+by extending its velocity field with a cutoff on a neighborhood of
+the compact track. This also explains why an arbitrarily small
+collar in $P_0$ suffices. Use a thin attaching tube for the two-handle
+and extend the final map by the identity across that handle.
+Changing the tube radius only changes a collar parametrization.
+In $N$ the resulting map $h$ carries the upper sphere to a sphere
+$S$ representing $x_i+x_j^-$, where $x_j^-$ denotes the lower class.
+The actual sphere $S$ misses $\gamma$ by construction.
+
+\subsection*{Restoring the three-handle}
+We must take $h(\gamma)$ back to $\gamma$ while keeping $S$ fixed.
+Let $N'$ be the open five-manifold obtained by excluding the exit
+and small closed neighborhoods of the old upper markings, disjoint
+from the operation. Use the markings in the other blocks together with
+the connecting tree up to the moving block, stopping short of the
+local operation. Take all moves off these neighborhoods. As above
+$N'$ is simply connected. In $H_2(N')$ we have
 \[
-               TA_0\oplus\nu\cong j^*TZ_1
-               \cong f^*TA_1\oplus\underline{\R}^{\,k}.
+               [h(\gamma)]-[\gamma]=7x_j^-=0 .
 \]
-It follows that $\nu$ is stably trivial, and since $k>d$ it is
-trivial. Here and below a continuous isomorphism of smooth bundles
-may be smoothed by approximating it as a section of the bundle of
-linear maps, since invertibility is open.
-
-For clarity, the cancellation here works on the whole noncompact
-base. A generic bundle map from a rank-$r$ bundle to the trivial
-bundle of rank $r+d$ is injective on all fibers, since the
-rank-deficient strata have codimension at least $d+1$. Taking a
-complement therefore gives a finite stable inverse for $TA_0$.
-To cancel a trivial line from an isomorphism
-$E\oplus\underline{\R}\cong F\oplus\underline{\R}$ with
-$\operatorname{rank} F>d$, normalize the image of the last unit
-section. Perturb this section of the sphere bundle to miss the
-negative last section, whose codimension is $\operatorname{rank} F$.
-Normalized linear interpolation first to the perturbed section and
-then to the positive last section gives a homotopy. Its orthogonal
-complements identify $E$ and $F$. The transversality argument used
-here is described below.
-
-A tubular neighborhood \cite[Chapter 4, Theorem 5.2]{Hir}, using a
-varying positive radius if needed,
-gives the required open embedding $Z_0\to Z_1$. The inverse homotopy
-equivalence satisfies the same tangent assumption, giving the other
-embedding. Their two compositions are homotopic to the respective
-identities.
-
-\subsubsection*{Correction on a compact set}
-Let $Z=A\times\R^k$ be either product, and let $e:Z\to Z$ be an
-open smooth embedding homotopic to the identity. Given a compact
-$C\subset Z$, we claim that a diffeomorphism $H:Z\to Z$ homotopic
-to the identity can be chosen so that $He$ equals the identity near
-$C$. We include the framing argument since an uncorrected change
-of normal coordinates could obstruct a local isotopy.
-
-Start with a smooth homotopy $h_t:A\to Z$ from $e(x,0)$ to $(x,0)$,
-constant on collars of the endpoints. By relative general position
-we may arrange that each $h_t$ is an injective immersion. Indeed the
-rank-deficient strata of the spatial first jet have codimension at
-least $k+1>d+1$. For double points at equal times, the domain
-$((A\times A)\setminus\Delta)\times(0,1)$ has dimension $2d+1$,
-strictly less than the codimension $d+k$ of the target diagonal.
-This is where we use the extra dimension in $k\ge d+2$.
-
-More explicitly, on a compact set of distinct pairs one covers the
-pairs by finitely many products of disjoint coordinate neighborhoods.
-Bump functions there permit independent changes of the two values.
-Likewise one can vary the spatial first jets on compact coordinate
-patches. For each compact test set away from the fixed collars,
-parametric transversality \cite[Chapter 3, Theorem 2.7]{Hir} thus
-gives a dense set of perturbations satisfying the required avoidance
-conditions. The conditions are open by compactness.
-
-For the simultaneous choice, use the complete metrizable space of
-smooth sections of the pullback tangent bundle vanishing on smaller
-closed end collars, with convergence of all derivatives on compact
-sets. Compress the tangent fibers diffeomorphically into a smooth
-family of balls on which the exponential map is regular, then apply
-the exponential map. This parametrization still permits the local
-variations just described. The Baire category theorem applied to
-countable compact exhaustions gives both avoidance conditions at
-once. The same argument without the time parameter gives the earlier
-perturbations, with small enough balls to maintain the exhaustion
-bound for $j$. In the time-dependent argument we need embeddings
-only on compact pieces of $A$.
-
-The rank-$k$ quotient bundles
+It is important here that the bounding chain for $7x_j^-$ is
+available in the lower face. The complement $N'\setminus S$ is
+still simply connected by general position for discs. The map
 \[
-                 h_t^*TZ / dh_t(TA)
+                    H_2(N'\setminus S)\longrightarrow H_2(N')
 \]
-form a bundle on $A\times[0,1]$. At time zero the derivative of $e$
-on the vertical summand frames the quotient. Extend this frame along
-the interval, for example by parallel transport. Lift it to complements
-$L_t(x):\R^k\to T_{h_t(x)}Z$ of $dh_t(T_xA)$, using the actual
-vertical derivative of $e$ at time zero and a vertical lift at time
-one. Such splittings with the prescribed endpoints exist since
-splittings form an affine bundle. In particular the last lift has the
-form $(0,b(x)v)$ with a smooth $b:A\to\mathrm{GL}_k(\R)$ defined
-on \emph{all} of $A$.
+is an isomorphism. In the relative sequence the group in degree two
+is zero and the one in degree three is $\Z$, measured by intersection
+with $S$, by excision in its oriented normal three-disc bundle.
+A belt three-sphere in the new summand hits $S$ just once. It can
+be taken in the handle, away from all exclusions. Here we use the
+belt sphere \emph{before} reattaching the three-handle.
 
-With a product Riemannian metric use the maps
+Consequently $h(\gamma)$ and $\gamma$ are homotopic in the complement,
+by the degree-two Hurewicz isomorphism. By
+Kosanovi\'c--Schneiderman--Teichner \cite[Corollary~1.2]{KST}
+they are isotopic there. This is the step using ambient dimension
+\emph{five} for the attaching spheres. Extend the isotopy in a
+compact neighborhood of its track. The oriented normal frames
+can be matched since $\pi_2SO(3)=0$. A tubular adjustment followed
+by extension over the three-handle now gives an orientation-preserving
+diffeomorphism $h_P$ of the product handlebody, with its exit fixed.
+The construction in the older blocks is supported in an arbitrarily
+thin boundary collar away from their upper markings. In the final
+boundary the lower and upper classes of block $j$ agree by
+Section~\ref{cap}. The equality $[S]=x_i+x_j^-$ survives the
+surgery for a separate reason. The tube giving the connected sum
+lies off $\gamma$, and so does the small trace of undoing that
+tube. Thus its homology relation holds in the complement of a thin
+attaching neighborhood and hence in the new boundary. This proves
+that the image of the upper $x_i$ is homologous there to the sum of
+the two upper classes.
+
+\subsection*{Restoring the marking}
+The product $h_P\times 1$ preserves the class $z$. It remains to
+restore $T$ as a submanifold of $R=\partial P\times S^5$. We give
+the relative argument because control just on homology would not
+suffice for an infinite sequence of operations.
+
+The thickened chain $T$ has one ordinary two-handle per marked
+sphere. There is an orientation-preserving self-diffeomorphism $k$
+of $T$ adding the upper $x_j$ to $x_i$ in integral homology and
+fixing the other generators. Perform the same framed cap move now
+in the nine-dimensional boundary before the $i$th two-handle is
+put on. A boundary parallel of the $j$th sphere with trivial normal
+bundle is available in its $S^2\times D^8$ block. There is no
+three-handle to restore in $T$. This move uses only an arbitrarily
+thin outer collar of the older part. In particular we can keep
+a neighborhood of the compact set $A_0\cap W$ fixed.
+
+Compare the embeddings $(h_P\times 1)|_T$ and $k$ followed by
+inclusion. Both are the identity near a smaller closed thickening
+$T_-$ of the portions of the marked chain on the two sides of
+block $i$. Leave a collar on these portions, thin enough that
+$A_0\cap W$ lies in the interior of $T_-$, and use the full
+thickening far out where both maps are the identity. Relative to
+$T_-$ there is, besides collars, a joining one-handle and a single
+two-handle. Indeed the ball of the intervening block with its two
+stalks is a tube, and the remaining handle makes its sphere.
+If $i$ is the first block, the initial ball and its single stalk
+just lengthen a collar on the right part. In this case omit the
+one-handle comparison below. This description allows the whole
+intervening marking to move.
+
+The exterior of $T_-$ in $R$ is simply connected and its $H_2$
+maps isomorphically to $H_2(R)$. The space $R$ is simply connected
+by the finite boundary calculation, since deleting an exit ball
+preserves $\pi_1$. Putting back the thickened parts from their
+frontiers adds relative handles of index at least eight. For the
+infinite part one may truncate beyond the compact tests, keeping
+the cut face as an outgoing boundary. The ordinary decomposition
+from that face consists of tubes, balls and two-handles, so the
+same reverse index estimate holds.
+
+In this exterior the two one-handle cores are isotopic relative
+to their ends. Indeed they are homotopic and a general position
+one-parameter family consists of embeddings. Their normal frames
+can be matched, if necessary by first modifying $k$ by a twist
+on the joining tube. Rotate the transverse nine-disc along the
+interval by the required loop in $SO(9)$, constant near the ends.
+This is a diffeomorphism of the tube extended by the identity,
+chosen in a segment free of attachments. It does not change the
+homology map since each generator can be represented off this segment. After matching the one-handle, the exterior still
+has the two properties just used, by the same reverse handle argument.
+The extended core discs of the two-handles agree near their rims.
+Gluing them with opposite orientations gives zero in $H_2(R)$.
+Indeed the joined part is simply connected and the rim can be
+capped there. Using the original cap gives the two images of
+$x_i$, both equal to $x_i+x_j$ in that group. Changing the cap
+adds the same class to both images. Here
+$H_2(R)$ is allowed to have other classes besides the upper ones.
+By injectivity and Hurewicz the discs are homotopic relative to
+their boundary in the exterior. General position gives an isotopy
+relative to a collar, and $\pi_2SO(8)=0$ matches their normal frames.
+
+For these comparisons one shrinks a collar and the transverse
+discs of the handles before comparing cores. In a collar the
+extended core includes the product of the attaching sphere with
+the collar interval. Before comparing a new handle, the common
+attaching collar can be taken as thin as desired. Shrink the collar to a thin one, carrying
+these products along and retaining thin tubes around the remaining
+cores. This is an isotopy of embeddings by interval rescaling
+and positive transverse rescaling, stationary on a smaller fixed
+collar and outside a compact part. After matching cores and frames
+the thin tubes agree up to isotopy: in tubular charts rescale
+towards the zero section to pass to the normal derivative. Reverse
+the shrinkage for the second embedding. All isotopies here extend
+to the ambient manifold by the compact velocity-field argument
+\cite[Ch.~8, \S1]{Hir}. The splitting off of normal coordinates
+uses oriented frames. For all ranks $d\ge3$ used here one has
+$\pi_2 SO(d)=0$. Start from the double cover $S^3\to SO(3)$ by
+unit quaternions and use $SO(d)\to SO(d+1)\to S^d$.
+For the general position steps the possible double points of moving
+$p$-discs have parameter dimension $2p+1<10$ for $p\le2$, and
+the derivative rank defect has codimension $10-p+1>p+1$.
+Thus these moves match the two images of $T$ by an ambient isotopy
+fixed near $A_0\cap W$ and off a compact part.
+
+Extend the last isotopy into a thin collar, cutting off the time
+parameter with collar depth. Together with $h_P\times 1$ this
+gives the required map of $(C,W)$. On old blocks every motion
+can be confined to boundary collars off a neighborhood of
+$A_0\cap W$. By compactness these collars may be chosen disjoint
+from $A_0$. We have proved the elementary operation with the
+asserted control.
+
+\subsection*{Passing to an arbitrary automorphism}
+A partial prescription on $V[r]$ by an injection into $V$ fixing
+$V[m]$ pointwise, $r\ge m$, extends to a finite matrix of determinant
+one fixing $V[m]$. Enlarge the finite span to contain all the images
+and at least one additional basis vector. Complete to a basis and
+rescale one unused image to correct the determinant. Such a matrix
+is a product of elementary additions with the \emph{changed} column
+outside the first $m$. In block form the lower diagonal block has
+determinant one, so elimination there uses elementary additions,
+and the upper off-diagonal block is itself a product of additions.
+For instance the product of the three shears with parameters
+$a,-a^{-1},a$ alternately above and below the diagonal is the
+signed interchange with rows $(0,a)$ and $(-a^{-1},0)$.
+Combining two such interchanges supplies inverse rescalings.
+Repeated additions give every coefficient in $\F$.
+
+Here are details of the limiting argument. Keep a current
+diffeomorphism $h$ and compact sets on which $h$ and $h^{-1}$ have
+been fixed. On the source side use coordinates given by some
+diffeomorphism $a$ of the pair, initially the identity. The fixed
+source set lies strictly in the image under $a$ of the first $m$
+blocks and $h_*=L$ on $a_*V[m]$. The fixed target set is its image
+under $h$. Start with empty sets and $m=0$.
+
+To include the next source compactum in an exhaustion, choose $r$
+large enough in these coordinates. In the first $r$ blocks also
+include compact representative spheres for $V[r]$. Extend
 \[
-           (x,v)\longmapsto \exp_{h_t(x)}\big(L_t(x)v\big)
+                 a_*^{-1}h_*^{-1}L a_*|_{V[r]}
 \]
-near the zero section. The initial map has the same first jet there
-as $e$. Prepend the interpolation from $e$ to that map in exponential
-coordinates at $h_0(x)$, which keeps this first jet fixed. The last
-map is $(x,b(x)v)$. On a compact neighborhood of the projection of
-$C$ these maps are embeddings on a common sufficiently small
-thickening of the zero section. To see this, the differentials are
-invertible there at $v=0$. If injectivity failed at radii tending to
-zero, compactness would give a limiting time and two limiting base
-points with the same image. Injectivity on the core makes those points
-equal, contradicting the inverse function theorem with parameter.
-
-Choose $\epsilon>0$ so small that scaling $v$ by $\epsilon$ puts
-a neighborhood of $C$ in this thickening. First shrink $e(x,v)$ to
-$e(x,\epsilon v)$ by precomposition with positive scalings. Follow
-this by the preceding family evaluated on $(x,\epsilon v)$. We obtain
-an isotopy near $C$ from $e$ to the restriction of the global
-diffeomorphism $D(x,v)=(x,\epsilon b(x)v)$. Reparametrize to be
-stationary at the joins. The isotopy extends on a smaller neighborhood
-of $C$ by an ambient isotopy starting at the identity. Explicitly,
-take the velocity field on the open images, cut it off to compact
-support around the compact track of $C$, and integrate it. If $J$ is
-the final ambient map, $Je=D$ near $C$. Thus $H=D^{-1}J$ has the
-required property. It is homotopic to the identity because $D$ fixes
-the deformation retract $A\times\{0\}$ pointwise.
-
-\subsubsection*{Passage to the limit}
-Read the subscripts on $Z$ modulo two. Construct embeddings
-$u_j:Z_j\to Z_{j+1}$ in alternating directions, in the respective
-homotopy classes chosen above. Start with $u_0$. Having chosen $u_j$,
-choose a compact $C_j\subset Z_j$ containing in its interior the
-$j$th term of a fixed compact exhaustion there and also
-$u_{j-1}(C_{j-1})$ when $j>0$. Start $u_{j+1}$ with the original
-embedding in the other direction. The composite $u_{j+1}u_j$ is
-homotopic to the identity, so postcompose $u_{j+1}$ by the correction
-to achieve
-\[
-                      u_{j+1}u_j=\mathrm{id}\quad\text{near }C_j.
-\]
-It follows that $C_j\subset\operatorname{int} C_{j+2}$ and that
-$u_{j+2}$ agrees with $u_j$ on $C_j$. Indeed for $x\in C_j$ the point
-$u_j(x)$ belongs to $C_{j+1}$, on which the next pair composes to
-the identity. The even and odd maps thus stabilize on compact sets.
-Their limits are smooth and mutually inverse.
+as above and lift the extension to $p$ fixing the old source
+compactum in these coordinates. Replace $h$ by $h'=hapa^{-1}$.
+Freeze the enlarged compactum and its new image. The action now
+agrees with $L$ on $a_*V[r]$. For the inverse problem use coordinates
+$h'a$ on the target. The fixed target set lies in the corresponding
+initial part and $(h')_*^{-1}$ agrees with $L^{-1}$ on
+$(h'a)_* V[r]$. Enlarge on this side and repeat alternately.
+Take compact exhaustions by sets whose interiors cover. Both
+sequences stabilize locally, so the limiting maps are smooth mutual
+inverses, preserving $W$. Every compact representative of a homology
+class is eventually contained in a frozen set. Its class belongs
+to the corresponding initial span, since the initial piece retracts
+up to homotopy to the finite product model. This proves the required
+action and preservation of $z$. Reduction of the boundary action
+follows from the inclusion $H_2(W)\to H_2(C)$.
 \end{proof}
 
-\section{Classification of smoothings}\label{sec:last}
+\section{Matching the two sides}\label{sec:match}
 
-We now combine the preceding constructions. The product structure
-theorem allows us to remove all the Euclidean factors from an
-arbitrary smoothing. Lemma~\ref{stable} then allows us to put them
-back after comparing just the stable tangent bundles.
+We give details of the passage from ordinary homotopy equivalences
+to maps that can be glued. No properness hypothesis will be imposed
+on the algebraic change of basis.
+
+\subsection{Open neighborhoods}
+We use two theorems about open manifolds. First, a connected simply
+connected manifold $E$ with no compactness assumption has
+$E\times\R^q$ one-ended and simply connected at infinity for $q\ge3$.
+This holds for $q=2$ as well when $E$ is noncompact. Indeed the
+complement of $K'\times\overline B(0,r)$ is covered by the products
+with the exterior of the ball and with $E\setminus K'$ respectively.
+Each component of the latter part meets the former in a connected
+set whose inclusion surjects on the fundamental group of that component.
+For $q=2$ the extra circle generator dies over any point outside
+$K'$. Van Kampen gives the assertion, taking a compact exhaustion
+of $E$. The argument also applies to manifolds with boundary.
+
+In particular $Z$, $W$ and $W\times[0,1]$ have these properties.
+For $Z$ use the last two coordinates and the noncompact simply
+connected $Z_0$. For $W$ one can use either its product coordinates
+or the same argument with $W_0$. By Siebenmann
+\cite[Theorem~2.1]{Sie}, $W$ is an open PL regular neighborhood
+of $K$, and $Z$ is an open PL regular neighborhood of the spine
+with boundary described in Section~\ref{orderpiece}. Apply the
+theorem first to the boundary and then to the whole space. In both
+cases the subcomplex is closed and connected and the inclusion is a
+homotopy equivalence. The dimensions are $2$ in $10$ and at most $4$
+in $11$, and at infinity and in the whole manifold the fundamental
+groups are trivial.
+
+We may therefore apply the relative tangential equivalence principle
+of Lickorish and Siebenmann \cite[pp.~225--226, 228]{LS}. In the
+PL category it says here that every homotopy equivalence of the pair
+$(Z,W)$ is homotopic as a map of pairs to a homeomorphism of pairs.
+Indeed the pair is the open part of an eleven-dimensional thickening,
+its spine pair has dimension at most
+$\max(4,2+\tfrac12)<11/2$, and its tangent PL microbundle is
+trivial in the half-space coordinates. The theorem allows nonproper
+maps and homotopies. If necessary reflect one of the last two
+coordinates of $Z$. This reverses the orientation on $W$ and is
+homotopic to the identity as a map of pairs.
+
+\subsection{The boundary ambiguity}
+\begin{lem}\label{ambiguity}
+An orientation-preserving homeomorphism of $W$ inducing the identity
+on $H_2(W)$ is concordant to the identity. Here a concordance is a
+homeomorphism of $W\times[0,1]$ with the prescribed end maps.
+\end{lem}
+
+\begin{proof}
+Work in the model $W=D\times\R^7$ of Section~\ref{cap}. A map as
+in the lemma is homotopic to the identity by Hurewicz and the wedge
+description. We can replace it by an isotopic diffeomorphism $g$.
+Indeed the pulled back smooth structure is concordant to the original
+one, since $[W,\Top/O]=0$ by $\pi_2(\Top/O)=0$.
+Use \cite[Essay~IV, Theorem~10.1 and Essay~I, \S4]{KS}. An isotopy
+from the identity to a diffeomorphism between these structures,
+followed by the original homeomorphism, gives the replacement.
+
+We first join the properly embedded cores $x\mapsto(x,0)$ and
+$x\mapsto g(x,0)$ by a proper homotopy. For either map write
+$(u(x),v(x))$ for its coordinates. Translate $v$ a bounded amount to
+miss zero. Its normalized image then misses some point of $S^6$,
+since $\dim D=3$. These assertions follow by covering by countably
+many compact coordinate pieces, on which smooth maps are locally
+Lipschitz. Deform the direction to a fixed direction in the
+punctured sphere, preserving the norm. One may use the same omitted
+point and final direction for both maps. Add a positive proper
+exhaustion function of $x$ to the length, then reduce the length to
+that exhaustion alone. These are proper homotopies. Initially a
+bound on the image bounds the old length and confines $u$ to a
+compact set. During the final reduction the length dominates the
+exhaustion. The two $D$ components can now be joined by an ordinary
+homotopy with this fixed length.
+
+Give the track its time coordinate in $W\times[0,1]$, keeping product
+collars at both ends. Smooth approximation and general position
+relative to smaller collars give a proper neat embedding
+\[
+                  j:D\times[0,1]\longrightarrow W\times[0,1]
+\]
+with the same ends. Indeed $2\cdot4<11$. Use small errors in a
+proper metric for properness and errors less than half the distance
+to the end faces away from the collars. In detail, local convolution
+and a smooth partition of unity in the open Euclidean coordinates
+give a smooth approximation. On compact sets of points, perturb
+values and first derivatives by bump functions times affine maps.
+On compact sets of pairs off the diagonal vary the value at one
+point independently of the other. Parameter transversality
+\cite[Ch.~3, Theorem~2.7]{Hir} avoids rank defect and double points,
+of codimensions at least eight and eleven respectively. Pairs both
+fixed are already separated. Exhaust the points and pairs by compact
+tests and make successive changes summably small in each derivative
+on earlier compacta, retaining half the previous margins by bounds
+on the whole future tail. This gives a proper injective immersion,
+hence an embedding. The same compact argument with time held fixed
+justifies the lower-dimensional isotopies in Section~\ref{sec:lift}.
+
+The inclusion of this track is a homotopy equivalence, as can be
+checked at the initial end. The two ends already admit vector bundle
+structures over their cores, using the identity and $g$.
+Siebenmann's vector bundle recognition theorem
+\cite[Theorem~2.2]{Sie} applies to the whole track. The codimension
+is seven, the end condition was checked above and the embedding
+meets the boundary transversely just at its ends. The resulting
+bundle is trivial because its normal bundle is trivial at one end
+and the base retracts to that end. Thus we obtain a diffeomorphism
+of the product cylinder taking the standard core to $j$ with its
+given parametrization.
+
+There is no need for the theorem to prescribe bundle coordinates at
+the two ends. Choose the trivialization to give positive orientation.
+Comparing each end map with the desired one gives an orientation-preserving
+diffeomorphism $f$ fixing the zero section pointwise.
+Conjugating $f$ by fiber dilations,
+\[
+            (x,w)\longmapsto
+       (\operatorname{id}\times t^{-1}) f(x,tw),\qquad 0<t\le1 ,
+\]
+extends at $t=0$ to the normal derivative, as does the corresponding
+family for the inverse. This follows by integrating the vertical
+derivative along the fiber segment. The normal automorphism is
+isotopic to the identity since $[D,SO(7)]=0$ by $\pi_2SO(7)=0$
+and the wedge description. Appending these isotopies at the two
+ends gives a concordance with the specified end maps.
+\end{proof}
+
+\subsection{Realizing the action}
+\begin{prop}\label{image}
+The images of the self-homeomorphisms and of the homotopy
+self-equivalences of $M_{11}$ on $H_7$ are both
+$\langle D,G\rangle$.
+\end{prop}
+
+\begin{proof}
+By Proposition~\ref{restriction} we need only realize
+$L\in\langle D,G\rangle$. Choose a graph automorphism $\sigma$ for
+which $LV_t=V_{\sigma(t)}$. By Lemma~\ref{lift} take a map of
+$(C,W)$ realizing $L$ and fixing $z$ in homology. Write $R$ for
+its integral boundary action on the free group with basis $x_b$.
+It reduces modulo seven to $L$.
+
+On $(Y,K_0)$ send vertex and edge spheres by $\sigma$ and use any
+based sphere maps realizing $R$ on the $x_b$. On the first two
+sets of four-cells use the corresponding permutation. For the third
+set let $D_t$ denote the integral diagonal matrix with entries
+$d_{tb}$. The matrix on the four-cells at $t$, with target the
+four-cells at $\sigma(t)$, is
+\[
+                         D_{\sigma(t)}^{-1} R D_t .
+\]
+It is integral. Indeed $D_t$ has image the inverse image of $V_t$
+under reduction, and $R$ carries this lattice onto the corresponding
+one at $\sigma(t)$. The inverse is integral for the same reason.
+All columns are finite, including those of the inverse.
+
+To see that this prescription extends, take the indicated linear
+combination of characteristic discs in the relative homotopy group
+of the pair consisting of the target and its two-skeleton. Its
+boundary equals the image of the attaching map in $\pi_3$ by
+additivity of the product attachment in the second sphere. Indeed
+map $S^2\times S^2$ to the product of the first sphere and a finite
+wedge by the identity times a map of the prescribed degrees. Relative
+to the axes, $\pi_4$ is the free group in relative homology by
+relative Hurewicz \cite[Theorem~4.32]{Hat}, since only four-cells
+were added to simply connected axes. The image of the characteristic
+disc has the prescribed coefficients by the cross product. Taking
+its boundary proves the required additivity. Insert
+a boundary homotopy on a collar to obtain the exact boundary map.
+The relative degrees are the prescribed coefficients. Thus we have
+homology isomorphisms in all degrees on $Y$ and on $K_0$, and hence a
+homotopy equivalence of pairs by simple connectivity, the homology
+form of Whitehead's theorem \cite[Corollary~4.33]{Hat} and homotopy
+extension. For the pair assertion take the mapping cylinder pair
+of a cellular approximation. Deform the boundary subcylinder onto
+its source, extending the motion to the total cylinder relative to
+the whole source. Then deform the total cylinder onto its source
+fixing that source. During the second motion the subcylinder already
+maps to the fixed part. This gives a deformation of pairs.
+
+Realize the resulting equivalence on $(Z,W)$ by a homeomorphism
+as above. Choose the orientation on the boundary to match the map
+from $C$. The discrepancy on $W$ acts trivially on $H_2(W)$ and
+preserves orientation, so Lemma~\ref{ambiguity} allows us to interpolate
+across an inserted boundary cylinder. Collars identify the resulting
+space with $M_{11}$. On the image of $H_7(C)$, which is all of
+$H_7(M_{11})$, the action is $L$ by the product formula and the
+choice of $z$.
+\end{proof}
+
+For every $n\ge11$ take
+\[
+                       M=M_{11}\times\R^{n-11}.
+\]
+Projection is a homotopy equivalence, and the realizing maps can be
+multiplied by the identity. Thus Proposition~\ref{image} holds without
+change for $M$.
+
+\section{Classifying all smoothings}\label{sec:last}
+
+Use the integral convention $p_2(E)=c_4(E\otimes_{\R}\mathbb C)$
+\cite[(14.7), Lemma~15.2]{MS}. The universal coefficient theorem
+\cite[Theorem~3.2]{Hat} gives natural identifications
+\begin{equation}\label{uct}
+ H^8(M;\Z)\ \cong\ \Ext^1_{\Z}(V,\Z)\
+ \cong\ \Hom_{\Z}(V,\Q/\Z)\ \cong\ V^* .
+\end{equation}
+The first uses $H_8(M)=0$. For the second apply $\Hom_{\Z}(V,-)$
+to $0\to\Z\to\Q\to\Q/\Z\to0$. The two groups
+$\Hom_{\Z}(V,\Q)$ and $\Ext^1_{\Z}(V,\Q)$ vanish by the free
+presentation with diagonal differential seven. Finally $a\mapsto
+a/7\bmod\Z$ identifies $\F$ with the subgroup killed by seven.
+Thus pullback corresponds to precomposition by the map on $H_7$.
+
+\begin{prop}\label{kernel}
+The second Pontryagin class induces a bijection from the concordance
+classes of smooth structures on the fixed topological $M$ to $V^*$.
+\end{prop}
+
+\begin{proof}
+We use the classification of Kirby and Siebenmann
+\cite[Essay~IV, Theorem~10.1 and 10.3, 10.6, 10.12]{KS}.
+Since $M$ is open in Euclidean space, the usual coordinates give
+a trivialization of its tangent microbundle. Take the constant
+classifying map. Concordance classes of smooth structures are
+classified by lifts to the stable smooth classifying space, or
+equivalently by
+\[
+                 [M,F_s],\qquad F_s=\Top/O
+                    \simeq\operatorname{hofib}(BO\to B\Top).
+\]
+Composing a lift with $F_s\to BO$ gives the stable tangent bundle
+of that smoothing. For the relative version one can require the
+usual smoothing near a closed set by using maps constant at the
+basepoint near it. All applications here are in dimension at least
+ten, including the use on $W$. The groups of $F_s$ through degree
+six vanish except for $\pi_3=\Z/2$, and
+\[
+               \pi_7(F_s)=\Z/28,\qquad \pi_8(F_s)=\Z/2 .
+\]
+In particular based and free homotopy give the same classifications
+on our connected CW models.
+
+In $X=(B\times S^5)\cup_{K_0}Y$ take the subcomplex
+$X_0=Y\cup B\cup S^5$, using the axes of the product. Every map
+from $X_0$ to $F_s$ is nullhomotopic. Indeed on $B$ this follows
+from the degree-seven cofibration, since $\pi_2(F_s)=0$ and
+multiplication by seven is onto on $\pi_3(F_s)$. Nullhomotope also
+on the other two-spheres and on $S^5$. What remains factors through
+a wedge of four-spheres. By homotopy extension, therefore, every
+class on $X$ is represented via
+\[
+      X\longrightarrow X/X_0=B\wedge S^5
+                        \simeq\bigvee_{b\in J_0} P(7,7)_b .
+\]
+The quotient induces an isomorphism on $H^8$ by the cellular
+calculation. On a wedge, based maps and based homotopies are
+specified summand by summand. For homotopies use the quotient
+property after product with a compact interval.
+
+For $P'=P(7,7)$ the cofibration gives
+\[
+ \pi_8 F_s\xrightarrow{\,7\,}\pi_8 F_s\longrightarrow
+ [P',F_s]_* \longrightarrow
+ \pi_7 F_s\xrightarrow{\,7\,}\pi_7 F_s .
+\]
+These are groups by suspension. Thus restriction to the bottom
+sphere identifies $[P',F_s]_*$ with the kernel of the last arrow,
+a group of order seven. To see what the tangent class detects,
+apply Milnor \cite[Lemma~9.1 and proof of Corollary~9.3]{Mil} with
+his $n=2$ and $q=7$. The stable generator on $S^8$ pulls back
+under $P'\to S^8$ to a stable vector class with trivial stable
+topological image and with $p_2$ equal to $\pm6$ times a generator
+modulo seven. Its multiples lift to $F_s$. Their $p_2$ values give
+all seven possibilities, since the lower positive even cohomology
+of $P'$ vanishes and the Chern sum formula applies. Thus $p_2$
+distinguishes all the lifts on $P'$.
+
+It follows that the composite from maps of the quotient to maps of
+$X$ and then to $H^8(X;\Z)$ is bijective. The first arrow is onto
+by the nullhomotopy on $X_0$, so the second is bijective. This also
+excludes any extra concordance classes arising from the choice of
+a topological trivialization.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{real}]
-Fix $n\ge 44$ and take $M=N\times\R^k$ with $k=n-21\ge23$.
-It is a connected, simply connected open subset of $\R^n$. Since
-$\dim N=21$, the product structure theorem of Kirby and Siebenmann
-and the assertion that concordance implies isotopy
-\cite[Essay I, Theorem 5.1 and Remark 1]{KS} apply with base $N$ and Euclidean factor $\R^k$. Thus every smoothing of $M$ is diffeomorphic to
-$N_\sigma\times\R^k$ for a smoothing $\sigma$ of $N$. With the identification $N\simeq X$ fixed, assign to this product
-the orbit of
-\[
-           \lambda_\sigma=p_2(TN_\sigma)\in H^8(X;\Z)=V^*
-\]
-under $\langle D,G\rangle$.
-
-The comparison diffeomorphism can be chosen isotopic to the identity
-as a homeomorphism of $M$.
-Consequently $\lambda_\sigma$ is also the marked $p_2$ of the
-original smoothing, using the fixed homotopy identification of $M$
-with $X$. This observation will be useful in Appendix~\ref{sec:borel}.
-
-A diffeomorphism of products induces a homotopy self-equivalence of
-$X$ by the zero sections and projections. Naturality of the tangent
-bundle and stability of $p_2$ identify the two classes by pullback.
-Proposition~\ref{image} and \eqref{uct} show that the assignment is
-well defined even for arbitrary diffeomorphisms of products. Every
-functional is realized by the total-space construction at the end
-of Section~\ref{sec:ko}.
-
-If the orbits agree, Proposition~\ref{image} supplies a homotopy
-equivalence $f:N_\sigma\to N_{\sigma'}$ such that
-\[
-                  f^*p_2(TN_{\sigma'})=p_2(TN_\sigma).
-\]
-Both stable bundles $TN_\sigma$ and $f^*TN_{\sigma'}$
-have trivial stable topological image. Proposition~\ref{kernel} implies
-they are stably isomorphic. Apply Lemma~\ref{stable} with $d=21$.
-This proves injectivity, and Lemma~\ref{linalg} identifies the quotient
-with $\U(I)/G$.
+For a diffeomorphism between two smoothings, naturality of $p_2$,
+\eqref{uct} and Proposition~\ref{image} imply equivalence of their
+functionals under $\langle D,G\rangle$. Conversely suppose the
+functionals are equivalent. By Proposition~\ref{image} there is a
+homeomorphism pulling back the second smoothing to one with the
+same $p_2$ as the first. Proposition~\ref{kernel} gives concordance.
+Concordance implies isotopy by \cite[Essay~I, Theorem~4.1]{KS},
+so the two original smoothings are diffeomorphic. Every functional
+occurs. Apply Lemma~\ref{linalg}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Use the structure from Lemma~\ref{cuts} in Theorem~\ref{real}.
+Use the structure of Lemma~\ref{cuts} in Theorem~\ref{real}.
 The only use of $\neg\mathrm{CH}$ is for the final strict inequality
 $\aleph_1<2^{\aleph_0}$.
 \end{proof}
@@ -886,11 +1268,22 @@ Add one unary predicate $U$ and take
  \land\ \forall x,y\in I\,\big((U(x)\land x\le y)\to U(y)\big).
 \]
 Thus the countable expansions up to isomorphism are exactly $\U(I)/G$.
-Thinness passes both ways. On a Cantor antichain of expansions, the
-relation of being a permutation identifying the reduct with $A$ is
-Borel. On a further Cantor set choose such permutations continuously
-by the selection argument of Appendix~\ref{sec:app}, and transport $U$.
-The converse follows by fixing the reduct.
+Thinness passes both ways. A Cantor antichain of cuts gives one of
+expansions just by fixing the reduct and varying the predicate.
+Conversely, on a Cantor antichain of expansions consider pairs
+$(c,p)$ where $p$ is a permutation identifying the reduct of $c$
+with the fixed copy of $A$. This relation is Borel by testing the
+atomic diagram, and every section is nonempty by the Scott sentence.
+The selection argument of Appendix~\ref{sec:app} gives a continuous
+choice on a further Cantor set. Transporting the predicate by these
+permutations is continuous there, since for each target coordinate
+one needs only its inverse image and one predicate bit. Conjugate
+transported cuts would give isomorphic expansions by composing the
+two permutations with an automorphism of $A$. Hence the image is an
+injective continuous image of a compact Cantor set in $\U(I)$ and
+is a Cantor antichain. In either direction it suffices to treat Cantor
+sets since a perfect antichain in the Polish ambient coding space
+contains one.
 
 Appendix~\ref{sec:app} and Lemma~\ref{cuts} convert any thin infinitary
 sentence with uncountably many types on $\N$ to this special form.
@@ -968,7 +1361,7 @@ and any Cantor antichain still gives continuum many valid classes.
 \end{proof}
 
 \begin{spectrum}
-For every $n\ge44$, the set of cardinalities $\abs{\St(M)}$ as $M$
+For every $n\ge 11$, the set of cardinalities $\abs{\St(M)}$ as $M$
 ranges over the simply connected open subsets of $\R^n$ is
 \[
                  \{1,2,3,\ldots\}\ \cup\
@@ -994,34 +1387,56 @@ Our aim is to construct a single countable structure $B$ carrying a
 tree, and to classify the orbits of \emph{all} branches of that
 tree under $\Aut(B)$.
 
-The proof has three steps. First we associate to each model of
-$\varphi$ a diagram of finite labeled partially ordered sets. The
-diagrams are determined up to isomorphism by their label models.
-Next we construct $B$ by amalgamating finite trees of configurations.
-Along an infinite branch some elements of the configurations persist
-and others disappear. Finally we show that the persistent elements,
-with their induced structure, form a complete invariant of the
-branch. The infinite invariants are the diagrams from the first
-step, and there are only countably many finite invariants.
-
-In this application it suffices that automorphisms preserve the
-notion of a finite closed substructure. We may therefore use arbitrary
-finite posets at the nodes, close under bounded joins, and impose a
-decreasing integer rank to force stabilization along branches.
+The proof has three steps. First we encode countable models of
+$\varphi$ by infinite diagrams of decorated finite ideals. We recover
+the model from the diagram and lift every isomorphism of models to
+an isomorphism of diagrams. Next we construct $B$ by amalgamating
+finite configurations on rooted trees. Along a branch, some elements
+of the configurations persist and others disappear. Finally we show
+that the diagram of the persistent elements determines the orbit of
+the branch. Every infinite diagram occurs, and the finite diagrams
+contribute at most countably many further orbits.
 
 \subsection{Decorated ideals}\label{sec:ideals}
 
-Let $\varphi$ be the sentence of \textup{(V)}. More generally, the
-argument applies to any infinitary sentence whose models on $\N$
-form a thin class with uncountably many isomorphism types. Work in
-a relational language,
-replacing functions by their graphs if necessary, and conjoin
-infinitude. For each finite
-nonempty list of distinct elements of a model, take its table of
-truth values for all atomic formulas and all subformulas of $\varphi$,
-evaluated at all tuples of entries, allowing repetitions. Use negation,
-countable conjunctions and disjunctions, and existential quantification
-as the logical operations. A table includes values at the empty tuple.
+Let $\varphi$ be the sentence of \textup{(V)}. The argument works
+for any $L_{\omega_1,\omega}$ sentence in a countable relational
+language whose models on $\N$ form a thin class with uncountably many
+isomorphism types. Replace functions by their graphs if necessary
+and conjoin infinitude. Use negation, countable conjunctions and
+disjunctions, and existential quantification as the logical operations.
+
+Let $\Phi$ consist of all atomic formulas, including equalities, and
+all subformulas of $\varphi$. This is a countable family, and each
+$\psi\in\Phi$ has a finite set $\operatorname{fv}(\psi)$ of free
+variables. Write $D=\{1,\ldots,k\}$ for the positions in a nonempty
+list of length $k$. For a model $M\models\varphi$ on $\N$ and an
+injection $\lambda\colon D\to M$, define its \emph{table} by
+\[
+ \tau_M(\lambda)(\psi,\sigma)=1
+ \quad\Longleftrightarrow\quad
+ M\models\psi[\lambda\circ\sigma],
+ \qquad \sigma\colon\operatorname{fv}(\psi)\to D .
+\]
+Assignments may repeat positions. For sentences the assignment is
+empty. We use only \emph{realized} tables, those obtained in this way.
+Within each table the truth of an atomic relation depends only on
+its symbol and the tuple of positions, and equality is equality of
+positions. An injection $\iota\colon D'\to D$ gives the restriction
+\[
+ (\iota^*\tau)(\psi,\sigma)=\tau(\psi,\iota\circ\sigma),
+ \qquad
+ \iota^*\tau_M(\lambda)=\tau_M(\lambda\circ\iota).
+\]
+
+Allowing arbitrary models gives the same tables. Starting with a
+list in any model, repeatedly adjoin a witness to each existential
+formula in $\Phi$ true in the model at a tuple already present.
+After $\omega$ steps the induced substructure is countable and
+agrees with the original model on $\Phi$ by induction on formulas.
+It satisfies $\varphi$, so it is infinite and can be relabeled on
+$\N$. In Section~\ref{sec:records} we give a variant using finite
+records whose realizability need not be known.
 
 We claim that for each length only countably many tables occur.
 The proof uses the following selection observation, which we shall
@@ -1042,156 +1457,251 @@ the projection have uncountably many projected points in every
 neighborhood, by second countability. Choose disjoint neighborhoods
 of two such points, then refine in the product using countable covers.
 Iterate, nesting closures with diameters tending to zero in a complete
-product metric. The resulting Cantor set projects injectively, giving
-the assertion.
+product metric. The resulting Cantor set projects continuously and
+injectively to the first coordinate. By compactness the projection
+is a homeomorphism onto its image, giving the required choice.
 
 \subsubsection*{Countability of the tables}
-If there were uncountably many tables of one length, select a Cantor
-set $C$ of them with continuously varying realizing models and lists.
-Evaluation of each fixed formula is Borel by induction, so the preceding
-argument applies. On $C^2$, the relation saying that the model
-selected for the first table realizes the second one is Borel with
-countable vertical sections. It is meager. Indeed otherwise, by the
-Baire property, it is comeager on some open rectangle. For each dense
-open subset of that rectangle the vertical sections are dense open
-for comeager many first coordinates, by projecting its intersections
-with every basic open vertical strip. Applying this countably often
-contradicts countability of the sections. The Baire property here
-follows since the sets equal to open sets modulo meager sets form a
+For lists of length $k$ the set $I_k$ of coordinates $(\psi,\sigma)$
+is countable. In the product of $\{0,1\}^{I_k}$, the space of all
+structures on $\N$ and $\N^k$, consider the triples $(c,M,\lambda)$
+with $M\models\varphi$, $\lambda$ injective and $c=\tau_M(\lambda)$.
+This relation is Borel. Indeed satisfaction of each formula is Borel
+by induction, with existential quantification giving a countable
+union. If there were uncountably many tables of length $k$, we
+could therefore select a Cantor set $C$ of them with
+continuously varying realizing models $M_c$ and lists $\lambda_c$.
+The relation
+\[
+ R=\{(c,c')\in C^2 : M_c\text{ realizes }c'\}
+\]
+is Borel by taking the union over possible lists, and each of its
+vertical sections is countable. Hence $R$ is meager. Otherwise, by
+the Baire property, $R$ would contain a dense $G_\delta$ in some
+nonempty open rectangle $U\times V$. For each dense open subset
+of this rectangle, its sections are dense open in $V$ for comeager
+many points of $U$. Indeed, for every nonempty basic open $W\subseteq V$,
+the intersection with $U\times W$ projects onto a dense open subset
+of $U$. Applying this countably often gives a comeager section of
+$R$ in $V$, contradicting countability. The Baire property used here
+follows since sets equal to open sets modulo meager sets form a
 $\sigma$-algebra.
 
-There is a Cantor subset of $C$ avoiding this relation off the
-diagonal. Cover the relation by countably many closed nowhere dense
-sets. At step $l$ split each current clopen piece into two disjoint
-nonempty clopen subpieces of diameter at most $2^{-l}$. Shrink the
-subpieces successively so that all ordered products of distinct
-pieces miss the first $l$ closed sets. There are only finitely many
-requirements at this step. The selected models on the resulting
-Cantor set are pairwise nonisomorphic, contradicting thinness.
+There is a Cantor subset $K$ of $C$ avoiding $R$ off the diagonal.
+Cover $R$ by countably many closed nowhere dense sets. At step $l$
+split each current clopen piece into two disjoint nonempty clopen
+subpieces of diameter at most $2^{-l}$. Shrink the subpieces
+successively so that all ordered products of distinct pieces miss
+the first $l$ closed sets. There are only finitely many requirements
+at this step, each attainable by nowhere density. For distinct
+$c,c'\in K$ an isomorphism $M_{c'}\to M_c$ would carry $\lambda_{c'}$
+to a list realizing $c'$ in $M_c$, contrary to the choice of $K$.
+Thus $c\mapsto M_c$ is a continuous injection of a Cantor set into
+the Hausdorff space of structures. Its image is a nonempty perfect
+set of pairwise nonisomorphic models, contradicting thinness.
 
 \subsubsection*{Finite blocks}
 A \emph{block} is a nonempty finite join-semilattice with the following
-decoration. To each vertex
-$s$ assign a finite nonempty list $D_s$ with such a table. For $t\le s$
-give an injection from positions of $D_t$ to positions of $D_s$
-preserving all table entries. The maps compose and the self-maps
-are identities. Thus inside the ideal $\dc s$ all labels are read
-in $D_s$. List positions are ordered. An isomorphism of blocks preserves
-the tables and the position maps. A subblock used for amalgamation is
-a principal ideal or the empty set.
+decoration. Each vertex $s$ carries a list of positions
+$D_s=\{1,\ldots,k_s\}$, $k_s\ge1$, and a realized table $\tau_s$ of
+that length. For $t\le s$ there is an injection
+$\iota_{t,s}\colon D_t\to D_s$. We require
+\[
+ \iota_{t,s}^*\tau_s=\tau_t,\qquad \iota_{s,s}=\mathrm{id},\qquad
+ \iota_{t,s}\circ\iota_{u,t}=\iota_{u,s}\quad (u\le t\le s).
+\]
+Thus all labels in the principal ideal $\dc s$ can be read in $D_s$.
+Isomorphisms preserve the order, list lengths, tables and position
+maps, with no renumbering of the positions.
 
-We impose two extension conditions. The first ensures that an
-infinite diagram has witnesses for existential statements, and the
-second will allow us to lift isomorphisms of its label model.
-
-Enumerate the existential subformulas, using only the available indices
-if the list is finite. Let $h(s)$ be the greatest number of strict steps
-ending at $s$. Let $L_s$ be the union of the images of $D_t$ for $t<s$.
-For $t<s$ let $d(t,s)$ be the maximum length in steps of a chain from
-$t$ to $s$. Include a formal bottom $*$ for which $\dc *=\varnothing$
-and $d(*,s)=h(s)+1$.
-
-The conditions at $s$ are as follows.
+Let $h(s)$ be the greatest number of strict steps in a chain ending
+at $s$, and $d(t,s)$ the greatest number in a chain from $t$ to $s$
+for $t\le s$. The positions already present below $s$ form the set
+\[
+                    L_s=\bigcup_{t<s}\iota_{t,s}[D_t].
+\]
+For the extension conditions include a formal bottom $*$ with
+$\dc *=\varnothing$ and $d(*,s)=h(s)+1$. Enumerate the existential
+subformulas of $\varphi$, using only the available indices if the
+list is finite. A block is \emph{admissible} if the following two
+conditions hold at every vertex $s$. The first supplies witnesses in
+the limit model. The second lets us lift isomorphisms of such models.
 
 \begin{enumerate}
-\item For each of the first $h(s)$ existential subformulas and every
-tuple from $L_s$ at which the table gives truth, some position in
-$D_s$ witnesses that truth in the table.
-\item For each $t<s$, including $*$, consider any admissible block
-$F$ of size $m<d(t,s)$ whose top list is injected into $L_s$ preserving
-its table. Given an identification of $\dc t$ with a subblock of $F$
-agreeing on all labels, require a copy of $F$ as a principal ideal
-strictly below $s$ extending that identification, with the specified
-labels.
+\item Let $\exists y\,\psi$ be one of the first $h(s)$ existential
+subformulas. If $\tau_s$ gives it value $1$ at an assignment into
+$L_s$, then for some $i\in D_s$ the table gives $\psi$ value $1$
+with $y$ assigned to $i$ and the other free variables unchanged.
+This includes the empty assignment for an existential sentence.
+
+\item Fix an anchor $t<s$ or $t=*$. Let $F$ be an admissible block
+with top $f$ and $m=\abs{F}<d(t,s)$. Specify an injection
+$\epsilon\colon D^F_f\to L_s$ such that $\epsilon^*\tau_s=\tau^F_f$,
+viewing $L_s$ as a subset of $D_s$. For $t\ne *$ specify a decorated
+isomorphism $\theta$ of $\dc t$ onto a principal ideal of $F$ with
+\[
+        \iota_{u,s}=\epsilon\circ\iota^F_{\theta(u),f}
+                    \qquad (u\in\dc t).
+\]
+For $t=*$ take the empty map. For every such choice we require a
+vertex $v<s$ and a decorated isomorphism $\Theta\colon F\to\dc v$
+such that
+\[
+ \Theta\circ\theta=\mathrm{id}_{\dc t},\qquad
+ \iota_{\Theta(w),s}=\epsilon\circ\iota^F_{w,f}
+                    \qquad(w\in F).
+\]
+Thus the copy fixes the indicated ideal and realizes the prescribed
+positions throughout $F$.
 \end{enumerate}
 
-Call a block \emph{admissible} if it satisfies both conditions at
-every vertex. The definition
-recurses on size, since $d(t,s)\le\abs{\dc s}$. In (2) there are finitely
-many requests up to renaming vertices, because list entries are distinct
-in each list, $L_s$ is finite, and its table prescribes all restrictions. Admissibility is
-inherited by principal ideals, and there are countably many block types.
+This is a recursion on block size since $m<d(t,s)\le\abs{\dc s}$.
+Both conditions at $s$ depend only on the decorated isomorphism type
+of $\dc s$. Thus admissibility is invariant under isomorphism and
+passes to principal ideals. There are only finitely many
+requests in (2) at $s$ up to renaming vertices. Indeed the size of
+$F$ is bounded, every list in $F$ injects into $L_s$ through its
+top list, and all the tables are forced by restriction. Countability
+of the realized tables gives countably many block types in all.
 
 \subsubsection*{Extension over a fixed model}
-In a model $M\models\varphi$, use actual elements of $M$ as labels.
-Given an admissible block so labeled, or the empty set, and any finite
-subset of $M$, we claim that there is an admissible extension with a
-new top $s$ whose list contains the prescribed subset. The extension
-preserves every old principal ideal.
+In a countable model $M\models\varphi$ a labeling of a block consists
+of injections $\lambda_s\colon D_s\to M$ such that
+\[
+       \tau_s=\tau_M(\lambda_s),\qquad
+       \lambda_s\circ\iota_{t,s}=\lambda_t\quad(t\le s).
+\]
+Let $P$ be a labeled admissible block or the empty set. For any
+finite subset of $M$ we can extend $P$ to a labeled admissible block
+with a new top $s$ whose list contains that subset. Every old
+principal ideal will be unchanged.
 
-To prove this, fix $L_s$ to be the labels already present. For a
-request (2), glue in a fresh copy of $F$ below $s$ along the indicated
-ideal, with no cross comparisons between the two remainders. The old
-ideals below $s$ are unchanged. A pair from different remainders has
-only $s$ as common upper bound. For pairs in the shared ideal the
-join is already there. These facts preserve the semilattice property.
+First put $s$ above $P$. Its list must contain all labels already
+present, say $\Lambda$, as well as the prescribed elements. For each
+of the first $h(s)$ existential subformulas and each assignment into
+$\Lambda$ making it true in $M$, also include a witness in $M$.
+These are finitely many choices. List the resulting elements without
+repetition, adding one element if necessary to make the list nonempty.
+The injections into $D_s$ are now determined by the labels, and
+$\lambda_s[L_s]=\Lambda$. We will keep both $L_s$ and $h(s)$ fixed.
 
-No distance to $s$ from a previous vertex or $*$ increases. A chain
-passing into the new copy from an old vertex must last leave the old
-part at some $v\le t$, and its suffix from $v$ has at most $m$ steps.
-The previous distance from $v$ was at least $d(t,s)>m$. A chain from
-$*$ through new vertices only has at most $m+1\le d(*,s)$ steps.
-Every newly added vertex has distance at most $m$ to $s$, so requests
-anchored there use strictly smaller blocks. The finitely branching
-recursion thus terminates. Throughout this process the
-label set below $s$ and the ideal of every old anchor remain unchanged,
-so no new requests at old anchors are introduced. Finally
-choose $D_s$ to include $L_s$, the prescribed elements, and actual
-witnesses to the finitely many requirements (1), making the list
-nonempty. This proves the extension assertion.
+To meet a request in (2) at $s$, give $w\in F$ the list
+$\lambda_s\circ\epsilon\circ\iota^F_{w,f}$. These lists realize the
+tables of $F$ and agree with the old lists along $\theta$. Glue a
+copy of $F$ below $s$ along this identification, making no further
+identifications or comparisons between the two remainders. Since the
+overlap is downward closed on both sides, every principal
+ideal below $s$ is unchanged on its own side. Joins are preserved
+within each side. Indeed, a pair with bounds on both sides below
+$s$ lies in the overlap, where its join is the same on both sides.
+A pair from the two remainders has join $s$. All new labels below
+$s$ belong to $\Lambda$, and the copy meets the request.
+
+To see that this process terminates, observe that concatenating
+chains through an intermediate vertex $v$ gives
+\[
+              d(u,v)+d(v,s)\le d(u,s)\qquad(u\le v\le s),
+\]
+also for $u=*$. No distance to $s$ from an old vertex or from $*$
+increases in a gluing. Indeed, if a chain enters the new part of
+$F$ after a last old vertex $v$, then $v\le t$. Its suffix from $v$
+has at most $m$ steps, including the step to $s$, whereas before
+gluing we had $d(v,s)\ge d(t,s)>m$. Replace the suffix by an old
+chain. A chain from $*$ using only new vertices between $*$ and $s$
+has at most $m+1\le d(*,s)$ steps, again using the old distance.
+All old chains remain, so the distances and hence $h(s)$ are unchanged.
+
+For each old anchor $t$ the ideal $\dc t$, its positions in $D_s$,
+the set $L_s$ and the bound $d(t,s)$ are unchanged. Hence no new
+requests arise there, and every request already met stays met.
+Each new anchor has distance at most $m$ to $s$, strictly less
+than the distance of the anchor that produced it.
+Process the finitely many requests at each original anchor, including
+$*$, and recursively at each new anchor. The recursion is finitely
+branching with strictly decreasing distances, so it is finite.
+Condition (1) still holds at $s$ by our choice of witnesses. Below
+$s$ the ideals are old ones or ideals of the admissible blocks just
+inserted. This proves the extension assertion.
 
 \subsubsection*{Infinite diagrams}
-Consider countably infinite join-semilattices all of whose principal
-ideals are admissible finite blocks, with consistent position maps.
-The direct limit of the lists carries a model of $\varphi$, which
-we call the \emph{label model} of the diagram. Indeed, any finite tuple
-can be read in a single list, and its atomic diagram is independent of
-the choice of list by passing to a common upper bound. We verify the
-remaining entries of the tables by induction on formulas. The Boolean
-steps hold in each table. For a true existential entry choose a
-vertex $s$ far enough above the list that the tuple lies in $L_s$ and
-the given formula is among the first $h(s)$ existential formulas.
-Such a vertex exists since finite principal ideals and the existence
-of joins give arbitrarily long chains above each vertex. Condition (1)
-now gives a witness. Conversely any witness in the limit can be read
-together with the tuple at a common upper vertex. This proves the
-induction, including the entry for $\varphi$ at the empty tuple.
+An \emph{infinite diagram} is a countably infinite decorated
+join-semilattice all of whose principal ideals are admissible finite
+blocks. Take the direct limit of the lists, identifying two positions
+when their images agree at a common upper vertex. Joins and
+compatibility of the position maps make this an equivalence relation,
+and each list embeds in the limit. Denote the resulting maps by
+$\lambda_s\colon D_s\to M$.
 
-Every countable model is obtained by iterating the extension assertion
-along an enumeration. Moreover an isomorphism of the label models
-lifts to an isomorphism of the diagrams. Identify the models by the
-given map. In either diagram any prescribed admissible extension of
-a matched principal ideal over finitely many actual labels can be found
-by (2). Go above that ideal and owners of the labels, then sufficiently
-farther for the size inequality. Back-and-forth on principal ideals,
-taking a join to include the next vertex, gives the lift. Conversely, an isomorphism of diagrams induces an isomorphism of
-their label models. Thus the infinite diagrams have precisely the
+Every finite tuple can be read in a single list. Two readings give
+the same table entries, since we can take a common upper vertex
+where all corresponding positions agree.
+The atomic entries therefore define a structure on $M$. We claim
+that $\tau_s=\tau_M(\lambda_s)$ for every $s$. Induct on formulas in
+$\Phi$. The Boolean steps hold since each table is realized. For a
+true existential entry in a list at $t$, choose $s>t$ so high that
+the formula occurs among the first $h(s)$ existential subformulas.
+Indeed, joining any vertex with one outside its finite principal
+ideal gives a strictly larger vertex, and we may iterate. The tuple
+now lies in $L_s$, so (1) gives a witness and the induction hypothesis
+applies to the matrix. Conversely, a witness in $M$ can be read with
+the tuple in a common list. By induction its matrix entry is true,
+so realization of that table gives the existential entry there.
+This proves the claim. In particular the entry for $\varphi$ at the
+empty tuple shows that $M\models\varphi$. We call $M$ the \emph{label
+model} of the diagram.
+
+Every countable model arises in this way. Starting with the empty
+set, iterate the extension assertion along a sequence listing every
+element of the model. Old principal ideals never change, so the union
+is an infinite diagram. Its successive tops exhaust the labels. Two
+positions have the same label precisely when they agree in a later top,
+so the limit recovers the given model. Also, any isomorphism of
+diagrams induces an isomorphism of label models by passage to the
+direct limit.
+
+In fact every isomorphism of label models lifts. Identify the models
+by the given map. Suppose that $g\colon\dc a\to\dc a'$ is a
+label-preserving isomorphism between principal ideals in the two
+diagrams. To include a new source vertex $x$, put $b=a\vee x$ and
+$F=\dc b$. For each label in the list at $b$ choose a target vertex
+whose list contains it. Let $c'$ be the join of these vertices and
+$a'$. Choose $s'>c'$ with $d(c',s')>\abs{F}$. The labels now give
+an injection $D_b\to L_{s'}$ preserving the table, since both tables
+are read in the same model. As $d(a',s')\ge d(c',s')$, we may
+apply (2) at $s'$ with anchor $a'$ and $\theta=g^{-1}$. The position
+condition on $\theta$ holds because $g$ preserves the labels. The
+resulting copy of $F$ gives a label-preserving extension of $g$.
+To start with the empty match take $b=x$, omit $a'$ from the choice
+of $c'$, and use the anchor $*$ and the empty map. Alternating the
+two directions along enumerations gives the
+desired lift. Thus the infinite diagrams have precisely the
 isomorphism types of the countable models of $\varphi$, in particular
 $\aleph_1$ types for the sentence of \textup{(V)}.
 
 \subsection{The tree of finite configurations}\label{sec:config}
 
-We now define the finite configurations from which $B$ will be
-constructed. At each node of a tree we place a poset of elements
-called \emph{representatives}. Every bounded pair has a join and
-every principal ideal is an admissible block in the sense of
-Section~\ref{sec:ideals}. The empty poset is allowed. The decorations
-of the blocks agree under restriction to smaller principal ideals.
-A subposet is \emph{closed} if it is downward closed and contains
-the ambient join of every pair of its elements bounded in the
-ambient poset. Equivalently its intersection with each principal ideal is
-empty or principal. The equivalence follows by taking the join of the
-finite intersection. Use $\operatorname{cl}$ for the least closed set
-containing a given set.
+At each node of a tree we place a poset of elements called
+\emph{representatives}. Every bounded pair has a join. Each principal
+ideal is an admissible finite block in the sense of
+Section~\ref{sec:ideals}, and the decorations agree on smaller ideals.
+The empty poset is allowed. A subposet is \emph{closed} if it is
+downward closed and contains the join of each pair of its elements
+bounded in the ambient poset. Equivalently, its intersection with each
+principal ideal is empty or principal. In one direction take the join
+of the finite nonempty intersection. In the other, test downward
+closure in the ideal of a given element and joins in the ideal of a
+common upper bound. Write $\operatorname{cl}$ for the least closed
+set containing a given set. For nonempty finite bounded $S$ we have
+$\operatorname{cl}(S)=\dc(\bigvee S)$.
 
 A finite configuration consists of a finite rooted tree with one
 such finite poset at each node, empty at the root. A set of
 representatives at a node is unbounded if it has no common upper
 bound at that node. Assign to each nonempty finite unbounded set
-$S$ a positive integer $r(S)$,
-nondecreasing under inclusion of unbounded subsets. An edge from a
-parent to a child carries a partial function $p$ from the parent
-poset to the child poset with these rules.
+$S$ a positive integer $r(S)$, nondecreasing under inclusion of such
+sets. These ranks will force stabilization along every branch. An
+edge from a parent to a child carries a partial function $p$ from
+the parent poset to the child poset with these rules.
 \begin{enumerate}
 \item Its domain meets each principal ideal in an empty or principal
 ideal, and on each nonempty such intersection it is a decorated
@@ -1202,162 +1712,298 @@ If both $S$ and $S^+$ are nonempty and unbounded,
 require $r(S^+)<r(S)$.
 \end{enumerate}
 The map $p$ may identify distinct representatives that have no
-common upper bound. On the ideal of any point in its domain,
-however, it is an isomorphism onto the ideal of the image. A bounded set has empty or bounded successor by (1).
-A principal ideal has empty or principal successor, of no larger size.
+common upper bound. On the ideal of a point in its domain, however,
+it is an isomorphism onto the ideal of the image. The operation
+$S\mapsto S^+$ is monotone. A bounded set has empty or bounded
+successor by (1). In particular the successor of $\dc x$ is empty
+or principal, of size at most $\abs{\dc x}$. Equality of sizes holds
+precisely when $p$ is defined at $x$, since otherwise the domain
+meets $\dc x$ in a proper subideal.
 
-Use inclusions of rooted, ancestor-closed subtrees, with closed
-inclusions at their nodes preserving all data. For a retained edge,
-both definedness and absence of images must be preserved on the
-included elements, with all defined images included. Call these
-closed inclusions. They compose. A closed inclusion at a node
-preserves closures of subsets and reflects whether a subset is bounded.
+We also allow countable configurations with these rules. Each node
+must have finite depth, and finite sets at a node must have finite
+closure. A \emph{closed inclusion} uses an ancestor-closed subtree
+containing the root and closed subposets at its nodes, with the
+induced decorations and ranks.
+On every retained edge it preserves both definedness and values of
+the map on included points. Thus all defined images are included,
+and a missing image stays missing. Closed inclusions compose. At
+each node they preserve closures, since a closed subset of a closed
+subposet is closed in the ambient poset. They also reflect boundedness
+of nonempty finite sets, since the join of such a set, if it exists,
+belongs to the subposet.
 
 \subsubsection*{Amalgamation}
-Over a common finite closed configuration take the union of the
-trees, keeping other nodes distinct. At common nodes take the union
-of the posets with no comparisons across the two remainders. Old
-principal ideals stay unchanged. A pair with upper bounds on both
-sides lies in the common closed part and has its join there. The
-two sides remain closed. On common edges take the union of the maps.
-On an edge present on one side only, leave the extra parent elements
-outside the domain. Rule (1) holds also for an ideal from the other
-side, because its intersection with the common part is empty or
-principal.
+Amalgamate two configurations over a common finite closed
+subconfiguration. We allow the first configuration to be countable
+and take the second finite. Take the union of the trees, keeping
+other nodes distinct. At a common node take the union of the two
+posets $Q_1,Q_2$ over $Q_0=Q_1\cap Q_2$, with no comparisons
+between the remainders. If $y\in Q_i$ and $x\le y$, then $x\in Q_i$
+and the comparison holds there, by downward closure of $Q_0$ on
+both sides. This proves transitivity and leaves all principal ideals
+unchanged. A pair with upper bounds on both sides lies in $Q_0$ and
+has its join there by closedness. Hence bounded pairs have joins
+and both sides remain closed. A \emph{mixed} set, meeting both
+remainders, is unbounded. Finite sets still have finite closure.
+Adjoin all of $Q_0$ to such a set and take the closure separately on
+each side. The union of these two finite closures is closed, since
+it contains $Q_0$ and every bounded pair lies on one side.
 
-Old ranks still satisfy (2). On an edge from the opposite side only,
-the successor of an old set is the successor of its intersection with
-the common part. If that successor is unbounded the intersection
-must be unbounded, and its old rank is at most the rank of the set.
-For mixed sets, which are unbounded, assign ranks from the deepest
-common nodes upwards, and by increasing set size at each node.
-Choose a positive integer larger than the ranks of all proper unbounded
-subsets and of all unbounded successors on common edges. There are
-only finitely many such bounds per set. On any one-sided edge the
-successor only uses the subset on that side, so the same monotonicity
-argument applies. This proof works also when one side is countable
-with finite closures of finite sets and the other side finite. At the
-amalgamated nodes finite sets still have finite closures, since a
-mixed pair cannot have a bound and one may start by enlarging the
-finite set to contain the entire common part there.
+On a common edge take the union of the two maps. They agree on
+definedness and values on the overlap. On an edge belonging only to
+side $i$, leave all extra parent points outside the domain. To check
+(1) for an ideal from the opposite side, intersect it first with
+$Q_0$. The result is empty or principal, so (1) on side $i$ applies.
+
+Keep the old ranks. Assign ranks to finite mixed sets starting at
+the deepest common nodes and working upwards, in order of increasing
+set size at each node. Give $S$ rank one more than the maximum of
+zero, the ranks of its nonempty unbounded proper subsets, and the
+ranks of its nonempty unbounded successors along common edges. These
+are finitely many known integers, since the common tree is finite.
+This makes ranks monotone and gives (2) on common edges, where the
+successor of a set lying on one side is unchanged by closedness.
+
+For an edge belonging only to side $i$ at a common node, put
+$S_i=S\cap Q_i$ for any finite set $S$ at that node. Then $S^+$ is
+exactly the successor of $S_i$ on side $i$. If $S^+$ is nonempty and
+unbounded, so is $S_i$, since a bounded set has bounded or empty
+successor. Thus (2) on that side and monotonicity give
+\[
+                     r(S^+)<r_i(S_i)=r(S_i)\le r(S).
+\]
+This covers both old and mixed sets. Away from common nodes there
+is nothing to check. Both configurations are therefore closed in
+the amalgam.
 
 \subsubsection*{The extension property}
 All data can be recorded in a countable relational language by
 naming the two sorts of nodes and representatives, the parent and
 membership maps, the posets, the countably many tables and position
-maps, the ranks by arity and value, and the partial edge maps.
-There are countably many finite configurations up to isomorphism.
-We seek a countable union $B$ of closed configurations with the
-following extension property. For every closed inclusion $C\subseteq D$
-of finite configurations, every closed embedding $C\to B$ extends
-to a closed embedding $D\to B$.
+maps, the ranks on tuples of distinct points by arity and value,
+and the partial edge maps. In particular, automorphisms preserve
+closed subconfigurations. There are countably many finite
+configurations up to isomorphism, since each uses only finitely
+many of these data. We seek a countable configuration $B$ with the
+following \emph{extension property}. For each closed inclusion
+$C\subseteq D$ of finite configurations, every closed embedding
+$C\to B$ extends to a closed embedding $D\to B$.
 
-Start with the root and form successive closed extensions by
-amalgamation. Enumerate requests for finite extensions of specified
-finite tuples, returning infinitely often to each request and
-fulfilling it as soon as the specified closed copy is available. Each finite
-selection in the union lies in a finite closed stage. A finite closed
-subconfiguration of the union is closed already in any stage
-containing it. Thus the extension property holds in the union.
+Start with the root alone, or more generally with any countable
+configuration as above. Form successive closed extensions by
+amalgamating with finite configurations. Number objects as they
+appear, reserving a separate set of indices for the initial objects.
+Enumerate requests for extensions of specified finite tuples,
+returning infinitely often to each request and fulfilling it whenever
+the specified closed copy is present. The union is a configuration.
+Every finite set at a node lies in a stage where its closure is
+finite and unchanged thereafter. A finite closed subconfiguration
+of the union is closed already in any stage containing it. Hence
+the extension property holds.
 
-We can start with a countable configuration in which every finite
-selection lies in a finite closed subconfiguration, by the same
-amalgamation argument. This property survives each extension. To
-enlarge a finite selection, add ancestors, then proceed down the
-finite tree closing under forward images and taking node closures.
-Back-and-forth on finite closed subconfigurations gives the same
-countable limit $B$ up to isomorphism in either construction. Denote
-its rooted tree by $T$. Every node has children since
-an empty child with all images absent on the chosen finite part can
-always be added. Automorphisms of $B$ preserve closedness, which
-is determined by the displayed structure.
+Every finite selection of nodes and representatives lies in a finite
+closed subconfiguration. Include the nodes of the representatives
+and all ancestors, then work down the finite tree, closing at each
+node the union of the selected points and the defined images from
+its parent. Thus back-and-forth on finite closed subconfigurations,
+starting at the root, gives the same $B$ up to isomorphism for any
+choice of initial configuration. Every node of its tree $T$ has
+infinitely many children, since one can adjoin any finite number of
+empty children to a finite closed configuration containing that node,
+leaving all maps into them undefined. In particular $T$ has height
+$\omega$.
 
 \subsection{The diagram of a branch}\label{sec:survive}
 
-Fix an infinite branch $b$ of $T$. A representative at a node of $b$
-\emph{survives} if it has successive images along every subsequent
-edge of $b$. Identify two survivors, possibly at different levels, if
-their images agree at some common later level. We construct a diagram
-on these equivalence classes.
+Fix a branch $b=(n_0,n_1,\ldots)$ of $T$ and write $p_k$ for the
+map from level $k$ to level $k+1$ along $b$. For a representative
+$x$ at level $k$ write $x^{(m)}$ for its image at level $m\ge k$
+when defined, with $x^{(k)}=x$. Call $x$ a \emph{survivor} if all
+these images exist. Identify two survivors if their images agree
+at some common level, hence at all later levels. Write $[x]$ for
+the class of $x$ and set
+\[
+ [x]\le [y]\quad\Longleftrightarrow\quad
+ x^{(m)}\le y^{(m)}\ \text{at some common level }m .
+\]
+A comparison persists by edge rule (1). Thus the definition is
+independent of representatives and gives a partial order, since
+finitely many comparisons can be tested at a single later level.
+
+\begin{applem}[Surviving ideals]\label{lem:surviving}
+For each survivor $y$, every point of $\dc y$ survives and the map
+$w\mapsto[w]$ is an order isomorphism from $\dc y$ onto $\dc[y]$.
+The decoration it induces on $\dc[y]$ is independent of the choice
+of $y$ and restricts to the induced decoration on every smaller ideal.
+\end{applem}
+
+\begin{proof}
+At every subsequent step the edge map is defined at the image of
+$y$, hence carries its entire ideal isomorphically onto the next
+ideal by (1). In particular distinct points of $\dc y$ never merge,
+and the maps reflect order. If $[x]\le[y]$, choose a level $m$ with
+$x^{(m)}\le y^{(m)}$. The point $x^{(m)}$ pulls back to a unique
+$w\in\dc y$ with $[w]=[x]$. Two representatives of $[y]$ eventually
+have the same image, so their ideals transport isomorphically to the
+same decorated ideal. Restriction to $\dc w$ for $w\le y$ gives the
+last assertion.
+\end{proof}
 
 \subsubsection*{Stabilization}
-Starting with any finite set at one level, iterate $S\mapsto S^+$
-along $b$. A nonempty unbounded set cannot stay unbounded
-forever by strict decrease of its positive integer. After a bounded
-set, the next set is empty or principal, since the closure of a nonempty
-bounded finite set is the ideal of its join. Thereafter cardinalities can only decrease. Once a positive size
-stabilizes, the domain of every subsequent edge map contains the
-whole preceding ideal, since its image must have that same size.
-Thus the tail is either empty or a finite principal ideal transported
-isomorphically at every step.
+Starting with a finite set at one level, iterate $S\mapsto S^+$
+along $b$. The sets cannot remain nonempty and unbounded forever
+by strict decrease of the positive integer ranks. After a bounded
+set the successor is empty or principal, since a nonempty closed
+bounded set is the ideal of its join. Thereafter sizes cannot
+increase. Once a positive size stabilizes, each edge map is defined
+on the whole preceding ideal. Thus the tail is either empty or a
+sequence of finite principal ideals transported isomorphically at
+every step.
 
-Every finite tuple of survivor classes can therefore be read in one
-such stable block. These readings agree on the order, joins and
-decorations. For two readings, move to a common later level at which
-representatives of each specified class have merged. Intersections
-of the blocks there are empty or common principal ideals. In
-particular the entire ideal below a class is the one read in a stable
-block containing it, since any additional proposed smaller class can
-be tested in the same way. We obtain a decorated join-semilattice,
-possibly empty, whose nonempty principal ideals are admissible finite blocks.
-We call it the \emph{diagram} of $b$.
-If finite and nonempty it is a single block, by taking a join of all
-its elements. The finite possibilities give only countably many types.
+Apply this to representatives of two classes at a common level.
+Their images remain in all the successive sets, so the stable ideal
+is nonempty. The class of its top is a common upper bound $c$.
+By Lemma~\ref{lem:surviving} we can compute the join in $\dc c$.
+For another upper bound $c'$, choose a common upper bound $c''$
+of $c,c'$. The join calculated in $\dc c''$ lies below both $c$
+and $c'$, so the two calculations agree. We have obtained the
+\emph{diagram} of $b$, a possibly empty decorated join-semilattice
+whose principal ideals are admissible finite blocks. A finite
+nonempty diagram is itself a block, by taking the join of all its
+elements. Thus there are at most countably many finite types.
 
 \subsubsection*{Realization of infinite diagrams}
-Let an infinite diagram as in Section~\ref{sec:ideals} be given.
-Exhaust it by increasing finite principal ideals along a
-branch, starting with the empty root, and use the inclusions as edge
-maps. This configuration needs no ranks since all nonempty subsets
-in a node are bounded. Complete it to a copy of $B$ by the
-construction of Section~\ref{sec:config} with a countable initial
-configuration. When a finite extension is amalgamated, a newly
-added representative on the old branch cannot persist as a new class.
-By the first branch edge leaving the finite common tree it must either
-have disappeared or have entered the previous side, since that edge
-uses only the previous side's map. The decisions are permanent.
-Induction over stages shows that every survivor is equivalent to an
-original one, and those original classes and ideals are preserved.
+Enumerate an infinite diagram from Section~\ref{sec:ideals} and let
+$d_k$ be the join of its first $k$ vertices for $k\ge1$. Start with
+a single branch, empty at the root, with $\dc d_k$ at level $k$ and
+inclusions as edge maps. No ranks are needed, since every nonempty
+set at a node is bounded. Complete this countable configuration to
+a copy of $B$ by Section~\ref{sec:config}.
+
+No new survivor class appears on the original branch. Indeed, a
+representative added in one amalgamation at an original branch node
+must lie at a node of the finite common tree. The first branch edge
+leaving this tree has domain contained in the previous configuration.
+A survivor must therefore have reached the previous configuration
+by the parent of that edge. Later closed extensions preserve all
+these images and all failures of definedness. Induction on the stage
+of introduction shows that every survivor is equivalent to an
+original one. The inclusions keep distinct original vertices
+distinct, and Lemma~\ref{lem:surviving} preserves their full decorated
+ideals. Thus the diagram of this branch is the given diagram.
+
+\begin{cutglue}
+Suppose an isomorphism of finite closed subconfigurations of $B$
+matches the prefixes of two branches $b,b'$ through level $L$.
+Assume neither subconfiguration has nodes past $L$. Denote the
+selected sets at the two branch nodes at level $L$ by $X_L,Z'_L$
+and the given map there by $g_L$. Suppose that for $m\ge L$ we
+have selected sets $X_m,Z'_m$ on the two branches, each empty or
+a principal ideal, and decorated isomorphisms $g_m:X_m\to Z'_m$.
+Suppose the branch maps $p_m,p'_m$ carry the entire selected sets
+isomorphically onto the next ones and
+$g_{m+1}p_m=p'_m g_m$ on $X_m$. Then adjoining the two branch
+tails with these selections and maps extends the given isomorphism
+to one of closed subconfigurations.
+\end{cutglue}
+
+\begin{proof}
+The new nodes lie strictly past the cut, so none was used in the
+finite match. On each side the enlarged subtree is ancestor-closed.
+Each new selected set is closed and has no nonempty unbounded
+subset, hence carries no rank to check. The only new edge incident
+with the finite part is the branch edge from $L$ to $L+1$.
+Its domain contains all of $X_L$ and its image on $X_L$ is exactly
+$X_{L+1}$, and likewise on the other side. Thus all required images
+are present and $g_{L+1}p_L=p'_L g_L$ matches them. This also covers
+the empty selection. The same verification applies at every later
+edge. All previously retained edges are unchanged.
+\end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{paths}]
-An automorphism carrying one branch to another preserves survival
-and eventual identification, and therefore induces an isomorphism
-of the diagrams. We prove the converse. Fix an isomorphism $j$ of
-the diagrams of two branches.
-Match the branches level by level, with initially no representatives.
-In a partial match allow finitely many off-branch nodes and finitely
-many selected representatives at each node. Keep it closed under
-ancestors, node closures and forward images along included edges.
-Above some level there are no off-branch nodes and the selected sets
-on each branch evolve exactly by $S\mapsto S^+$. Require matched
-survivors to agree with $j$. Expansion across an infinite tail can be
-reduced to a finite extension as follows.
+An automorphism carrying one branch to another preserves survival,
+eventual equality, order and decorations. For the converse, let $j$
+be an isomorphism between the diagrams of branches $b$ and $b'$.
+We construct an automorphism inducing $j$.
 
-To add an item on one side, include it and its ancestors and close
-forward, retaining every old selection. Above the item and the old
-finite exceptions, iterating $S\mapsto S^+$ alone retains the old
-tail by monotonicity. The enlarged tail stabilizes. If nonempty,
-let $a$ be the class of the top of its stable block. On the other
-branch choose a surviving representative of $j(a)$. Its entire ideal
-travels isomorphically from then on by edge rule (1). The two ideals
-correspond by $j$. At every sufficiently late level this correspondence
-extends the old match pointwise. Indeed the finitely many points
-of the old stable target block have the prescribed classes, so they
-eventually merge with the corresponding representatives in this
-chosen ideal. If the enlarged stable block is empty, both old tails
-are eventually empty as well.
+A \emph{partial match} is an isomorphism $f$ of two closed
+subconfigurations carrying $b$ to $b'$ level by level. Each contains
+its entire branch, finitely many nodes off the branch and finitely
+many representatives at each node. The isomorphism preserves the
+ranks of unbounded sets and both definedness and values of the
+partial maps on retained edges. On each branch the selected sets
+must eventually satisfy $S_{m+1}=S_m^+$. For each selected survivor
+$u$ on the source branch we require $[f(u)]=j([u])$.
+Survival is preserved in both directions since the match contains
+all forward images along the branch. Initially match just the two
+branches with no representatives.
 
-Cut at such a late level, above all off-branch nodes. Truncate the
-old match there, adjoining at the cut itself the two matched enlarged
-ideals, or empty sets. This is a finite closed match. All old images
-into the cut remain included, and there is no requirement to include
-preimages. Apply the extension property on the target side to match
-the rest of the enlarged source through the cut. Above it continue
-by the isomorphic transports of the chosen ideals. This agrees with
-all old matches. Every newly matched branch representative dies
-at the same step on the two sides or reaches the corresponding
-class at the cut. Alternating sides exhausts the countable structure
-and gives an automorphism carrying one branch to the other.
+To include a node or representative on the source side, add the
+required node and its ancestors. Working down the tree, close at
+each node the union of the old selection, the new point if present,
+and all defined images of the enlarged selection at the parent.
+This gives finite closed sets at each node. Beyond the new item
+and the old exceptions the enlarged sets again evolve exactly by
+$S\mapsto S^+$, since the successor of the enlarged set contains
+the old successor by monotonicity.
+
+For all sufficiently large $m$ let $Y_m,Y'_m$ denote the two old
+selections at level $m$ on the branches and $X_m\supseteq Y_m$ the
+enlarged source selection. By stabilization each of the three tails
+is empty or consists of principal ideals transported isomorphically.
+Suppose first that $X_m=\dc x^{(m)}$ for a surviving top $x$. Choose
+a survivor $z'$ on $b'$ with $[z']=j([x])$. For each sufficiently
+large $m$ let $Z'_m$ be the ideal of its image at level $m$.
+Lemma~\ref{lem:surviving} identifies $X_m$ and $Z'_m$ with the
+ideals of $[x]$ and $[z']$, respectively.
+Hence there is a unique decorated isomorphism
+$g_m\colon X_m\to Z'_m$ with $[g_m(u)]=j([u])$. Since the edge
+maps preserve classes and each class occurs at most once in
+$Z'_{m+1}$, we have
+\[
+                  g_{m+1}\circ p_m=p'_m\circ g_m
+                  \qquad\text{on }X_m .
+\]
+
+These maps eventually extend the old match pointwise. Fix a level
+$k$ at which all these tails and maps are in place. For each
+$u\in Y_k$, the survivors $f(u)$ and $g_k(u)$ have the same class,
+so their images eventually coincide. There are only finitely many
+such $u$, and every later $Y_m$ is the image of $Y_k$. Since both
+maps commute with transport, a single level suffices for agreement
+on $Y_m$ at every subsequent level. In particular $Y'_m\subseteq Z'_m$
+there. If the enlarged tail is empty, both old tails are eventually
+empty, and we take $Z'_m$ and $g_m$ empty as well.
+
+Choose a cut level $L$ beyond the new item and all off-branch nodes
+on either side, including those just added. Take it after all three
+tails have stabilized and, in the nonempty case, beyond the level
+of $z'$ and the threshold of agreement. Truncate the old match at
+$L$, enlarging it only at the cut itself by $g_L\colon X_L\to Z'_L$.
+This gives an isomorphism of finite closed subconfigurations.
+All old images into the cut retain their matches. Closure requires
+no preimages, and no retained edge leaves the cut. The two sets at
+the cut are empty or principal, so there are no ranks to compare.
+
+The source of this finite isomorphism is closed in the enlarged
+source truncated at $L$. Apply the extension property to embed
+that truncation on the target side, extending the isomorphism.
+The branch nodes through $L$ are already matched. Since the embedding
+preserves depth, its image has no node past $L$. At the branch node
+of level $L$ all of $X_L$ was already matched by $g_L$, so the image
+selection there is exactly $Z'_L$. The gluing lemma now extends the
+finite match along the two branches by the $g_m$. It extends the
+old match since the $g_m$ agree with it from the cut onwards.
+A selected branch representative before the cut either loses its
+image at the same step on both sides or reaches the cut. In the
+latter case its class is read there, where $g_L$ induces $j$ on the
+selected classes. Thus the survivor requirement holds throughout.
+
+Apply the same argument to the inverse match and $j^{-1}$ to add
+an item on the target side. Alternating along enumerations of all
+nodes and representatives gives a bijection preserving every finite
+piece of the structure, hence an automorphism carrying $b$ to $b'$.
 
 Consequently the branch orbits are classified by their diagrams.
 All the infinite diagrams occur, and by Section~\ref{sec:ideals}
@@ -1387,74 +2033,59 @@ every class. In particular the relation need not be Borel.
 \end{cor}
 
 \begin{proof}
-We first give the simultaneous smoothing of the plane bundles used
-in Section~\ref{sec:ko}. This step is independent of the classification
-of smoothings.
-
-\subsubsection*{A family of smooth bundles}
-Set $\Lambda=\F^I$ with the compact product topology, and let
-$k=n-21\ge23$. Use the seven normalized plane bundles and
-trivializations in Proposition~\ref{kernel}. For $\lambda\in\Lambda$ take on
-$P_i$ the bundle with class $\lambda_i$ and pull back along
-$N\to X\to\bigvee_iP_i$. The orthogonal projection
-$P_\lambda(x)$ onto the plane and the trivialization on each relatively compact
-open subset of $N$ depend on only finitely many coordinates of
-$\lambda$, since a compact subset of a CW complex lies in a finite
-subcomplex. Both are continuous in the base variable.
-
-Choose a cover of $N$ by relatively compact open sets $W_j$ with
-points $x_j\in W_j$ such that
-$\|P_\lambda(x)-P_\lambda(x_j)\|<1/8$ for all $x\in W_j$ and all
-$\lambda$. This is possible since only finitely many different
-projections occur as fields on any relatively compact neighborhood.
-For a locally finite smooth partition of unity $(\eta_j)$ subordinate
-to the cover, put
-\[
-       R_\lambda(x)=\sum_j\eta_j(x)P_\lambda(x_j),\qquad
-       Q_\lambda(x)=\mathbf1_{(1/2,\infty)}(R_\lambda(x)).
-\]
-Since $\|R_\lambda-P_\lambda\|<1/8$, the spectrum of $R_\lambda$
-lies within $1/8$ of $\{0,1\}$. The spectral projection $Q_\lambda$
-is smooth in $x$, as follows by integrating the resolvent on the
-circle of radius $1/2$ about $1$. Moreover
-\[
-       \|Q_\lambda-P_\lambda\|
-       \le\|Q_\lambda-R_\lambda\|+\|R_\lambda-P_\lambda\|<1/4 .
-\]
-Each projection is therefore injective on the image of the other,
-and $Q_\lambda$ identifies the original bundle with a smooth bundle
-$E_\lambda$. The identification and the resulting fiberwise
-homeomorphism $H_\lambda:N\times\R^k\to E_\lambda$ still depend on
-only finitely many coordinates over each relatively compact open set.
+We need simultaneous representatives of the marked classes of
+Proposition~\ref{kernel}.
 
 \subsubsection*{A continuous family of atlases}
-Pull the total-space smoothing of $E_\lambda$ back by $H_\lambda$.
-Its tangent bundle along the zero section is $TN\oplus E_\lambda$,
-so its invariant is $\lambda$ since the standard $N$ is parallelizable.
-Thus Section~\ref{sec:last} applies to the resulting atlases with
-exactly these marked invariants.
+Write $\Lambda=\F^{J_0}$ with its compact product topology.
+Inside the product piece choose pairwise disjoint open regions $O_b$
+in the interiors of individual blocks, with the $S^5$ factor and
+all extra Euclidean coordinates. Stop short of the two ends of the
+joining tubes. The regions are locally finite in $M$. Each contains
+a copy, pushed into the interior, of a slightly smaller product
+block with $S^5$, detecting the corresponding generator of $H_7$.
 
-Fix a countable cover of $N$ by relatively compact open balls $U_m$.
-On each ball only finitely many smooth bundles in the displayed
-plane presentation can occur. Choose a smooth frame for each such
-bundle, for instance by parallel transport along radial segments. Composing $H_\lambda$ with the corresponding frame coordinates
-gives a chart from $U_m\times\R^k$ onto itself. Its transitions are
-smooth, and the chart and its inverse depend on only finitely many
-coordinates of $\lambda$. Hence this sequence of charts varies
-continuously in the product of the compact-open homeomorphism spaces,
-including the inverses. For the codes in Section~\ref{sec:burgess},
-shrink to a fixed countable cover by basis sets with closures inside
-these domains. For each pair of restricted charts and each pair of
-compact pieces choose a witness once per possible pair of charts.
-These choices again depend on finitely many coordinates.
+There is a map $M\to P(7,7)$ constant near $M\setminus O_b$ taking
+$e_b$ to a generator and the other generators to zero. On the
+$P$ coordinate take the equivalence of that block with $P(7,2)$,
+constant on small neighborhoods of the two exit discs and extended
+constantly on the rest. This adjustment is by homotopy extension
+on two disjoint balls, with smaller collars. On $S^5$ take a map
+of degree one collapsing a neighborhood of the marked disc to the
+basepoint. Pass to the smash product and extend constantly over
+the order piece. This map has the asserted action by the cross
+product, and is constant on a neighborhood of the entire gluing
+region. Ignore the extra Euclidean coordinates.
 
-Write $c_\lambda$ for the resulting code. This gives a continuous
-map from $\Lambda$. In particular $U\mapsto c_{\mathbf1_U}$ is a
-continuous reduction from final segments.
+Compose with the seven choices of maps to $\Top/O$ in the proof of
+Proposition~\ref{kernel}, normalized so the values at $e_b$ are
+the seven elements of $\F$. Relative classification
+\cite[Essay~IV, Theorem~10.1]{KS} gives seven smoothings equal to
+the usual one near $M\setminus O_b$. Choose one for each $b$ according
+to $\lambda\in\Lambda$ and glue on the disjoint regions. This is a
+smoothing since the family is locally finite, and the neighborhoods
+of agreement for the seven choices can be intersected in each block.
+Restriction to the smaller product blocks shows that the resulting
+marked class is exactly $\lambda$. Indeed each inclusion on $H_7$
+picks the indicated summand, so \eqref{uct} reads the corresponding
+coordinate on restriction.
+
+Take a countable cover by relatively compact basis domains on whose
+closures charts are available for every choice. To see that this is
+possible, first use a relatively compact neighborhood at each point.
+Only finitely many restrictions of the smooth structure occur there.
+Intersect one chart neighborhood for each of them and shrink, then
+use the countable basis. Choose charts on these fixed domains once
+for each possible local choice. For each ordered pair of restricted
+charts and pair of compact pieces choose a transition witness once
+per possibility. All coordinates now depend on finitely many entries
+of $\lambda$. The resulting map $\lambda\mapsto c_\lambda$ is
+continuous, and $U\mapsto c_{\chi_U}$ reduces cut orbits to
+diffeomorphism. For $I=\varnothing$ use the single usual atlas.
 
 \subsubsection*{Borel recovery of the marked class}
 For an arbitrary valid code $c$, put $\lambda(c)=p_2(TM_c)$ in the
-fixed marking. For each $i\in I$ and $a\in\F$ we have
+fixed marking. For each $i\in J_0$ and $a\in\F$ we have
 \[
  \lambda(c)(e_i)=a\quad\Longleftrightarrow\quad
  \exists\mu\in\Lambda\ \exists h:M_c\xrightarrow{\mathrm{diff}} M_{c_\mu}
@@ -1484,7 +2115,7 @@ since the closures of the paired images intersect at each stage.
 This contradicts disjointness. Applying this argument in the ambient
 coding space proves that $\lambda(c)$ is Borel, coordinate by coordinate.
 Consequently $c\mapsto U_{\lambda(c)}$ is a Borel reduction, since
-membership of $t$ tests for some nonzero coordinate at or below $t$.
+membership of $t$ tests for a nonzero coordinate $b$ with $\ell(b)\le t$.
 
 \subsubsection*{Thinness and failure of coanalyticity}
 Use $B,T$ from Appendix~\ref{sec:app}. Write $[T]$ for the
@@ -1515,7 +2146,7 @@ by fixing one rational child of each available color at every node.
 Then
 \[
                 b\longmapsto
-       \lambda_b=\mathbf1_{I\setminus D_{\widehat b}}\in\F^I
+       \lambda_b=\chi_{I\setminus D_{\widehat b}}\in\F^{J_0}
 \]
 is continuous, since comparison with any finite sequence uses only
 a finite prefix. Its pullback of the functional orbit relation is
@@ -1559,7 +2190,7 @@ The conclusions of Corollary~\ref{nonborel} still apply.
 \end{prop}
 
 Here a rational ball has rational center and positive rational radius.
-The algorithm takes as input $n\ge44$ and a closed unit cube of the
+The algorithm takes as input $n\ge 11$ and a closed unit cube of the
 integer grid in $\R^n$ and returns a finite triangulation with rational
 vertices and an affine formula with rational coefficients on each
 simplex. The functions obtained on different cubes agree on their
@@ -1615,7 +2246,9 @@ many additional orbits.
 \subsection{The records at the first limit stage}\label{sec:knight}
 
 We describe the finite records for the stage-$\omega$ model
-conditions of \cite{Proof}. The ordered set of labels is
+conditions of \cite{Proof}. The relevant definitions, with exact
+source intervals, are tabulated in the
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.0/smoothings-and-vaught/formal}{formal supplement}. The ordered set of labels is
 \[
                  E=\{\bot\}+\mathrm{Ord}+\{\top\},
 \]
@@ -1713,13 +2346,60 @@ the labels of $p$, with no stage bound.
 \item For each $l\in\N$, ask for a cell of grade $m+1$ carrying
 a label strictly greater than $l$, allowing $\top$.
 \end{enumerate}
-This is the specialization of the model conditions in \cite{Proof}.
-In particular, consistency for the identity injection gives uniqueness
-of the type. The only nonsuccessor ordinal below $\omega$ is zero,
-which accounts for (3). In (2) the unrestricted labeling enters
-only in deciding which patterns are possible. Once the legality
-tests are available, requests are given by finite strings and the
-local witness tests search the subtuples of the given finite list.
+
+\begin{modelremark}[Informal comparison with \texttt{IsKnightModel}]
+On a nonempty countable set, coherent records satisfying these
+requests give exactly the models of the named sentence. We spell
+out the comparison with the eight clauses in \cite{Proof}, in
+\texttt{VaughtConjecture/Knight}, file \texttt{Sentence.lean},
+lines 450--490. The theorem proved there identifies satisfaction
+of the sentence with these eight clauses. The alphabet has no
+functions and its relations of arity $m$ are exactly the stage types
+on $m$ positions (\texttt{ChartLanguage.lean}, lines 54--56, and
+\texttt{Sentence.lean}, lines 95--107). In the finite presentation
+of such a type we keep the ordered cell list, including repeated
+indices. The restriction in \texttt{Cell.lean}, lines 207--217
+and 253--258, enumerates the visible cells in their original order.
+The row and label formulas of \texttt{Type.lean}, lines 229--251,
+are precisely pullback along that enumeration. Proofs of the
+side conditions add no choices to these data.
+
+Nonemptiness is part of our convention in Section~\ref{sec:records}.
+The arity clause rules out repetitions. Consistency says that on
+every face of a typed tuple a type holds if and only if it is the
+value of the partial restriction along the given injection. The
+identity injection gives uniqueness. The other injections prescribe
+the subtuple records, including permutations and absence of a type.
+Covering is precisely the finite extension request, with the given
+tuple first and the appended list possibly empty.
+
+For the last four clauses, see also \texttt{Sentence.lean},
+lines 321--325, and \texttt{Model.lean}, lines 101--118 and 153--177.
+A witness appends one element and its type restricts to the old
+type. Arity makes the new element distinct from every entry of the
+tuple. Generalized saturation asks for each extending domain, as
+in (1). In the bottom-pattern clause the parameter is an arbitrary
+respecting extension of the old labels to that domain. Two such
+extensions with the same bottom positions through grade $m$ specify
+exactly the same family of witnesses. Thus quantifying over all
+extensions is equivalent to asking once for each possible pattern
+in (2). For uniformity the only nonsuccessor ordinal below $\omega$
+is zero (\texttt{Value.lean}, line 492), so the required interval is $[0,\omega)$, as in (3).
+High-grade dominance at this stage uses every natural threshold and
+strict inequality at grade $m+1$, as in (4).
+
+Consequently a model gives the records on each finite list by
+restriction, and each witness occurs on a finite enlargement.
+Conversely, in a coherent union read each type relation on any list
+containing the tuple. Restriction to the tuple makes this independent
+of the list. The local conditions and fulfilled requests give all
+eight clauses. These constructions are inverse and commute with
+bijections of the underlying sets.
+\end{modelremark}
+
+Once the legality tests are available, requests are given by finite
+strings and the local witness tests search the subtuples of the
+given finite list.
 
 \subsection{Deciding the ordinal conditions}\label{sec:decide}
 
@@ -1786,29 +2466,59 @@ tests, including pure existential sentences. All ordinary constants
 have finite block numbers and finite residues. No quantified variable
 is used as a grade.
 
-Fix $L$ at least as large as every constant block index and residue
-and every threshold and replacement index used in the sentence.
-For $s$ universal variables test just the endpoints and ordinary
-labels with both coordinates at most $L+s$. Indeed, given an arbitrary
-universal tuple, keep all block numbers through $L$ fixed and
-compress the distinct larger block numbers present to consecutive
-numbers starting at $L+1$, in order. Do this independently for
-residues in each block, fixing residues through $L$. This preserves
-all indicated tests. For this compressed tuple a solution can be
-lifted back. On the blocks used, undo the compression, keeping the
-fixed initial segment. Additional blocks above the compressed ones
-can be sent successively above the originals. All indices through
-the last compressed one are fixed or already assigned images, so
-no new index has to be inserted between prescribed images. Do the same for the
-residues within each block. The resulting maps on these finite sets preserve all the tests.
-In particular they commute with each $v_{ki}$, since both the
-threshold and all possible replacement residues lie in the fixed
-initial segment. Only finite extensions above given ordinals are
-needed. Conversely every tested tuple belongs to the original domain.
-For each tested tuple regard its entries as constants. With $t$
-existential variables a search up to $L+s+t$ on both coordinates
-suffices by the same compression. This gives decidable legality of
-domains, types, records and requests.
+Let $s$ and $t$ be the lengths of $x$ and $y$. Fix a natural number
+$L$ bounding the block indices and residues of all ordinary constants
+as well as every threshold $k$ and replacement index $i$ in the
+formula. Put
+\[
+ E_a=\{\bot,\top\}\cup\{\omega b+r:b,r\in\N,\ b,r\le a\}.
+\]
+We claim that the displayed sentence is equivalent to the finite test
+\[
+             \forall x\in E_{L+s}^{\,s}\quad
+             \exists y\in E_{L+s+t}^{\,t}\quad R(x,y).
+\]
+
+Here is the compression used in both directions. For a tuple of
+length $u$ and a bound $a\ge L$, fix all block indices through $a$.
+Send the distinct larger block indices in the tuple, in increasing
+order, to $a+1,\ldots,a+p$. In each block separately fix every
+residue through $a$ and send the distinct larger residues present
+to consecutive integers starting at $a+1$. Keep both endpoints fixed.
+There are at most $u$ new indices and at most $u$ new residues per
+block, so the compressed tuple lies in $E_{a+u}^{\,u}$.
+
+These maps preserve strict order and equality and hence commute
+with minima. They also commute with each $v_{ki}$. Indeed a residue
+below $k$ and its replacement $i$ both lie in the fixed initial
+segment of residues, even if $i$ did not occur in the tuple. A
+residue at least $k$ remains at least $k$. Thus the maps are defined
+on all labels obtained by the indicated operations, and induction
+on terms and then on Boolean combinations preserves the truth of
+$R$ whenever we transport its arguments and fix its constants.
+
+If the original sentence holds, take a tested $x$ and any witness
+$y$. Compress $y$ with bound $a=L+s$. This fixes $x$ and supplies
+a witness in the stated finite range.
+
+Conversely, given arbitrary $x$, compress it with bound $L$ and take
+a witness for the compressed tuple from the finite test. We must
+lift the witness while restoring $x$. The inverse map on block
+indices is already defined on the entire interval $0,\ldots,L+p$,
+since we fixed the initial segment and used consecutive indices
+above it. Send any further indices needed by the witness, in order,
+to successive ordinals above the last prescribed image. There is
+no index to insert between two prescribed images. Within each block
+the inverse on residues likewise has an initial segment as domain.
+Extend it by successive natural numbers, starting with the identity
+through $L$ in a new block. Fix the endpoints. These extensions
+preserve order and commute with the $v_{ki}$ by the same argument.
+They restore $x$ and carry the witness to a solution for it.
+
+Only finitely many successors above given ordinals were needed.
+The argument works also for countable ordinals and when either tuple
+is empty. This proves decidable legality of domains, types, records
+and requests.
 
 \subsection{Construction of the open set}\label{sec:algorithm}
 
@@ -1839,102 +2549,299 @@ for density of color $a$. Use the child of that index, starting at
 zero, at each step of $\rho$ in Lemma~\ref{cuts}. This makes $A$
 computable.
 
-\subsubsection*{The geometric realization}
-Use the graph of Section~\ref{sec:complex} with colors coded by
-different positive integers. The vertices, edges and product
-incidences have decidable codes. Order the pieces of $X$ by their
-codes and at each step include the next piece with its axes and
-all faces. The finite triangulations in Section~\ref{sec:ko} use
-only lists of cells, their face relations and specified identifications.
-This computes an exhaustion by finite subcomplexes. In the reduced
-telescope every bounded range of integer levels is now available
-by a finite calculation. Start the exhaustion at the basepoint.
-At each integer height $h\ge1$ number the
-vertices by $a=0,1,\ldots$ in code order and use the positions
-\[
-        (t^2,t^3,\ldots,t^{21},t),\qquad t=h+\frac{1}{a+5}.
-\]
-All $t$ are distinct and differ from the heights by less than $1/4$.
-The Vandermonde determinant on the first powers $1,t,\ldots,t^{m-1}$
-gives affine independence for every $m\le22$. In particular the
-embedding in Section~\ref{sec:ko} can be fixed by a formula.
+\subsubsection*{A rational template for the torsion piece}
+Here we give a finite search for the one block needed in
+Section~\ref{cap}. Merely knowing that some finite description
+exists would leave a choice in the algorithm. All searches below
+take the first successful finite code, in the order specified above.
 
-To compute the ambient triangulation on a unit grid cube, consider
-also all cubes incident to any of its faces. For each such cube the
-height estimate gives a finite list of candidate simplices of $Y$.
-Cut the cube by rational hyperplanes for the affine hulls and facet
-inequalities of those simplices. For each grid face use the common
-refinement of restrictions from its incident cubes. Triangulate
-in order of grid-face dimension. On each face keep the triangulation
-of its boundary, which refines the arrangement there, and cone over
-the subdivided boundaries of the remaining cells in order of dimension,
-using vertex averages. This agrees across cubes and makes $Y$ a
-subcomplex. All operations are effective by rational linear algebra.
-For instance the vertices of a bounded cell are found by solving
-all full-rank systems of active equalities and testing the inequalities.
-Use reduced row echelon form in coordinate order when choosing equations
-and extend facet forms by zero in the complementary coordinates.
-
-In the barycentric subdivision set $f=1$ at the vertices coming
-from simplices in $Y$, $f=0$ at the other vertices, and interpolate
-affinely. This is the open-star construction of Section~\ref{sec:ko}.
-Take its product with the unused coordinates, triangulating products
-of simplices in vertex order if desired. In all dimensions this gives
+Write $E=[-6,6]^3\times[-3,3]^2$ with coordinates $(x,y)$.
+Use the part $\|x\|_2\ge1$ as the shell. Inside the hole use a
+three-handle given by a smooth embedding on the closed unit balls
+$(a,b)\in D^3\times D^2$ of the form
 \[
-                       M=\{x\in\R^n:f(x_1,\ldots,x_{21})>0\}.
+  (a,b)\longmapsto
+   \left(\frac{p(a,b)}
+   {\sqrt{\|p(a,b)\|_2^2+(1-\|a\|_2^2)q(a,b)}},\,r(a,b)\right),
 \]
-For example, $(t^2,\ldots,t^{21},t,0,\ldots,0)$ with $t=6/5$
-is in $M$, since its projection is the first vertex of $Y$ and
-$f=1$ on $Y$. This already decides membership for rational points. It also
-enumerates a cover by bounded rational open boxes. For each candidate
-box intersect its closure with the finitely many simplices involved
-and test positivity at the vertices of all the resulting polytopes.
-The accepted boxes cover $M$ by openness.
+where $p,q,r$ are rational polynomial tuples of lengths $3,1,2$.
+Require $q>0$, positive denominator, $r\in(-1,1)^2$, injectivity
+and nonsingular derivative everywhere. On $\|a\|_2=1,\ b=0$
+require that the first component takes the value $(1,0,0)$ at
+exactly seven points, all regular with positive sign in the usual
+sphere orientations. These are first-order tests over the ordered
+reals. They make the attachment transverse to the inner wall and
+give degree seven by the local degree formula \cite[Proposition~2.30]{Hat}.
+
+For termination start with the smooth neat product neighborhood
+$(f,g)$ of the banded discs of Section~\ref{cap}, using bands away
+from the indicated direction. Shrink the transverse discs as needed.
+The quotient $(1-\|f\|_2^2)/(1-\|a\|_2^2)$ extends smoothly and
+positively across $\|a\|_2=1$ by transversality, by division in a
+collar coordinate. Taking this quotient for $q$, $f$ for $p$ and
+$g$ for $r$ gives the formula before approximation. Approximate
+the three functions together with first derivatives by rational
+polynomials. For example extend smoothly to a box and use Bernstein
+polynomials. Uniform convergence follows by concentration of the
+binomial averages, and the differentiated averages use first
+difference quotients converging uniformly to the derivatives.
+One may then approximate the finitely many coefficients. Embedding
+persists by uniform local invertibility on small convex patches
+and separation of pairs away from the diagonal on this compact
+domain. Regular preimages and their signs persist by the same
+local estimates and compactness off their neighborhoods. Thus a
+successful code exists.
+
+Let $H$ be the closed union of shell and handle. We describe how to
+replace it by a rational polyhedron, unchanged for
+$\|x\|_\infty\ge3/2$. All frontiers for this step are relative to $E$.
+Write $A=\operatorname{Fr}_E H$. Search for a rational polynomial
+vector field $v$ and a positive rational $\epsilon$ such that
+\[
+       (a,t)\longmapsto a+t v(a)
+       \quad(a\in A,\ -\epsilon\le t\le\epsilon)
+\]
+is injective, has image in $E\cap\{\|x\|_\infty<3/2\}$, and its
+open strip is a relative neighborhood of $A$ open in $E$. Require
+that negative parameters lie in the interior of $H$, positive
+ones outside $H$, and that the strip preserves the faces of $E$
+in both directions. Search \emph{simultaneously} for a rational
+piecewise linear function on a finite rational triangulation of
+$E$, positive in the interior of $H$ and negative outside $H$
+off the open strip, with precisely one zero on each segment, separating
+positive from negative in that order. The closed nonnegative region
+is the desired block. The root parameter depends continuously on
+$a$ by compactness and uniqueness. Reparametrize each segment
+linearly on the two parts, fixing the ends and taking zero to that
+root. This gives a homeomorphism of $E$, extended by the identity
+off the strip, carrying $H$ to the new block.
+
+We verify existence of these certificates. Locally the frontier
+is a smooth wall or the crease of two transverse smooth walls.
+At the crease use the maximum of two smooth defining functions
+with the positive side inside. This description follows from the
+product handle coordinates and the transverse attaching face.
+Near the $y$ faces only the cylinder $\|x\|_2=1$ occurs.
+There is a smooth field pointing strictly out across every active
+wall, obtained by averaging local choices on sufficiently small
+patches. Take zero $y$ components near the $y$ faces. Polynomial
+approximation still gives strict inequalities and can preserve
+tangency there by including factors $9-y_i^2$ in the corresponding
+components. For sufficiently small $\epsilon$ the straight segments
+give the stated collar. Indeed the maps $u\mapsto u+tv(u)$ have
+local inverses with derivatives uniformly close to the identity.
+For fixed image point the inverse moves strictly inwards across each
+local wall as $t$ increases, so it crosses the frontier exactly
+once for points near the middle of the strip. This argument also
+works about every interior parameter and relative to the box faces.
+Compactness excludes collisions between separated patches.
+
+For completeness, a rational piecewise linear sign function with
+the required single crossing exists for such a sufficiently thin
+strip. On a finite cover use the local defining functions just
+described, and constants of the correct sign off the frontier.
+Average with a fixed rational piecewise linear partition of unity,
+obtained from the vertex functions of a fine triangulation.
+Near $A$ the local functions decrease along the segments at a
+uniform strictly positive rate in absolute value. The terms from
+differentiating the weights are uniformly small there, since each
+local function vanishes on the frontier in its patch. The same
+strict decrease holds for the following piecewise linear approximation.
+Interpolate each smooth branch on a fine regular grid triangulation
+with rational nodal errors $o(h)$ for mesh $h$, then take the
+indicated maxima. The affine gradients converge uniformly to the
+smooth gradients on each branch by the difference quotient estimate.
+For multiplication by the weights use a piecewise linear interpolant
+of the product on a rational rectangle in two variables, with zero
+on the zero-weight edge. Its slopes converge uniformly to the two
+partial derivatives. Composing and refining gives a rational
+piecewise linear function. On every linear piece along each segment
+the preceding strict derivative bound persists for sufficiently
+fine meshes. Off the open strip uniform approximation preserves
+the strict signs by compactness. This proves termination.
+
+Here is one implementation of the real tests in both searches.
+For eliminating one quantified variable, branch on coefficient
+zeros and degrees. For the nonconstant polynomials take their
+product $f$. Every attainable sign list occurs at a real root of
+$f f'$ or at one of the two infinities, by Rolle's theorem on the
+bounded complementary intervals. If there are no nonconstant
+polynomials use just the constant tests. Take the squarefree part
+$h$ of $f f'$ by Euclidean division. For each product $g$ of the
+tested polynomials with exponents $0,1,2$, take the signature of
+the matrix of the form
+\[
+              (u,w)\longmapsto
+        \operatorname{Tr}(g u w)\quad\text{on }\R[X]/(h)
+\]
+where the trace is that of multiplication. It is the sum of the
+signs of $g$ at the real roots of $h$. Indeed real factors give
+one-dimensional forms and a conjugate pair gives a zero form or
+a plane of signature zero. These sums determine all sign counts,
+since $1,s,s^2$ form a basis of functions on $\{-1,0,1\}$ and we
+can take their products. Polynomial division and symmetric elimination
+with sign and zero tests give finite case distinctions in the other
+coefficients. For a nonzero off-diagonal entry with zero diagonal
+one can first add two basis vectors to obtain a nonzero pivot.
+Positive square roots are specified by their defining equations and
+signs. This eliminates quantifiers successively and decides all
+tests above, including relative openness by the ball criterion.
+
+\subsubsection*{Assembling the rational pieces}
+Place block $k\ge0$ with center at $20(k+1)$ on the $x_1$ axis.
+Join successive end faces by straight tubes of square cross section
+$\|(x_2,x_3,y_1,y_2)\|_\infty\le1$. In each block, with $x$ measured
+from its center, mark
+\[
+         2\le\|x\|_\infty\le3,\qquad \|y\|_\infty\le1/4.
+\]
+Join their facing walls by tubes of cross section
+$\|(x_2,x_3,y_1,y_2)\|_\infty\le1/4$. This is the product marking of
+Section~\ref{cap}. For the marked spheres use the middle cubical
+spheres of radius $5/2$ at $y=0$. Connect them by a polygonal tree
+inside the marking. Between blocks use the $x_1$ axis. Inside each
+block turn at radius $11/4$, following the upper half of the square
+of that radius in the $(x_1,x_2)$-plane. From its top midpoint run
+a single radial stalk to the positive $x_2$ pole of the marked
+sphere. Start the ray at the first such midpoint. This gives $K$.
+
+In coordinates $(x,y_1,w,s)\in\R^3\times\R\times\R^6\times\R$
+use $y_2=\|w\|_\infty-10$. For $-1<s<0$ take precisely the points
+with $(x,y_1,y_2)$ in the interior of the joined blocks. At $s=0$
+take the open marking with $w_6=\|w\|_\infty$ and
+$|w_i|<1$ for $1\le i\le5$. The last two marked coordinates
+$w_4,w_5$ give the free box in $Z$.
+This realizes the cubical sphere description of Section~\ref{cap}.
+The outside box and joining tubes are just products with corners.
+The homeomorphism in the preceding search is fixed near all
+markings and joins. Thus the model used in the topological proof
+applies to this rational choice.
+
+For $s>0$ use Section~\ref{orderpiece}. Graph vertices, edges and
+attachments have decidable codes. At stage $k$ introduce the next
+$x_b$, scan the first $k$ strings for vertex and edge codes, and then scan
+them for attachments. Perform all those whose axes are present and
+which have not yet been made. Retain all earlier axes. Every finite range of stages
+of the telescope can now be constructed effectively.
+
+Here are details on the attaching maps. Triangulate spheres as
+boundaries of cubes, passing to round spheres by radial normalization
+when needed. The Hopf map on the unit three-sphere in $\mathbb C^2$
+is $(u,v)\mapsto(2u\bar v,|u|^2-|v|^2)$. For the product attachment
+use $\partial(D^2\times D^2)$, collapsing each boundary circle of
+the factors to the basepoint. The quotient $D^2/\partial D^2\to S^2$
+can be given by $(2\sqrt{1-\|z\|^2}\,z,1-2\|z\|^2)$.
+For a stalk use a smaller concentric disc to map to the sphere
+and send its surrounding annulus radially along the stalk.
+For a multiple attachment precompose by pinching to seven copies,
+for example collapse the complement of seven disjoint small balls
+in the three-sphere and use the same quotient formula in dimension
+three with compatible orientations. All maps have descriptions by
+real polynomial tests. On sufficiently fine barycentric subdivisions
+of the domain, assign each vertex a target vertex whose open star
+contains the image of its closed star. The test is decidable as above
+and compactness gives termination by the open star cover. The linear
+map thus obtained is homotopic to the given map by straight segments
+in common target simplices. Use the finite face construction of
+Section~\ref{orderpiece}, subdividing the common axes consistently.
+
+Realize the fixed ray at the stated block positions. For free
+vertices at stage $k$ take rational positions with $x_1$ within
+one of $20(k+1)$ and $s>1$, avoiding the indicated affine spans.
+For a vertex on a prism use its lower stage if it has no stage
+already assigned. Fixed vertices and the finitely subdivided
+stalks lie within a bounded number of blocks of their stage.
+For a potential coincidence it suffices to consider simplex pairs
+whose projected intervals in $x_1$ can overlap. Thus the forbidden
+spans are given by a finite computation even with $K$ fixed in
+advance. Properness has an effective bound. One may take the stage
+intervals for the two ends of each prism, enlarged by two block
+spacings on each side. A bounded $x_1$ interval meets only finitely
+many of these intervals, found by the displayed linear spacing.
+
+For the star $O$ use a rational grid triangulation in the upper
+half-space with $Y'$ a subcomplex. On the boundary choose the mesh
+small enough that every closed boundary cube meeting $K$ lies in
+$W_0$. A uniform rational mesh exists and is found by the finite
+repeating pattern and the initial block. An incident boundary
+simplex contributes positive star weight there only if it meets
+$K$. This gives $W_1\subset W_0$.
+
+In detail, to make a polyhedron a subcomplex on a grid, cut each
+cube by rational hyperplanes for the affine hulls and bounding
+inequalities of the finitely many candidate simplices. On each
+grid face take the common refinement from all incident cubes.
+In increasing order of grid-face dimension keep the already
+triangulated boundary, and cone over subdivided cell boundaries
+in order of dimension using vertex averages. Boundary subdivisions
+refine all the required restrictions. Cell vertices are found by
+solving full-rank systems of active equalities and testing inequalities.
+These operations use only rational arithmetic. Number faces in code
+order, and use row reduction in coordinate order for the affine
+equations. The construction is local since a grid face has finitely
+many incident cubes.
+
+The star, its product with the box, the lower piece and the two
+seams are consequently given on every bounded box by finite Boolean
+combinations of rational linear tests. Take the common subdivision
+on the unit grid by the same procedure. Give barycenters value one
+when they belong to $M_{11}$ and zero otherwise. In the barycentric
+subdivision interpolate affinely to obtain $f$. The complement
+is a subcomplex since it is closed and membership is constant on
+each relative simplex interior. A point in the relative interior
+of an original simplex has positive weight at that simplex's
+barycenter. This proves
+\[
+                 M=\{q\in\R^n:f(q_1,\ldots,q_{11})>0\}.
+\]
+Triangulate products with the unused grid coordinates in vertex
+order. The descriptions agree on common faces. They also enumerate
+a cover by bounded rational boxes by testing positivity on every
+vertex after intersecting a candidate closed box with this subdivision.
 
 \subsubsection*{Distance to the complement}
-Let $q\in\Q^n$ and let $u$ be its first 21 coordinates. Since the
-remaining coordinates are free, the squared distance from $q$
-to the complement of $M$ equals
+Let $q\in\Q^n$ and write $u$ for its first eleven coordinates.
+The squared distance to the complement is
 \[
                    \delta(q)=\min_{f(y)=0}\|u-y\|^2 .
 \]
-The origin has $f(0)=0$, since $Y$ lies strictly above height one
-and no cube containing the origin meets it. It suffices to inspect
-the finitely many closed grid cubes meeting the box around $u$
-of coordinate radius $1+\sum_{i=1}^{21}|u_i|$. Every point
-outside their union is farther from $u$ than the origin is.
+The origin lies outside the marking at $s=0$, hence $f(0)=0$.
+It suffices to inspect the finitely many closed grid cubes meeting
+the box about $u$ of coordinate radius $1+\sum_{i=1}^{11}|u_i|$.
+Every point outside their union is farther from $u$ than the origin.
 
-In each simplex the zero set is the face spanned by its zero
-vertices, possibly empty. For every nonempty such face and all its
+In each simplex the zero set is the face spanned by the zero
+vertices, possibly empty. For each nonempty such face and all its
 nonempty subfaces, project $u$ orthogonally onto the affine span and
-keep the projection if it belongs to the face being tested. A closest
-point lies in the relative interior of one of these faces. All small
-variations within its affine span are then allowed, so that point is
-the projection. Thus the minimum of the retained squared distances
-is $\delta(q)$. The normal equations use an invertible rational Gram
-matrix of independent edge vectors. Barycentric coordinates test
-membership exactly. For a singleton use the vertex itself.
-
-For any rational $r>0$, attainment now gives
+keep the projection if it belongs to that face. A closest point
+lies in the relative interior of some such face and hence is the
+projection there. Thus the minimum of the retained squared distances
+is $\delta(q)$. The normal equations use a nonsingular rational
+Gram matrix of independent edge vectors. Barycentric coordinates
+test membership exactly. For a singleton use the vertex itself.
+For rational $r>0$, attainment gives
 \[
    B(q,r)\subset M\iff \delta(q)\ge r^2,\qquad
    \overline B(q,r)\subset M\iff \delta(q)>r^2.
 \]
-In particular the procedure decides containment even if the sphere
-meets the complement in a single point. Enumerating the open balls
-passing the first test gives a basis for $M$.
+This includes tangency. The open balls passing the test form a
+computably enumerable basis.
 
-\subsubsection*{The end and the smoothing classes}
-Finally, $I=\Q^{<\omega}$ gives the homology claim. The compact sets
-$K\times\overline B(0,r)$, for a compact exhaustion of $N$ and
-$r\to\infty$, have path connected complements. One can move first
-outside the ball in the fiber and then use the connected exterior and
-the connected base. This also proves the assertion about ends.
-All branch and cut arguments, including the Borel decoding of infinite
-diagrams in Appendix~\ref{sec:borel}, apply to the new records since
-each tuple's relation values are read from a single record at a
-common upper vertex. This proves the asserted count and the
-conclusions about diffeomorphism.
+\subsubsection*{Ends and smoothings}
+Here $J_0$ is countably infinite, giving the asserted $H_7$.
+The manifold is noncompact and orientable and has the homotopy
+type of a complex of dimension eight. Thus
+$H^1_c(M;\Z)\cong H_{n-1}(M;\Z)=0$ by Poincar\'e duality
+\cite[Theorem~3.35]{Hat}.
+Two ends would give a locally constant integer function outside
+a compact set taking different values on the two ends. Its class
+modulo constants survives every enlargement of the compact set,
+giving a nonzero element of $H^1_c$ by the relative exact sequence.
+Hence there is just one end. All branch and cut arguments, including
+the Borel decoding in Appendix~\ref{sec:borel}, apply to the new
+records since each tuple's relation values are read from one record
+at a common upper vertex. This proves the count and the assertions
+about diffeomorphism.
 \end{proof}
 
 \begin{thebibliography}{AFK-L}
@@ -1952,10 +2859,10 @@ Lean formalization by C.~E. Freer in collaboration with the other
 authors, Palomar \mbox{2026-10-07-000001}, version~1, 2026,
 \texttt{Palomar/Solution.lean}.
 
-\bibitem[Bott]{Bott}
-R.~Bott,
-\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bott.pdf\#page=3}{\emph{The stable homotopy of the classical groups}},
-Ann. of Math. (2) \textbf{70} (1959), 313--337.
+\bibitem[AFK-S]{Short}
+N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
+\emph{A short counterexample to the first-order Vaught conjecture},
+preprint, 2026, \href{https://hexagonmath.org/2612.02175v1}{Hexagon 2612.02175v1}.
 
 \bibitem[CFHT]{CFHT}
 G.~Conant, J.~Freitag, M.~Harrison-Trainor and C.~Terry,
@@ -1976,15 +2883,20 @@ M.~W. Hirsch,
 \emph{Differential Topology}, Graduate Texts in Mathematics,
 vol.~33, Springer, 1976, corrected fifth printing, 1994.
 
-\bibitem[Kis]{Kis}
-J.~M. Kister,
-\href{https://www.maths.gla.ac.uk/~mpowell/Kister\%201964.pdf}{\emph{Microbundles are fibre bundles}},
-Ann. of Math. (2) \textbf{80} (1964), 190--199.
-
 \bibitem[KS]{KS}
 R.~C. Kirby and L.~C. Siebenmann,
 \href{https://math.berkeley.edu/~kirby/papers/Kirby\%20and\%20Siebenmann\%20-\%20Foundational\%20Essays\%20on\%20Topological\%20Manifolds\%2C\%20Smoothings\%20and\%20Triangulations\%20-\%20MR0645390.pdf}{\emph{Foundational Essays on Topological Manifolds, Smoothings, and Triangulations}},
 Annals of Mathematics Studies, vol.~88, Princeton University Press, 1977.
+
+\bibitem[KST]{KST}
+D.~Kosanovi\'c, R.~Schneiderman and P.~Teichner,
+\href{https://doi.org/10.2140/pjm.2024.332.195}{\emph{Homotopy versus isotopy: $2$-spheres in $5$-manifolds}},
+Pacific J. Math. \textbf{332} (2024), 195--218.
+
+\bibitem[LS]{LS}
+W.~B.~R. Lickorish and L.~C. Siebenmann,
+\href{https://doi.org/10.2307/1995315}{\emph{Regular neighbourhoods and the stable range}},
+Trans. Amer. Math. Soc. \textbf{139} (1969), 207--230.
 
 \bibitem[Lou]{Lou}
 A.~Louveau,
@@ -1992,12 +2904,6 @@ A.~Louveau,
 in \emph{Proceedings of the International Congress of Mathematicians}
 (Z\"urich, 1994), vol.~1, S.~D. Chatterji (ed.),
 Birkh\"auser, 1995, pp.~269--276.
-
-\bibitem[Maz]{Maz}
-B.~Mazur,
-\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/mazurinf2.pdf}{\emph{The method of infinite repetition in pure topology.
-II. Stable applications}},
-Ann. of Math. (2) \textbf{83} (1966), 387--401.
 
 \bibitem[Mil]{Mil}
 J.~Milnor,
@@ -2015,10 +2921,10 @@ Annals of Mathematics Studies, vol.~76,
 \href{https://mathoverflow.net/questions/474243}{\emph{Must the number of smooth structures be countable or continuum?}}
 MathOverflow, question 474243, July 1, 2024.
 
-\bibitem[Ste]{Ste}
-W.~Steimle,
-\href{https://msp.org/gt/2012/16-3/gt-v16-n3-p10-p.pdf\#page=20}{\emph{Obstructions to stably fibering manifolds}},
-Geom. Topol. \textbf{16} (2012), 1691--1724.
+\bibitem[Sie]{Sie}
+L.~C. Siebenmann,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/sieb006.pdf}{\emph{On detecting open collars}},
+Trans. Amer. Math. Soc. \textbf{142} (1969), 201--227.
 
 \end{thebibliography}
 \end{document}

@@ -6,7 +6,7 @@ accepts its finite geometric output, or any finite list of rational simplices.
 A JSON request is {"center":[...], "radius":..., "zero_faces":[[point,...],...]}.
 Use integers or strings such as "7/9". Every face must be nonempty and have
 affinely independent vertices. The caller supplies all faces relevant to
-the minimum, in the same dimension as the center (21 for the projected test).
+the minimum, in the same dimension as the center (11 for the projected test).
 """
 
 from fractions import Fraction as Q
@@ -95,6 +95,7 @@ def self_test():
         (["2/3", "1/7"], "1/7", [line], "1/49", True, False),
         ([0, 0], "1/2", [[[0, 2]], [[0, 1]]], "1", True, True),
         ([0, 0], 5, [[[3, 4]]], "25", True, False),
+        ([0]*11, 1, [[[-1, 1]+[0]*9, [1, 1]+[0]*9]], "1", True, False),
         ([0]*21, 1, [[[-1, 1]+[0]*19, [1, 1]+[0]*19]], "1", True, False),
         ([0, 0, 0], 1, [[[1, 0, 0], [0, 1, 0], [0, 0, 1]]], "1/3", False, False),
     ]
