@@ -1,10 +1,10 @@
-# SV computation record for v1.2.0
+# SV computation record for v1.2.1
 
 Use the directory containing [PROJECT.md](../PROJECT.md) as the working directory. The [SHA-256 list](../SHA256SUMS) binds all inputs and logs shipped here. The [proof lock](../formal/proof-lock.json) pins the upstream proof and dependency trees. The complete list of mathematical uses is in [CLAIMS](CLAIMS.md). The one essential machine-checked argument is the proof of the logic input in E1. The other checks concern the distribution or illustrate an algorithm proved in the paper.
 
 ## E1. Proof of V and the named instance
 
-The author reran E1 on 15 December 2026 using the pinned checkout and its existing build products. The source of the interface, lock, list of cache roots and replay driver are unchanged from [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/COMPUTATIONS.md). The theorem export has the same SHA-256. This version also includes a new check of the ten definition files used for the informal interpretation, linked in the [formal record](../formal/README.md#definition-checks-for-v120).
+The author reran E1 on 15 December 2026 using the pinned checkout and its existing build products. The source of the interface, lock, list of cache roots and replay driver are unchanged from [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/COMPUTATIONS.md). The theorem export has the same SHA-256. For v1.2.1 the ten definition files and 23 linked ranges for the informal interpretation were rechecked at the pinned revision. See the [formal record](../formal/README.md#definition-checks-for-v120).
 
 **Specification.** Check the closed theorem [Smoothings.inputs](../formal/Spectrum.lean#L77-L81) against the registered solution. Its conjuncts give V, the countability, model spectrum, finite-model exclusion and thinness for the actual stage-omega sentence, and the equivalence with its model conditions. See the [interpretation of the types](../formal/README.md) for C01 and C37. The proof is a deduction with an inspectable term. No numerical search result or output log stands as a mathematical axiom.
 
@@ -48,7 +48,7 @@ python scripts/rebuild.py --miktex --links
 
 The script copies just the TeX file to a temporary directory, runs three pdfLaTeX passes with shell escape disabled and checks the final log. It verifies letter paper size, font embedding, internal destinations and document outline, and checks the link targets against the archived PDF. It then renders both PDFs at 1260 pixels on the long side with the same Poppler binary and compares SHA-256 digests of the corresponding PPM rasters. Use `--links` to list the distinct external URLs. Link checking here concerns the embedded addresses and internal targets. It does not establish availability of external sites.
 
-The comparison matched all 36 pages, 33 outline entries, 133 named destinations, 138 internal links, 15 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
+The comparison matched all 38 pages, 33 outline entries, 138 named destinations, 142 internal links, 16 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
 
 ## E3. Optional exact distance calculation
 
@@ -59,7 +59,22 @@ python scripts/balls.py --self-test
 echo '{"center":["2/3","1/7"],"radius":"1/7","zero_faces":[[[0,0],[1,0]]]}' | python scripts/balls.py
 ```
 
-The example is a two-dimensional unit segment demonstrating tangency. The squared distance is `1/49`, the nearest point is `["2/3","0"]`, and the open and closed containment flags are true and false. Nine cases passed, including a proper subface, a vertex, a center in a face, 11- and 21-coordinate examples and equality at the radius. Six invalid inputs were rejected. These are tests of the arithmetic implementation. The general conclusion C42 follows from the projection argument.
+The example is a two-dimensional unit segment demonstrating tangency. The squared distance is `1/49`, the nearest point is `["2/3","0"]`, and the open and closed containment flags are true and false. Nine cases passed, including a proper subface, a vertex, a center in a face, 11- and 21-coordinate examples and equality at the radius. Ten invalid inputs were rejected. The proof of C42 uses the projection argument in D9.
+
+**Exact interface.** Coordinates and the positive radius are JSON integers or quoted integer, fraction or decimal strings. Finite decimal exponents in strings are interpreted by powers of ten. Bare floating-point numbers are rejected. The output has reduced rational strings for the closest point and squared distance, and booleans for the two inequalities. CPython has a [decimal conversion limit](https://docs.python.org/3.12/library/stdtypes.html#integer-string-conversion-length-limitation). The reader accumulates at most nine new digits per step, multiplying by the power of ten for the length of that step. The writer uses division by a billion, padding each lower limb to nine digits. Thus it needs only short integer conversions, even for bare JSON integers and reduced fractions with long numerators or denominators. The guard stays enabled. Resource use still depends on input and output size.
+
+**Additional checks.** The commands below need only CPython 3.12 and the [finite test suite](../scripts/test_balls.py).
+
+```sh
+python -X int_max_str_digits=640 scripts/balls.py --self-test
+python scripts/test_balls.py
+```
+
+* The three additional self-tests exercise the failure in F31, a 4,601-digit bare integer with a long signed fraction, and a signed coordinate given in exponential form. Both the default guard and the reduced guard passed.
+* Seed 1760447 gives 380 rational simplices of dimensions up to four in ambient dimensions 1, 2, 3, 4, 5, 11 and 21. Check each in both vertex orders. For the reported point $q$ and center $c$ solve independently for affine weights and require nonnegative weights summing to one. At every vertex $v$ require $(c-q)\cdot(v-q)\le0$. By linearity this holds on the simplex, and expanding $\|c-y\|^2$ for $y$ in it proves minimality. Recompute both containment flags from the exact norm. There were also 310 exact tangencies obtained by translating a barycenter in a spare perpendicular coordinate, and 380 rejections of a bad later face after a zero distance. All passed.
+* With seed 3340591 and a short exhaustive enumeration the parser agreed with `Fraction` on 5,416 valid strings and 6,976 invalid ones. Signed quantities of 12 different lengths through 15,321 digits agreed with `Decimal` after normalizing leading zeros. Four complete command-line requests passed, including the original regression and a nontrivial 4,901-digit bare integer, each under limits 4,300 and 640. These checks use exact integer comparisons.
+
+These finite checks test implementation behavior and leave the proof of the geometric search to Appendix C.
 
 ## E4. Release integrity
 
@@ -67,7 +82,7 @@ The example is a two-dimensional unit segment demonstrating tangency. The square
 python scripts/verify.py --negative-test
 ```
 
-[verify.py](../scripts/verify.py) checks the 20 payload digests, exact released file list, relative Markdown file targets, claim, source and finding numbering, manuscript bindings, and TeX labels and citations. It then damages a temporary copy of the Lean statement and requires rejection for a hash mismatch. A checksum is meaningful against a trusted copy of the manifest, such as the one in the specified Git tree. This check does not execute the formal proof. See [RELEASE](RELEASE.md) for the final run.
+[verify.py](../scripts/verify.py) checks the 21 payload digests, exact released file list, relative Markdown file targets, claim, source and finding numbering, manuscript bindings, and TeX labels and citations. It then damages a temporary copy of the Lean statement and requires rejection for a hash mismatch. A second control restores the Lean file, exchanges the two current manuscript digests in the findings table and refreshes the ledger digest in the temporary manifest. The check still has to reject the swapped TeX and PDF bindings. Both controls passed. A checksum is meaningful against a trusted copy of the manifest, such as the one in the specified Git tree. This check does not execute the formal proof. See [RELEASE](RELEASE.md) for the final run.
 
 ## E5. Finite flag and integral lattice checks
 

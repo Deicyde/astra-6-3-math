@@ -57,7 +57,7 @@ The ordinary part of the label order is the type of ordinals of the upstream sma
 
 ## Definition checks for v1.2.0
 
-These links locate the ten files used in the author's comparison of the finite records in C37 with the actual model predicate. The paths start at VaughtConjecture in the pinned tree. The SHA-256 values are for whole Git blobs, checked against the files read. They supplement the tree and aggregate source checks. Each row gives lines worth inspecting alongside the translation above.
+These links locate the ten files used in the author's comparison of the finite records in C37 with the actual model predicate. The paths start at VaughtConjecture in the pinned tree. The SHA-256 values are for whole Git blobs, checked against the files read. They supplement the tree and aggregate source checks. Each row gives lines worth inspecting alongside the translation above. For v1.2.1 all ten blob hashes and all 23 linked ranges were checked again at the same revision. The translation, upstream input and Lean declaration have not changed.
 
 | File | Lines | SHA-256 |
 | --- | --- | --- |

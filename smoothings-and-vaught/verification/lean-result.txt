@@ -5,7 +5,7 @@ leanchecker accepted add.ndjson
 nanoda_bin accepted add.ndjson
 leanchecker rejected altered proof
 nanoda_bin rejected altered proof
-⚠ [2262/2832] Replayed VaughtConjecture.TypeTower.FiniteMasterScheduler
+⚠ [2204/2832] Replayed VaughtConjecture.TypeTower.FiniteMasterScheduler
 warning: VaughtConjecture/TypeTower/FiniteMasterScheduler.lean:11:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Countable.Basic

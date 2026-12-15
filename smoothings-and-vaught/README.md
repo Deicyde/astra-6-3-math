@@ -2,13 +2,15 @@
 
 [**Read the paper (PDF)**](manuscript/smoothings-and-vaught.pdf) · [TeX source](manuscript/smoothings-and-vaught.tex) · [Verification record](verification/RELEASE.md)
 
-**v1.2.0 · 15 December 2026 · AI-generated research preprint**
+**v1.2.1 · 15 December 2026 · AI-generated research preprint**
 
 Can a connected manifold have strictly more than countably many and strictly fewer than continuum many smooth structures, counted up to arbitrary diffeomorphism? This paper proposes a **yes** answer to [MathOverflow 474243](https://mathoverflow.net/questions/474243/must-the-number-of-smooth-structures-be-countable-or-continuum) whenever the continuum hypothesis fails.
 
 For every integer $n\ge 11$ we construct a single simply connected open subset of $\mathbb R^n$ with exactly $\aleph_1$ classes. The count includes every smoothing of the underlying topological space. The possible counts on simply connected open subsets in each of these dimensions are exactly the positive integers, $\aleph_0$, $\aleph_1$ and $2^{\aleph_0}$, with the last two coinciding under CH.
 
-**What changed in v1.2.0?** The earlier [bound of 44](https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.1.0/smoothings-and-vaught) drops to **11**. A six-dimensional handlebody carries torsion in degree two. Taking its product with the five-sphere puts the torsion in degree seven. A second piece encodes the order in dimension four before thickening. Sections 4 and 5 prove that the required homeomorphisms on the two pieces can be made to agree along their common boundary. We do not know the least possible dimension.
+**What changed in v1.2.1?** The bound remains **11**. This revision expands the handle argument in Lemma 7 and states the relative realization theorem used in §5.1. It also proves that the valid atlas codes form a Polish space, specifies the sign test in Appendix C and fixes the distance program for large rational numbers. The [author’s audit](verification/FINDINGS.md#f27-the-rim-of-the-two-handle) records the objections and repairs.
+
+**Why eleven dimensions?** The [earlier bound of 44](https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.1.0/smoothings-and-vaught) was lowered in [v1.2.0](https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.0/smoothings-and-vaught). A six-dimensional handlebody carries torsion in degree two. Taking its product with the five-sphere puts the torsion in degree seven. A second piece encodes the order in dimension four before thickening. Sections 4 and 5 prove that the required homeomorphisms on the two pieces can be made to agree along their common boundary. We do not know the least possible dimension.
 
 **How explicit is the example?** It has one end and $H_7(M;\mathbb Z)\cong\bigoplus_{\mathbb N}\mathbb Z/7$. Proposition 13 in Appendix C gives a uniform algorithm. It constructs a finite rational piecewise linear description on each unit grid cube and computes the squared distance from a rational point to the complement exactly. One can therefore decide which open or closed rational balls lie in $M$, even at tangency. The [Python example](scripts/balls.py) implements the last step given the finite list of local zero faces.
 
@@ -22,13 +24,13 @@ Appendix B gives Borel reductions in both directions between cut equivalence and
 
 ## Reading and compiling the paper
 
-The [source](manuscript/smoothings-and-vaught.tex) is a single `amsart` file for a 36-page paper. From the `manuscript` directory run `pdflatex smoothings-and-vaught.tex` until the cross-references stabilize. The bibliography, running heads and page numbers are included. No separate bibliography program or postprocessing is needed.
+The [source](manuscript/smoothings-and-vaught.tex) is a single `amsart` file for a 38-page paper. From the `manuscript` directory run `pdflatex smoothings-and-vaught.tex` until the cross-references stabilize. The bibliography, running heads and page numbers are included. No separate bibliography program or postprocessing is needed.
 
 The introduction states both main theorems. Sections 1–6 give the construction and classification. Section 7 gives the spectrum. The appendices treat the branch orbits, Borel reductions and effective presentation, respectively. The [first version](https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.0.0/smoothings-and-vaught) remains available.
 
 ## Evidence
 
-**Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md). The transfer is an informal proof by ChatGPT. The [formal supplement](formal/README.md) incorporates and checks the authors’ Lean proof of the infinitary input V, including the particular sentence and model conditions used in Appendix C. The paper gives the ZFC implication from V for Theorem 1. The effective version uses the specified sentence. The new dimension bound has author verification only. The Lean check does not cover the manifold theorem or the algorithms.
+**Protocol_A tracked author verification** under [edition 2](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_A.md). The transfer is an informal proof by ChatGPT. The [formal supplement](formal/README.md) incorporates and checks the authors’ Lean proof of the infinitary input V, including the particular sentence and model conditions used in Appendix C. The paper gives the ZFC implication from V for Theorem 1. The effective version uses the specified sentence. The author reviewed the revised argument. [Additional model comments](verification/FINDINGS.md#f32-source-access-and-the-boundary) concern v1.2.0. The Lean check does not cover the manifold theorem or the algorithms.
 
 | Record | Contents |
 | --- | --- |
@@ -40,4 +42,4 @@ The introduction states both main theorems. Sections 1–6 give the construction
 | [Computations](verification/COMPUTATIONS.md) | Locked proof, controls, tools and reproduction |
 | [Release](verification/RELEASE.md) | Review scope, tag, labor and [hashes](SHA256SUMS) |
 
-From this directory run `python scripts/verify.py --negative-test` for integrity and damage detection. Run `python scripts/flags.py` for finite checks of the algebra and `python scripts/balls.py --self-test` for distance and tangency tests. The [computation instructions](verification/COMPUTATIONS.md) give the separate Lean replay and PDF rebuild commands. These checks have distinct scopes.
+From this directory run `python scripts/verify.py --negative-test` for integrity and damage detection. Run `python scripts/flags.py` for finite checks of the algebra and `python scripts/balls.py --self-test` for distance and tangency tests. Run `python scripts/test_balls.py` for the additional geometric and large-number checks. The [computation instructions](verification/COMPUTATIONS.md) give the separate Lean replay and PDF rebuild commands. These checks have distinct scopes.

@@ -3,7 +3,7 @@
 % The bibliography is included. No external files or shell escape are needed.
 \documentclass[11pt,reqno,oneside,letterpaper]{amsart}
 
-\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.96in,
             headheight=14pt,headsep=18pt,centering]{geometry}
 \usepackage{amssymb}
 \usepackage[T1]{fontenc}
@@ -200,7 +200,7 @@ form a thin class with exactly $\aleph_1$ isomorphism types.
 \end{afk}
 
 For \textup{(V)} we use the proof in \cite{Proof}. The
-\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.0/smoothings-and-vaught/formal}{formal supplement}
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.1/smoothings-and-vaught/formal}{formal supplement}
 identifies this statement with the theorem proved there.
 The deduction of Theorem~\ref{main} and the thinness assertion of
 Appendix~\ref{sec:borel} from \textup{(V)} takes place in ZFC.
@@ -385,7 +385,7 @@ and to the element occupying that position. Thus repeated entries of
 a tuple have distinct position vertices. The colors record sorts, relation names, and position numbers as
 appropriate. This incidence graph is bipartite.
 
-To remove the colors, attach countably many leaves to each vertex
+To remove the colors, attach countably infinitely many leaves to each vertex
 and a positive finite number of triangles meeting only at that
 vertex, with a distinct number for each color. In the resulting
 graph $\Gamma$ the old vertices are exactly those of infinite degree,
@@ -395,7 +395,7 @@ Conversely every automorphism of $A$ acts on the incidence graph
 and extends to $\Gamma$.
 
 \subsection{The piece carrying torsion}\label{cap}
-Write $P(d,q)=S^q\cup_d e^{q+1}$ for a Moore space. We need a
+Write $\mathcal P(d,q)=S^q\cup_d e^{q+1}$ for a Moore space. We need a
 five-dimensional compact domain $Q\subset\R^5$ with a particularly
 simple handle description. Start with $S^2\times D^3$, realized as a
 spherical shell in $\R^3$ times a two-disc. Attach a single
@@ -420,7 +420,7 @@ contractible. A neat tubular neighborhood gives the product handle
 The boundary class is the sum of the seven classes, as is seen by the
 band cobordism in the wall. The outer wall is untouched. In particular
 \[
-                    Q\simeq P(7,2).
+                    Q\simeq \mathcal P(7,2).
 \]
 We use rounded corners for smooth arguments. Rounding in a collar
 does not change the homeomorphism type of a pair with markings away
@@ -432,32 +432,32 @@ discs, one copy per $b\in J_0$, escaping to infinity. Denote the
 result by $Q_\infty$. Set
 \[
         P=Q_\infty\times[-1,0],\qquad
-        B=\bigvee_{b\in J_0}P(7,2)_b .
+        B_7=\bigvee_{b\in J_0}\mathcal P(7,2)_b .
 \]
-Thus $P\simeq B$. In each block a middle sphere in the shell gives
+Thus $P\simeq B_7$. In each block a middle sphere in the shell gives
 a generator on the upper face. Mark a thin $S^2\times D^3$ about
 this sphere there. Connect the markings along the tubes to form a
-closed five-dimensional submanifold $U\subset\partial P$ with
+closed five-dimensional submanifold $U_{\rm m}\subset\partial P$ with
 boundary. The connecting tubes may run in the interior of the upper
 face. In the ordinary shell coordinates take thinner shells in three
 coordinates, joined by tubes, times a small two-disc. In particular
-$\operatorname{int}U\cong D\times\R^2$ for a simply connected open
-three-manifold $D$ with the homotopy type of a wedge of two-spheres.
+$\operatorname{int}U_{\rm m}\cong \Omega\times\R^2$ for a simply connected open
+three-manifold $\Omega$ with the homotopy type of a wedge of two-spheres.
 The marked piece in $\partial P\times S^5$ is
 \[
-         T=U\times D^5,\qquad W=\operatorname{int}T\cong D\times\R^7 ,
+         T=U_{\rm m}\times D^5,\qquad W=\operatorname{int}T\cong \Omega\times\R^7 ,
 \]
-using a small coordinate disc in $S^5$. We can take $D$ to be the
+using a small coordinate disc in $S^5$. We can take $\Omega$ to be the
 interior of a chain of spherical shells in $\R^3$ joined by tubes. Define
 \[
           C=(\operatorname{int}P\times S^5)\ \cup\ W .
 \]
 It is a manifold with boundary $W$. Pushing in along the collar
-identifies its homotopy type with $B\times S^5$. A spine for $W$
+identifies its homotopy type with $B_7\times S^5$. A spine for $W$
 up to homotopy consists of the marked two-spheres connected along
 a ray. Denote this locally finite polyhedron by $K$. Collapsing the
 connecting tree gives the wedge $K_0=\bigvee_b S^2_b$. The inclusion
-in $C$ is modeled by the bottom spheres $x_b$ in $B$ at a point of
+in $C$ is modeled by the bottom spheres $x_b$ in $B_7$ at a point of
 $S^5$. These statements follow block by block, or by collapsing the
 joining tree in the CW models. The inclusion carries each integral
 basis vector of $H_2(W)$ to its reduction modulo seven.
@@ -479,7 +479,7 @@ radius embeds $C$ in $\R^{11}$ on the side $s\le0$. We can take $W$
 in the plane $s=0$ to be
 \[
                       W_0\times(-1,1)^2,\qquad
-             W_0=\operatorname{int}U\times(-1,1)^3\subset\R^8 ,
+             W_0=\operatorname{int}U_{\rm m}\times(-1,1)^3\subset\R^8 ,
 \]
 in product coordinates. For example use cubical spheres with the
 mark on the interior of one face. On each sphere rescale that box
@@ -577,7 +577,7 @@ since both contain $K$ by equivalences. Cutting at height one is
 gluing along a collared boundary. It follows that
 \[
  (Z,W)\simeq(Y,K_0),\qquad
- M_{11}\simeq X=(B\times S^5)\cup_{K_0}Y .
+ M_{11}\simeq X=(B_7\times S^5)\cup_{K_0}Y .
 \]
 Indeed the part below height one retracts to $W_0$ and its inclusion
 from $W_1$ is an equivalence. Equivalently, insert a cylinder at each
@@ -600,7 +600,7 @@ homology groups are
 Here $F$ is free on the $u_v,r_a$, $\mathcal A$ indexes the four-cells,
 and $z$ is the class of $S^5$. Indeed the three-cells have independent
 boundaries $7x_b$, the four-cells attach directly to the two-skeleton,
-and crossing the positive cells of $B$ with the five-cell gives the
+and crossing the positive cells of $B_7$ with the five-cell gives the
 same degree-seven differentials shifted by five. The torsion subgroup
 $V\subset H_2$ is intrinsic, and we identify $F$ intrinsically with
 the quotient $H_2/V$. We use the displayed splitting for calculations.
@@ -687,207 +687,330 @@ exit fixed on a neighborhood. All compact constructions below are
 extended by the identity beyond such an exit.
 
 \subsection*{Moving the two-handle}
-In $P$ a block has a zero-handle, a two-handle and a three-handle.
-Indeed the shell thickened by the interval is $S^2\times D^4$
-and the last handle is the given three-handle thickened by the
-interval. Absorb the zero-handles and joining tubes into the initial
-ball. Temporarily omit the two handles of indices two and three in
-block $i$, calling the remaining six-manifold $P_0$. Add back the
-two-handle, obtaining $P_1$ with
+In $P$ each block has a zero-handle, a two-handle and a
+three-handle. The shell thickened by the interval is $S^2\times D^4$.
+A small closed disc in the base, times $D^4$, is the two-handle.
+The complementary hemisphere times $D^4$ is the zero-handle.
+Put the feet of the joining tubes on this latter part. The
+three-handle of $Q_i$ thickened by the interval is the last handle.
+We work on a finite segment cut beyond both indices, with the
+cross-sectional ball of the last tube as exit.
+
+Omit the two- and three-handles of block $i$ and call the remaining
+six-manifold $P_0$. Adding the two-handle gives $P_1$ with
 \[
-                   N=\partial P_1\cong\partial P_0\mathbin{\#}
-                                         (S^2\times S^3).
+                  N=\partial P_1\cong\partial P_0\mathbin{\#}
+                                      (S^2\times S^3).
 \]
-Here and below these boundaries are taken on a finite piece with the
-exit capped by its cross-sectional ball. They are simply connected.
-For example the original handles have index at most three, so viewed
-from the boundary all relative handles have index at least three.
-This follows by interchanging the disc factors of each handle in
-reverse order. The inclusion of the boundary therefore preserves
-$\pi_1$. The only one-handles in the original presentation join
-separate components, so the original handles give trivial $\pi_1$.
+The boundaries here are simply connected. The one-handles join
+separate components, and the decomposition of each six-manifold
+relative to its boundary has indices at least three, by interchanging
+the two disc factors of the handles in reverse order.
 
-The attaching circle of the two-handle bounds a disc $d$ in the
-boundary of the local zero-handle. The upper sphere $x_i$ is made of
-a copy of the core on the boundary of the handle capped off by this
-disc, with a small collar adjustment at its rim. This is the usual
-two-hemisphere decomposition of $S^2\times D^4$. Use the upper
-parallel for the cap, disjoint from the later attaching sphere
-$\gamma$ of the three-handle. In $N$, $\gamma$ represents $7x_i$.
-This relation holds already in the local summand away from the exit
-and the other markings, since the projection to $S^2$ there has
-degree seven.
+Protect a closed neighborhood of the exit and of the \emph{whole}
+upper marking on each side of the moving block, including the
+connecting tubes up to transverse cuts short of that block. Take
+the cuts beyond the protected compactum on the initial side.
+The neighborhoods can be slightly enlarged copies of the marked
+parts, disjoint from the local operation. At a terminal cut the exit
+and an adjacent piece can be thickened together. These five-dimensional
+neighborhoods have handles of indices at most two. Removing them
+leaves a connected, simply connected open region, since restoring
+them from their frontiers uses indices at least three. This applies
+in both $\partial P_0$ and $N$. Denote the latter open region by $N'$.
+We leave the protected neighborhoods fixed.
 
-Tube the interior of $d$ to the \emph{lower} sphere of block $j$,
-along an arc missing $\gamma$ and the other upper markings. Denote
-this new disc, unchanged near the rim, by $d'$. The path can be
-chosen in the unmarked boundary. The markings off the moving
-block are thin neighborhoods of two-dimensional complexes in a
-five-manifold. Removing their interiors leaves a connected, simply
-connected exterior. One can also see this by putting back each
-marked two-handlebody from its boundary, using only relative handles
-of index at least three. The remaining avoidance of two-spheres and
-discs by arcs is by general position.
+Write $A_2=S^1\times D^4\subset\partial P_0$ for the attaching
+region. At an upper point $v\in\partial D^4$ the sphere $x_i$ in $N$
+consists of $D^2\times\{v\}$ in the handle and the complementary
+cap $d_v$. Its rim is $S^1\times\{v\}$. To span the \emph{central}
+attaching circle in $\partial P_0$ use instead
+\[
+                 d_0=(S^1\times[0,v])\cup d_v .
+\]
+Straighten the corner so that the radial segments at the edge of
+$A_2$ continue into the collar of the complementary hemisphere.
+In particular the radial sheet in $d_0$ continues smoothly into $d_v$.
 
-There is an ambient isotopy taking $d$ to $d'$ whose last map fixes
-a neighborhood of the attaching circle. For clarity, the circle
-is free to move during the isotopy. Give the discs matching normal
-frames near the rim. A frame extends over the tubed disc since the
-added sphere has trivial normal bundle, using product frames at the
-two feet of the tube. Equivalently the relative framing obstruction
-is the obstruction on the sphere obtained by adding the two caps,
-and the ambient boundary is stably parallelizable. Any two such
-parametrized framed discs are isotopic with free boundary in the
-allowed open region. Shrink along their parametrizations to small
-discs, straighten in charts, join their centers by a path and their
-oriented frames by a path, and expand. This argument works with
-slightly extended discs and tubular coordinates, so at the end
-one may prescribe the common germ at the rim. Extend the isotopy
-by extending its velocity field with a cutoff on a neighborhood of
-the compact track. This also explains why an arbitrarily small
-collar in $P_0$ suffices. Use a thin attaching tube for the two-handle
-and extend the final map by the identity across that handle.
-Changing the tube radius only changes a collar parametrization.
-In $N$ the resulting map $h$ carries the upper sphere to a sphere
-$S$ representing $x_i+x_j^-$, where $x_j^-$ denotes the lower class.
-The actual sphere $S$ misses $\gamma$ by construction.
+In $N$ let $A_3$ be the attaching tube of the three-handle, with
+central sphere $\gamma$. It lies on the inner wall, away from the
+upper middle sphere. In $H_2(N')$ one has $[\gamma]=7x_i$.
+Indeed the projection of the local $S^2\times S^3$ to $S^2$ has
+degree seven on $\gamma$, and deleting the small connecting balls
+does not change the second homology of this summand.
+
+Tube an interior patch of $d_v$ to the \emph{lower} sphere $x_j^-$
+of block $j$, orienting the sum positively. Use the common part of
+the two boundaries, off $A_2$ and the new handle, and keep the tube
+and its summing trace off $A_3$. To do this, leave the patch toward
+the outer wall in the complementary hemisphere. One can reach the
+connecting tube on the side of $j$ there without approaching the
+inner wall. Continue below the upper markings to the lower sphere.
+The connecting tubes have room away from the markings, which run
+only in their upper faces. General position makes the arc embedded
+and disjoint from the two surfaces except at its feet. Choose the
+patch and tube away from a collar of the rim. Call the resulting
+caps $d'_v,d'_0$, using the same radial annulus for $d'_0$.
+
+There is a compactly supported ambient isotopy of the allowed part
+of $\partial P_0$ taking $d_0$ to $d'_0$ with last map $H$ equal to
+the identity on a neighborhood of the central circle. The rim is
+free to move during this isotopy. Here are the details. Parametrize
+the two discs alike on a rim collar, extended a little across the
+circle. Choose a normal three-frame on the first disc. To extend
+the same frame over the second disc, glue the pulled-back tangent
+bundles of the ambient boundary along the common rim. The sum of
+the glued normal bundle and a trivial two-plane bundle is stably
+trivial. Indeed $P_0$ is a domain in six-space, so its boundary
+is stably parallelizable, and the tangent frames of the two
+parametrized discs agree along the rim. Hence the clutching loop
+of the normal bundle vanishes stably. Stabilization is injective
+on $\pi_1SO(3)$ by the sphere fibrations. Thus the discs have thin tubular
+parametrizations agreeing on the extended rim collar. Such parametrized
+thickenings are isotopic with the rim free. Contract in the parameter
+discs and transverse factors, straighten small copies in coordinate
+charts by rescaling to their derivatives, move the centers and
+oriented frames along paths, and expand. Extend the velocity field of
+this motion on a neighborhood of the compact track and cut it off
+there \cite[Ch.~8, \S1]{Hir}. At the last time the agreeing
+parametrizations give the asserted fixed neighborhood.
+
+To fix \emph{all} of $A_2$, use a radial diffeomorphism $\rho$ of
+$A_2$ and its short outer collar, linear near the center and the
+identity near the outside edge. Take $\rho(A_2)$ inside the fixed
+neighborhood of $H$. This is possible by an increasing smooth
+reparametrization of the radius. Both $d_0$ and $d'_0$ are preserved
+setwise by $\rho$, since their radial sheets agree throughout its
+support. Hence $\rho^{-1}H\rho$ fixes a neighborhood of $A_2$ and
+takes the part of $d_0$ outside $\operatorname{int} A_2$ to the
+corresponding part of $d'_0$. Run the conjugated boundary isotopy
+in a thin collar of $P_0$, with full time near the boundary and
+time zero at the inner end. The last map extends by the identity
+over the original two-handle. Its boundary map $h$ takes the upper
+sphere to the actual tubed sphere $S$, disjoint from $A_3$.
 
 \subsection*{Restoring the three-handle}
-We must take $h(\gamma)$ back to $\gamma$ while keeping $S$ fixed.
-Let $N'$ be the open five-manifold obtained by excluding the exit
-and small closed neighborhoods of the old upper markings, disjoint
-from the operation. Use the markings in the other blocks together with
-the connecting tree up to the moving block, stopping short of the
-local operation. Take all moves off these neighborhoods. As above
-$N'$ is simply connected. In $H_2(N')$ we have
+In $N'$ the sum has class $x_i+x_j^-$ by the local cobordism
+undoing the tube. Consequently in $H_2(N')$ we have
 \[
-               [h(\gamma)]-[\gamma]=7x_j^-=0 .
+           [h(\gamma)]-[\gamma]=7x_j^-=0 .
 \]
-It is important here that the bounding chain for $7x_j^-$ is
-available in the lower face. The complement $N'\setminus S$ is
-still simply connected by general position for discs. The map
+Indeed the lower face already supplies a bounding chain for
+$7x_j^-$ off the protected neighborhoods. Both attaching spheres
+miss $S$ since $h(x_i)=S$ and the new tube misses $A_3$.
+The open five-manifold $N'\setminus S$ is simply connected
+by general position for discs. Also
 \[
-                    H_2(N'\setminus S)\longrightarrow H_2(N')
+                 H_2(N'\setminus S)\longrightarrow H_2(N')
 \]
-is an isomorphism. In the relative sequence the group in degree two
-is zero and the one in degree three is $\Z$, measured by intersection
-with $S$, by excision in its oriented normal three-disc bundle.
-A belt three-sphere in the new summand hits $S$ just once. It can
-be taken in the handle, away from all exclusions. Here we use the
-belt sphere \emph{before} reattaching the three-handle.
+is an isomorphism. Excision in the oriented normal three-disc bundle
+of $S$ gives relative groups zero in degree two and $\Z$ in degree
+three. A belt three-sphere of the two-handle meets $S$ once, on
+the unchanged parallel core, and misses the exclusions. Thus the
+map onto the relative group in degree three is surjective.
+Here the belt sphere is used \emph{before} reattaching the three-handle.
 
-Consequently $h(\gamma)$ and $\gamma$ are homotopic in the complement,
-by the degree-two Hurewicz isomorphism. By
-Kosanovi\'c--Schneiderman--Teichner \cite[Corollary~1.2]{KST}
-they are isotopic there. This is the step using ambient dimension
-\emph{five} for the attaching spheres. Extend the isotopy in a
-compact neighborhood of its track. The oriented normal frames
-can be matched since $\pi_2SO(3)=0$. A tubular adjustment followed
-by extension over the three-handle now gives an orientation-preserving
-diffeomorphism $h_P$ of the product handlebody, with its exit fixed.
-The construction in the older blocks is supported in an arbitrarily
-thin boundary collar away from their upper markings. In the final
-boundary the lower and upper classes of block $j$ agree by
-Section~\ref{cap}. The equality $[S]=x_i+x_j^-$ survives the
-surgery for a separate reason. The tube giving the connected sum
-lies off $\gamma$, and so does the small trace of undoing that
-tube. Thus its homology relation holds in the complement of a thin
-attaching neighborhood and hence in the new boundary. This proves
-that the image of the upper $x_i$ is homologous there to the sum of
-the two upper classes.
+Hurewicz now gives a homotopy of the parametrized spheres $h(\gamma)$
+and $\gamma$ in this complement. By Kosanovi\'c--Schneiderman--Teichner
+\cite[Corollary~1.2]{KST} they are isotopic there. The theorem applies
+to smooth two-spheres in a simply connected five-manifold, with no
+compactness requirement on the manifold. Extend the isotopy near its
+compact track. The oriented normal frames can be matched since
+$\pi_2SO(3)=0$. Both whole tubes, $h(A_3)$ and $A_3$, lie off $S$.
+Use the same slight enlargement in their source, still with this
+property, so as to obtain agreement on a neighborhood. Shrink
+them in their transverse discs, compare the thin tubes by their
+normal derivatives as detailed below, and reverse the
+shrinkage of the second tube. Ambient extension therefore matches
+the original attaching parametrizations while fixing $S$.
+All boundary motions here run at full time in a smaller product
+collar and die off with depth. Thus the final map is the identity
+near $A_3$ also on the inside, and extends over the three-handle
+by the identity. This gives an orientation-preserving
+diffeomorphism $h_P$ with the exit and the protected upper parts fixed.
+
+The equality $[S]=x_i+x_j^-$ holds in the final boundary as well.
+The small trace undoing the tube was chosen off $A_3$, so it
+still supplies the relation after surgery. Only now do we use the
+equality of lower and upper classes in the whole boundary from
+Section~\ref{cap}. Hence the image of the upper $x_i$ represents
+the sum of the two upper classes. In the old blocks all motions
+can be confined to arbitrarily thin boundary collars.
 
 \subsection*{Restoring the marking}
-The product $h_P\times 1$ preserves the class $z$. It remains to
-restore $T$ as a submanifold of $R=\partial P\times S^5$. We give
-the relative argument because control just on homology would not
-suffice for an infinite sequence of operations.
+The product $h_P\times 1$ preserves $z$ in homology. It remains to
+restore $T$ inside $R_\partial=\partial P\times S^5$. We will compare
+two parametrized embeddings of $T$ in $R_\partial$.
 
-The thickened chain $T$ has one ordinary two-handle per marked
-sphere. There is an orientation-preserving self-diffeomorphism $k$
-of $T$ adding the upper $x_j$ to $x_i$ in integral homology and
-fixing the other generators. Perform the same framed cap move now
-in the nine-dimensional boundary before the $i$th two-handle is
-put on. A boundary parallel of the $j$th sphere with trivial normal
-bundle is available in its $S^2\times D^8$ block. There is no
-three-handle to restore in $T$. This move uses only an arbitrarily
-thin outer collar of the older part. In particular we can keep
-a neighborhood of the compact set $A_0\cap W$ fixed.
+The thickened chain $T$ has one two-handle per marked sphere.
+There is an orientation-preserving self-diffeomorphism $k$ of $T$
+adding the upper $x_j$ to $x_i$ in integral homology and fixing
+the other generators. Apply the preceding cap move in the
+nine-dimensional boundary before the $i$th two-handle is put on.
+Use a boundary parallel of the $j$th sphere in its $S^2\times D^8$
+block. The radial annulus now lies in $S^1\times D^8$, the normal
+frame on the cap has rank seven, and there is no three-handle to
+restore. Both parallels represent the corresponding integral
+generators in $T$, and the map fixes representatives of all
+generators other than $x_i$ in the interior of the other blocks.
+The move can be supported on a finite segment, and in an
+arbitrarily thin outer collar on the older part.
 
-Compare the embeddings $(h_P\times 1)|_T$ and $k$ followed by
-inclusion. Both are the identity near a smaller closed thickening
-$T_-$ of the portions of the marked chain on the two sides of
-block $i$. Leave a collar on these portions, thin enough that
-$A_0\cap W$ lies in the interior of $T_-$, and use the full
-thickening far out where both maps are the identity. Relative to
-$T_-$ there is, besides collars, a joining one-handle and a single
-two-handle. Indeed the ball of the intervening block with its two
-stalks is a tube, and the remaining handle makes its sphere.
-If $i$ is the first block, the initial ball and its single stalk
-just lengthen a collar on the right part. In this case omit the
-one-handle comparison below. This description allows the whole
-intervening marking to move.
+Let $f=(h_P\times 1)|_T$ and let $g$ be $k$ followed by inclusion.
+The two maps into $R_\partial$ agree on $H_2(T)$ by the calculation
+in the final boundary. Write $K_* = A_0\cap W$, a compact subset
+of $\operatorname{int}T$. We compare $f$ and $g$ by ambient
+isotopies fixed near $K_*$ and outside compact sets. There will be
+one possible reparametrization of $g$ preserving its homology map.
 
-The exterior of $T_-$ in $R$ is simply connected and its $H_2$
-maps isomorphically to $H_2(R)$. The space $R$ is simply connected
+\subsubsection*{Reduction to finitely many handles}
+Take as right part an entire closed tail beginning at a transverse
+cut far beyond the supports, where both embeddings are the identity.
+For $m>0$ take as left part the first $m$ blocks, cut in the
+connecting tube beyond $A_0$ and before the move. The two maps
+are the identity on a slightly smaller copy of this compact left
+part whose interior contains $K_*$. Indeed $f$ fixes the old marking
+there, and we can take the collar supporting $k$ as thin as needed.
+They can be made to agree on the whole left part. Shorten its
+boundary collar to embed this part into the smaller copy, fixing a
+neighborhood of $K_*$. Precompose the first restriction by this
+isotopy of embeddings and reverse the same shortening for the second.
+The tracks avoid the right part. Extend to the ambient manifold,
+carrying along the as yet unmatched portion of the first embedding.
+
+Between the cuts only finitely many two-handles remain. Before these
+are attached, the string of balls and joining tubes between the cuts
+is one joining handle $[0,1]\times D^9$, with the two cuts as its
+feet. Indeed the feet on each ball are the two standard disjoint end
+discs, away from the attaching regions of its two-handle. A ball with
+these feet is itself a product tube after rounding corners.
+For $m=0$ there is no left part and $K_*$ is empty. The finite string
+then has just one attaching foot. Shorten it towards this foot
+into the common collar of the right part, then expand by the
+other parametrization. Use an increasing reparametrization of
+the interval that is the identity on a smaller collar of the
+foot. Omit the joining handle comparison in this case.
+
+For any common part $J$ already matched at one of these steps, its
+exterior in $R_\partial$ is simply connected and maps isomorphically
+on $H_2$ to $R_\partial$. First, $R_\partial$ is simply connected
 by the finite boundary calculation, since deleting an exit ball
-preserves $\pi_1$. Putting back the thickened parts from their
-frontiers adds relative handles of index at least eight. For the
-infinite part one may truncate beyond the compact tests, keeping
-the cut face as an outgoing boundary. The ordinary decomposition
-from that face consists of tubes, balls and two-handles, so the
-same reverse index estimate holds.
+preserves $\pi_1$. Restoring the common parts from their frontiers
+uses handles of indices at least eight. For the tail, cut beyond a
+given compact test and all moving supports. The truncated part,
+built starting at the far cut disc, uses only balls, joining tubes
+and two-handles. In the reverse decomposition that disc is outgoing.
+Thus the index estimate holds relative to the frontier in the
+truncated ambient manifold. Cycles, bounding chains, paths and discs
+are compact tests. This proves the two assertions also after the
+parts have been joined and after any of the remaining two-handles
+have been matched. Use the exterior including its frontier, pushing
+interiors of the test maps off the frontier by collars.
 
-In this exterior the two one-handle cores are isotopic relative
-to their ends. Indeed they are homotopic and a general position
-one-parameter family consists of embeddings. Their normal frames
-can be matched, if necessary by first modifying $k$ by a twist
-on the joining tube. Rotate the transverse nine-disc along the
-interval by the required loop in $SO(9)$, constant near the ends.
-This is a diffeomorphism of the tube extended by the identity,
-chosen in a segment free of attachments. It does not change the
-homology map since each generator can be represented off this segment. After matching the one-handle, the exterior still
-has the two properties just used, by the same reverse handle argument.
-The extended core discs of the two-handles agree near their rims.
-Gluing them with opposite orientations gives zero in $H_2(R)$.
-Indeed the joined part is simply connected and the rim can be
-capped there. Using the original cap gives the two images of
-$x_i$, both equal to $x_i+x_j$ in that group. Changing the cap
-adds the same class to both images. Here
-$H_2(R)$ is allowed to have other classes besides the upper ones.
-By injectivity and Hurewicz the discs are homotopic relative to
-their boundary in the exterior. General position gives an isotopy
-relative to a collar, and $\pi_2SO(8)=0$ matches their normal frames.
+\subsubsection*{Matching cores and frames}
+Compare the two restrictions on one more handle at a time. We may
+assume agreement on a narrow attaching collar as explained below.
+For the joining handle the two core arcs are homotopic in the
+exterior relative to their ends. A general position homotopy is an
+isotopy. Its possible transverse framing discrepancy is a loop in
+$SO(9)$. Precompose $g$, if necessary, with a twist representing the
+inverse loop. Rotate the transverse nine-disc along an interval of
+the tube free of subsequent attachments, constantly by the identity
+near its ends. Such a segment is available in an original
+connecting tube. This extends by the identity on the rest of $T$.
+Each generating sphere has a representative missing this interval,
+so the integral action is unchanged.
 
-For these comparisons one shrinks a collar and the transverse
-discs of the handles before comparing cores. In a collar the
-extended core includes the product of the attaching sphere with
-the collar interval. Before comparing a new handle, the common
-attaching collar can be taken as thin as desired. Shrink the collar to a thin one, carrying
-these products along and retaining thin tubes around the remaining
-cores. This is an isotopy of embeddings by interval rescaling
-and positive transverse rescaling, stationary on a smaller fixed
-collar and outside a compact part. After matching cores and frames
-the thin tubes agree up to isotopy: in tubular charts rescale
-towards the zero section to pass to the normal derivative. Reverse
-the shrinkage for the second embedding. All isotopies here extend
-to the ambient manifold by the compact velocity-field argument
-\cite[Ch.~8, \S1]{Hir}. The splitting off of normal coordinates
-uses oriented frames. For all ranks $d\ge3$ used here one has
-$\pi_2 SO(d)=0$. Start from the double cover $S^3\to SO(3)$ by
-unit quaternions and use $SO(d)\to SO(d+1)\to S^d$.
-For the general position steps the possible double points of moving
-$p$-discs have parameter dimension $2p+1<10$ for $p\le2$, and
+Once joined, the common part is simply connected, and it remains
+so upon adding two-handles. For each new two-handle glue the two
+images of its core disc with opposite orientations along their
+common rim. The resulting sphere is zero in $H_2(R_\partial)$.
+Indeed cap the rim by a disc in the preceding source part. The
+two capped classes have equal images since the original maps
+agree on $H_2(T)$ and the isotopies and twist preserve these maps
+on homology. The two caps have identical images since that part
+has already been matched. No description of the other classes of
+$H_2(R_\partial)$ is needed. By injectivity from the exterior and
+Hurewicz there, the glued sphere is nullhomotopic in the exterior.
+Equivalently fill the boundary of $D^2\times[0,1]$ to obtain a
+homotopy relative to the rim, keeping a smaller common collar fixed.
+General position gives an isotopy. The relative normal frames
+can be matched since $\pi_2 SO(8)=0$.
+
+In these general position arguments, moving $p$-discs have possible
+double points of parameter dimension $2p+1<10$ for $p\le2$, and
 the derivative rank defect has codimension $10-p+1>p+1$.
-Thus these moves match the two images of $T$ by an ambient isotopy
-fixed near $A_0\cap W$ and off a compact part.
+The fixed end and attaching collars are retained, as in
+Section~\ref{sec:match}. To compare transverse frames, trivialize
+the normal bundle along the core isotopy by transport in time.
+The endpoint frames then differ by a map of the disc into the
+positive linear group equal to the identity near the rim.
+Polar decomposition reduces to the indicated rotation group.
+For every rank $d\ge3$ used here, $\pi_2SO(d)=0$ by the covering
+$S^3\to SO(3)$ and the fibrations $SO(d)\to SO(d+1)\to S^d$.
 
-Extend the last isotopy into a thin collar, cutting off the time
-parameter with collar depth. Together with $h_P\times 1$ this
-gives the required map of $(C,W)$. On old blocks every motion
-can be confined to boundary collars off a neighborhood of
-$A_0\cap W$. By compactness these collars may be chosen disjoint
-from $A_0$. We have proved the elementary operation with the
-asserted control.
+\subsubsection*{From the cores to the actual embeddings}
+We give the relative details of this step. If the embeddings agree
+on $J$, they have equal first derivatives there, since $J$ has
+codimension zero. Near a compact attaching foot the transition
+from the first parametrization to the second is the identity to
+first order on the common part. Cut this change off in a strip of
+width $\epsilon$ about the foot. In local coordinates its displacement
+is $o(\epsilon)$, its derivative differs from the identity by $o(1)$,
+and the cutoff derivative is $O(1/\epsilon)$. Thus interpolation
+gives an ambient isotopy for small $\epsilon$, fixed on the common
+part and making the embeddings agree on a smaller collar. One can
+do this in finitely many smaller charts, using local extensions
+across boundary faces. Each change is the identity wherever the
+maps already agree. Use rounded product collars at the cuts.
+
+Realize the core isotopy by ambient extension fixed near the
+attaching foot. Write $F,G$ for the resulting first and second
+handle embeddings, which now agree on the core and on a rim
+collar. In $D^p\times D^{10-p}$ put $c_r(x,w)=(x,r(x)w)$.
+Take $0<r\le1$ equal to one next to the rim and a small constant
+elsewhere, with the transition entirely in the collar of agreement.
+Isotope $F$ to $Fc_r$ by interpolating the scale. Use the
+\emph{full} chart of $G$ and write $G^{-1}F=(a,b)$ near the core.
+On the shortened domain, with $v=r(x)w$, use the path
+\[
+       (x,w)\longmapsto G\big(a(x,tv),\,t^{-1}b(x,tv)\big),
+                    \qquad 0<t\le1 .
+\]
+At $t=1$ this is $Fc_r$. Since $(a(x,0),b(x,0))=(x,0)$ the path
+extends smoothly to $G(x,D_v b(x,0)v)$ at zero by integration
+in the fiber. For $t>0$ it is an embedding by composition, and
+at zero by invertibility of the normal derivative. Deform that
+derivative to the identity by the frame homotopy relative to
+the rim, obtaining $Gc_r$, then expand to $G$. The frame homotopy
+can be smoothed relative to its fixed collars by approximation
+in the open set of invertible matrices. The comparison between
+$Fc_r$ and $Gc_r$ is stationary in the collar of agreement, and
+the changes of scale fix the smaller collar where $r=1$. Away
+from the collar of agreement, compactness of the core portion and
+parameter intervals allows the constant radius to be chosen so that
+all the formulas stay in the chart and off $J$.
+The same argument compares the two
+attaching tubes over the two-sphere above, with no rim condition.
+
+At each step extend the isotopy of the restriction by a compactly
+supported velocity field, stationary on the previously matched
+part. The moving portion stays away from $K_*$, and a smaller
+attaching collar is stationary. The ambient extension automatically
+carries all subsequent handles along. This proves that the images
+of the entire $T$ can be matched with the required control.
+
+Extend the ambient isotopies into a thin collar of $R_\partial$,
+cutting off time with depth. Their composite after $h_P\times1$
+is a diffeomorphism of $P\times S^5$ preserving $T$, so restricts
+to a diffeomorphism of $(C,W)$. The inclusion of $C$ into this
+product is a homotopy equivalence by pushing in the boundary.
+Thus the action on $H_2(C)$ is the required addition and $z$ is
+fixed. In the older blocks the boundary supports of both stages
+avoid a neighborhood of $A_0\cap W$. Since $A_0$ is compact and
+meets the product boundary only in $W$, all these collars can be
+taken disjoint from $A_0$ there. This proves the elementary
+operation with the asserted control.
 
 \subsection*{Passing to an arbitrary automorphism}
 A partial prescription on $V[r]$ by an injection into $V$ fixing
@@ -968,17 +1091,46 @@ homotopy equivalence. The dimensions are $2$ in $10$ and at most $4$
 in $11$, and at infinity and in the whole manifold the fundamental
 groups are trivial.
 
-We may therefore apply the relative tangential equivalence principle
-of Lickorish and Siebenmann \cite[pp.~225--226, 228]{LS}. In the
-PL category it says here that every homotopy equivalence of the pair
-$(Z,W)$ is homotopic as a map of pairs to a homeomorphism of pairs.
-Indeed the pair is the open part of an eleven-dimensional thickening,
-its spine pair has dimension at most
-$\max(4,2+\tfrac12)<11/2$, and its tangent PL microbundle is
-trivial in the half-space coordinates. The theorem allows nonproper
-maps and homotopies. If necessary reflect one of the last two
-coordinates of $Z$. This reverses the orientation on $W$ and is
-homotopic to the identity as a map of pairs.
+We spell out the relative tangential equivalence principle used
+here \cite[last paragraph of \S5, pp.~225--226, and p.~228]{LS}.
+Take two PL $n$-manifolds with boundary, $n\ge6$, each the open
+part of an $n$-thickening of a polyhedral pair $(X_a,Y_a)$ with
+\[
+                  \max\{\dim X_a,\dim Y_a+\tfrac12\}<n/2 .
+\]
+Here a thickening $(H,F)$ has $F$ a codimension-zero submanifold
+of $\partial H$. The embedded $X_a$ meets $\partial H$ precisely
+in $Y_a\subset\operatorname{int}F$, and $(H,F)$ is PL isomorphic
+relative to $X_a$ to a regular neighborhood of $X_a$ with its
+boundary trace. The open part retains the distinguished face,
+so the manifold pair is
+\[
+       (\operatorname{int}H\cup\operatorname{int}F,
+                         \operatorname{int}F).
+\]
+A homotopy equivalence of these manifold pairs covered by an
+isomorphism of stable tangent PL microbundles over the map is
+homotopic to a PL homeomorphism of pairs. Properness of the map
+and homotopies is not required.
+
+For both copies of $(Z,W)$ the preceding recognition gives just
+such an open part. Take $X_a$ to be $Y'$ with the cylinder
+$K\times[0,1]$ added, and $Y_a$ its copy of $K$ at height zero.
+The bound is $\max\{4,2+\tfrac12\}<11/2$. The PL tangent
+microbundle is trivial by restriction from Euclidean space in
+the half-space coordinates, extending across the boundary.
+One may use a PL representative of the equivalence. Subdivide a
+locally finite triangulation finely enough that the image of each
+simplex lies in a convex relative ball contained in $Z$, and
+interpolate the vertex images linearly. The straight homotopy
+stays in $Z$ and respects $W$ since the boundary lies in a plane.
+Thus every homotopy self-equivalence of $(Z,W)$ qualifies.
+We need no prescribed boundary homeomorphism. Even the action
+on $H_2(Z)$ determines that on $H_2(W)$, since the inclusion
+is modeled by $K_0\subset Y$ and the added four-cells give no
+relations in degree two. If necessary reflect one of the last
+two coordinates of $Z$. This reverses the orientation on $W$
+and is homotopic to the identity as a map of pairs.
 
 \subsection{The boundary ambiguity}
 \begin{lem}\label{ambiguity}
@@ -988,7 +1140,7 @@ homeomorphism of $W\times[0,1]$ with the prescribed end maps.
 \end{lem}
 
 \begin{proof}
-Work in the model $W=D\times\R^7$ of Section~\ref{cap}. A map as
+Work in the model $W=\Omega\times\R^7$ of Section~\ref{cap}. A map as
 in the lemma is homotopic to the identity by Hurewicz and the wedge
 description. We can replace it by an isotopic diffeomorphism $g$.
 Indeed the pulled back smooth structure is concordant to the original
@@ -1001,7 +1153,7 @@ We first join the properly embedded cores $x\mapsto(x,0)$ and
 $x\mapsto g(x,0)$ by a proper homotopy. For either map write
 $(u(x),v(x))$ for its coordinates. Translate $v$ a bounded amount to
 miss zero. Its normalized image then misses some point of $S^6$,
-since $\dim D=3$. These assertions follow by covering by countably
+since $\dim \Omega=3$. These assertions follow by covering by countably
 many compact coordinate pieces, on which smooth maps are locally
 Lipschitz. Deform the direction to a fixed direction in the
 punctured sphere, preserving the norm. One may use the same omitted
@@ -1010,14 +1162,14 @@ exhaustion function of $x$ to the length, then reduce the length to
 that exhaustion alone. These are proper homotopies. Initially a
 bound on the image bounds the old length and confines $u$ to a
 compact set. During the final reduction the length dominates the
-exhaustion. The two $D$ components can now be joined by an ordinary
+exhaustion. The two $\Omega$ components can now be joined by an ordinary
 homotopy with this fixed length.
 
 Give the track its time coordinate in $W\times[0,1]$, keeping product
 collars at both ends. Smooth approximation and general position
 relative to smaller collars give a proper neat embedding
 \[
-                  j:D\times[0,1]\longrightarrow W\times[0,1]
+                  j:\Omega\times[0,1]\longrightarrow W\times[0,1]
 \]
 with the same ends. Indeed $2\cdot4<11$. Use small errors in a
 proper metric for properness and errors less than half the distance
@@ -1042,11 +1194,15 @@ structures over their cores, using the identity and $g$.
 Siebenmann's vector bundle recognition theorem
 \cite[Theorem~2.2]{Sie} applies to the whole track. The codimension
 is seven, the end condition was checked above and the embedding
-meets the boundary transversely just at its ends. The resulting
-bundle is trivial because its normal bundle is trivial at one end
-and the base retracts to that end. Thus we obtain a diffeomorphism
-of the product cylinder taking the standard core to $j$ with its
-given parametrization.
+meets the boundary transversely just at its ends. In particular the
+given track is the zero section. In the proof
+\cite[pp.~213--214]{Sie} one takes a tubular neighborhood of the
+given core and absorbs the exterior collar, leaving the core fixed.
+On the initial end the bundle identifies with the normal bundle
+of the standard inclusion. A frame there extends over the cylinder
+by transport along its intervals, using any smooth connection.
+Thus we obtain a diffeomorphism of the product cylinder taking the
+standard core to $j$ with its given parametrization.
 
 There is no need for the theorem to prescribe bundle coordinates at
 the two ends. Choose the trivialization to give positive orientation.
@@ -1060,12 +1216,16 @@ Conjugating $f$ by fiber dilations,
 extends at $t=0$ to the normal derivative, as does the corresponding
 family for the inverse. This follows by integrating the vertical
 derivative along the fiber segment. The normal automorphism is
-isotopic to the identity since $[D,SO(7)]=0$ by $\pi_2SO(7)=0$
+isotopic to the identity since $[\Omega,SO(7)]=0$ by $\pi_2SO(7)=0$
 and the wedge description. Appending these isotopies at the two
 ends gives a concordance with the specified end maps.
 \end{proof}
 
 \subsection{Realizing the action}
+The lift on the torsion side specifies an integral matrix on
+the common boundary. We next extend that matrix over the order
+side and use Lemma~\ref{ambiguity} to match the two boundary maps.
+
 \begin{prop}\label{image}
 The images of the self-homeomorphisms and of the homotopy
 self-equivalences of $M_{11}$ on $H_7$ are both
@@ -1181,40 +1341,40 @@ six vanish except for $\pi_3=\Z/2$, and
 In particular based and free homotopy give the same classifications
 on our connected CW models.
 
-In $X=(B\times S^5)\cup_{K_0}Y$ take the subcomplex
-$X_0=Y\cup B\cup S^5$, using the axes of the product. Every map
-from $X_0$ to $F_s$ is nullhomotopic. Indeed on $B$ this follows
+In $X=(B_7\times S^5)\cup_{K_0}Y$ take the subcomplex
+$X_0=Y\cup B_7\cup S^5$, using the axes of the product. Every map
+from $X_0$ to $F_s$ is nullhomotopic. Indeed on $B_7$ this follows
 from the degree-seven cofibration, since $\pi_2(F_s)=0$ and
 multiplication by seven is onto on $\pi_3(F_s)$. Nullhomotope also
 on the other two-spheres and on $S^5$. What remains factors through
 a wedge of four-spheres. By homotopy extension, therefore, every
 class on $X$ is represented via
 \[
-      X\longrightarrow X/X_0=B\wedge S^5
-                        \simeq\bigvee_{b\in J_0} P(7,7)_b .
+      X\longrightarrow X/X_0=B_7\wedge S^5
+                        \simeq\bigvee_{b\in J_0} \mathcal P(7,7)_b .
 \]
 The quotient induces an isomorphism on $H^8$ by the cellular
 calculation. On a wedge, based maps and based homotopies are
 specified summand by summand. For homotopies use the quotient
 property after product with a compact interval.
 
-For $P'=P(7,7)$ the cofibration gives
+For $\mathcal P'=\mathcal P(7,7)$ the cofibration gives
 \[
  \pi_8 F_s\xrightarrow{\,7\,}\pi_8 F_s\longrightarrow
- [P',F_s]_* \longrightarrow
+ [\mathcal P',F_s]_* \longrightarrow
  \pi_7 F_s\xrightarrow{\,7\,}\pi_7 F_s .
 \]
 These are groups by suspension. Thus restriction to the bottom
-sphere identifies $[P',F_s]_*$ with the kernel of the last arrow,
+sphere identifies $[\mathcal P',F_s]_*$ with the kernel of the last arrow,
 a group of order seven. To see what the tangent class detects,
 apply Milnor \cite[Lemma~9.1 and proof of Corollary~9.3]{Mil} with
 his $n=2$ and $q=7$. The stable generator on $S^8$ pulls back
-under $P'\to S^8$ to a stable vector class with trivial stable
+under $\mathcal P'\to S^8$ to a stable vector class with trivial stable
 topological image and with $p_2$ equal to $\pm6$ times a generator
 modulo seven. Its multiples lift to $F_s$. Their $p_2$ values give
 all seven possibilities, since the lower positive even cohomology
-of $P'$ vanishes and the Chern sum formula applies. Thus $p_2$
-distinguishes all the lifts on $P'$.
+of $\mathcal P'$ vanishes and the Chern sum formula applies. Thus $p_2$
+distinguishes all the lifts on $\mathcal P'$.
 
 It follows that the composite from maps of the quotient to maps of
 $X$ and then to $H^8(X;\Z)$ is bijective. The first arrow is onto
@@ -1317,17 +1477,16 @@ $a:\overline U\to\R^d$ such that $a(U)$ is open. The chart is
 $a|_U$. Shrinking charts shows that every smoothing is generated by
 a sequence of charts of this form.
 
-These conditions are Borel in the disjoint union of the spaces
-$C(\overline U,\R^d)$ with their uniform topologies. For injectivity,
-fix a compatible metric on $Y$ and require a positive minimum image
+Use the disjoint union of the spaces $C(\overline U,\R^d)$ with
+their uniform topologies. Injectivity is a $G_\delta$ condition.
+For a compatible metric on $Y$, require a positive minimum image
 distance on each nonempty compact set of pairs at distance at least
-$1/r$, $r\ge1$. For openness, require that for each exhaustion
-piece $K$ there are finitely many rational open balls covering $a(K)$
-whose closures lie in $a(K')$ for some later piece $K'$. This is
-equivalent to openness by compactness and continuity of the inverse
-on the image. Both conditions on compact images are Borel in the
-uniform topology. That a sequence of domains covers $Y$ is Borel
-as well, by taking finite subcovers of a compact exhaustion of $Y$.
+$1/r$, $r\ge1$. Each test is open. Openness of $a(U)$ then follows
+by invariance of domain in local coordinates
+\cite[Theorem~2B.3]{Hat}. Covering $Y$ is also a $G_\delta$
+condition on the sequence. For each member of a compact exhaustion
+a finite subcover suffices, an open test on the discrete domain
+indices.
 
 \subsubsection*{Smooth transitions}
 Given charts $a$ on $U$ and $b$ on $W$ and a homeomorphism $h$ of $Y$,
@@ -1351,13 +1510,21 @@ subspace of $C(Y,Y)^2$ by the two inverse equations.
 
 \subsubsection*{The quotient}
 Include witnesses $F$ for all ordered internal chart pairs with
-$h=\mathrm{id}$ as part of the atlas code. The valid codes now form
-a standard Borel space. Equivalence ignores those witnesses. It asks
-for one $h$ and witnesses to all cross-chart tests in both directions,
-using $h$ and $h^{-1}$. This is analytic and has precisely the desired
-quotient. To work on the full Polish product of coding spaces,
-put the invalid codes in one extra class. This preserves analyticity
-and any Cantor antichain still gives continuum many valid classes.
+$h=\mathrm{id}$ as part of the atlas code. For each such test,
+fixing the two domain indices is a clopen restriction. On it the
+equation is closed, since it is required on the fixed set $K\cap L$.
+Thus the space of valid codes is $G_\delta$ in the Polish product
+and is itself Polish. Indeed for each open condition with nonempty
+complement adjoin the reciprocal of the distance to the complement.
+The resulting graph is closed and projects homeomorphically onto
+the valid codes.
+
+Equivalence ignores the internal witnesses. It asks for one $h$ and
+witnesses to all cross-chart tests in both directions, using $h$
+and $h^{-1}$. This is analytic and has precisely the desired
+quotient. On the full product one can put the invalid codes in one
+extra class. This preserves analyticity and any Cantor antichain
+still gives continuum many valid classes.
 \end{proof}
 
 \begin{spectrum}
@@ -2045,9 +2212,9 @@ joining tubes. The regions are locally finite in $M$. Each contains
 a copy, pushed into the interior, of a slightly smaller product
 block with $S^5$, detecting the corresponding generator of $H_7$.
 
-There is a map $M\to P(7,7)$ constant near $M\setminus O_b$ taking
+There is a map $M\to \mathcal P(7,7)$ constant near $M\setminus O_b$ taking
 $e_b$ to a generator and the other generators to zero. On the
-$P$ coordinate take the equivalence of that block with $P(7,2)$,
+$P$ coordinate take the equivalence of that block with $\mathcal P(7,2)$,
 constant on small neighborhoods of the two exit discs and extended
 constantly on the rest. This adjustment is by homotopy extension
 on two disjoint balls, with smaller collars. On $S^5$ take a map
@@ -2167,6 +2334,12 @@ Borel decoding into $[T]$. The other cuts contribute only countably
 many classes. A Cantor antichain would therefore yield a Cantor
 antichain in $[T]$ by restricting the decoding to a Cantor subset
 of continuity. We have just seen that no such antichain exists.
+This also excludes a nonempty relatively perfect antichain among
+valid codes. Such a set is closed in the Polish space of valid
+codes and has no isolated points. Repeatedly choosing two smaller
+open sets with disjoint closures inside each preceding one, with
+diameters tending to zero in a complete metric on the set, gives
+a Cantor subset.
 \end{proof}
 
 \section{An effective presentation of the manifold}\label{sec:effective}
@@ -2248,7 +2421,7 @@ many additional orbits.
 We describe the finite records for the stage-$\omega$ model
 conditions of \cite{Proof}. The relevant definitions, with exact
 source intervals, are tabulated in the
-\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.0/smoothings-and-vaught/formal}{formal supplement}. The ordered set of labels is
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.1/smoothings-and-vaught/formal}{formal supplement}. The ordered set of labels is
 \[
                  E=\{\bot\}+\mathrm{Ord}+\{\top\},
 \]
@@ -2594,7 +2767,8 @@ successful code exists.
 
 Let $H$ be the closed union of shell and handle. We describe how to
 replace it by a rational polyhedron, unchanged for
-$\|x\|_\infty\ge3/2$. All frontiers for this step are relative to $E$.
+$\|x\|_\infty\ge3/2$. In this search all frontiers and interiors
+are taken relative to the box $E$, including along its faces.
 Write $A=\operatorname{Fr}_E H$. Search for a rational polynomial
 vector field $v$ and a positive rational $\epsilon$ such that
 \[
@@ -2602,19 +2776,26 @@ vector field $v$ and a positive rational $\epsilon$ such that
        \quad(a\in A,\ -\epsilon\le t\le\epsilon)
 \]
 is injective, has image in $E\cap\{\|x\|_\infty<3/2\}$, and its
-open strip is a relative neighborhood of $A$ open in $E$. Require
-that negative parameters lie in the interior of $H$, positive
-ones outside $H$, and that the strip preserves the faces of $E$
-in both directions. Search \emph{simultaneously} for a rational
-piecewise linear function on a finite rational triangulation of
-$E$, positive in the interior of $H$ and negative outside $H$
-off the open strip, with precisely one zero on each segment, separating
-positive from negative in that order. The closed nonnegative region
-is the desired block. The root parameter depends continuously on
-$a$ by compactness and uniqueness. Reparametrize each segment
-linearly on the two parts, fixing the ends and taking zero to that
-root. This gives a homeomorphism of $E$, extended by the identity
-off the strip, carrying $H$ to the new block.
+open strip is a neighborhood of $A$ open in $E$. Require
+\[
+        a+t v(a)\in
+        \begin{cases}
+          \operatorname{int}_E H & -\epsilon\le t<0,\\
+          E\setminus H           & 0<t\le\epsilon ,
+        \end{cases}
+\]
+and require the strip to preserve the faces of $E$ in both
+directions. Search \emph{simultaneously} for a rational piecewise
+linear function on a finite rational triangulation of $E$.
+Off the open strip require it to be positive on $H$ and negative
+on $E\setminus H$. On each closed segment require exactly one
+zero, with positive values before it and negative values after it.
+The endpoint signs put this zero in the open segment. The closed
+nonnegative region is the desired block. The root parameter depends
+continuously on $a$ by compactness and uniqueness. Reparametrize
+each segment linearly on the two parts, fixing its ends and taking
+zero to that root. This gives a homeomorphism of $E$, extended by
+the identity off the strip, carrying $H$ to the new block.
 
 We verify existence of these certificates. Locally the frontier
 is a smooth wall or the crease of two transverse smooth walls.
@@ -2707,7 +2888,8 @@ sphere. Start the ray at the first such midpoint. This gives $K$.
 
 In coordinates $(x,y_1,w,s)\in\R^3\times\R\times\R^6\times\R$
 use $y_2=\|w\|_\infty-10$. For $-1<s<0$ take precisely the points
-with $(x,y_1,y_2)$ in the interior of the joined blocks. At $s=0$
+with $(x,y_1,y_2)$ in the ordinary Euclidean interior of the joined
+blocks. At $s=0$
 take the open marking with $w_6=\|w\|_\infty$ and
 $|w_i|<1$ for $1\le i\le5$. The last two marked coordinates
 $w_4,w_5$ give the free box in $Z$.
@@ -2897,6 +3079,7 @@ Pacific J. Math. \textbf{332} (2024), 195--218.
 W.~B.~R. Lickorish and L.~C. Siebenmann,
 \href{https://doi.org/10.2307/1995315}{\emph{Regular neighbourhoods and the stable range}},
 Trans. Amer. Math. Soc. \textbf{139} (1969), 207--230.
+\href{https://www.researchgate.net/publication/240498768_Regular_Neighbourhoods_and_the_Stable_Range}{Journal scan}.
 
 \bibitem[Lou]{Lou}
 A.~Louveau,
