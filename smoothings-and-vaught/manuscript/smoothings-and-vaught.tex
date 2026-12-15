@@ -25,6 +25,8 @@
 \newtheorem{applem}{Lemma}[section]
 \newtheorem*{afk}{Theorem \textup{(V)}}
 \newtheorem*{spectrum}{Corollary}
+\newtheorem*{thinquot}{Corollary \textup{(Thinness)}}
+\newtheorem*{lowdim}{Proposition \textup{(Dimension four)}}
 \newtheorem*{cutglue}{Gluing lemma}
 \theoremstyle{remark}
 \newtheorem*{modelremark}{Remark}
@@ -60,21 +62,25 @@ manifold theorem is proved informally.}
 \begin{document}
 
 \begin{abstract}
-For each integer $n\ge 11$ we construct a simply connected open subset of
-$\R^n$ with exactly $\aleph_1$ smooth structures up to diffeomorphism.
-Thus, if the continuum hypothesis fails, the number of smooth structures
-on a connected manifold can lie strictly between $\aleph_0$ and
-$2^{\aleph_0}$.
+For each integer $n\ge 11$ we construct a simply connected open subset
+of $\R^n$ with exactly $\aleph_1$ smooth structures up to diffeomorphism.
+If the continuum hypothesis fails, this cardinal lies strictly between
+$\aleph_0$ and $2^{\aleph_0}$. Under the continuum hypothesis there
+are as many diffeomorphism types as reals, yet no Borel family of
+atlas codes assigns a different type to each real. In either case
+every Borel probability on the space of atlas codes gives full measure
+to a countable union of classes. Every real-valued Borel diffeomorphism
+invariant takes only countably many values. Diffeomorphism on these
+codes is analytic and fails to be coanalytic.
+
 More generally, given a countable structure $A$ in a countable language
-with a linearly ordered sort $I$, we construct a manifold whose smoothings
-are classified by the $\Aut(A)$-orbits of final segments of $I$.
-The second Pontryagin class defines a functional on seventh homology.
-Its vanishing on a distinguished family of subgroups determines
-the corresponding cut.
+with a linearly ordered sort $I$, we realize the $\Aut(A)$-orbits of
+final segments of $I$ as the full diffeomorphism quotient. The second
+Pontryagin class defines a functional on seventh homology whose
+vanishing on a distinguished family of subgroups determines the cut.
 We obtain the required order from the counterexample of Ackerman,
 Freer and Knight to the infinitary Vaught conjecture. The example
 admits a decision procedure for containment of rational balls.
-Diffeomorphism on its atlas codes is analytic and fails to be coanalytic.
 \end{abstract}
 
 \maketitle
@@ -88,6 +94,7 @@ between them. We impose no condition on its homotopy class, its behavior
 at infinity, or its action on an orientation. All manifolds in this paper
 are Hausdorff and second countable, of a fixed finite dimension common
 to all components. We count smoothings on manifolds without boundary.
+We work in ZFC.
 
 Must $\St(M)$ be countable or have the cardinality of the continuum
 when $M$ is connected? This question was asked in \cite{MO}. There is only
@@ -104,11 +111,48 @@ $M\subset\R^n$ with
 \]
 \end{thm}
 
-When the continuum hypothesis fails, this gives a negative answer
-to the question. Even under the continuum hypothesis the example has
-a further property. There is a Cantor family of atlases meeting every
-diffeomorphism class and containing no nonempty perfect subfamily of
-pairwise inequivalent atlases.
+If the continuum hypothesis (CH) fails, this answers the question
+in the negative. Under CH every uncountable quotient of a space of
+atlas codes has cardinality continuum. Can one then exhibit a different
+diffeomorphism type for each real by a Borel construction? Our example
+rules this out.
+
+To make this precise, let $\mathcal X_M$ be the Polish space of
+valid atlas codes of Section~\ref{sec:burgess}, and let $E_M$ be
+diffeomorphism on this space. A set is \emph{perfect} if it is closed
+and has no isolated points. An \emph{antichain} for an equivalence
+relation is a set of pairwise inequivalent points. The relation is
+\emph{thin} if it has no nonempty perfect antichain.
+
+\begin{thinquot}
+For the manifold constructed in Theorem~\ref{main}, $E_M$ is thin.
+There is a Cantor set of atlas codes meeting every class. No Borel
+map from $\R$ to $\mathcal X_M$ takes distinct reals to inequivalent
+codes. The following assertions hold even under CH.
+\begin{enumerate}
+\item Each countable family of real-valued Borel diffeomorphism
+invariants takes only countably many joint values.
+\item For each Borel probability on $\mathcal X_M$, some countable
+union of classes has full measure.
+\item Every nonempty perfect set of codes contains a Cantor set
+of codes for a single diffeomorphism type.
+\end{enumerate}
+Every set of representatives, one per type, is universally null
+and perfectly meager.
+\end{thinquot}
+
+In the last assertion the set is null for every atomless Borel
+probability and meets each perfect set in a relatively meager set.
+Under CH it has size continuum. In the same dimension there is also
+a simply connected open set with a Cantor family of pairwise
+nondiffeomorphic smoothings. Thus under CH the two quotients have
+the same cardinality, although only the latter admits such a family.
+We prove the corollary and compare the examples in
+Appendix~\ref{sec:borel}. We also show there that on every nonempty
+connected open subset of $\R^4$ Gompf's end sums give a Cantor
+antichain. Thus the least dimension for an uncountable thin
+quotient on a simply connected Euclidean open set lies between
+$5$ and $11$.
 
 The main difficulty is the upper bound. A family of $\aleph_1$
 inequivalent smoothings could still leave room for continuum many
@@ -179,8 +223,8 @@ Section~\ref{sec:tree} carries out the passage to cuts, with the proof
 of the branch construction in Appendix~\ref{sec:app}.
 Sections~\ref{sec:lin}--\ref{sec:last} prove the realization theorem.
 Section~\ref{sec:burgess} gives the full list of possible cardinalities.
-Appendix~\ref{sec:borel} proves that the equivalence relations in
-Theorem~\ref{real} are Borel bireducible. Appendix~\ref{sec:effective}
+Appendix~\ref{sec:borel} proves Borel bireducibility in Theorem~\ref{real}
+and the thinness corollary. Appendix~\ref{sec:effective}
 gives an effective choice of $M$ for which containment of rational balls,
 open or closed, is decidable.
 
@@ -200,7 +244,7 @@ form a thin class with exactly $\aleph_1$ isomorphism types.
 \end{afk}
 
 For \textup{(V)} we use the proof in \cite{Proof}. The
-\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.1/smoothings-and-vaught/formal}{formal supplement}
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.3.0/smoothings-and-vaught/formal}{formal supplement}
 identifies this statement with the theorem proved there.
 The deduction of Theorem~\ref{main} and the thinness assertion of
 Appendix~\ref{sec:borel} from \textup{(V)} takes place in ZFC.
@@ -1475,7 +1519,11 @@ compact exhaustion of each such set by pieces whose interiors cover
 it. Code a chart by a basis domain $U$ and a continuous injection
 $a:\overline U\to\R^d$ such that $a(U)$ is open. The chart is
 $a|_U$. Shrinking charts shows that every smoothing is generated by
-a sequence of charts of this form.
+a sequence of charts of this form. Here we use countable choice. For each
+basis domain whose closure lies in some chart of the maximal
+atlas, choose one such chart and restrict it. These domains cover
+$Y$ by local compactness and regularity. The coding argument
+concerns all maximal atlases by virtue of this step.
 
 Use the disjoint union of the spaces $C(\overline U,\R^d)$ with
 their uniform topologies. Injectivity is a $G_\delta$ condition.
@@ -2178,7 +2226,7 @@ there are exactly $\aleph_1$ of them up to isomorphism. The finite
 diagrams add at most countably many orbits.
 \end{proof}
 
-\section{The Borel complexity of diffeomorphism}\label{sec:borel}
+\section{Diffeomorphism and thinness}\label{sec:borel}
 
 The classification of Section~\ref{sec:last} has a descriptive
 set-theoretic refinement. Give $\U(I)$ the closed subspace topology
@@ -2191,7 +2239,8 @@ equivalence.
 For $A$ and $M$ as in the construction of Theorem~\ref{real},
 diffeomorphism on the atlas codes for $M$ and orbit equivalence
 on $\U(I)$ are Borel bireducible. The reduction from $\U(I)$ to
-atlas codes can be chosen continuous.
+atlas codes can be chosen continuous. Each individual
+diffeomorphism class is Borel.
 
 For the example in Theorem~\ref{main}, diffeomorphism on the full code
 space is thin and is not coanalytic, even under CH. This already holds
@@ -2284,6 +2333,14 @@ coding space proves that $\lambda(c)$ is Borel, coordinate by coordinate.
 Consequently $c\mapsto U_{\lambda(c)}$ is a Borel reduction, since
 membership of $t$ tests for a nonzero coordinate $b$ with $\ell(b)\le t$.
 
+To see that each class is Borel, fix a cut $U$. For countably
+infinite $A$, a cut $U'$ belongs to its orbit exactly when $(A,U')$
+satisfies the Scott sentence of $(A,U)$, constructed as in
+Section~\ref{sec:last}. Satisfaction is Borel in $U'$ by induction
+on the formula, since quantifiers range over a countable set. For
+finite $A$ there are only finitely many cuts. Pull back the resulting
+Borel orbit by $c\mapsto U_{\lambda(c)}$.
+
 \subsubsection*{Thinness and failure of coanalyticity}
 Use $B,T$ from Appendix~\ref{sec:app}. Write $[T]$ for the
 Polish space of branches, a closed subspace of a
@@ -2342,6 +2399,346 @@ diameters tending to zero in a complete metric on the set, gives
 a Cantor subset.
 \end{proof}
 
+\subsection*{Consequences of thinness}
+
+We prove the thinness corollary of the introduction. By
+Corollary~\ref{nonborel} and Section~\ref{sec:burgess}, $E_M$ is a thin
+analytic equivalence relation on the Polish space $\mathcal X_M$,
+and the compact family above meets every class. We give the remaining
+arguments for any thin analytic equivalence relation $E$ on a Polish
+space $P$. All probabilities are Borel probabilities, with measures
+of analytic sets taken in the completion.
+
+\subsubsection*{Parametrizations and invariants}
+Every analytic antichain is countable. Indeed, an uncountable
+projection of a closed set contains a Cantor set by the splitting
+argument of Appendix~\ref{sec:app}. A Borel map on $\R$ has analytic
+range by projection of its Borel graph, so it cannot take distinct
+reals to inequivalent points. Conversely a Cantor antichain gives
+a continuous choice of inequivalent points indexed by $2^{\N}$,
+hence a Borel one indexed by $\R$ by recording the rationals below
+each real.
+
+Let $h_j:P\to\R$, $j\in\N$, be Borel and constant on each $E$-class.
+Equality of all the $h_j$ is a Borel equivalence relation containing
+$E$. It is therefore thin, so by Silver's dichotomy \cite[p.~270]{Lou}
+it has only countably many classes. In our example at least one joint
+value is consequently shared by $\aleph_1$ diffeomorphism types.
+For comparison, the Borel map $c\mapsto\lambda(c)$ uses the fixed
+marking of $M$. For example, take $\lambda(c)(e_b)=1$. The map
+multiplying $e_b$ by two and fixing the other basis vectors belongs
+to $D$. Proposition~\ref{image} realizes it by a self-homeomorphism.
+Pulling the smoothing back changes that coordinate to two and
+preserves the diffeomorphism type.
+
+\subsubsection*{Regularity}
+We recall why analytic sets have the Baire property and are measurable
+for every completed Borel probability. Fix one of these two arguments
+and let \emph{small} mean meager in the first and null in the second.
+Every subset $A$ of a Polish space has a Borel superset $B$ such
+that every Borel subset of $B\setminus A$ is small. For measure,
+intersect Borel supersets approaching the infimum of their measures.
+For category, let $O$ be the union of the open sets on which $A$
+is meager. By second countability $A\cap O$ is meager.
+Adjoin a meager Borel cover of
+$A\cap O$ to the complement of $O$ to obtain $B$. A nonmeager
+Borel subset of $B\setminus A$ would be comeager on a nonempty
+open set $V$. Then $A$ would be meager on $V$, giving $V\subseteq O$,
+where $B$ is meager.
+
+Write an analytic set as the projection of a closed set with witness
+in $\N^\N$. One may code a Polish witness space by nested closed sets
+of vanishing diameter from successive countable covers. For each
+finite string $s$ let $A_s$ be the projection with witness extending
+$s$, and choose a superset $B_s$ as above inside $\overline{A_s}$.
+Since $A_s=\bigcup_j A_{s^\frown j}$, the Borel set
+$B_s\setminus\bigcup_j B_{s^\frown j}$ is small. Outside the union
+of all these errors, each $x\in B_\varnothing$ has a branch $a$ with
+$x\in\overline{A_{a|k}}$ for every $k$. Approximating $x$ with these
+prefixes and using closedness gives the witness $a$. Thus the
+projection differs from $B_\varnothing$ by a small set.
+
+\subsubsection*{Category}
+In every nonempty perfect $Q\subseteq P$, countably many classes
+cover a comeager subset of $Q$. Indeed, in any nonempty relatively
+open $V\subseteq Q$ some class is nonmeager. Otherwise the rectangle
+argument of Appendix~\ref{sec:app} makes $E\cap V^2$ meager, since
+it has the Baire property and all its sections are meager. The
+splitting argument there then produces a Cantor antichain. Use
+open sets with disjoint closures in place of clopen pieces, nesting
+the closures inside the preceding opens and making their diameters
+tend to zero in a complete metric on $Q$. All closures can be kept
+inside $V$ and all required products of closures disjoint from the
+successive closed nowhere dense sets.
+
+A nonmeager class in $V$ is comeager in some smaller nonempty basic
+open set by the Baire property. The basic sets so obtained have
+dense union. Choose one class for each. The chosen classes cover
+a comeager subset of $Q$. Splitting in one such basic open set
+and avoiding the meager exception gives a Cantor set within a
+single class.
+
+A \emph{partial transversal} is a set meeting each class at most once.
+Its intersection with $Q$ is meager in $Q$, since outside a meager
+set it is countable and $Q$ has no isolated points.
+
+\subsubsection*{Measure}
+Let $\mu$ be a probability on $P$. The classes of positive measure
+are pairwise disjoint and measurable, so there are at most countably
+many. If their union has measure less than one, restrict $\mu$ to
+its complement and normalize. The resulting probability $\nu$ on $P$
+gives measure zero to every class. Then $(\nu\times\nu)(E)=0$.
+Indeed, $E$ is measurable in the completion by the regularity
+argument. Every Borel subset of $E$ has null sections, so its
+indicator has integral zero by Tonelli's theorem
+\cite[Theorem~5.28]{Axl}. Here the product Borel structure is the
+Borel structure of the product by second countability.
+
+Here is the perfect-set argument in the form needed for this
+arbitrary measure. Compare Mycielski's independence theorems for
+category and measure \cite{MycCat,MycMeas}. Take increasing closed
+symmetric sets $K_m\subseteq P^2\setminus E$ whose union is conull.
+Indeed, cover $E$ by open sets of arbitrarily small product measure,
+adjoin their transposes and take successive finite intersections
+before passing to complements. Indeed, for a finite Borel measure on
+a metric space the sets admitting arbitrarily close inner closed and
+outer open approximations form a $\sigma$-algebra containing the closed
+sets. Use decreasing metric neighborhoods for closed sets. For countable
+unions take summable errors and truncate the inner union using finiteness
+of the measure.
+
+We use one observation about positive product measure. If a Borel
+set $D\subseteq P^k$ has $\nu^k(D)>0$, there is positive probability
+that $2k$ independent samples $x_i^0,x_i^1$, $1\le i\le k$, satisfy
+\[
+               (x_1^{e_1},\ldots,x_k^{e_k})\in D
+                       \quad\text{for every }e\in\{0,1\}^k .
+\]
+Duplicate one coordinate at a time. Let $p$ be the measure of the
+section of the current event with the other coordinates fixed.
+By Tonelli's theorem the original probability is $\int p$, and the
+probability that both copies work is $\int p^2$. This is still
+positive. After $k$ duplications all the choices work at once.
+
+Start with one open set $P$. At level $l$ keep $2^l$ open sets and
+a Borel event of positive product measure for a tuple with one point
+in each. Each pair of distinct positions must lie in a specified
+$K_m$. Duplicate all positions as above, so all four pairs of
+children of two distinct parents retain the constraint of their
+parents. For each sibling pair impose a new condition of membership
+in $K_m$. This preserves positive probability for sufficiently large
+$m$, since there are finitely many pairs and each pair has marginal
+$\nu\times\nu$ before imposing any constraints. All the points
+are then distinct since $K_m$ misses the diagonal. Restrict them
+to basic open sets with disjoint closures inside their parents,
+of diameter at most $2^{-l-1}$ in a complete metric. Some such
+choice retains positive probability by second countability.
+
+The resulting branch limits form a Cantor set. Two different branches
+inherit a fixed closed constraint $K_m$ from their first split.
+At each later level choose a witnessing tuple. Its two corresponding
+entries converge to the branch limits, so their limiting pair is in
+$K_m$. This gives an antichain, a contradiction. The classes of
+positive $\mu$-measure therefore cover almost all of $P$. For
+atomless $\mu$ every partial transversal is null, since it lies in a
+null set together with at most countably many further points.
+Together with the category argument this proves the corollary.
+
+\subsection*{Two examples under CH}
+
+For the compact family $\lambda\mapsto c_\lambda$ of
+Theorem~\ref{main}, one class is open dense in the family and has
+probability one when the coordinates of $\lambda$ are sampled
+independently and uniformly in $\F$. Indeed, $I=\Q^{<\omega}$ has
+a least element $r$, the empty sequence. Hence
+\[
+         U_\lambda=I\quad\Longleftrightarrow\quad
+         \lambda(e_{(r,j)})\ne0\ \text{for some }j\in\N .
+\]
+The full segment is fixed by every automorphism. A nonzero root
+coordinate persists on an open set and can be prescribed outside
+any finite set of coordinates. The probability that the first $m$
+root coordinates all vanish is $7^{-m}$. All the remaining
+$\aleph_1$ types occur in the closed nowhere dense null set where
+every root coordinate vanishes.
+
+To see why the quantifier over \emph{all} probabilities matters,
+apply Theorem~\ref{real} in the same dimension to the order $1+\Q$
+with each element named. The least element again gives a single
+type of probability one under the uniform product law. Here the
+group on the order is trivial. The space of final segments is closed
+in $\{0,1\}^I$ and contains the distinct cuts at all irrational
+numbers, so contains a Cantor set. Its image under the continuous
+map $U\mapsto c_{\chi_U}$ is a
+Cantor antichain by Corollary~\ref{nonborel}. Transporting fair coin
+measure from $2^\N$ onto this antichain gives a probability on atlas
+codes assigning zero to every class. The quotient has size
+$2^{\aleph_0}$, and equivalence is Borel by the reduction to equality
+of cuts. Under CH the two manifolds thus have equally many types.
+Only the second admits a Borel probability on codes for which
+every class is null.
+
+\subsection*{Lower bounds on the dimension}
+
+For simply connected open subsets of Euclidean space the least
+dimension in which the quotient can be uncountable and thin lies
+between $5$ and $11$, inclusive. In dimensions at most three there
+is a unique smoothing up to diffeomorphism \cite[p.~40]{Lee}. In
+dimension four we prove more.
+
+\begin{lowdim}
+For every nonempty connected open set $X\subseteq\R^4$, there is
+a Cantor set of valid atlas codes on $X$ representing pairwise
+nondiffeomorphic smoothings.
+\end{lowdim}
+
+\begin{proof}
+Gompf's end sums give continuum many types. To obtain a perfect
+antichain even under CH, we show that one can choose the sums
+continuously on a Cantor set of parameters.
+
+\subsubsection*{The family}
+Take the pair $(R_1,K)$ of \cite[pp.~144--145, Lemma~7.3]{Gom}.
+Here $R_1$ is homeomorphic to $\R^4$, $K$ is a compact smooth
+submanifold of codimension zero, and $R_1$ embeds smoothly in
+$S^4$. By omitting a point outside the image, regard $R_1$ as an
+open subset of $\R^4$ with the orientation induced by $K$,
+choosing the chart accordingly. Fix a homeomorphism
+$h:\R^4\to R_1$ and $r>0$ with $K\subset h(B(0,r))$. Put
+\[
+             R_t=h(B(0,r+t)) \qquad (0\le t\le 1/2).
+\]
+Include the original $R_1$ as the last member. For $s<t$ inclusion
+is smooth, is the identity on $K$ and has relatively compact image
+in $R_t$. Give $X$ its usual smoothing. It embeds preserving
+orientation in a chart of $\overline{\CP^2}$, a closed simply
+connected negative definite manifold by the cells of $\CP^2$ and
+the square of its degree-two generator \cite[Example~0.6 and Theorem~3.19]{Hat}.
+Thus Gompf's lemma applies with $X_t=X$ and one oriented end sum
+with $R_t$ at each parameter. For any such choices each
+diffeomorphism type occurs at only countably many parameters.
+Each sum is homeomorphic to $X$ by \cite[proof of Theorem~7.1]{Gom}
+or \cite[Corollary~5.1]{CG}.
+
+\subsubsection*{Choosing the end sums}
+For $0\le t\le 1/2$ we give Borel conditions on $t$, an atlas code
+$c$ on $X$ and auxiliary data witnessing that the resulting smooth
+manifold $X_c$ is such a sum.
+Use the description of Calcut and Gompf
+\cite[pp.~1303--1305, Definition~2.1]{CG}. Choose oriented tubular
+neighborhoods of rays in $X$ and $R_t$. These are embeddings of
+$[0,\infty)\times\R^3$ obtained from proper smooth embeddings of
+$[0,\infty)\times D^3$ by the radial diffeomorphism
+$z\mapsto z/\sqrt{1+\|z\|^2}$ onto the open ball.
+Fix the first tube. For the second it suffices to allow
+the following choices.
+
+Choose $a\in R_t$ with distance $\delta$ to its boundary less than
+the distance to $K$, and a unit vector $e$ with
+$a+\delta e\in\partial R_t$. Complete $e$ to a positive orthonormal
+frame $(e,L)$, where $L:\R^3\to e^\perp$ is an isometry. These
+are Borel conditions since $\partial R_t=h(\partial B(0,r+t))$
+varies continuously in the Hausdorff metric. Such points $a$ exist
+arbitrarily near the boundary. With $u=\exp(-s-1)$ take the tube
+\[
+ (s,z)\longmapsto a+\delta\big((1-u)e+\tfrac12 u Lz\big),
+ \qquad s\ge0,\quad \|z\|\le1 .
+\]
+The image is in $B(a,\delta)$ since $(1-u)^2+u^2/4<1$. The
+axial coordinate recovers $s$ smoothly, and the transverse scaling
+is invertible. The tube tends uniformly to the omitted boundary
+point as $s\to\infty$, so is proper. The same construction works in
+$X$ without $K$ if $X\ne\R^4$, and a straight tube works in $\R^4$.
+
+Require open smooth embeddings into $X_c$ of the three spaces
+\[
+                  X,\qquad R_t,\qquad (0,1)\times\R^3
+\]
+whose images cover $X_c$. The first two images must be disjoint.
+Identify the two open halves of the third with the open tubes for
+$s>0$. On the left half send $(v,z)$ to tube coordinates
+$(v/(1/2-v),z)$. On the right use $1-v$ in place of $v$ and
+reflect one coordinate of $z$ to preserve orientation. Require the
+middle slice to miss the first two images. These are exactly the
+overlaps in the end sum, since the end faces at $v=0,1$ are already
+in the first two pieces.
+
+For clarity, code each embedding by compatible continuous maps
+on the closed rational boxes contained in its domain. Containment
+in $R_t$ is Borel since for a box in $R_1$ the maximum of
+$\|h^{-1}\|$ on it must be less than $r+t$. Use separation on
+compact pairs for injectivity, and
+the two directions of the chart tests of Section~\ref{sec:burgess}
+for smoothness and smooth inverse on the image. The images are open
+by invariance of domain. Test the overlap equations on countable
+dense sets and disjointness on pairs of compact pieces. To check
+coverage, require each fixed compact exhaustion piece of $X$ to be
+contained in a finite union of box images. This suffices and is
+necessary since the images of box interiors cover. Inclusion in a
+finite union of compact images can itself be tested on a countable
+dense subset of the compact piece. Thus all conditions on the
+codes and the auxiliary witnesses are Borel.
+
+For every parameter in the interval, forming the indicated end sum
+and transporting its smooth structure to $X$ supplies witnesses.
+By the selection argument in Appendix~\ref{sec:app}, on a Cantor
+subset we can choose the codes and witnesses continuously. Extend
+the choices of sums arbitrarily at the remaining parameters,
+including $1$, to apply Gompf's lemma. Push the fair coin law on
+$2^\N$ through a homeomorphism onto this Cantor set and then
+through the choice of codes. Each class has countable preimage,
+hence measure zero in the completion. The measure assertion proved above
+rules out thinness and gives the desired Cantor antichain.
+\end{proof}
+
+\subsubsection*{An extension to other open four-manifolds}
+The Euclidean hypothesis can be weakened as in
+\cite[Remark~7.4]{Gom}. Suppose a connected open four-manifold $X$
+admits a smoothing containing a closed, connected, oriented,
+noncompact codimension-zero submanifold $Y$ with compact smooth
+boundary, possibly empty. Suppose its interior contains the closed
+tube of a ray, proper in $X$, and each compact codimension-zero
+submanifold of $Y$ embeds smoothly, preserving orientation, in a
+smooth closed simply connected negative definite four-manifold.
+Then the conclusion still holds.
+
+Fix this tube on the first side and perform the sums in $Y$.
+Use compact boxes in fixed smooth charts for $X$ in the preceding
+tests. The same selection works, and Gompf's lemma applies to the
+sums on $Y$, allowing boundary. A fixed diffeomorphism type of
+the resulting whole manifold can contain only countably many types
+of the resulting piece. Indeed, for nonempty boundary there are only
+countably many images of $\partial Y$ up to ambient diffeomorphism.
+The space of smooth embeddings of this compact manifold with the
+$C^1$ topology is second countable. An embedding sufficiently close
+to a given one has image a graph in its bicollar, carried back by
+a diffeomorphism supported there. For each image the piece is the
+closure of a component of the complement, with only countably many
+choices. If the boundary is empty the piece is the whole manifold.
+Thus each type still has countable preimage in the parameter set.
+This argument gives no general exclusion for arbitrary noncompact
+four-manifolds.
+
+\subsubsection*{The restriction from homology}
+There is a stronger restriction on the construction of this paper.
+No open subset $U\subseteq\R^n$ for $n\le9$ has torsion in
+$H_7(U;\Z)$. Indeed, by Poincar\'e duality and excision
+\cite[p.~201 and Theorem~3.35]{Hat},
+\[
+ H_7(U;\Z)\cong H^{n-7}_c(U;\Z)
+ \cong\varinjlim_{K\subset U\ {\rm compact}}
+ H^{n-7}(\R^n,\R^n\setminus K;\Z).
+\]
+For $n=9$ the relative groups are $H^1(\R^9\setminus K;\Z)$,
+torsion-free by the universal coefficient theorem
+\cite[Theorem~3.2]{Hat}. For $n=8$ they are reduced degree-zero
+cohomology, also torsion-free. In lower dimensions they vanish.
+If a nonzero multiple of a representative dies in the limit, it
+vanishes at a later stage, where the representative itself must
+therefore vanish. Thus retaining the seventh homology of our
+example requires dimension at least ten. This last argument puts
+no such restriction on other constructions.
+
 \section{An effective presentation of the manifold}\label{sec:effective}
 
 Although the proof of Lemma~\ref{paths} uses a collection of tables
@@ -2359,7 +2756,8 @@ closed, is decidable. The example has one end and
 \[
                     H_7(M;\Z)\cong\bigoplus_{\N}\Z/7 .
 \]
-The conclusions of Corollary~\ref{nonborel} still apply.
+The conclusions of Corollary~\ref{nonborel} and of the thinness
+corollary in the introduction still apply.
 \end{prop}
 
 Here a rational ball has rational center and positive rational radius.
@@ -2421,7 +2819,7 @@ many additional orbits.
 We describe the finite records for the stage-$\omega$ model
 conditions of \cite{Proof}. The relevant definitions, with exact
 source intervals, are tabulated in the
-\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.2.1/smoothings-and-vaught/formal}{formal supplement}. The ordered set of labels is
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/smoothings-and-vaught-v1.3.0/smoothings-and-vaught/formal}{formal supplement}. The ordered set of labels is
 \[
                  E=\{\bot\}+\mathrm{Ord}+\{\top\},
 \]
@@ -3022,8 +3420,9 @@ giving a nonzero element of $H^1_c$ by the relative exact sequence.
 Hence there is just one end. All branch and cut arguments, including
 the Borel decoding in Appendix~\ref{sec:borel}, apply to the new
 records since each tuple's relation values are read from one record
-at a common upper vertex. This proves the count and the assertions
-about diffeomorphism.
+at a common upper vertex. This proves the count and
+Corollary~\ref{nonborel} for this choice of $M$. The consequences
+of thinness follow as before.
 \end{proof}
 
 \begin{thebibliography}{AFK-L}
@@ -3046,6 +3445,17 @@ N.~L. Ackerman, C.~E. Freer and R.~W. Knight,
 \emph{A short counterexample to the first-order Vaught conjecture},
 preprint, 2026, \href{https://hexagonmath.org/2612.02175v1}{Hexagon 2612.02175v1}.
 
+\bibitem[Axl]{Axl}
+S.~Axler,
+\href{https://measure.axler.net/MIRA.pdf}{\emph{Measure, Integration \& Real Analysis}},
+Graduate Texts in Mathematics, vol.~282, Springer, 2020,
+corrected electronic edition of December 14, 2026.
+
+\bibitem[CG]{CG}
+J.~S. Calcut and R.~E. Gompf,
+\href{https://msp.org/agt/2019/19-3/agt-v19-n3-p08-p.pdf}{\emph{On uniqueness of end sums and $1$-handles at infinity}},
+Algebr. Geom. Topol. \textbf{19} (2019), 1299--1339.
+
 \bibitem[CFHT]{CFHT}
 G.~Conant, J.~Freitag, M.~Harrison-Trainor and C.~Terry,
 \emph{Vaught's conjecture is false},
@@ -3053,6 +3463,11 @@ preprint, 2026, \href{https://hexagonmath.org/2612.01919v1}{Hexagon 2612.01919v1
 See also the accompanying
 \href{https://github.com/MatthewHT/Vaughts-conjecture}{formalization}
 and the authors' account of \mbox{ChatGPT}'s contribution.
+
+\bibitem[Gom]{Gom}
+R.~E. Gompf,
+\href{https://msp.org/gt/2017/21-1/gt-v21-n1-p02-p.pdf}{\emph{Minimal genera of open $4$-manifolds}},
+Geom. Topol. \textbf{21} (2017), 107--155.
 
 \bibitem[Hat]{Hat}
 A.~Hatcher,
@@ -3074,6 +3489,11 @@ Annals of Mathematics Studies, vol.~88, Princeton University Press, 1977.
 D.~Kosanovi\'c, R.~Schneiderman and P.~Teichner,
 \href{https://doi.org/10.2140/pjm.2024.332.195}{\emph{Homotopy versus isotopy: $2$-spheres in $5$-manifolds}},
 Pacific J. Math. \textbf{332} (2024), 195--218.
+
+\bibitem[Lee]{Lee}
+J.~M. Lee,
+\href{https://doi.org/10.1007/978-1-4419-9982-5}{\emph{Introduction to Smooth Manifolds}},
+second ed., Graduate Texts in Mathematics, vol.~218, Springer, 2013.
 
 \bibitem[LS]{LS}
 W.~B.~R. Lickorish and L.~C. Siebenmann,
@@ -3103,6 +3523,16 @@ Annals of Mathematics Studies, vol.~76,
 183orbco3,
 \href{https://mathoverflow.net/questions/474243}{\emph{Must the number of smooth structures be countable or continuum?}}
 MathOverflow, question 474243, July 1, 2024.
+
+\bibitem[My1]{MycCat}
+J. Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{\emph{Independent sets in topological algebras}},
+Fund. Math. \textbf{55} (1964), 139--147.
+
+\bibitem[My2]{MycMeas}
+J. Mycielski,
+\href{https://doi.org/10.4064/fm-61-2-165-169}{\emph{Algebraic independence and measure}},
+Fund. Math. \textbf{61} (1967), 165--169.
 
 \bibitem[Sie]{Sie}
 L.~C. Siebenmann,

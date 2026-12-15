@@ -1,10 +1,10 @@
 # SV findings and change record
 
-F01–F14 preserve the assessments of D0–D4 with their [original scope](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/FINDINGS.md). Their links and result numbers refer to those versions. F15–F18 cover additional work on the dimension-44 argument. F19–F26 record the author's checks for [D8](https://github.com/elliotglazer/astra-6-3-math/blob/7100663eced669133c28bbedcde3f01cf5568b62/smoothings-and-vaught/verification/FINDINGS.md). F27–F34 cover subsequent objections, comments on D8 and the revised author checks on D9. The current proof has author verification only. The [release record](RELEASE.md) identifies its [claims](CLAIMS.md), [source applications](SOURCES.md), [supplementary arguments](DETAILS.md) and [computations](COMPUTATIONS.md).
+F01–F14 preserve the assessments of D0–D4 with their [original scope](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/FINDINGS.md). Their links and result numbers refer to those versions. F15–F18 cover additional work on the dimension-44 argument. F19–F26 record the author's checks for [D8](https://github.com/elliotglazer/astra-6-3-math/blob/7100663eced669133c28bbedcde3f01cf5568b62/smoothings-and-vaught/verification/FINDINGS.md). F27–F34 cover subsequent objections, comments on D8 and the revised author checks on D9. The [D9 ledger](https://github.com/elliotglazer/astra-6-3-math/blob/28489a83997bc24d130992b87a2d6210a9f36432/smoothings-and-vaught/verification/FINDINGS.md) records those checks as made. F35–F40 cover a subsequent comparison and the new author checks on D10. The current revision has author verification only. The [release record](RELEASE.md) identifies its [claims](CLAIMS.md), [source applications](SOURCES.md), [supplementary arguments](DETAILS.md) and [computations](COMPUTATIONS.md).
 
 ## Version bindings
 
-The manuscript identifiers here differ from the section numbers D1–D9 in the supplementary arguments. The digests are SHA-256. D3, D4 and D8 are earlier releases. D9 is the present release. Other rows identify working snapshots, with no implication that a verdict on one covers the next.
+The manuscript identifiers here differ from the section numbers D1–D11 in the supplementary arguments. The digests are SHA-256. D3, D4, D8 and D9 are earlier releases. D10 is the present release. Other rows identify working snapshots, with no implication that a verdict on one covers the next.
 
 | Version | TeX | PDF |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ The manuscript identifiers here differ from the section numbers D1–D9 in the s
 | D7, first 36-page candidate | `16fcffee9d958c27108793b8ce7aca660a452a11b173d2eb43ec3c4c12000cdd` | `f6fef2d732b3a047a0cbb8f50dee408a678e04cd441e61369afbfd06105a26f5` |
 | D8, 36-page v1.2.0 | `155a1ccb5b419093686626a0686561cfac5099db3590badc5c0ffdd878f367af` | `3365eb55cd22c8569ff058b0e76dc6b97e6615003081e61fec0bff7b1c4ac897` |
 | D9, 38-page v1.2.1 | `49c2f7e2e95a1e2203619f119f8eea4d9c941bbf2561dea6c8bb2fcc74a06efa` | `0ce90160108381151ae0dbde85014ed1179c9503d2ec4be4b60b37e528c45345` |
+| D10, 43-page v1.3.0 | `11f16969bff324ceb48a57f608f21affb593408627fadf48d7f962dfe35f1b98` | `7d27391b9bb0cb7d6e1acdeead4513ee3333e2d980b1a48776eea4faf7a5b33c` |
 
 ## F01. Dependence on the Vaught construction
 
@@ -205,3 +206,27 @@ No unresolved obstruction was found in this recheck. This was an informal author
 On D9 the author traced the integral boundary action to C14 and C46–C47. Reduction gives $L$ and the images of the integral flag lattices give both the prescribed four-cell matrices and their integral inverses. Lemma 8 corrects the discrepancy on the actual boundary. The lift fixes $z$, so the action on the full seventh homology is the intended one. This is the realization direction of Proposition 9. For Proposition 10 the map from the quotient wedge is onto on marked classes, and its composite with $p_2$ is a bijection. One therefore has the entire marked classification. Pulling back smoothings and using concordance implies isotopy supplies the converse in Theorem 2. This also checks the upper bound in Theorem 1. The range $n\ge11$ is sufficient and no optimality is claimed.
 
 The author compared the title, abstract, both main theorems, the spectrum, Corollary 12 and Proposition 13 with their proofs. The empty sort, the countably infinite indexing set for nonempty finite orders, products in higher dimensions, CH and its failure, arbitrary diffeomorphisms, the topology of codes and tangency of open and closed balls are included. The main example uses the checked infinitary input with the transfer in Appendix A. The effective presentation uses the named instance as before. The optional first-order shortcut remains conditional. No required mathematical or source check is known to remain open. See the [release record](RELEASE.md) for the separate computation and production checks.
+
+## F35. The alternative argument for the order piece
+
+After the checks in F32 the author compared a separate expansion of §5.1 (PDF SHA-256 `34438e0b1c718e1f7ecbe8d4864adfb1231e164e67ebd0172e247dfbc7cfed20`) with the revised proof. Its proposed route replaces the relative tangential equivalence citation with a proper spine representative, general position, the tangent data and recognition of neighborhoods. The source-access issue concerned D8. D9 already included the relative theorem with the hypotheses checked in S19 and D4. D10 retains that argument and does not require or incorporate the alternative. No new objection to the application in D9 was identified. This comparison gives no external review of D10.
+
+## F36. What remains under CH
+
+D9 already proved thinness for all valid codes in Corollary 12. The numerical answer alone does not distinguish this example from the rigid order under CH. D10 gives an introductory corollary, the individual class argument, the countable-range conclusion and the probability and perfect-set consequences in C50–C56. A countable family of real-valued Borel invariants can be combined into a Borel equivalence containing diffeomorphism. The marked coefficients vary within classes by C47, so the Borel map in C32 does not contradict this conclusion. Both examples have a conull type for the uniform product law. The distinction concerns the quantifier over all laws on the code space.
+
+## F37. Measuring an analytic equivalence relation
+
+The relation in C35 fails to be Borel. Moreover, the Euclidean Lebesgue statement in S21 does not directly cover an arbitrary probability on the space of atlases. The author checked C52–C54 in D10 of the supporting arguments. Use a Borel subset of the relation with null remainder to pass to Tonelli, then duplicate variables one at a time. The conditional law after earlier constraints need not be a product. Only the original product is used for the new sibling constraints, and a conull event has conull intersection relative to any positive event. Membership in a fixed closed set is retained from the first split. These checks apply also to the new dimension argument.
+
+## F38. Dimension four and the scope of the obstruction
+
+The question about lower bounds requires distinguishing the number of classes from thinness, and an open subset of Euclidean space from an arbitrary noncompact manifold. Theorem 7.1 of S24 states uncountability. Even continuum many types would leave the CH question about a perfect family unresolved. C57–C59 use the countable multiplicity clause of Lemma 7.3, an explicit Borel family with witnesses and selection on a Cantor set. The last parameter is included in applying the lemma. The orientation signs, proper closed tubes, uncovered middle slice and compact-boundary countability argument were checked against S24–S25 in D11 of the supporting arguments. The extension retains the compact embedding requirement. C60 concerns Euclidean open sets. C61 uses the specific seventh-homology torsion, and so gives a different bound.
+
+## F39. Countable choice
+
+The question of a conclusion in bare ZF concerns an additional change of foundations. In §7 the passage from an arbitrary maximal atlas to a countable sequence of charts requires justification. D10 states the ZFC convention and the use of countable choice in this passage. For a fixed atlas each eligible basis domain has a chart extending across its closure. The domains cover and restrictions of the selected charts generate the original atlas. Thus the proof counts every maximal atlas in the declared foundations. There is no inference here that the two formulations agree in ZF, and no claim that the linked proof term avoids choice.
+
+## F40. Check of the assembled revision
+
+The author traced the title, both abstract paragraphs, the two main theorems, the introductory corollary, the spectrum, Corollary 12, the dimension statements and Proposition 13 against the updated inventory. The topology and branch constructions have the same inputs as D9. The new arguments distinguish the topology on all valid codes from the relative topology on the compact family. They include the empty and finite orders where relevant, the countable family of invariants, laws with atoms and partial transversals without definability assumptions. The transfer still uses the incorporated proof of V, with its named instance for the effective version. C49 remains conditional and separate. No known required mathematical or source check remains open. See the [release record](RELEASE.md) for the reproduction evidence and the limits of this author review.

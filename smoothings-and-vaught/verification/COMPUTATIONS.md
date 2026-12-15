@@ -1,10 +1,10 @@
-# SV computation record for v1.2.1
+# SV computation record for v1.3.0
 
 Use the directory containing [PROJECT.md](../PROJECT.md) as the working directory. The [SHA-256 list](../SHA256SUMS) binds all inputs and logs shipped here. The [proof lock](../formal/proof-lock.json) pins the upstream proof and dependency trees. The complete list of mathematical uses is in [CLAIMS](CLAIMS.md). The one essential machine-checked argument is the proof of the logic input in E1. The other checks concern the distribution or illustrate an algorithm proved in the paper.
 
 ## E1. Proof of V and the named instance
 
-The author reran E1 on 15 December 2026 using the pinned checkout and its existing build products. The source of the interface, lock, list of cache roots and replay driver are unchanged from [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/COMPUTATIONS.md). The theorem export has the same SHA-256. For v1.2.1 the ten definition files and 23 linked ranges for the informal interpretation were rechecked at the pinned revision. See the [formal record](../formal/README.md#definition-checks-for-v120).
+The author reran E1 on 15 December 2026 using the pinned checkout and its existing build products. The source of the interface, lock, list of cache roots and replay driver are unchanged from [v1.1.0](https://github.com/elliotglazer/astra-6-3-math/blob/e87a54f3bcb4073b030dd234c3fe69af74d2fb35/smoothings-and-vaught/verification/COMPUTATIONS.md). The theorem export has the same SHA-256. For v1.3.0 the ten definition files and 23 linked ranges for the informal interpretation were rechecked at the pinned revision. See the [formal record](../formal/README.md#definition-checks-for-v120). Against the [v1.2.1 log](https://github.com/elliotglazer/astra-6-3-math/blob/28489a83997bc24d130992b87a2d6210a9f36432/smoothings-and-vaught/verification/lean-result.txt) the only change is the job position of an upstream message, moving from 2,204 to 2,255 of 2,832. Neither the logic root nor the export changed. This replay covers none of the new assertions of Appendix B.
 
 **Specification.** Check the closed theorem [Smoothings.inputs](../formal/Spectrum.lean#L77-L81) against the registered solution. Its conjuncts give V, the countability, model spectrum, finite-model exclusion and thinness for the actual stage-omega sentence, and the equivalence with its model conditions. See the [interpretation of the types](../formal/README.md) for C01 and C37. The proof is a deduction with an inspectable term. No numerical search result or output log stands as a mathematical axiom.
 
@@ -48,7 +48,7 @@ python scripts/rebuild.py --miktex --links
 
 The script copies just the TeX file to a temporary directory, runs three pdfLaTeX passes with shell escape disabled and checks the final log. It verifies letter paper size, font embedding, internal destinations and document outline, and checks the link targets against the archived PDF. It then renders both PDFs at 1260 pixels on the long side with the same Poppler binary and compares SHA-256 digests of the corresponding PPM rasters. Use `--links` to list the distinct external URLs. Link checking here concerns the embedded addresses and internal targets. It does not establish availability of external sites.
 
-The comparison matched all 38 pages, 33 outline entries, 138 named destinations, 142 internal links, 16 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
+The comparison matched all 43 pages, 36 outline entries, 163 named destinations, 170 internal links, 22 distinct external URLs and 27 embedded fonts. The final log had no missing characters, unresolved references, overfull or underfull boxes, or warnings. PDF timestamps and document IDs can differ across builds. The manifest gives the exact bytes of both distributed files.
 
 ## E3. Optional exact distance calculation
 

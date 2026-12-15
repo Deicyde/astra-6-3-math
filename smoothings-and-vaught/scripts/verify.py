@@ -66,15 +66,15 @@ def verify(root):
                     path = (p.parent / unquote(parsed.path)).resolve()
                     require(path.is_relative_to(root) and path.is_file(),
                             f"local link in {name} to {link}")
-    for file, prefix, count in [("CLAIMS", "C", 49), ("SOURCES", "S", 20),
-                                ("FINDINGS", "F", 34)]:
+    for file, prefix, count in [("CLAIMS", "C", 61), ("SOURCES", "S", 25),
+                                ("FINDINGS", "F", 40)]:
         data = (root / "verification" / (file + ".md")).read_text(encoding="utf-8")
         entries = re.findall(r"^(?:## |\*\*)" + prefix + r"(\d\d)\.", data, re.M)
         require(entries == [f"{i:02}" for i in range(1, count+1)], file + " IDs")
     findings = (root / "verification/FINDINGS.md").read_text(encoding="utf-8")
     manuscript = "manuscript/smoothings-and-vaught."
     binding = re.findall(
-        r"^\| D9, \d+-page v1\.2\.1 \| \x60([0-9a-f]{64})\x60 \| "
+        r"^\| D10, 43-page v1\.3\.0 \| \x60([0-9a-f]{64})\x60 \| "
         r"\x60([0-9a-f]{64})\x60 \|$", findings, re.M)
     require(binding == [(expected[manuscript+"tex"], expected[manuscript+"pdf"])],
             "current TeX/PDF binding")
@@ -86,7 +86,7 @@ def verify(root):
              for k in match.split(",")}
     bib = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", tex))
     require(cites == bib, "citation keys " + repr(cites ^ bib))
-    print(f"{len(expected)} payload hashes, local file links, 49 claims, 20 sources, 34 findings, "
+    print(f"{len(expected)} payload hashes, local file links, 61 claims, 25 sources, 40 findings, "
           f"{len(labels)} TeX labels, {len(bib)} citations OK")
 
 
