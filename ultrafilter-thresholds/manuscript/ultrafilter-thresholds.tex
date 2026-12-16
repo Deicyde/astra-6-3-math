@@ -49,7 +49,10 @@ for which $\ZF+\Un_n$ is conservative over $\ZF$ for sentences
 of second-order arithmetic is $4$. A single lightface
 $\Sigma^1_4$ sentence separates $\ZF+\Un_3$ from $\ZF$.
 The same sentence follows from a choice of one class from each
-pair of complementary $E_0$-classes.
+pair of complementary $E_0$-classes. More generally, for
+unrestricted sentences with quantifiers through
+$V_{\omega+d}$, the threshold over $\ZF$ is $d+3$ for
+every finite $d\ge1$.
 For every finite $d\ge1$, the least $n$ for
 $\Pi^{d+1}_2$-conservativity is $d+3$, both over $\ZF$ and
 over $\ZF+\DC$. Here the outer blocks quantify over
@@ -162,15 +165,23 @@ Thus $\neg\Psi_d$ separates both base theories from their
 extensions for every $n\le d+2$.
 \end{proof}
 
-\begin{corollary}\label{cor:alltypes}
-For the unrestricted language with quantifiers through
-$D_d$, $d\ge2$, the least index for conservativity over
-either base lies in $\{d+2,d+3\}$, assuming consistency.
-\end{corollary}
+Write $\mathcal L_d$ for the unrestricted finite type language
+with quantifiers through $D_d$.
+
+\begin{theorem}[Unrestricted finite types]\label{cor:alltypes}
+Assume $\operatorname{Con}(\ZF)$. For every $1\le d<\omega$,
+the least $n$ for which $\ZF+\Un_n$ is conservative over $\ZF$
+for $\mathcal L_d$ sentences is $d+3$. Over $\ZF+\DC$ the least
+index for $\mathcal L_d$ with $d\ge2$ lies in $\{d+2,d+3\}$.
+\end{theorem}
 \begin{proof}
-The language contains the $\Pi^d_2$ sentences and is contained,
-up to vacuous blocks, in the $\Pi^{d+1}_2$ fragment.
-Apply Theorem~\ref{thm:finite} at $d-1$ and $d$.
+Vacuous outer blocks put $\mathcal L_d$ inside the
+$\Pi^{d+1}_2$ fragment, giving the upper bound. Theorem~\ref{thm:main}
+handles $d=1$ over $\ZF$. For $d\ge2$, negate the
+$\mathcal L_d$ sentence of Theorem~\ref{thm:full-lower} to
+separate all $n\le d+2$ over $\ZF$. For the lower bound over
+$\ZF+\DC$, use the $\Pi^d_2$ fragment of $\mathcal L_d$ and
+Theorem~\ref{thm:finite} at $d-1$.
 \end{proof}
 
 Our projective lower bound uses two descriptions of the same
@@ -190,6 +201,12 @@ a different argument. Section~\ref{sec:trace-transfer} uses one
 table to describe the traces of a set on the pieces of a cover.
 The models realizing the table are built in
 Sections~\ref{sec:real-case} and~\ref{sec:higher-case}.
+For the unrestricted languages the lower bound over $\ZF$
+in Sections~\ref{sec:unrestricted}--\ref{sec:umodel} uses
+sets of ordinals to code names for the entire last sort.
+A stationary pattern identifies the higher parameters.
+A separate set of reals keeps track of all the possible
+choices of the remaining real parameters.
 
 \begin{proposition}\label{prop:optimal}
 $\ZFC$ is $\Pi^1_4$-conservative over $\ZF$.
@@ -3441,6 +3458,991 @@ inclusion follows from $U,A_0\in M$.
 Lemma~\ref{lem:trace-tables} now gives {\rm (T5)}.
 This construction over $L$ proves the asserted relative
 consistency.
+\end{proof}
+
+\section{The unrestricted finite languages over \texorpdfstring{$\ZF$}{ZF}}
+\label{sec:unrestricted}
+
+Recall that $\mathcal L_d$ allows arbitrary finite blocks of
+quantifiers through $D_d$. We finish the proof of
+Theorem~\ref{cor:alltypes} by establishing the following.
+
+\begin{theorem}\label{thm:full-lower}
+For each $2\le d<\omega$ there is an $\mathcal L_d$ sentence
+$\Xi_d$ such that
+\[
+ \ZF\vdash \Xi_d\longrightarrow\neg\Un_{d+2},
+ \qquad
+ \operatorname{Con}(\ZF)\longrightarrow
+       \operatorname{Con}(\ZF+\Xi_d).
+\]
+\end{theorem}
+
+There are two difficulties in adapting the projective argument.
+First, a set of reals need not be hereditarily wellorderable,
+even if it has a definition from an ordinal and one real.
+Second, a countable sequence of individually wellorderable
+objects need not admit a choice of codes. We use two families
+of parameters. The first is a sequence of sets of subsets of
+a regular cardinal. Its members are recovered individually by
+stationary set tests. The second consists of countable orbits
+of Cohen reals. After descent has bounded the first kind of
+parameter, all remaining choices from the second family can be
+recorded by one set of reals.
+
+\subsection{The language and the two families}
+
+Work in $\ZF$ and put
+\[
+  \rho=\aleph_{d-2}^L,\qquad \lambda=\aleph_{d-1}^L,\qquad
+  \chi=\lambda^+ .
+\]
+Require that all the infinite cardinals of $L$ through $\lambda$
+are still cardinals, that $\lambda$ is regular, that
+$\omega_1^L=\omega_1$, and that there is no orientation.
+In particular $\lambda=\rho^+$. Use
+$\mathcal H=H_\chi$ for the sets whose transitive closures,
+including the sets themselves, inject into $\lambda$.
+The proof of Lemma~\ref{lem:hull} gives
+\begin{equation}\label{eq:uhull}
+      L(K)\cap\mathcal H=L_\chi(K)
+                         \quad(K\in\mathcal H).
+\end{equation}
+Indeed finite descriptions using $\lambda$ many possible indices
+still have cardinal at most $\lambda$. The elementary hull uses
+one external indexing of a set of size at most $\lambda$.
+
+Here are detailed conventions for expressing these requirements.
+Guess a wellordering of a subset of $D_{d-1}$, using tuple codes
+of that sort, with infinite order type $\lambda'$.
+Wellfoundedness is tested on all subsets of the field.
+Use relations on the field to interpret $H_{(\lambda')^+}$ by
+pointed wellfounded extensional diagrams as in Section~3.
+Every such relation and every comparison map is available at
+sort $d$, since finite powers of $D_{d-1}$ inject definably into
+$D_{d-1}$. Test within this interpretation that the field
+ordinal is an initial ordinal and has the stated position in
+the constructible cardinals. All maps witnessing a collapse of
+an ordinal at most $\lambda'$ have diagrams there. The test
+for constructible maps is exact by \eqref{eq:uhull} with the
+field cardinal in place of $\lambda$. Thus any successful
+choice gives the true $\lambda$. Conversely there is a field
+of this type, since $D_{d-1}^L$ has constructible cardinality
+$\lambda$ by GCH in $L$ \cite[Theorem~13.20]{Jech}.
+After the test, sets and relations
+on $\lambda$ may freely be used in the description of an
+$\mathcal L_d$ sentence. Identifications of integers and
+reals in diagrams with the actual lower sorts use finite
+ordinals and the digit tests. For hereditarily finite
+sets use the fixed integer coding, checked recursively on the
+finite diagram. Thus arbitrary first-order tests over the
+displayed small structures translate to fixed formulas of
+the indicated language.
+
+Fix an increasing sequence of constructible cardinals by
+$\mu_0=\lambda$ and
+\[
+           \mu_j=(\mu_{j-1}^{+++})^L\qquad(1\le j<\omega).
+\]
+Require them all below $\chi$, cofinal there. This means
+that they exist in the interpretation and every ordinal in
+it lies below one of them. Put $S=E^\lambda_\rho$, the set of
+ordinals below $\lambda$ of cofinality $\rho$. For $j\ge1$
+we use particular constructible maps
+\[
+    g_j:(E^{\mu_j}_\rho)^L\longrightarrow(2^{<\lambda})^L,
+\]
+defined in Section~\ref{sec:ucolors}. Until then we use only
+their uniform definition in $\mathcal H$, which is verified
+there. Extend them by the empty string on other arguments.
+
+For a surjection $f:\lambda\to\mu_j$ and $z\in2^\lambda$ put
+\begin{equation}\label{eq:upattern}
+  R_j(f,z)=
+  \{\delta\in S:z\mathbin{\upharpoonright}\delta
+                  \subseteq g_j(\sup f[\delta])\}.
+\end{equation}
+Sets of ordinals are identified with their characteristic functions.
+Define $Z_j$ for $j\ge1$ to consist of those $z$ for which
+$R_{j+1}(f,z)$ is stationary in $\lambda$ for some surjection
+onto $\mu_{j+1}$. Require $Z_j$ to be nonempty and to belong to
+$\mathcal H$. Ask for a diagram with exactly these members. Put
+$K_j=(Z_1,\ldots,Z_j)$, $K_0=\varnothing$. All tests involving
+these parameters use a finite initial segment at a time. In
+particular we do not demand an enumeration of each $Z_j$ in
+one common table.
+
+The low parameter of the sentence is a single set of reals
+coding a sequence $\vec W=(W_i:i<\omega)$, each $W_i$ a
+nonempty orbit under finite and cofinite symmetric differences
+on $2^\omega$. Write
+\[
+ T_m=\prod_{i<m}W_i,\qquad
+ X_{j,m}=L_\chi(K_j,\vec W\mathbin{\upharpoonright}m).
+\]
+Here $T_0$ consists of the empty tuple. For any $t\in T_m$
+the full inner model obtained with parameter $t$ in place of
+$\vec W\mathbin{\upharpoonright}m$ is the same. Indeed $t$
+recovers the orbits, and the finite tuple of representatives
+is in the model of the orbits. Thus the small parts agree by
+\eqref{eq:uhull}. The predicates $X_{j,m}$ increase in both
+indices. Each is externally wellorderable and injects into
+$\chi$, using a single indexing of its transitive base
+and finite descriptions. This is a separate assertion for
+each pair of indices.
+
+\subsection{Three further requirements}
+
+First require
+\begin{equation}\label{eq:uearly}
+  \mathcal H=\bigcup_{j,m<\omega}X_{j,m},
+  \qquad
+  \text{no injection }\mu_j\longrightarrow\lambda
+              \text{ belongs to }X_{j-1,m}
+                \quad (j\ge1,\ m<\omega).
+\end{equation}
+
+Second we require a specified surjection
+$\mathcal H\to D_d$. We give its evaluation rule. Let
+$P=\operatorname{Fn}_{<\omega}(\omega\times\omega,2)$.
+A code of type zero is a hereditarily finite set, with itself
+as value. For $1\le k\le d$, a code of type $k$ consists of
+a natural number $n$ and a set of pairs $(\sigma,q)$, where
+$\sigma$ is a code of type $k-1$ and $q\in P$. The integer
+$n$ is called the support bound. A type zero code has bound
+zero. Use only codes in $\mathcal H$. At $t\in T_n$ define
+the value of the code to consist of all
+\[
+           \operatorname{val}(\sigma,u
+                    \mathbin{\upharpoonright}n_\sigma)
+\]
+where $(\sigma,q)$ is a listed pair, $n_\sigma$ is its first
+entry's bound, $u\in T_m$ extends $t$, $m\ge n,n_\sigma$,
+and the first $m$ rows include the domain of $q$ and agree
+with it in $u$. Require that every element of $D_d$ be the
+value of a code and tuple. The assertion is in $\mathcal L_d$.
+At each positive type use extensional equality with the
+displayed rule, quantified over the preceding sort and
+auxiliary diagrams. The depth is the fixed integer $d$.
+A code and a finite tuple together belong to $\mathcal H$.
+Using a default value at invalid arguments gives the stated
+surjection.
+
+The third requirement concerns descent in $j$ for fixed $m$.
+For $j\ge1$ read the members of $Z_j$ as $\rho$-tuples of
+distinct records $c\subseteq\lambda$, using ordinal pairing
+and tags. A record codes
+\[
+    h_c:\lambda\to\Pow(\lambda),\qquad
+    f_c:\lambda\longrightarrow\mu_j,\qquad
+    (X^c_\xi:\xi<\lambda)
+\]
+where $f_c$ is onto. Use a table of bits for $h_c$, a
+prewellordering for $f_c$ and a table of membership of
+$f_c(\eta)$ in $X^c_\xi$. Decode the quotient in increasing
+order. Require these readings to be well defined.
+
+Use descriptions
+\[
+   a=F_e(p,z),\qquad p\in X_{j-1,m},\quad z\in Z_j ,
+\]
+as in \eqref{eq:term}, now with the two bases $K_j$ and
+$\vec W\mathbin{\upharpoonright}m$. The code $e$ specifies a level
+below $\chi$, a formula and any additional ordinal arguments
+present in that level. Require each $a\in X_{j,m}$ to have a
+description. Call $a$ intersecting if the sets of records of
+any two describing tuples meet.
+
+For a list $q$ of $\rho$ pairs of fragments let $P_j(q,z)$
+test that in every coordinate the first fragment is a subset
+of the function $h_c$ and the second an initial segment of
+$(X^c_\xi:\xi<\lambda)$, allowing empty fragments in both
+places. Reject ill-formed input. Define success of $(e,p,q)$
+for $a$ by
+\[
+     \{F_e(p,z):z\in Z_j,\ P_j(q,z),\
+                F_e(p,z)\text{ is defined}\}=\{a\}.
+\]
+Use only $q\in X_{j-1,0}$. In the first level of
+$L(K_{j-1},\vec W\mathbin{\upharpoonright}m)$ below $\chi$
+containing a successful triple take the set of all successful
+triples in that level. Pair it with the level index to obtain
+$b_{j,m}(a)$. Require that, for every nonintersecting $a$,
+this index exists and $b_{j,m}(a)\in X_{j-1,m}$. The label
+is injective on that domain, since a successful triple
+determines its output.
+
+These requirements complete the definition of $\Xi_d$.
+All the tests in the last paragraph are first-order tests
+on $\mathcal H$, with the indicated finite low parameters.
+The level predicates use \eqref{eq:uhull} and satisfaction on
+set structures there. We will need the interpretation of the
+fragment test as generic membership exclusively for genuine
+lists in the earlier model.
+
+\subsection{The transfer}
+
+We argue in an arbitrary universe satisfying $\ZF+\Xi_d$.
+First, $D_d$ is a countable union of wellorderable sets.
+Take images of the pieces in \eqref{eq:uearly} under the
+specified surjection. The same holds for $D_2$ by restriction.
+
+The set $\chi^\omega$ is also a countable union of
+wellorderable sets. Here is the precise argument. Code a
+given sequence $u$ by ordinals. In $L[u]$ the ordinal
+$\lambda$ is an uncountable cardinal and
+$\omega_1^L=\omega_1^{L[u]}$. Apply the covering argument
+of Lemma~\ref{lem:trace-cover} to $\lambda\cup\ran(u)$.
+The resulting constructible cover, restricted to $\chi$,
+has order type less than $\chi$. For each constructible
+$C\subseteq\chi$ of such order type, any sequence into $C$
+is the image of a relation on $\lambda$, by coding a wellorder
+of a subset of $\lambda$ of type $\ot(C)$ and using the
+increasing isomorphism. The coding relation always belongs
+to one of the $X_{j,m}$. For fixed $j,m$ the possible
+decodings as $C$ varies form a wellorderable family, since
+the constructible candidates for $C$ are wellordered and the
+same $X_{j,m}$ is used throughout.
+
+\begin{lemma}\label{lem:ucommon}
+For every sequence $(a_n:n<\omega)$ in $\mathcal H$ there
+is $r<\omega$ such that, on writing $(j_n,m_n)$ for the
+first pair with $a_n\in X_{j_n,m_n}$ in a fixed enumeration,
+one can descend in the first index to $r$ whenever $j_n>r$.
+More precisely, at every step from $j$ to $j-1$ above $r$
+the current label is nonintersecting at $(j,m_n)$ and may
+be replaced by its $b_{j,m_n}$-label.
+\end{lemma}
+
+\begin{proof}
+At an intersecting label define the height of $\eta<\mu_j$
+by minimizing, over all describing tuples, the supremum of
+the first preimages of $\eta$ under the $f_c$ for the records
+of the tuple. Each supremum is below $\lambda$ by regularity.
+For any $\alpha<\lambda$ the set of points of height at most
+$\alpha$ lies in
+\[
+              \bigcup_{c\text{ in }z}f_c[\alpha+1]
+\]
+for any one describing tuple $z$, by intersection. This set
+has size at most $\rho$, using the indexing of the tuple.
+Height and increasing position within the height fiber
+therefore give a uniform injection $\mu_j\to\lambda$.
+
+Carry out the finite descents until zero or the first
+intersecting label. Record each obstruction by the range
+of the injection and the order transported to it, together
+with the integers $n$ and $j$. This record is a subset of
+$\lambda$ and hence belongs to some $X_{r,s}$. Any obstruction
+at $j>r$ gives, by taking the order collapse in
+$L(K_r,\vec W\mathbin{\upharpoonright}s)$, an injection
+prohibited in \eqref{eq:uearly}. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:ucover}
+The set $\Pow(\mathcal H)$ has a countable cover by sets
+each of which, separately, has a countable cover by
+wellorderable sets.
+\end{lemma}
+\begin{proof}
+First consider $\mathcal H^\omega$. For fixed $r$ take all
+sequences for which Lemma~\ref{lem:ucommon} succeeds at $r$.
+There is an injection of this piece into sequences of triples
+$(j_n,m_n,b_n)$ with $b_n\in X_{r,m_n}$. Retain the original
+indices and take the successive labels, with no change for
+$j_n\le r$. This is injective by the uniqueness of the
+successful output at each step.
+
+Now fix a single indexing by ordinals below $\chi$ of the
+finite descriptions using $K_r$, individual members of its
+transitive base and ordinal data below $\chi$, with slots for
+a finite tuple of reals. For any $b\in X_{r,m}$ some such
+description succeeds on some tuple in $T_m$. Indeed a
+representative of each of the first $m$ orbits recovers all the
+individual low parameters by finite or cofinite changes and
+finite instructions. Alternatively use \eqref{eq:uhull} with
+the finite tuple in place of the orbits.
+
+For each $b_n$ take the least description index that succeeds
+on some tuple in $T_{m_n}$, and retain the set of \emph{all}
+tuples yielding $b_n$ at that index. The sequence of these
+nonempty sets is coded by a single set of reals, using the
+integer $n$ and real codes for finite tuples. The index
+sequence together with the integers $j_n,m_n$ is coded by
+a member of $\chi^\omega$. For the resulting code every tuple in the recorded
+nonempty set gives the same output. Thus this gives an injection into
+$\chi^\omega\times D_2$, with no choice of representatives
+along the sequence. The two countable covers above give the
+desired covering of this piece.
+
+Finally the levels
+$L_{\mu_i}(K_j,\vec W\mathbin{\upharpoonright}m)$,
+for all $i,j,m<\omega$, cover $\mathcal H$, and each level
+belongs to $\mathcal H$. Intersecting a set with all these
+levels therefore injects $\Pow(\mathcal H)$ into
+$\mathcal H^\omega$. Pull back the two successive covers.
+\end{proof}
+
+\begin{proof}[Exclusion in Theorem~\ref{thm:full-lower}]
+The specified surjection induces an injection
+$\Pow^2(D_d)\to\Pow^2(\mathcal H)$ by inverse image at the
+first power and direct image at the second. Suppose there
+is a free ultrafilter on the latter carrier. It is countably
+complete by the failure of an orientation. Form the majority
+set as in Theorem~\ref{thm:transfer}. For almost every argument
+there is a disagreement in $\Pow(\mathcal H)$. By countable
+completeness fix one outer piece of Lemma~\ref{lem:ucover}
+met by the disagreements almost everywhere. Only now take
+its countable cover and repeat to fix one wellorderable
+piece. The first disagreement in a wellordering of that
+piece gives a free countably complete ultrafilter on an
+ordinal, contrary to Lemma~\ref{lem:trace-ordinals}.
+\end{proof}
+
+\section{Coding sets by stationary patterns at a successor}
+\label{sec:ucolors}
+
+We give the construction of the colorings used in
+\eqref{eq:upattern}. We need to prescribe a whole initial
+segment of a set at a point of cofinality $\rho$. We also
+need to allow that set to be added by previous forcing.
+
+\begin{lemma}\label{lem:ucolor}
+In $L$ let $\lambda=\rho^+$ with $\rho$ infinite regular, and
+let $\mu=\tau^+$ where $\tau\ge\lambda^{++}$ is regular.
+There is a constructibly specified map
+\[
+ g:(E^\mu_\rho)^L\longrightarrow(2^{<\lambda})^L
+\]
+with the following property. Pass to any set forcing extension
+of $L$ by an order of size less than $\mu$ which preserves
+$\rho,\lambda$ and adds no sequences of ordinals of length
+less than $\lambda$. In this extension, let $z\in2^\lambda$
+and let $T\subseteq E^\lambda_\rho$ be stationary.
+For a sufficiently large regular $\theta$ and any specified
+list of at most $\rho$ parameters in $H_\theta$, there is
+$D\prec H_\theta$ containing the parameters individually with
+\[
+\begin{gathered}
+ |D|=\rho,\qquad \rho+1\subseteq D,\qquad
+             {}^{<\rho}D\subseteq D,\qquad D\cap\lambda=\delta\in T,\\
+ \beta=\sup(D\cap\mu)\in(E^\mu_\rho)^L,\qquad
+           g(\beta)=z\mathbin{\upharpoonright}\delta .
+\end{gathered}
+\]
+Here $\theta$ and $H_\theta$ are taken in the choice extension.
+\end{lemma}
+
+\begin{proof}
+First fix in $L$ a diamond sequence on $E^\mu_\rho$.
+For completeness, in order of $\beta\in E^\mu_\rho$ choose
+the constructibly least pair of a subset of $\beta$ and a
+club of $\beta$ such that the subset is not guessed by the
+earlier sequence anywhere on the club in $E^\mu_\rho$.
+Take the first component for the guess, using the empty set
+if there is no pair. If this fails, take the constructibly
+least counterexample pair at $\mu$. In a sufficiently high
+limit level of $L$ take an elementary substructure containing
+the construction and the counterexample with intersection
+with $\mu$ an ordinal $\beta$ of cofinality $\rho$. To do so
+take the union of a continuous chain of $\rho$ elementary
+hulls of size less than $\mu$, including at each next step
+all ordinals up to the preceding supremum below $\mu$.
+Include $\rho$ and all smaller ordinals at the start.
+The ordinal $\beta$ lies in the counterexample club, by
+elementarity and closure. Condensation \cite[Lemma~13.17]{Jech} gives a level
+of $L$ as collapse. The collapsed pair witnesses failure on the
+earlier guesses at $\beta$ and is least there also in $L$,
+since all predecessors in the constructible order are in
+the collapse. This contradicts the choice of the pair at
+$\mu$. Here the earlier guesses and the earlier index set
+are fixed below $\beta$, and clubhood and the failure of
+each earlier guess are absolute.
+
+Here is the rule for using the guesses. Fix constructibly
+least enumerations for the following codings. A list of
+at most $\rho$ operations on $\mu$ of arities less than
+$\rho$ can be given by a table indexed by a function number
+and a tuple from \({}^{<\rho}\mu\). Use a bijection
+\(\mu\to{}^{<\rho}\mu\). This exists by GCH. For club many
+closure points $\beta<\mu$, if $\cf(\beta)=\rho$, the first
+$\beta$ entries enumerate exactly \({}^{<\rho}\beta\).
+Indeed every such tuple is bounded in $\beta$, and for
+each $\alpha<\mu$ the set \({}^{<\rho}\alpha\) has size
+at most $\tau^{<\rho}=\tau<\mu$, by regularity of $\tau$
+and GCH. Close under the two bounds on entries and inverse
+indices. Use tagged ordinal pairing for the
+remaining tables, taking closure points for these maps too.
+
+We allow the guessed data to consist of an order $\mathbb A$
+on an ordinal below $\mu$, a condition $p$, names for $T,z$
+and names for this list of operations. Represent names for
+subsets by positive conditions at each digit. For a function
+use conditions deciding its value at each argument. Use lists
+of all such conditions below $p$, with a prescribed default
+elsewhere if necessary. This data is coded by one subset
+of $\mu$. At a guess of length $\beta$, read the operation
+tables only on arguments from $\beta$ and with outputs
+below $\beta$. For any actual data, there is a club on which
+this restriction is exact at points of cofinality $\rho$,
+above $\lambda$ and the size of the order. For each argument
+there are fewer than $\mu$ possible outputs since the order
+is small. Close under the bound on all possible outputs on
+earlier argument indices. All the data for the order, $p$,
+$T$ and $z$ are then present.
+
+At $\beta$ with such a proposed code take the constructibly
+first sequence of length $\rho$ cofinal in $\beta$. Look
+for a condition $p'\le p$, a $\delta\in E^\lambda_\rho$
+and $s\in(2^\delta)^L$ such that $p'$ forces both of the following assertions
+about the guessed names.
+\begin{enumerate}
+\item $\delta\in T$ and $z\mathbin{\upharpoonright}\delta=s$.
+\item The displayed operations on $\beta$ are total. The
+closure under them of the union of $\delta$ and the range
+of the cofinal sequence intersects $\lambda$ exactly in $\delta$.
+\end{enumerate}
+Use the $s$ from the constructibly least successful triple
+as $g(\beta)$ and use the empty string at invalid data or
+failure. Thus the color is chosen after reading the proposed
+operation tables at $\beta$. No guess of a new subset of
+$\lambda$ as a ground set is called for.
+
+To verify the rule, work below any condition $p$ forcing
+the hypotheses for the actual parameters. In the indicated
+extension choose Skolem functions on the large structure,
+constants for the parameters, $\rho,\lambda,\mu$ and all ordinals
+below $\rho$, and operations forming sequences of length
+less than $\rho$. Use on $\mu$ the restrictions of all term
+operations with output below $\mu$, giving zero for other
+outputs. There are at most $\rho$ schemata of these terms,
+allowing compositions along wellfounded trees of size less
+than $\rho$ and fewer than $\rho$ arguments. This follows
+from $\rho^{<\rho}=\rho$, preserved from $L$. The set of
+terms is closed under the indicated compositions by regularity
+of $\rho$. Thus the hull in the large structure of a subset
+of $\mu$ closed under the restricted operations has exactly
+that subset as its trace on $\mu$ and is closed under the
+required sequences.
+
+Choose names for the restricted operations and code the
+data as above. Take a correct diamond guess at a closure
+point $\beta$. In the extension below $p$ the closure of
+any $\eta<\lambda$ together with the range of the cofinal
+sequence has size at most $\rho$. This follows by iterating
+the closure operations for $\rho$ steps. Close under the
+function taking $\eta$ to a strict upper bound on the
+intersection of this closure with $\lambda$. At a closure
+point $\delta$ of cofinality $\rho$, closure starting with
+$\delta$ is the union of the earlier closures, since the
+arities are less than $\rho$. Its intersection with $\lambda$
+is exactly $\delta$. Such a $\delta$ can be taken in $T$.
+Its initial string of $z$ belongs to $L$, by the hypothesis
+on the forcing. Hence a strengthening decides witnesses to
+both tests. The triple selected by the rule supplies another
+such strengthening, below which the hull just described has
+the required properties. Its trace on $\mu$ is cofinal in
+$\beta$ and contained there. Since $p$ was arbitrary, this
+proves the assertion.
+\end{proof}
+
+Use this definition in $L$ at $\mu=\mu_j$ for $g_j$.
+Here $\tau=(\mu_{j-1}^{++})^L$ is regular in $L$.
+For precision one can do the entire defining recursion
+inside $L_{(\mu_j^{++})^L}$. All possible pairs in the diamond
+recursion, the codings and the tables have hereditary size
+at most $\mu_j$ in $L$. In the forcing test one can compute
+the closures by iterating the operations for $\rho$ steps
+and testing the resulting table. For malformed guesses use
+this same bounded test, on the displayed argument lists.
+The Boolean truth values are computed by recursion using
+subsets of the given order. Thus all the data and recursions
+for the test have hereditary size at most $\mu_j$ in $L$,
+and condensation places them in the indicated level.
+This level and its satisfaction table are available in the
+interpretation since $(\mu_j^{++})^L<\mu_{j+1}<\chi$.
+
+\section{A model of the unrestricted sentence}
+\label{sec:umodel}
+
+We work over $L$ with the cardinals and colorings just fixed.
+There will be a finite support iteration of length $\omega$
+and then one countable forcing. In a row of the iteration
+we use supports of size less than $\lambda$.
+
+\subsection{The indexed models and the collapses}
+
+Take $Z_0=\{0^\lambda\}$, and start with
+$\widehat M_0=N_0=L$. After the first $j$ indexed generics
+$G_1,\ldots,G_j$ write
+\[
+ \widehat M_j=L[G_1,\ldots,G_j],\qquad
+ N_j=L(K_j),\qquad K_j=(Z_1,\ldots,Z_j).
+\]
+The definition of $Z_j$ from the row generic will be given
+below. Its agreement with \eqref{eq:upattern} will be proved
+in the final model. At the finite steps we maintain the following
+facts.
+\begin{enumerate}
+\item $\widehat M_j$ is a choice model with no new sequences
+of ordinals of length less than $\lambda$ over $L$. It is a
+forcing extension by an order with a dense presentation in
+$L$ of size at most $(\mu_j^+)^L$.
+\item $Z_j\subseteq 2^\lambda$. In $\widehat M_j$ every
+sequence of length less than $\lambda$ of members of $N_j$
+belongs to $N_j$.
+\item At each step all stationary subsets of $S$ of the preceding
+indexed model remain stationary in the new indexed model.
+\end{enumerate}
+In particular $\lambda$ remains a regular cardinal at these
+steps. A forcing adding no sequences of length less than
+$\lambda$ cannot add a short cofinal map into it or a
+collapse of it or of a smaller cardinal.
+
+At step $j\ge1$ use the forcing calculated in $M=N_{j-1}$.
+First use the product $C$ with supports of size less than
+$\lambda$ of the orders
+\[
+ C_i=\operatorname{Fn}_{<\lambda}
+           (\lambda,\Pow(\lambda)^M)\qquad (i<\lambda).
+\]
+The union of a decreasing sequence of length less than
+$\lambda$ is a condition even in the larger model
+$\widehat M_{j-1}$, by the second induction hypothesis. Write
+$h_i$ for the resulting maps onto $\Pow(\lambda)^M$ and
+$\vec h$ for their list. Each map is total and onto by the
+two usual dense requirements. Distinct maps disagree by
+density at an unused argument.
+
+The collapse preserves stationary subsets $T$ of $S$ in the
+indexed model. Given a name for a club and a condition, take
+$D$ as in Lemma~\ref{lem:ucolor} for $\mu_j$, with an arbitrary
+binary string of length $\lambda$, including these parameters.
+Meet the dense requirements of $D$ inside $D$ in $\rho$ steps,
+using closure of $D$ under shorter sequences at intermediate
+limits. A lower bound forces $\delta=D\cap\lambda$ into the
+club, by the decisions of next points at all smaller ordinals.
+Here the forcing through $j-1$ has size less than $\mu_j$
+by induction.
+
+Each $C$-condition can be coded as a subset of $\lambda$ by
+tagging its domains and the bits of all assigned sets. If the
+preceding presentation has size at most $(\mu_{j-1}^+)^L$,
+there are at most $(\mu_{j-1}^{++})^L$ nice names for these
+codes in $L$. Decode them on conditions forcing validity.
+Thus the forcing through the collapse still has a dense
+presentation of size less than $\mu_j$. It adds no sequences
+of ordinals of length less than $\lambda$. In particular
+Lemma~\ref{lem:ucolor} still applies.
+
+\subsection{The closed chains}
+
+In $M[\vec h]$ form $b_i:\lambda\to Z_{j-1}$ by using $h_i$
+at every index where its value belongs to $Z_{j-1}$, and using
+the first such value as the default. These maps are onto.
+Let $Q_i$ consist of the empty condition and continuous strictly
+increasing chains
+\[
+        (X_\xi:\xi\le\eta),\qquad
+                 X_\xi\in[\mu_j]^{<\lambda},\quad \eta<\lambda ,
+\]
+ordered by end-extension. At each $\xi\in S$ on the chain
+require
+\begin{equation}\label{eq:uq}
+ \exists\alpha<\xi\quad
+ b_i(\alpha)\mathbin{\upharpoonright}\xi
+                \subseteq g_j(\sup X_\xi).
+\end{equation}
+Use the product $Q$ with supports of size less than $\lambda$.
+The order is the same in $\widehat M_{j-1}[\vec h]$, since
+the possible lists of chains are coded by sequences of ordinals
+of length less than $\lambda$ and hence are all in $L$.
+Work in this latter choice model for the next verification.
+
+For each coordinate it is dense to include any specified
+ordinal in a chain member, by adding a successor member.
+It is also dense to reach any $\eta<\lambda$. To see this,
+use induction on the target height. Height zero and successor
+heights impose no new restriction. At limit height of cofinality
+less than $\rho$ extend successively to cofinal heights, taking
+unions and adding the limiting union at limit steps. All new
+limit points at which this operation is used have cofinality
+less than $\rho$.
+
+Suppose $\cf(\eta)=\rho$. Apply Lemma~\ref{lem:ucolor}
+with $z=b_i(0)$ and $T=S$, taking $D$ to contain the initial
+condition, the order, $i$ and $\eta$. Thus $\delta>\eta$.
+Build extensions in $D$ of heights cofinal in $\eta$ through
+$\rho$ steps. This can be done by the induction hypothesis
+and elementarity, truncating at any prescribed smaller height,
+since every ordinal below $\eta$ belongs to $D$. At the same
+time insert points from $D\cap\mu_j$ cofinal in its supremum
+$\beta$, using successor extensions before proceeding to the
+next height. Intermediate limits are handled as before, inside
+$D$. Each set on these chains is a subset of $D$, since
+a member of $D$ of size at most $\rho$ is a subset of $D$.
+For a nonempty member, take a surjection from $\rho$ in
+$D$ and use $\rho\subseteq D$.
+The terminal union therefore has supremum $\beta$. It is
+admissible at $\eta$ because $g_j(\beta)$ extends
+$b_i(0)\mathbin{\upharpoonright}\eta$. This proves the
+height assertion. The set $S$ used here is stationary since a
+strictly increasing continuous sequence of length $\rho$ in
+any club of $\lambda$ has supremum of cofinality $\rho$ in
+that club.
+
+\begin{lemma}\label{lem:umaster}
+The product $Q$ adds no sequences of ordinals of length less
+than $\lambda$ and preserves the stationary subsets of $S$.
+For any $i<\lambda$ let $(X^i_\xi:\xi<\lambda)$ be its
+generic chain. For each $z\in Z_{j-1}$ the set
+\[
+         \{\delta\in S:
+             g_j(\sup X^i_\delta)=z\mathbin{\upharpoonright}\delta\}
+\]
+is stationary.
+\end{lemma}
+
+\begin{proof}
+Given $z$, a stationary $T\subseteq S$, an initial condition,
+a name for a club, and up to $\rho$ names for ordinals, take
+$D$ as in Lemma~\ref{lem:ucolor} containing these parameters,
+$i$, the lists and the relevant forcing relations. Meet all
+the dense requirements of $D$ inside $D$ in $\rho$ steps.
+For limit steps shorter than $\rho$ take the union of the
+supports and on each nonempty coordinate complete any missing
+endpoint by the union. An endpoint obtained as a new limit at
+such a step has cofinality less than $\rho$. The resulting
+condition belongs to $D$ by its closure.
+
+Every touched coordinate belongs to $D$ and the support at the
+end has size at most $\rho$. On every coordinate in
+$D\cap\lambda$ the heights are cofinal in $\delta$ and the
+union of the chain members is $D\cap\mu_j$, by the height and
+point requirements. Append this union at index $\delta$.
+For each such coordinate $l$, some $\alpha<\delta$ satisfies
+$b_l(\alpha)=z$ by elementarity. Thus \eqref{eq:uq} holds by
+the choice of $D$. The resulting condition decides all the
+ordinal names and puts $\delta$ in the named club by the
+next-point decisions. At coordinate $i$ it gives the prescribed
+equality. All three assertions follow.
+\end{proof}
+
+\subsection{The presentation of a row}
+
+Use the dense presentation of the two steps in which a condition
+is a list in $M$ of pairs consisting of a collapse fragment and
+a chain, with support of size less than $\lambda$. At each
+coordinate the collapse fragment must force legality of the
+chain there. This is a local test. In fact the only relevant
+collapse information in \eqref{eq:uq} is the list at that
+coordinate. Every possible list of chains is coded by a short
+sequence of ordinals in $L$. Hence strengthening the first
+condition to decide that list gives density, and a failure
+to force local legality could be witnessed by a refinement
+at the offending coordinate alone. These tests agree in
+$M$ and $\widehat M_{j-1}$. They use the same order $C_i$
+and only ground parameters and the designated generic
+function in the test defining $b_i$. For example one can
+test at all extensions deciding the needed initial list
+and a default index, using the dense set of such extensions.
+At an index below $\lambda$ the needed list has length less
+than $\lambda$, and deciding the default requires only the
+first index with value in $Z_{j-1}$ and the preceding values.
+
+The order on lists is coordinatewise extension and end-extension.
+Disjointly supported conditions amalgamate by union. A genuine
+ground list belongs to the generic precisely when its first
+fragments are contained in the corresponding $h_i$ and its
+chains are initial segments of the corresponding generic chains.
+Indeed a list passing these tests is compatible with every
+member of the filter. Take unions of matching first fragments
+and the longer of the two chains at each coordinate. Legality
+of the latter persists under strengthening the first fragment.
+The set deciding compatibility gives the assertion.
+
+Write $G_j$ for the indexed row generic. Its dense presentation
+uses only codes that are subsets of $\mu_j$, by tagging the
+indices, the collapse data and the members of all the sets
+on the chains. Counting nice names for these codes over the
+presentation through $j-1$ gives at most $(\mu_j^+)^L$
+names by GCH in $L$. The presentation through $j$ thus
+satisfies the first size bound. The no-new-sequences and
+stationarity assertions follow from the collapse argument
+and Lemma~\ref{lem:umaster}.
+
+For coordinate $i$ let $f_i:\lambda\to\mu_j$ list the members
+of all the $X^i_\xi$. Use constructible pairing and, for
+each nonempty member, the first constructible surjection of
+$\rho$ onto its order type followed by increasing enumeration,
+with default value zero. The order type is below $\lambda$
+since the set has size at most $\rho$ in a model where
+$\lambda$ is a cardinal. Code $h_i,f_i,(X^i_\xi:\xi<\lambda)$
+by the record $c_i$ above, and set
+\begin{equation}\label{eq:uzu}
+       Z_j=\{(c_{s(k)}:k<\rho):
+                     s\in M,\ s:\rho\hookrightarrow\lambda\},
+\end{equation}
+using the indicated coding by subsets of $\lambda$. Each
+$c_i$ belongs to $N_j$, and the records are distinct. Every
+ground permutation of the $\lambda$ coordinates acts on the
+order and preserves $Z_j$ as a set. In particular one can
+move either of two supports off the other, since complements
+of sets of at most $\rho$ indices have size $\lambda$.
+
+We verify the second induction hypothesis. In $\widehat M_j$
+take a sequence of at most $\rho$ members of $N_j$. Choose
+descriptions with ordinal data and finitely many individual
+parameters from the transitive base for each entry. Apart from
+the finitely many aggregate parameters and ordinals, one needs
+only at most $\rho$ tuples from the various $Z_l$, $1\le l\le j$.
+For each such tuple take its list of coordinate indices.
+Together these lists and the ordinal instructions are coded
+by a sequence of at most $\rho$ ordinals. Hence they are in
+$L$. In each row $l$ combine the indicated indices into one
+injective list of length $\rho$, padding when necessary, and
+keep the maps to the original lists. This is done in $L$.
+The one tuple for the combined list belongs to $Z_l$. These
+finitely many tuples, the maps and the instructions recover
+the sequence in $N_j$. This completes the finite induction.
+
+\subsection{The two inner models}
+
+In the full indexed extension let
+\[
+      B=L(\langle Z_j:1\le j<\omega\rangle),\qquad
+                        \Lambda=\sup_{j<\omega}\mu_j .
+\]
+The hypotheses of Lemma~\ref{lem:tail} hold. All row orders
+are computed in the specified $L(K_{j-1})$, and
+\eqref{eq:uzu} uses just its index lists and the row generic.
+The maps $g_j$ are fixed in $L$. These computations agree
+in larger transitive models with the same parameters and
+ordinals. Thus every set of ordinals of $B$ is in some $N_j$.
+In particular $B$ has no new sequences of ordinals of length
+less than $\lambda$ over $L$. Every $K_j$ has transitive
+closure of size at most $\lambda$ in $B$. Indeed a collapse
+list at row $j+1$ enumerates the sets of the preceding base,
+in the sense that its range includes all the individual
+members of each $Z_l$ for $l\le j$. The list is recovered
+from one record at row $j+1$.
+
+Over the full indexed extension take a generic $x=(x_i:i<\omega)$
+for the finite Cohen conditions $P$. In particular it is
+generic over $B$. Let $W_i$ be the orbit of $x_i$ under finite
+and cofinite changes, and put
+\[
+       V^\dagger=L(\langle Z_j:1\le j<\omega\rangle,\vec W).
+\]
+Then $B\subseteq V^\dagger\subseteq B[x]$. Each finite
+tuple $x\mathbin{\upharpoonright}m$ belongs to $V^\dagger$.
+
+\begin{lemma}\label{lem:ucap}
+Every set of ordinals of $V^\dagger$ belongs to some
+$N_j[x\mathbin{\upharpoonright}m]$.
+\end{lemma}
+\begin{proof}
+Fix a description from the two aggregate parameters, ordinal
+data, individual high parameters in $B$ and finitely many
+individual low parameters. The last may all be read from
+$x\mathbin{\upharpoonright}m$ for some $m$, since the
+corrections are finite or cofinite. The remaining Cohen
+forcing over $B[x\mathbin{\upharpoonright}m]$ has finite
+bit flips making any two conditions compatible. They fix
+the names for the parameters of the definition, including
+the orbits as a set at each index. For each ordinal below
+a fixed bound, membership in the specified unique output
+is therefore decided by the top of the tail. This places the
+set in $B[x\mathbin{\upharpoonright}m]$. Its positive
+membership conditions on this countable prefix form a
+relation in $B$ coded by ordinals. Capture in $B$ places
+this relation in some $N_j$, as required.
+\end{proof}
+
+Write $t_m=x\mathbin{\upharpoonright}m$. We have
+$N_j[t_m]=L(K_j,\vec W\mathbin{\upharpoonright}m)$ by
+minimality and evaluation of names. The larger indexed model
+$\widehat M_j[t_m]$ is a choice model in which the cardinals
+through $\lambda$ and the regularity of $\lambda$ have been
+preserved. Also $\mu_{j+1}$ is still a cardinal there, by
+the finite size bound followed by countable forcing. Hence
+Lemma~\ref{lem:ucap} gives the cardinal requirements in
+$V^\dagger$, including the absence of the earlier injections.
+Every $\mu_j$ injects into $\lambda$ by the first preimages
+under $f_i$ from its row. But an injection of $\Lambda$ into
+$\lambda$ would be in some $N_j[t_m]$, contradicting the
+bound at $j+1$. Thus $\chi=\Lambda$ in $V^\dagger$. Applying
+the capture lemma to wellfounded extensional diagrams and
+using \eqref{eq:uhull} gives \eqref{eq:uearly}.
+
+There is no orientation in $V^\dagger$. Otherwise use a
+description as in the preceding proof and take a condition
+forcing that it specifies an orientation. At some $i\ge m$
+decide membership of $x_i$ by strengthening the condition.
+Flip all bits of that coordinate past its finite stem. This
+fixes the strengthened condition and all parameters, including
+$W_i$, but replaces $x_i$ by a finite change of its complement.
+The forced decisions are contradictory.
+
+We check recognition by \eqref{eq:upattern}. Use row $j$ and
+fix one coordinate $i$. For each $z\in Z_{j-1}$, the positive
+stationary set of Lemma~\ref{lem:umaster} is still stationary
+against clubs in $V^\dagger$. In fact every such club is in
+some $\widehat M_l[t_m]$ with $l\ge j$ by
+Lemma~\ref{lem:ucap}, and the finite preservation assertions
+and the ccc of the Cohen forcing apply there. Cofinality
+$\rho$ at ordinals below $\lambda$ is retained by the same
+argument. For any surjection $f:\lambda\to\mu_j$ of
+$V^\dagger$, the chains $(f[\xi]:\xi<\lambda)$ and
+$(X^i_\xi:\xi<\lambda)$ agree on a club by the two inclusion
+bounds and regularity. Each chain member has size less
+than $\lambda$ even in $V^\dagger$, by its constructible
+order type bound. For a fixed member, least inclusion
+indices for its elements in the other chain therefore have
+bounded supremum. Close under both resulting functions. This proves positivity for $z$.
+
+For a proposed $z\notin Z_{j-1}$ take also closure points of
+the function sending $\alpha<\lambda$ to one plus the first
+disagreement of $z$ with $b_i(\alpha)$. At every such point
+$\delta\in S$ on the agreement club, \eqref{eq:uq} excludes
+$z\mathbin{\upharpoonright}\delta$ as an initial segment of the
+color. Both the chain and $h_i$, hence also $b_i$, are available
+in $V^\dagger$ from the record and the preceding family.
+This proves the negative assertion as well. In particular
+the sets defined in the sentence are exactly those of
+\eqref{eq:uzu}.
+
+\subsection{Evaluating the low names}
+
+We verify the specified surjection onto $D_d$. Work in $B$.
+Let the group on $P$ consist of the simultaneous finite or
+cofinite flips in finitely many columns, acting recursively on
+names. Use the codes of the second requirement of the sentence
+as names, leaving their support integers unchanged under the
+action. At type zero take all the stipulated constants. Having
+formed the family $\mathcal A_k$ at type $k$, take for
+$\mathcal A_{k+1}$ all pairs
+\[
+    (n,\sigma),\qquad \sigma\subseteq\mathcal A_k\times P,
+\]
+in which $\sigma$ is invariant under all group members acting
+trivially on the first $n$ columns. The group is abelian,
+so each family is closed under its action. The usual name
+evaluation uses just the pairs in $\sigma$, with their
+conditions tested on the actual generic.
+
+For $k\le d-1$, the family $\mathcal A_k$ belongs to $L$
+and has constructible cardinality at most $\aleph_k^L$.
+Indeed the step to such a $k$ takes subsets of a fixed
+constructible set of size at most $\rho$, and there are
+no new such subsets in $B$. Use GCH in $L$ and induction.
+Consequently even at the last step each individual code is
+hereditarily of size at most $\lambda$, by the bounds on
+the preceding families.
+
+For each code of bound $n$ the evaluation rule of the sentence
+at $t_n$ gives exactly the usual name evaluation. We verify
+this simultaneously at all translates of $x$. The assertion
+is immediate for constants. A retained pair in the ordinary
+evaluation is read by taking a sufficiently long actual
+prefix in the rule. Conversely any proposed finite tuple
+extending $t_n$ in the rule is a prefix of a translate fixing
+the first $n$ columns. The translating group member belongs
+to $L$, since only finitely many finite or cofinite corrections
+are needed. Apply the induction hypothesis to the name in
+the pair at that translate. Its value belongs to the translated
+evaluation of the containing name, which is unchanged by
+invariance. This proves the equality and in particular puts
+all the values in $V^\dagger$.
+
+Conversely every member of $D_k^{V^\dagger}$ for $k\le d$
+has a name in $\mathcal A_k$. Induct on $k$ and consider a
+member $a$ of $D_{k+1}^{V^\dagger}$. Use a set-level
+description of $a$ as in Lemma~\ref{lem:ucap}, with the
+individual low parameters obtained from $t_n$. In $B$ take
+all pairs $(\tau,q)\in\mathcal A_k\times P$ for which $q$
+forces that the description has a unique output and this
+output contains the value of $\tau$. The set of pairs has
+support bound $n$ by equivariance, since the name for the
+sequence of orbits is fixed. Its value is $a$ by the truth
+lemma and the induction hypothesis. This finishes the
+verification, including the case of sets containing objects
+which themselves involve the entire sequence of orbits.
+
+\subsection{Descent with low parameters}
+
+Fix $j\ge1$ and $m<\omega$. View the indexed row generic
+$G_j$ as generic over $M[t_m]$, where $M=N_{j-1}$, for the
+old row order calculated in $M$. This is legitimate by
+interchanging the factors of the ground product with the
+countable Cohen order, first over $\widehat M_{j-1}$ and
+then restricting to $M$. We continue to use just the
+coordinate permutations and lists of indices of $M$. This
+point is important since the Cohen extension can have new
+countable lists.
+
+The tuples \eqref{eq:uzu} computed in $M[t_m][G_j]$ from the
+old lists are precisely the tuples used in $V^\dagger$.
+Thus the relative hierarchies with the fixed ordinal bound
+$\chi=\Lambda$ and the predicates on their given data agree.
+One does not recompute the successor cardinal in the
+comparison model. In particular the test $q\in X_{j-1,0}$
+uses the old hierarchy. A list of condition fragments which
+is the restriction of an old condition reindexed by an old
+list is in $X_{j-1,0}$. It belongs to $M$ and has hereditary
+size at most $\lambda$ in $V^\dagger$, using the collapse
+of $\mu_j$ and the tagged tables for its collapse fragments.
+
+The verification of Proposition~\ref{prop:descent} now applies
+with the following details. A finite list of parameters from
+$Z_j$ uses finitely many old $\rho$-lists. Their union can be
+listed injectively in length $\rho$ in $M$, with the finite
+list of reindexing maps included in $p$. This gives the
+required descriptions, since a finite term evaluation over
+relative levels can be checked at a single larger level below
+$\chi$ by \eqref{eq:uhull}.
+
+At a nonintersecting label, two descriptions with disjoint
+record sets use disjoint index sets by distinctness of the
+records. Work over $M[t_m]$. Use names for these two
+definitions, with a default for failure of uniqueness. The
+two supports belong to $M$, and a condition in $G_j$ forces
+equality. The proof of Lemma~\ref{lem:glue} gives a name
+$\theta$ invariant under the old group and equal to both
+there. Indeed all moves in that proof just copy sets of
+at most $\rho$ coordinates away from finitely many old
+supports of that size. The conditions and supports in every
+such comparison belong to $M$, so the moves can be chosen
+there.
+
+As before, a condition forcing one description equal to
+$\theta$ can be restricted to its tuple support. A competing
+condition would otherwise be compatible with a translate
+fixing that tuple. Use a condition also forcing the description
+to be defined. Write its restriction in the order of the tuple
+as $q$. For every tuple passing $P_j(q,z)$, the corresponding
+reindexed condition is in the generic by the coordinate
+membership test. The permutation between the two lists
+can be taken in $M$. Thus $(e,p,q)$ succeeds.
+
+The first level containing a successful triple exists below
+$\chi$ by \eqref{eq:uhull}. Fix the actual index of this
+level. For each candidate triple there, success with output
+$\theta$ is decided by the top since the name, the family
+of tuples as a set, the earlier parameters and the low
+parameters are invariant under all the permitted permutations.
+Consequently the set of successful triples in this level
+belongs to $M[t_m]$ by Separation. The index and set have
+hereditary size at most $\lambda$ in $V^\dagger$. Another
+application of \eqref{eq:uhull} gives
+$b_{j,m}(a)\in X_{j-1,m}$, as required.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:full-lower}]
+This verifies every clause of $\Xi_d$ in $V^\dagger$.
+The construction used set forcing over $L$ and an inner
+model interpretation, so it gives the asserted relative
+consistency. The exclusion was proved in the arbitrary
+universe satisfying $\Xi_d$.
 \end{proof}
 
 \begin{thebibliography}{FM}
