@@ -1,0 +1,44 @@
+# Findings and dispositions
+
+[Claim inventory](CLAIMS.md) · [Source applications](SOURCES.md) · [Release](RELEASE.md)
+
+## Version history and review scope
+
+D1 is the projective draft using an anonymous sequence of rows. D2 is the finite-type draft. C1 and C2 are prior working checks of the constructible cardinal test and the transfer to arbitrary models. They supply the history of the concerns below. They do not certify this release. The earlier files are identified by their original SHA-256 digests only. All required arguments have been incorporated in the published text or supporting arguments.
+
+| ID | Earlier component | SHA-256 |
+| --- | --- | --- |
+| D1 | `anonymous-rows.tex` | `4773fe925fdd0f543c48a8eb2343d57ea721734762fd7047eb9b334ef68c582f` |
+| D1 | `anonymous-sigmafour.tex` | `b84e47eab7baa417b98c848ced3110a13885f9bbd5d6ec3ab2c2236cac780744` |
+| D1 | `anonymous-tail.tex` | `c2b9fe3ad4f96ed49a77f3095a31914f33f430805e12a4038c0f9cde06d68a12` |
+| D1 | `anonymous-transfer.tex` | `31857de1614964ecccdd4ff747696a85186966fb1e055e977929dc82a8617060` |
+| D1 | `anonymous-verification.tex` | `81a0f54c2568dd2aa10cae38aca197ba58fc16dc0ac2244a395071c2881f7446` |
+| D2 | `higher.tex` | `b70b905ad26506f3570dbaf92f309ffe25024e301803ede6651e76e38f34d945` |
+| D2 | `real-case.tex` | `69c7f0027620d33b8c0b904e04630913596a20f127b65592496fd02262901785` |
+| D2 | `upper.tex` | `798042449a0631d69d0375cb4059d3d62c1e83f08745247ec4c75fe7e0e8f4ea` |
+| C1 | `sigma4-clock-audit-dec14.md` | `2b52f2bdc328bdcc8967de93eb22474b6d5b51d345fe6355bf5da1815f4e78fa` |
+| C2 | `anonymous-terminal-audit-dec14.md` | `66774b7948a670361a6bd94f7f5f4db5b3266c969de13e2ab9ec42ddec5b10e4` |
+
+Version 1.0.0 combines the two threshold arguments. In particular it uses one upper bound, one rank convention and a separate statement for the unrestricted higher languages. It distinguishes the tagged almost disjoint supports from the finite sorts. The [manifest](../SHA256SUMS) identifies the new text and the checks on that text. The following dispositions are author checks. No external referee verdict or independent verification of the assembled paper is claimed.
+
+## Issues and resolutions
+
+| ID | Affected argument and concern | Evidence and disposition for 1.0.0 |
+| --- | --- | --- |
+| R01 | D1. Finding one model without a free ultrafilter would not establish nonconservativity. | C2 already distinguished these implications. Theorem 8.1 now feeds the arbitrary-model transfer in §§3–4 and the separate existence proof of §§5–8 into Theorem 1.1. Rechecked U09–U16, U25–U29 and U35. |
+| R02 | D1, C1. A partial graph with no value at some countable ordinal might pass a test of the proposed values. | The digit convention in Lemma 8.2 gives a real at every argument and explicitly verifies the header. A missing wellorder, failed totality of a truth table, faulty assignment or failed order isomorphism has a local challenge. Both directions for the true first uncountable ordinal are tested. Checked F07, U26–U29. |
+| R03 | D1, C1–C2. Using surjectivity of the decoder to prove it would be circular. A sequence of nonempty sets of certificates would also be insufficient in ZF. | First prove soundness for presented tables. Unique bases are recovered from finite certificates by Replacement. The real cover places all the canonical segment codes in one stage. The list relative to a real containing this stage now gives surjectivity. Only then are arbitrary diagrams interpreted. Checked U09–U11, U26–U29. |
+| R04 | D1, C1. A false candidate ordinal might pass a cardinal test if its comparison order requires a second parameter. Conversely the true order must admit joint trace witnesses. | Use just $D(\Gamma)$ for the order and the list relative to that same $\Gamma$. The graph of a constructible injection occurs there. For completeness apply delayed approximation only down to the first row, where size suffices, and choose least constructible enumeration witnesses. Checked U23–U24, U27–U29. |
+| R05 | D1, C2. A cofinal search through local terms or an entire real stage could raise complexity at singular $\kappa$. | Each $B_i$ itself belongs to $X_i$ by the hull computation. Each evaluation level is a literal ordinal entry in the term, so one bound $\omega\cdot3+\delta$ suffices for terms in a given level. This checks all successes and failures there, with a larger diagram still below $\kappa$. Checked U09, U12, U29. |
+| R06 | D1, C2. A descent record for changing labels need not control the original labels used in the parity argument. | Lemma 4.2 separately records every intersecting original label and the first obstruction in each changing descent. Store the transported order as well as the range of each injection. Lemma 4.3 then descends unchanged restrictions, whereas Lemma 4.4 uses the changing labels. Rechecked U13–U16. |
+| R07 | D1. The restriction to one list cannot test arbitrary proposed last coordinates. | In §§5 and 7.7 the equivalence to actual generic membership is invoked only for legal ground conditions, with finite supports in the last factors. All structural tests remain defined on malformed input. The orbit argument compares invariant names and transfers the ground restrictions by permutations and allowed flips. Checked U12, U17, U22, U25. |
+| R08 | D1. The indexed and anonymous models need not compute the same power sets, maximal antichains or names. | The shared dense presentation uses candidate names from a specified order name and absolute atomic tests. The finite-cut proof in Lemma 6.3 works in both directions. Unique names use all agreeing cones, avoiding a choice of witnesses. The last sequence is recovered by the public values. Checked F03–F04 and U19, U24–U25. |
+| R09 | D1. Arbitrary countable hulls will not meet all the stationary requirements, and the chain forcing need not be countably closed. | Apply S06 with all indices named. For this forcing meet each successive dense requirement inside the same hull across a finite splitting level. Its terminal trace is permitted on every branch. Closure of the preceding collapse is used separately, in the appropriate model. Checked U20–U24. |
+| R10 | D1 and D2. Jensen covering concerns uncountable sets in a choice model. A countable list or the ambient ZF universe cannot be substituted. | Adjoin the indicated uncountable cardinal to the range by union and compute in the choice model of the sequence. Use the equal first uncountable ordinals to exclude the sharp there. For the ultrafilter trace use its own set of ordinals and external completeness on its sequences. Checked S03–S04, U11, U15–U16 and U30. |
+| R11 | D2. A descending sequence of conditions of the inner HOD need not itself be in that HOD. | For the preservation proof vary the input of the ground description, including the cone as a fixed hereditary parameter. The first unmet-demand choices are uniquely definable, so all plays of the required length are hereditary. Take unions there. The closure argument in the DC case uses the preservation of countable sequences separately. Checked U04–U08. |
+| R12 | D2. Wellorderability piece by piece does not give a sequence of wellorderings, and a different defining parameter on each trace would not give (T5). | The fixed cover is available in the hierarchy. Use one parameter for $B$ and only ordinal indices for the individual traces. Choose their first index pairs in a fixed ordinal order. The final ultrafilter argument chooses one piece before wellordering it. Checked U30–U34 and F08. |
+| R13 | D2. Ordinary homogeneity might move the sequence of real sorts or the named prefix. | The proof in §10 starts at the given prefix and uses the whole intermediate power set at the coding iterand. Coherent restrictions give the same intermediate real sorts. The tail flip fixes the finite Cohen stem. Checked S05, S07 and U33. |
+| R14 | D2. At the top sort the high forcing can add a name of the critical size, and an external enumeration need not lie in the inner model. | In §11 use closure strictly below the size bound. At equality, use suffix homogeneity over the prefix containing the individual parameters. Put the diagram of the enumeration into the next piece and read it internally. Checked U34, including the case $d=2$ where the lower induction is empty. |
+| R15 | Combined text. The projective statement over ZF and the next predicate fragment over ZF + DC could be conflated. | Theorems 1.1 and 1.2 specify different quantifiers. Proposition 1.3 gives the projective exception over DC. Corollary 1.4 states only the interval supplied by the consecutive thresholds. Rechecked U01–U03 and U35 against the title, abstract and brief. |
+
+No outstanding objection affects the stated claims. Determining the endpoint for every unrestricted higher language is outside these results.
