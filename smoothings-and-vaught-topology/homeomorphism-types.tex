@@ -5,7 +5,7 @@
 \usepackage[scale=.96]{sourcesanspro}
 \usepackage{microtype,fancyhdr,tikz,enumitem}
 \usetikzlibrary{arrows.meta}
-\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
 \hypersetup{pdftitle={The homeomorphism type of the Vaught smoothing example}}
 \definecolor{ink}{HTML}{152D43}
 \definecolor{teal}{HTML}{006E69}
@@ -17,7 +17,7 @@
 \fancyhead[L]{\sffamily\small\bfseries\color{teal} GEOMETRIC TOPOLOGY}
 \fancyhead[R]{\sffamily\small\color{muted}Open manifolds \enspace / \enspace Homeomorphism types}
 \fancyfoot[L]{\sffamily\small\color{muted}AI-generated companion note to v1.3.0}
-\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\enspace / \enspace 6}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\enspace / \enspace \pageref*{last}}
 \renewcommand{\headrule}{\color{rulecolor}\hrule height .55pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
@@ -32,37 +32,39 @@
 \newcommand{\topiso}{\mathrel{\cong_{\mathrm{top}}}}
 \newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\endgroup\par\smallskip}
 \begin{document}\color{ink}
-\heading{01 \quad THE UNDERLYING SPACE}{The manifold behind the smoothings}
-The $\aleph_1$ in Theorem 1 of [M] counts smooth structures on one space. For that space there is a further geometric simplification. The paper writes $M_n=M_{11}\times\R^{n-11}$. Its explicit model admits one more line factor.
-
-\panel{\lead{Product theorem.}For the cubical construction of [M, Appendix C.4] with nonempty ordered sort, there is a simply connected open $N\subset\R^{10}$ such that
+\input{visual-introduction}
+\pdfbookmark[0]{The ten-dimensional factor}{p3}\phantomsection\label{theorem}
+\heading{03 \quad PRODUCT THEOREM}{The ten-dimensional factor}
+\panel{\lead{Theorem.}For the cubical construction of [M, Appendix C.4] with nonempty ordered sort, there is a simply connected open $N\subset\R^{10}$ such that
 \[
                   M_n\ \topiso\ N\times\R^{\,n-10}\qquad(n\ge 11).
 \]
 The exponent $n-10$ is maximal among splittings with a manifold as the other factor. The ten-dimensional factor has one end with nontrivial first homology at infinity. Each $M_n$ has one end and is simply connected at infinity.}
 
-\sub{What the ten-dimensional factor looks like}
-\lead{The lower piece.}Start with a spherical shell times a two-disc, $S^2\times D^3$. Attach a single 3-handle whose attaching sphere runs seven times over the middle sphere. In the hole one can join seven parallel 3-discs by six bands, then thicken the result. Join countably many copies along a ray by tubes. Take the product with a \emph{single} $S^5$, shared by all the blocks. Keep the interior and an open strip on the boundary tracing every middle sphere and the connecting tubes. The strip is $\Omega\times\R^6$, where $\Omega$ is the interior of a chain of three-dimensional shells joined by tubes.
-
-\lead{The upper piece.}Thicken a locally finite four-dimensional complex encoding the input graph and order, with a marked chain of two-spheres along its boundary. Use the nine-dimensional neighborhood $Z_0$ of [M, \S3.3] times one open interval. Glue its boundary to the strip. Writing $C_{10}$ for the lower piece and $W_9$ for the strip gives
+\sub{The gluing data}
+\lead{Lower piece.}Let $Q_b$ be $S^2\times D^3$ with a single 3-handle attached along a sphere representing seven times the middle sphere $x_b$. The core is the boundary connected sum of seven parallel 3-discs with coherent orientations. Join the $Q_b$ by tubes along a ray to form $Q_\infty$, using the straightened tubes on page~\pageref{strip}. Number the blocks along this ray as on page~1. On the boundary of $Q_\infty\times S^5$ retain just the open marking
 \[
- N=C_{10}\cup_{W_9}\bigl(Z_0\times(-1,1)\bigr),\qquad M_{11}\topiso N\times\R .
+ W_9=\bigl(\Omega\times(-\tfrac14,\tfrac14)\bigr)\times\mathring D^5,\qquad
+ C_{10}=(\Int Q_\infty\times S^5)\cup W_9 .
 \]
-Page 2 specifies the identification and embeds the union in $\R^{10}$. Page 4 describes the complex.
+Here $\Omega$ is the interior of a chain of three-dimensional shells joined by tubes, and $\mathring D^5$ is a single open coordinate disc in the shared $S^5$.
+
+\lead{Upper piece.}Let $Z_0$ be the nine-dimensional neighborhood of the locally finite 4-complex $Y'$ in [M, \S3.3]. Set $Z_{10}=Z_0\times(-1,1)$. Identify its boundary with $W_9$ by the coordinates on page~\pageref{strip}. The result is $N=C_{10}\cup_{W_9}Z_{10}$. The two sides and the marking are simply connected by their spine models, so van Kampen gives $\pi_1(N)=0$.
 
 \sub{Homology and the shared sphere}
-Write $D=\bigoplus_{\N}\Z$ and $V=\bigoplus_{\N}\Z/7$. The only nonzero reduced integral homology groups of either $N$ or $M_n$ are
+Write $D=\bigoplus_{\N}\Z$ and $V=\bigoplus_{\N}\Z/7$. The cell calculation on page~\pageref{cells} gives the nonzero reduced integral homology groups of $N$ and $M_n$
 \[
   H_2=D\oplus V,\qquad H_4=D,\qquad H_5=\Z,\qquad H_7=V .
 \]
-The product with the shared five-sphere identifies the torsion in $H_2$ with $H_7$. In particular the entire manifold cannot split as $L\times S^5$. Such a product would carry the free part of $H_2(L)=H_2(M_n)$ into $H_7$ by the Künneth formula, whereas $H_7$ is all torsion.
+On the lower piece the cross product with $[S^5]$ identifies the torsion in $H_2$ with $H_7$. These groups inject into the homology of the union by the same cell calculation. In particular the entire manifold cannot split as $L\times S^5$. Such a product would carry the free part of $H_2(L)=H_2(M_n)$ into $H_7$ by the Künneth formula, whereas $H_7$ is all torsion.
 
-The four-cells specify which two-dimensional classes interact. The homology diagonal recovers the input graph and its ordered subset. With the lower block template fixed, this gives a complete invariant: two examples of the same dimension are homeomorphic exactly when their graphs are isomorphic by a map preserving the ordered subsets. Pages 4--6 prove the criterion.
+With the lower block template fixed, the degree-four homology diagonal recovers the graph and its ordered subset. Pages~\pageref{cells}--\pageref{last} show that these data classify the manifolds up to homeomorphism.
 
 \smallskip
-{\small\color{muted}\textbf{Scope.} The product and end calculations below use the geometry of [M] independently of its smoothing count. The product formula alone gives no classification of the smoothings of $N$. For the empty ordered sort, [M] simply takes $M_n=\R^n$ and the maximality assertion does not apply.}
+{\small\color{muted}\textbf{Scope.} Theorem 1 of [M] counts $\aleph_1$ smoothings of its example in dimensions $n\ge11$. The splitting alone gives no count for $N$. For the empty ordered sort, [M] simply takes $M_n=\R^n$ and the maximality assertion does not apply.}
 \newpage
-\heading{02 \quad EXPLICIT HOMEOMORPHISM}{Moving the gluing strip}
+\pdfbookmark[0]{Moving the gluing strip}{p4}\phantomsection\label{strip}
+\heading{04 \quad EXPLICIT HOMEOMORPHISM}{Moving the gluing strip}
 Use the coordinates of [M, pp.\ 40--41]. Write $x\in\R^3$, $y=y_1$, $b=y_2=\|w\|_\infty-10$ with $w\in\R^6$, and $t=2s+1$. Below the gluing plane the coordinates $(x,y,b)$ lie in the interior of the joined blocks, and $-1<t<1$. On the strip $t=1$ one has
 \[
    x\in\Omega,\quad |y|,|b|<1/4,\quad w_6=10+b,\quad |w_i|<1\ (1\le i\le 5).
@@ -100,7 +102,8 @@ Here the shell centers are spaced by $20$ along the first axis. Each shell in $\
 \]
 where $\sigma\ge0$ is its height and $4y_Z=p'$ on the seam. The charts coincide there and contain opposite half-neighborhoods. This gives the required open $N\subset\R^{10}$.
 \newpage
-\heading{03 \quad DIMENSION AND ENDS}{Why the splitting stops at ten}
+\pdfbookmark[0]{Why the splitting stops at ten}{p5}\phantomsection\label{ends}
+\heading{05 \quad DIMENSION AND ENDS}{Why the splitting stops at ten}
 \lead{Obstruction.}Suppose $M_n\topiso P^d\times\R^{n-d}$ for a manifold $P$ with $d\le9$. Absorb $9-d$ of the line factors into $P$. This gives a simply connected, hence orientable, nine-manifold $L\simeq M_n$. By Poincaré duality [H, Thm.\ 3.35],
 \[
  H_7(L;\Z)\cong H_c^2(L;\Z)=\varinjlim_{K\subset L\ \mathrm{compact}}H^2(L,L\setminus K;\Z).
@@ -113,7 +116,7 @@ For any $K$, the relative cohomology sequence contains
 The two groups flanking the relative term are torsion-free by universal coefficients, using $H_1(L)=0$ on the right. The middle group is therefore torsion-free, as is its filtered direct limit. This contradicts $H_7(M_n)=V$. This proof allows an arbitrary manifold factor, including one with no given Euclidean embedding.
 
 \sub{One end, with different behavior before and after stabilization}
-Both $N$ and $M_n$ have $H_c^1=0$ by duality and the homology on page 1. They are connected and noncompact. Two ends would produce a nonconstant locally constant function off a compact set whose class modulo constants persists on every smaller neighborhood of infinity. This would give a nonzero class in $H_c^1$. Hence there is one end. Neither manifold can be the interior of a compact manifold, since its homology is infinitely generated.
+Both $N$ and $M_n$ have $H_c^1=0$ by duality and the homology on page~\pageref{theorem}. They are connected and noncompact. Two ends would produce a nonconstant locally constant function off a compact set whose class modulo constants persists on every smaller neighborhood of infinity. This would give a nonzero class in $H_c^1$. Hence there is one end. Neither manifold can be the interior of a compact manifold, since its homology is infinitely generated.
 
 If $E$ is a one-ended simply connected open smooth manifold, exhaust it by compact sets $K$ with connected complement. For example, fill the relatively compact complementary components of smooth compact domains. The complement of $K\times[-R,R]$ in $E\times\R$ is covered by the two open sets
 \[
@@ -127,9 +130,10 @@ For a compact smooth domain $K\subset N$, excision into $\R^{10}$ makes the map 
 \[
  H_1(N\setminus K)\cong H_2(N,N\setminus K)\cong H^8(K).
 \]
-In fact $\varprojlim_K H_1(N\setminus K)\cong\prod_{\N}\Z/7$. To see this, the inverse limit of $H^8$ over compact subsets is homotopy invariant: a map sends compact sets to compact sets, and a homotopy on a compact set also has compact image. Compact domains are cofinal in $N$. On the CW model on page 4, use cofinal finite subcomplexes including whole Moore blocks crossed with $S^5$ and finitely many of the lower cells. Each complete block contributes one $\Z/7$ in degree eight, and the restriction maps forget coordinates. This proves the product formula and rules out simple connectivity at infinity for $N$.
+In fact $\varprojlim_K H_1(N\setminus K)\cong\prod_{\N}\Z/7$. To see this, the inverse limit of $H^8$ over compact subsets is homotopy invariant: a map sends compact sets to compact sets, and a homotopy on a compact set also has compact image. Compact domains are cofinal in $N$. On the CW model on page~\pageref{cells}, use cofinal finite subcomplexes including whole Moore blocks crossed with $S^5$ and finitely many of the lower cells. Each complete block contributes one $\Z/7$ in degree eight, and the restriction maps forget coordinates. This proves the product formula and rules out simple connectivity at infinity for $N$.
 \newpage
-\heading{04 \quad THE GRAPH INSIDE THE TOPOLOGY}{What the four-cells remember}
+\pdfbookmark[0]{What the four-cells remember}{p6}\phantomsection\label{cells}
+\heading{06 \quad THE GRAPH INSIDE THE TOPOLOGY}{What the four-cells remember}
 Let $\Gamma$ be the graph of [M, \S3.1], with nonempty distinguished ordered subset $I$. Put $J_0=I\times\N$ and write $\ell$ for projection to $I$. The particular example of Lemma 4 uses the finite rational strings $\Q^{<\omega}$ in lexicographic order, with prefixes first. The graph records, among other things, the projection of these strings onto a rooted tree. Branches determine cuts. The manifold itself has just one end.
 
 \sub{A model for ordinary homotopy}
@@ -142,7 +146,7 @@ Set $B=\bigvee_{b\in J_0}(S^2_b\cup_7 e_b^3)$ and denote the bottom spheres by $
  d_{tb}=1\text{ if }\ell(b)\le t,\quad d_{tb}=7\text{ otherwise.}
  \end{array}
 \]
-This is the CW model $X\simeq M_n\simeq N$ of [M, \S3]. It gives page 1 by the cellular boundary maps $7$ in degrees $3$ and $8$. After adjoining the relevant three-cell, $7[u_t,x_b]=[u_t,7x_b]=0$ by bilinearity. Such a four-cell therefore contributes a wedge summand $S^4$ up to homotopy. This observation alone makes no assertion about splitting the open manifold.
+This is the CW model $X\simeq M_n\simeq N$ of [M, \S3]. The cellular boundary maps in degrees $3$ and $8$ are multiplication by $7$ on each block, giving the groups on page~\pageref{theorem}. After adjoining the relevant three-cell, $7[u_t,x_b]=[u_t,7x_b]=0$ by bilinearity. Such a four-cell therefore contributes a wedge summand $S^4$ up to homotopy. This observation alone makes no assertion about splitting the open manifold.
 
 \sub{Recovering the graph and the order}
 Write $H=H_2(X)$, $V=\Tor H$, $F=H/V$, and $a\odot b=a\otimes b+b\otimes a$. The $(2,2)$ part of the homology diagonal has image
@@ -162,8 +166,9 @@ Project $\Tor E$ to $F\otimes H$ in the first factor. The image is $\bigoplus_{t
 \sub{Why a chain of independent finite pieces would miss the topology}
 Even rationally, $X$ cannot have the homotopy type of a wedge of connected CW complexes with finite-dimensional second rational homology. In such a wedge the diagonal in degree four has no terms mixing different summands. Since $u_v\otimes u_v$ occurs, $u_v$ must lie in one summand. Then $u_v\odot r_e$ forces every incident $r_e$ to lie in that same summand. An original vertex of the incidence graph has infinitely many independent leaf edges, a contradiction.
 \newpage
-\heading{05 \quad COMPARING TWO CONSTRUCTIONS}{A homeomorphism criterion}
-Fix the cubical lower block template, allowing different enumerations. Write $M_{10}=N$ for the factor on page 2. In $(\Gamma,I,\le)$ only $I$ is ordered.
+\pdfbookmark[0]{A homeomorphism criterion}{p7}\phantomsection\label{criterion}
+\heading{07 \quad COMPARING TWO CONSTRUCTIONS}{A homeomorphism criterion}
+Fix the cubical lower block template, allowing different enumerations. Write $M_{10}=N$ for the factor on page~\pageref{strip}. In $(\Gamma,I,\le)$ only $I$ is ordered.
 
 \panel{\lead{Criterion.}For fixed $n\ge10$ and nonempty ordered sorts, these conditions are equivalent.
 \begin{enumerate}[leftmargin=1.65em,itemsep=1pt,topsep=3pt,parsep=0pt]
@@ -172,12 +177,12 @@ Fix the cubical lower block template, allowing different enumerations. Write $M_
 \item Their groups $H_2,H_4$ are isomorphic compatibly with $\Delta_{2,2}$.
 \item Their graphs are isomorphic by a map carrying one ordered subset onto the other in order.
 \end{enumerate}}
-The first two implications follow from naturality. Page 4 proves the third. For the converse it suffices to construct a homeomorphism in dimension ten and then take products. Only block permutations are needed here.
+The first two implications follow from naturality. Page~\pageref{cells} proves the third. For the converse it suffices to construct a homeomorphism in dimension ten and then take products. Only block permutations are needed here.
 
 \sub{Permuting the blocks geometrically}
 A graph isomorphism $\sigma$ in (4) prescribes the block permutation $(t,j)\mapsto(\sigma t,j)$. We realize this on the lower piece and on the integral two-sphere basis of the gluing strip.
 
-Recall the normalized lower piece on page 2. In its five-dimensional base, the $y$-interval of the tubes now fills $[-3,3]$. Perform the same straightening in the $b$-coordinate, keeping $y$ fixed. Use the abstract product with $S^5$ during this step. The map fixes the whole marked strip since $|b|<1/4$ there. Outside the local cubes $\|x\|_\infty\le 3/2$, the base is now a chain of solid three-dimensional boxes and tubes times $[-3,3]^2$. Inside each cube the identical handle construction is repeated.
+Recall the normalized lower piece on page~\pageref{strip}. In its five-dimensional base, the $y$-interval of the tubes now fills $[-3,3]$. Perform the same straightening in the $b$-coordinate, keeping $y$ fixed. Use the abstract product with $S^5$ during this step. The map fixes the whole marked strip since $|b|<1/4$ there. Outside the local cubes $\|x\|_\infty\le 3/2$, the base is now a chain of solid three-dimensional boxes and tubes times $[-3,3]^2$. Inside each cube the identical handle construction is repeated.
 
 Fill in the holes of the thinner chain $\Omega$ and call the resulting open three-dimensional region $U$. It contains the closed cubes $B_i$ of radius $2$ in the maximum norm about each block center. We claim that any permutation of these cubes is realized by a homeomorphism supported inside $U$, acting on each cube by translation.
 
@@ -187,13 +192,14 @@ In disjoint small neighborhoods of each pair and its arc, shrink the cubes, inte
 
 \lead{Consequence.}With a fixed language and color code the incidence graph recovers the input structure. Adjoin a disjoint singleton sort with countably many unary predicates. Vary their truth values there. This gives continuum many pairwise nonhomeomorphic examples with the same action on cuts, hence the same number of smoothings for $n\ge11$ by [M, Thm.\ 2].
 \newpage
-\heading{06 \quad FINISHING THE CONVERSE}{Matching the boundary maps}
+\pdfbookmark[0]{Matching the boundary maps}{p8}\phantomsection\label{last}
+\heading{08 \quad FINISHING THE CONVERSE}{Matching the boundary maps}
 The cube permutation preserves $\Omega$ and is a translation on a neighborhood of each cube. Act by it on $x$ and fix the other coordinates. This respects all lower blocks, including their handles, since the map is a translation on each $B_i$. On the seam, each marked sphere is homologous to a parallel just outside its cube. The map carries the corresponding class to its prescribed class with positive sign.
 
 \sub{Realizing the graph map above the seam}
 Write $Z_{10}=Z_0\times(-1,1)$ and $W_9=\partial Z_{10}\cong\Omega\times\R^6$. In the model of the upper pair, use the sphere and cell permutations induced by $\sigma$ and $(t,j)\mapsto(\sigma t,j)$. The attaching degrees agree because $\sigma$ respects the order. This gives a homotopy equivalence of pairs with the required action on $H_2(W_9)$.
 
-Here are the dimension and end checks for [M, \S5.1] one dimension lower. The double of $Z_0$ along $W_0$ is an orientable open nine-manifold with $H_8=0$ by Mayer--Vietoris, since $Z_0$ and $W_0$ have homotopy dimensions at most four and two. It has one end by duality. Folding the double properly onto $Z_0$ shows that $Z_0$ also has one end. It is simply connected, so the product argument of page 3, valid also with boundary, applies to $Z_{10}$. The same end conditions hold for $W_9$ by its Euclidean factors.
+Here are the dimension and end checks for [M, \S5.1] one dimension lower. The double of $Z_0$ along $W_0$ is an orientable open nine-manifold with $H_8=0$ by Mayer--Vietoris, since $Z_0$ and $W_0$ have homotopy dimensions at most four and two. It has one end by duality. Folding the double properly onto $Z_0$ shows that $Z_0$ also has one end. It is simply connected, so the product argument of page~\pageref{ends}, valid also with boundary, applies to $Z_{10}$. The same end conditions hold for $W_9$ by its Euclidean factors.
 
 The closed spines from [M, \S3.3] have dimensions at most four and two and include by homotopy equivalences. Apply [S, Thm.\ 2.1] first to the boundary, then to the pair. Both upper pairs are open thickenings with trivial stable PL tangent bundles. Since $\max(4,2+1/2)<10/2$, [LS, \S5] realizes the equivalence by a homeomorphism of pairs up to homotopy. Reflect the free interval if needed to match orientations.
 

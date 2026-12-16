@@ -1,0 +1,291 @@
+% Two schematic plates. Each drawing uses TeX points, with the origin at
+% the lower left. The same three abscissas track the markings on both sides.
+\begingroup
+\definecolor{upper}{HTML}{554294}
+\definecolor{lilac}{HTML}{E1DCF5}
+\definecolor{iris}{HTML}{9280CC}
+\definecolor{lagoon}{HTML}{168D8A}
+\definecolor{foam}{HTML}{B9E8E0}
+\definecolor{seam}{HTML}{B84716}
+\definecolor{amber}{HTML}{ED8248}
+\definecolor{peach}{HTML}{FFE5CE}
+\colorlet{auxline}{ink!30}
+\tikzset{
+  plate/.style={x=1pt,y=1pt,>=Stealth,line cap=round,line join=round,
+    every node/.style={inner sep=0pt,outer sep=0pt,font=\sffamily\small,text=ink}},
+  ptitle/.style={anchor=west,font=\sffamily\bfseries\fontsize{24}{27}\selectfont},
+  band/.style={anchor=west,font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  name/.style={anchor=west,font=\sffamily\bfseries\fontsize{14}{16}\selectfont},
+  aside/.style={font=\sffamily\fontsize{9.5}{11}\selectfont,text=muted},
+  eqn/.style={font=\large},
+  flow/.style={-{Stealth[length=5pt,width=5pt]},line width=1pt,draw=ink},
+  match/.style={-{Stealth[length=4pt,width=5pt]},line width=.95pt,draw=seam},
+  cut/.style={line width=1.6pt,draw=seam},
+  thinrule/.style={draw=rulecolor,line width=.6pt}
+}
+% A graticule is a dimension-independent symbol for a sphere. The labels
+% distinguish the marked two-spheres from the shared five-sphere.
+\newcommand{\globe}[4]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \shade[inner color=#4!3,outer color=#4!48,shading angle=35] (0,0) circle[radius=1pt];
+    \draw[#4,line width=.7pt] (0,0) circle[radius=1pt];
+    \draw[#4!76,line width=.5pt,densely dashed] (-1,0) arc[start angle=180,end angle=0,x radius=1pt,y radius=.31pt];
+    \draw[#4!78,line width=.55pt] (-1,0) arc[start angle=180,end angle=360,x radius=1pt,y radius=.31pt];
+    \draw[#4!72,line width=.55pt] (0,1) arc[start angle=90,end angle=270,x radius=.42pt,y radius=1pt];
+  \end{scope}}
+% A projection of a thick spherical shell, with a cut face and an inner wall.
+\newcommand{\shellview}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \shade[left color=foam!55,right color=lagoon!85,shading angle=125]
+      (0,0) circle[radius=1pt];
+    \draw[teal,line width=.85pt] (0,0) circle[radius=1pt];
+    \draw[teal!55,line width=.55pt] (-1,0) arc[start angle=180,end angle=360,x radius=1pt,y radius=.31pt];
+    \draw[teal!65,line width=.55pt] (0,1) arc[start angle=90,end angle=-90,x radius=.45pt,y radius=1pt];
+    \filldraw[fill=foam!75,draw=teal,line width=.7pt]
+      (0,0) -- (0,1) arc[start angle=90,end angle=230,radius=1pt] -- cycle;
+    \filldraw[fill=teal!81,draw=teal,line width=.6pt]
+      (0,0)--(0,.55) arc[start angle=90,end angle=230,radius=.55pt] -- cycle;
+    \draw[white,line width=.7pt] (0,.78) arc[start angle=90,end angle=230,radius=.78pt];
+  \end{scope}}
+\newcommand{\pinmark}[2]{%
+  \fill[white] (#1,#2) circle[radius=4pt];
+  \fill[seam] (#1,#2) circle[radius=2.65pt];}
+\newcommand{\raydots}[3]{%
+  \foreach \i in {0,6,12} \fill[#3] ({#1+\i},#2) circle[radius=1.25pt];}
+\newcommand{\platerule}[1]{\draw[thinrule] (0,#1) -- (476,#1);}
+\pdfbookmark[0]{The two pieces of N}{p1}
+\noindent\begin{tikzpicture}[plate]
+  \path[use as bounding box] (0,0) rectangle (476,644);
+  \node[ptitle] at (0,626) {The manifold behind the smoothings};
+  \node[band,text=teal] at (0,598) {01 \quad THE TWO PIECES OF $N$};
+  \node[aside,anchor=east] at (476,598) {Appendix C.4 \enspace $\cdot$ \enspace $I\ne\varnothing$ \enspace $\cdot$ \enspace Schematic view};
+  \platerule{585}
+  \node[font=\Large] at (238,558)
+    {$N^{10}={\color{upper}Z_{10}}\mathop{\cup}\limits_{\color{seam}W_9}{\color{teal}C_{10}}$};
+
+  % The upper piece, with a cutaway showing the polyhedral spine.
+  \node[name,text=upper] at (0,497) {Upper piece};
+  \node[eqn,anchor=west,text=upper] at (0,472) {$Z_{10}=Z_0\times(-1,1)$};
+  \node[anchor=west] at (0,450) {Thickened 4-complex};
+  \begin{scope}[shift={(0,424)}]
+    \path[draw=upper,top color=lilac!45,bottom color=iris!53,line width=.85pt]
+       (151,0) -- (151,35) .. controls (151,59) and (168,63) .. (179,76)
+       .. controls (204,108) and (218,65) .. (249,68)
+       .. controls (275,70) and (288,120) .. (326,83)
+       .. controls (365,44) and (385,100) .. (416,65)
+       .. controls (433,46) and (429,34) .. (444,34) -- (444,0) -- cycle;
+    \path[fill=upper!10] (151,0) rectangle (444,12);
+    \foreach \x in {198,292,386} {
+      \draw[upper!65,line width=1pt] (\x,0)--(\x,25);
+    }
+    \begin{scope}[shift={(198,25)}]
+      \fill[iris!58] (-32,13)--(-4,54)--(22,33)--(0,0)--cycle;
+      \fill[upper!65] (0,0)--(22,33)--(47,12)--cycle;
+      \fill[white,opacity=.47] (-32,13)--(-4,54)--(0,0)--cycle;
+      \fill[iris!76] (22,33)--(47,12)--(71,37)--cycle;
+      \fill[upper!27] (47,12)--(94,0)--(71,37)--cycle;
+      \fill[iris!80] (71,37)--(94,0)--(109,57)--cycle;
+      \fill[upper!60] (94,0)--(109,57)--(134,19)--cycle;
+      \fill[white,opacity=.52] (134,19)--(171,32)--(188,0)--cycle;
+      \fill[iris!86] (171,32)--(188,0)--(203,44)--cycle;
+      \fill[upper!52] (203,44)--(188,0)--(227,9)--cycle;
+      \draw[upper,line width=.8pt] (-32,13)--(-4,54)--(22,33)--(71,37)--(109,57)
+        --(134,19)--(171,32)--(203,44)--(227,9)--(188,0)--(134,19)--(94,0)
+        --(47,12)--(0,0)--cycle
+        (-4,54)--(0,0)--(22,33)--(47,12)--(71,37)--(94,0)--(109,57)
+        (171,32)--(188,0)--(203,44);
+      \foreach \x/\y in {-32/13,-4/54,22/33,0/0,47/12,71/37,94/0,109/57,134/19,171/32,188/0,203/44,227/9}
+        \fill[upper] (\x,\y) circle[radius=2pt];
+    \end{scope}
+    \draw[cut] (151,0)--(444,0);
+    \raydots{454}{14}{upper}
+    \foreach \x in {198,292,386} {\pinmark{\x}{0}\draw[match] (\x,-8)--(\x,-41);}
+  \end{scope}
+
+  % Three corresponding shells in the marking. The labels index the blocks.
+  \node[name,text=seam] at (0,383) {Common boundary};
+  \node[eqn,anchor=west,text=seam] at (0,359) {$W_9\cong\Omega\times\R^6$};
+  \node[anchor=west] at (0,338) {$\Omega$\enspace Shells joined by tubes};
+  \draw[seam,dashed,line width=.8pt] (0,320)--(14,320);
+  \node[anchor=west,text=seam] at (20,320) {Marked 2-sphere};
+  \begin{scope}[shift={(0,351)}]
+    \draw[seam,line width=12pt] (198,0)--(442,0);
+    \draw[peach,line width=10.4pt] (198,0)--(442,0);
+    \foreach \x/\j in {198/1,292/2,386/3} {
+      \filldraw[fill=peach,draw=seam,line width=.8pt] (\x,0) circle[radius=24pt];
+      \fill[peach] (\x,0) ++(20,-5.2) rectangle ++(7,10.4);
+      \ifnum\x>198 \fill[peach] (\x,0) ++(-27,-5.2) rectangle ++(7,10.4);\fi
+      \filldraw[fill=white,draw=amber,line width=.75pt] (\x,0) circle[radius=12pt];
+      \draw[seam,dashed,line width=.8pt] (\x,0) circle[radius=18pt];
+      \node[text=seam] at (\x,0) {$x_{\j}$};
+    }
+    \raydots{454}{0}{seam}
+  \end{scope}
+
+  % The lower piece, showing the same marking on its top boundary.
+  \node[name,text=teal] at (0,257) {Lower piece $C_{10}$};
+  \node[anchor=west,text=teal] at (0,234) {$\Int C_{10}\cong\Int Q_\infty\times S^5$};
+  \node[anchor=west] at (0,212) {$Q_\infty$\enspace Blocks joined by tubes};
+  \begin{scope}[shift={(0,278)}]
+    \path[draw=teal,top color=foam!70,bottom color=lagoon!60,line width=.85pt]
+      (151,0)--(444,0)--(444,-54)--(427,-54)
+      .. controls (406,-103) and (366,-103) .. (347,-54)
+      --(332,-54) .. controls (313,-103) and (271,-103) .. (252,-54)
+      --(238,-54) .. controls (219,-103) and (177,-103) .. (158,-54)
+      --(151,-54)--cycle;
+    \fill[foam!50] (151,0) rectangle (444,-12);
+    \draw[teal!60,line width=1pt] (198,-47)--(444,-47);
+    \draw[cut] (151,0)--(444,0);
+    \foreach \x in {198,292,386}{
+      \draw[teal!75,line width=.8pt] (\x,0)--(\x,-24);
+      \shellview{\x}{-48}{26}
+      \pinmark{\x}{0}
+      \draw[match] (\x,8)--(\x,41);
+    }
+    \raydots{454}{-47}{teal}
+  \end{scope}
+
+  \platerule{173}
+  \node[band] at (0,155) {A POINT ON THE SEAM};
+  \node[aside,anchor=east] at (476,155) {Local cross section};
+  \begin{scope}[shift={(0,99)}]
+    \filldraw[fill=lilac,draw=upper,line width=.75pt]
+      (24,0) arc[start angle=180,end angle=0,radius=34pt] -- cycle;
+    \draw[cut] (24,0)--(92,0); \pinmark{58}{0}
+    \node[text=upper] at (58,14) {$Z_{10}$};
+    \node[font=\Large] at (130,0) {$+$};
+    \filldraw[fill=foam,draw=teal,line width=.75pt]
+      (169,0) arc[start angle=180,end angle=360,radius=34pt] -- cycle;
+    \draw[cut] (169,0)--(237,0); \pinmark{203}{0}
+    \node[text=teal] at (203,-15) {$C_{10}$};
+    \draw[flow] (267,0) -- (321,0) node[midway,above=7pt,text=seam] {Glue $W_9$};
+    \fill[lilac] (353,0) arc[start angle=180,end angle=0,radius=34pt] -- cycle;
+    \fill[foam] (353,0) arc[start angle=180,end angle=360,radius=34pt] -- cycle;
+    \draw[ink,line width=.85pt] (387,0) circle[radius=34pt];
+    \draw[cut] (353,0)--(421,0); \pinmark{387}{0}
+    \draw[ink!60] (391,3)--(408,17)--(420,17);
+    \node[anchor=west] at (424,17) {Interior};
+    \node at (58,-48) {$\R^9\times[0,\infty)$};
+    \node at (203,-48) {$\R^9\times(-\infty,0]$};
+    \node at (387,-48) {$\R^{10}$};
+  \end{scope}
+  \node[font=\large] at (238,15)
+     {$M_{11}\topiso N^{10}\times\R\qquad\qquad M_n\topiso N^{10}\times\R^{n-10}\quad(n\ge11)$};
+\end{tikzpicture}
+\newpage
+
+\pdfbookmark[0]{Inside the two pieces}{p2}
+\noindent\begin{tikzpicture}[plate]
+  \path[use as bounding box] (0,0) rectangle (476,644);
+  \node[ptitle] at (0,626) {Inside the two pieces};
+  \node[band,text=teal] at (0,598) {02 \quad BUILDING BLOCKS};
+  \node[aside,anchor=east] at (476,598) {Schematic view};
+  \platerule{585}
+  \node[name,text=teal] at (0,565) {One five-dimensional block $Q_b$};
+  \begin{scope}[shift={(0,496)}]
+    \shellview{50}{0}{36}
+    \draw[cut] (50,28.08) arc[start angle=90,end angle=230,radius=28.08pt];
+    \draw[seam,line width=.7pt] (28,17)--(12,35)--(6,35);
+    \node[anchor=east,text=seam] at (9,42) {$x_b$};
+    \node[font=\Large] at (111,0) {$+$};
+    % Six bands link the seven core discs.
+    \foreach \j in {0,...,6} {
+      \pgfmathsetmacro{\dx}{147+20*\j}
+      \begin{scope}[shift={(\dx,0)}]
+        \path[fill=lagoon!60,draw=teal,line width=.75pt]
+          (0,28)--(3,28) arc[start angle=90,end angle=-90,x radius=7pt,y radius=28pt]
+          --(0,-28)--cycle;
+        \path[left color=foam!45,right color=foam!95,draw=teal,line width=.75pt]
+          (0,0) ellipse[x radius=7pt,y radius=28pt];
+        \draw[teal,line width=.6pt,->] (-5.3,-9) arc[start angle=199,end angle=297,x radius=5.6pt,y radius=22pt];
+      \end{scope}
+    }
+    \foreach \j in {0,...,5}{
+      \pgfmathsetmacro{\dx}{147+20*\j}
+      \pgfmathtruncatemacro{\flip}{1-2*mod(\j,2)}
+      \begin{scope}[shift={(\dx,0)},yscale=\flip]
+        \filldraw[fill=lagoon!60,draw=teal,line width=.7pt]
+           (4,23) .. controls (8,28) and (12,28) .. (16,23)
+           --(14.5,17.5) .. controls (12,22) and (8,22) .. (5.5,17.5)--cycle;
+      \end{scope}
+    }
+    \node[aside] at (207,41) {7 parallel 3-discs joined by 6 bands};
+    \draw[flow] (295,0)--(341,0);
+    \node[aside] at (318,12) {Attach};
+    \node[text=seam] at (318,-13) {degree $7$};
+    \node[eqn,text=teal] at (412,13) {$Q_b\simeq S^2\cup_{7}e^3$};
+    \node at (412,-13) {$H_2(Q_b)\cong\Z/7$};
+    \node at (50,-51) {$S^2\times D^3$};
+    \node at (207,-51) {One 3-handle $D^3\times D^2$};
+    \node[text=seam] at (412,-51) {$7[x_b]=0$};
+  \end{scope}
+  \platerule{423}
+  \node[name,text=teal] at (0,401) {The lower piece $C_{10}$};
+  \begin{scope}[shift={(0,333)}]
+    \draw[teal,line width=12pt] (31,0)--(257,0);
+    \draw[foam,line width=10.5pt] (31,0)--(257,0);
+    \raydots{269}{0}{teal}
+    \foreach \x in {31,120,209} {\shellview{\x}{0}{26}}
+    \draw[cut] (5.7,6) arc[start angle=166.66,end angle=13.34,radius=26pt]
+      --(94.7,6) arc[start angle=166.66,end angle=13.34,radius=26pt]
+      --(183.7,6) arc[start angle=166.66,end angle=13.34,radius=26pt] --(257,6);
+    \node[text=seam] at (142,38) {Marked strip along the ray};
+    \node[font=\LARGE] at (311,0) {$\times$};
+    \globe{385}{0}{37}{lagoon}
+    \begin{scope}[shift={(400,15)},rotate=-32]
+      \filldraw[fill=peach,draw=seam,line width=1pt] (0,0) ellipse [x radius=11pt,y radius=7.5pt];
+    \end{scope}
+    \draw[seam,line width=.8pt] (408,19)--(427,34)--(435,34);
+    \node[text=seam,anchor=west] at (438,34) {$D^5$};
+    \node at (142,-51) {$Q_\infty$ \enspace Blocks joined by tubes};
+    \node at (385,-51) {One shared $S^5$};
+  \end{scope}
+  \node[font=\normalsize] at (238,253)
+    {$\color{seam}W_9\color{ink}\cong
+      \underbrace{\Omega\times(-\tfrac14,\tfrac14)}_{\text{in }\partial Q_\infty}
+      \ \times\ \underbrace{\Int D^5}_{\text{in }S^5}
+      \ \cong\ \Omega\times\R^6$};
+  \platerule{222}
+  \node[name,text=upper] at (0,201) {The upper piece $Z_{10}$};
+  \node[aside,anchor=east] at (476,201) {One incidence $v\in e$};
+  \begin{scope}[shift={(0,146)}]
+    % A vertex--edge flag, followed by its cell attachment.
+    \draw[auxline,line width=1.4pt] (6,20)--(30,0)--(7,-21) (102,17)--(85,0)--(104,-20);
+    \foreach \x/\y in {6/20,7/-21,102/17,104/-20,85/0}
+      \fill[auxline] (\x,\y) circle[radius=3pt];
+    \draw[upper,line width=2pt] (30,0)--(81,0);
+    \fill[upper] (30,0) circle[radius=5pt];
+    \node[text=upper] at (30,14) {$v$};
+    \node[text=upper] at (58,12) {$e$};
+    \draw[flow] (120,0)--(161,0);
+    \globe{193}{0}{21}{upper}
+    \globe{235}{0}{21}{upper}
+    \fill[upper] (214,0) circle[radius=2.5pt];
+    \node[text=upper] at (193,31) {$u_v$};
+    \node[text=upper] at (235,31) {$r_e$};
+    \draw[flow] (273,0)--(343,0);
+    \node at (308,15) {Attach $e^4$};
+    \node[text=upper] at (308,-16) {$[u_v,r_e]$};
+    \globe{376}{0}{21}{upper}
+    \node[font=\large,text=upper] at (414,0) {$\times$};
+    \globe{452}{0}{21}{upper}
+    \node at (54,-38) {Graph $\Gamma$};
+    \node at (214,-38) {$S^2\vee S^2$};
+    \node at (414,-38) {$S^2\times S^2$};
+  \end{scope}
+  \node at (238,82) {Other 4-cells\qquad $\color{upper}u_v\circ\eta$ \ (vertex)
+    \qquad $\color{upper}d_{tb}[u_t,x_b]$ \ (order)};
+  \draw[upper!30,line width=.55pt] (0,64)--(476,64);
+  \begin{scope}[shift={(0,30)}]
+    \node[eqn,text=upper] at (48,0) {$Y'$};
+    \node[aside] at (48,-18) {4-complex};
+    \draw[flow] (96,0)--(191,0) node[midway,above=7pt] {Thicken};
+    \node[eqn,text=upper] at (239,0) {$Z_0$};
+    \node[aside] at (239,-18) {9-manifold};
+    \draw[flow] (288,0)--(382,0) node[midway,above=7pt] {$\times\,(-1,1)$};
+    \node[eqn,text=upper] at (431,0) {$Z_{10}$};
+    \node[aside] at (431,-18) {10-manifold};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+\endgroup

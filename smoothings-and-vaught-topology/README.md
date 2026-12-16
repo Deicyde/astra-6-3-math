@@ -1,29 +1,22 @@
-# The manifold behind the smoothings
+[![The manifold behind the smoothings. Glue the thickened four-dimensional complex Z₁₀ to the lower piece C₁₀ along their shared nine-dimensional boundary W₉. Near a point of W₉ two half-spaces form a full ten-dimensional neighborhood. The union is N, and M₁₁ is N times a line.](gluing.png)](homeomorphism-types.pdf#page=1)
 
-[Read the note](homeomorphism-types.pdf) · [TeX source](homeomorphism-types.tex) · [Original manuscript](../smoothings-and-vaught/manuscript/smoothings-and-vaught.pdf)
+[![Inside the pieces. Seven parallel discs joined by six bands give the core of one 3-handle. Join the resulting blocks along a ray and take the product with one shared five-sphere. The marked strip uses a disc in that sphere. In the upper piece a vertex and an incident edge give two spheres whose wedge becomes their product after attaching a four-cell.](pieces.png)](homeomorphism-types.pdf#page=2)
 
-This AI-generated companion note proposes an informal topological argument for review. It is separate from the [v1.3.0 verification record](../smoothings-and-vaught/verification/RELEASE.md).
+[Read the note](homeomorphism-types.pdf) · [TeX source](homeomorphism-types.tex) · [Diagram source](visual-introduction.tex) · [Original manuscript](../smoothings-and-vaught/manuscript/smoothings-and-vaught.pdf)
 
-For the explicit cubical model of Appendix C.4 with nonempty ordered sort, the note gives a homeomorphism
+## Results and scope
 
-$$
-M_n \cong N^{10}\times\mathbb R^{n-10},\qquad N^{10}\subset\mathbb R^{10}\text{ open},\quad n\ge 11.
-$$
+The product theorem and the explicit change of coordinates are on pages 3–4. Page 5 gives the obstruction to splitting off another line and computes first homology at infinity. Pages 6–8 compare cubical models with the same lower block template.
 
-## What is the factor $N$?
-
-The whole gluing gives $N$. Write $N=C_{10}\cup_{W_9} Z_{10}$.
-
-* For $C_{10}$, start with a ray of thickened two-spheres. Each block is $S^2\times D^3$ with a 3-handle attached along a sphere representing seven times the generator. Join the blocks by tubes and take the product with one shared $S^5$. Keep the interior and a marked open part of the boundary.
-* For $Z_{10}$, thicken the four-dimensional complex encoding the graph and order. Use the nine-dimensional neighborhood $Z_0$ of §3.3 times one open interval.
-* Glue along the common boundary $W_9\cong\Omega\times\mathbb R^6$, where $\Omega$ is the interior of a chain of three-dimensional shells connected by tubes. The marking uses just a coordinate disc in $S^5$.
-
-The $S^5$ belongs to the lower construction. The entire manifold $N$ cannot split off $S^5$, as its seventh homology is torsion while its second homology has a free summand. The original $M_{11}$ is the product of this glued $N$ with a line.
-
-Page 2 describes the coordinate change across the gluing region. Page 3 explains why the splitting stops at ten and how crossing with a line changes the end. Pages 4–6 give a homeomorphism criterion for two models with a fixed lower block template.
-
-The splitting does **not** establish the smoothing count in dimension ten. In particular, the block permutations in the comparison argument do not realize all of the changes of basis used to classify smoothings in the original paper.
+This AI-generated companion note proposes an informal argument for review, separate from the [v1.3.0 verification record](../smoothings-and-vaught/verification/RELEASE.md). The splitting alone gives no smoothing count in dimension ten.
 
 ## Build
 
-Run `pdflatex -halt-on-error homeomorphism-types.tex` twice from this directory with a full TeX Live installation. No external images, bibliography program or shell escape are required.
+Run the following commands from this directory with TeX Live and Poppler. The diagrams are drawn in TikZ. The last two commands regenerate the README previews from the PDF.
+
+```sh
+pdflatex -halt-on-error homeomorphism-types.tex
+pdflatex -halt-on-error homeomorphism-types.tex
+pdftoppm -png -singlefile -f 1 -r 180 -x 122 -y 160 -W 1285 -H 1660 homeomorphism-types.pdf gluing
+pdftoppm -png -singlefile -f 2 -r 180 -x 122 -y 160 -W 1285 -H 1660 homeomorphism-types.pdf pieces
+```
