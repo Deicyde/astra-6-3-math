@@ -1,0 +1,18 @@
+# Findings and dispositions
+
+[Claims](CLAIMS.md) · [Supporting proofs](FOUNDATIONS.md) · [Release](RELEASE.md)
+
+The author checked the earlier countable-cover argument (draft D1, SHA-256 `98a748c1debcc5b268d6af7a5901fd8e3619e612655d0042c32c2d0c3fe1b8b2`) and the family extension (D2, `f9d9ebba36d6fd8872e484cee5865a179bf28db1ecf42b7a4e1bcd7599eb5982`). The private drafts are identified only for change tracking. No claim requires access to them. The release uses the final TeX and PDF bound by [the manifest](../SHA256SUMS). These are author checks. No separate external referee verdict is represented.
+
+| ID | Version and issue | Evidence, resolution and recheck |
+| --- | --- | --- |
+| R01 | D1, projective truth versus truth in the whole hierarchy | A separate proof for each formula of arithmetic alone does not evaluate terms at arbitrary construction heights. D1 already contained a suitable set recursion. Incorporated as §4 with new equality computed before membership and formulas recomputed at limits. Checked A08–A10 and A15. |
+| R02 | D1 and D2, location of the cover | A sequence of countable sets does not supply enumerations jointly. The single parameter $A$ need not be in $H$. The proof only puts ordinal relations and definable indices in $H$. The estimate for each algebra uses one enumeration in $V$, never an indexed choice of enumerations. Checked A01–A05 and A12. |
+| R03 | D1, combining the filter and a real | An argument via intermediate forcing must bound the new forcing at a possibly singular cardinal. The release instead codes the actual filter and witness together in one section. Lemma 3.1 restricts to valid codes and proves completeness on all ground joins. The map may have a kernel. Checked A05–A07 and the real quantifiers in A09. |
+| R04 | D1, reverse lifting | A value in a projected filter need not determine a unique extension. Lemma 3.2 meets the ground dense sets while maintaining positive projection by (2.1). No uniqueness, simultaneous lifting or closure under countable suprema below $\kappa$ is used. Checked A03 and A06–A07. |
+| R05 | D2, equality tested only on product generics | It would be invalid to test an arbitrary pair of filters directly. Lemma 5.1 builds a third filter by meeting the two families of dense sections. Equality is tested on labels in the actual hierarchy, even if they are absent from the factors. Checked A09–A12. |
+| R06 | D2, recovering the injection in $M$ | A tree of conditions built externally need not be available in $M$. Its bit decisions suffice. They give a real code for a continuous map of arguments. Only the real-section case uses the identity term to conclude continuity of the labels. Checked F06 and A13–A15. |
+| R07 | D2, quantifiers in the long-family claim | In Corollary 5.2 an ambient surjection may yield a cover outside $M$. It is used as the extra parameter in Theorem 1.2, applied to the original family. For arbitrary sections the uniform conclusion is ambient wellorderability, with countability of the union asserted only for sections of reals. Checked T2–T3. |
+| R08 | First assembled proof, PDF digest `4932093c458741b42be4f22a55a3c47351f3d4567cb63884463a1dbe26d5d855` | Clarified the two alternatives, preservation of cardinality downwards, the projection of zero and the credit line. Rechecked Lemmas 2.1 and 3.2 and their uses through the final corollary. The edited six-page PDF was rebuilt and read in full. |
+
+No open mathematical objection, source check or essential computation remains in this scope. The record concerns the stated theorem for a set of ordinals $S$, with the alternative hypotheses of Theorem 1.2 explicit.
